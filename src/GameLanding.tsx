@@ -13,7 +13,7 @@ type Props={appearance:Appearance;ready:boolean;created:boolean;hasCampaign:bool
 const idle={id:0,sequence:0};
 
 // Title-screen models are art-directed, independent of the saved player.
-// Each stands in front of the ring light in the studio title art (assets/ui/going-live/title.jpg, 1080 x 1920): x and feet are art pixels.
+// Each stands in front of the ring light in the castle title art (assets/ui/fantasy-world/title.webp, 1080 x 1920; scripts/blender-fantasy-world/brand.py): x and feet are art pixels.
 const cast=[
  {appearance:landingLooks.male,flip:-1,x:468,feet:1560,action:idle},
  {appearance:landingLooks.female,flip:1,x:626,feet:1540,action:idle},
@@ -70,7 +70,7 @@ export default function GameLanding(p:Props){
  const [reduced,setReduced]=useState(true);
  useEffect(()=>{let active=true;AccessibilityInfo.isReduceMotionEnabled().then(v=>{if(active)setReduced(v);});const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);return()=>{active=false;sub.remove();};},[]);
  return <View style={s.root}>
-  <Image key={'stage-'+attempt} onLoad={()=>setBackgroundReady(true)} onError={event=>{setBackgroundError(true);setLoadError('Background: '+event.nativeEvent.error);}} source={require('../assets/ui/going-live/title.webp')} resizeMode="cover" style={{position:'absolute',top:0,left:0,width:artWidth,height}}/>
+  <Image key={'stage-'+attempt} onLoad={()=>setBackgroundReady(true)} onError={event=>{setBackgroundError(true);setLoadError('Background: '+event.nativeEvent.error);}} source={require('../assets/ui/fantasy-world/title.webp')} resizeMode="cover" style={{position:'absolute',top:0,left:0,width:artWidth,height}}/>
   <LinearGradient pointerEvents="none" colors={['rgba(14,14,15,.55)','rgba(14,14,15,0)','rgba(14,14,15,0)','rgba(14,14,15,.82)','#0E0E0F']} locations={[0,.22,.6,.84,1]} style={StyleSheet.absoluteFill}/>
   <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
    {cast.map((person,i)=>{
@@ -103,7 +103,7 @@ export default function GameLanding(p:Props){
     </View>
    </ScrollView>
   </SafeAreaView>
-  {!complete&&<ImageBackground source={require('../assets/ui/going-live/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,justifyContent:'center',alignItems:'center',gap:22,padding:28,backgroundColor:'#0E0E0F'}]} accessibilityViewIsModal>
+  {!complete&&<ImageBackground source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,justifyContent:'center',alignItems:'center',gap:22,padding:28,backgroundColor:'#0E0E0F'}]} accessibilityViewIsModal>
    <View style={{alignItems:'center'}}><Text translate={false} style={s.popstar}>Going Live</Text><Text translate={false} style={s.essential}>A STREAMER LIFE SIM</Text></View>
    {failed?<><Text accessibilityRole="alert" style={{color:'#F3F1EC',textAlign:'center'}}>Couldn’t load the title screen.</Text><ScrollView style={{maxHeight:160,alignSelf:'stretch'}}><Text selectable style={{color:'#A9A6A0',fontSize:13,textAlign:'center'}}>{loadError}</Text></ScrollView><MenuButton label="Retry" onPress={retry}/></>:<ActivityIndicator color="#FF4B3A" size="large" accessibilityLabel="Loading your game"/>}
   </ImageBackground>}
