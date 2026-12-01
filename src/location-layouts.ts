@@ -392,11 +392,7 @@ export const locationLayouts:Record<LocationId,LocationLayout> = {
   {cast:'jordan',label:'Night manager',x:796,y:71,size:.98,flip:true,seated:false},
  ],order:['Ice machine','Lounger','@maya','@jordan'],
  lines:['Room twelve is paid up until Friday. I didn’t see who paid, and I didn’t see you either.', 'Does anyone ever come asking about the guests?', 'Sometimes. I tell them the pool has been empty since 1979, and that usually ends the conversation.']},
- 'gl-setup':{label:'Your stream setup',seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Mod',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:['Gaming chair','Ring light','@maya','@jordan'],
- lines:['Chat has been spamming the same clip for ten minutes. You know the one.', 'Should I react to it live?', 'Do it. Then pin it, title it, and post it everywhere before somebody else does.']},
+ 'gl-setup':{label:"Your room at The Prancing Pony",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Wren",x:796,y:71,size:.98,flip:true,seated:false}],order:["Bed", "Desk", "@maya", "@jordan"],lines:["Wren brought the candle up. The yard is full of travellers tonight.", "Write your letters, then rest. Tomorrow is a long road.", "One more tale for the bards first. Then sleep."]},
  'gl-studio':{label:'Allapattah studio',seats:[
   {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
   {cast:'jordan',label:'Producer',x:796,y:71,size:.98,flip:true,seated:false},
@@ -463,11 +459,7 @@ export const locationLayouts:Record<LocationId,LocationLayout> = {
  ],order:['Oil drums','Dumpster','@maya','@jordan'],
  lines:['The car under that cover has a new engine and an old licence plate. It leaves here at midnight.', 'Who is driving it?', 'You are, if you can get it down the causeway without anyone getting a good look at it.']},
  // Streamer Life's Miami rooms (scripts/blender-streamer/rooms.py).
- 'sl-arsht':{label:"Arsht Center",seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:["Podium","@maya","@jordan"],
- lines:["Every big streamer in the city is in these seats.", "Are we on stage?", "Two minutes. Don’t trip."]},
+ 'sl-arsht':{label:"The Tourney Grounds",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Squire",x:796,y:71,size:.98,flip:true,seated:false}],order:["Lance rack", "Banner stand", "@maya", "@jordan"],lines:["The stands are full and the lists are raked.", "The Tourney of the Hand draws every knight in Westeros.", "Then hand me a lance and point me at the barrier."]},
  'sl-bayfront':{label:"Bayfront Park",seats:[
   {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
@@ -478,16 +470,8 @@ export const locationLayouts:Record<LocationId,LocationLayout> = {
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
  ],order:["Ball return","Console","@maya","@jordan"],
  lines:["Lane six, Friday bracket, losers buy the wings.", "You bowl?", "I stream bowling. Different skill."]},
- 'sl-club':{label:"Club Space Terrace",seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:["High table","@maya","@jordan"],
- lines:["The Terrace doesn’t close until the sun comes up.", "We stream all night?", "Booth by midnight, sunrise set live."]},
- 'sl-court':{label:"Gerstein courtroom",seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:["Counsel table","@maya","@jordan"],
- lines:["The judge has seen the clip.", "Everyone has seen the clip.", "Then let the lawyer talk."]},
+ 'sl-club':{label:"The Chameleon",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Host",x:796,y:71,size:.98,flip:true,seated:false}],order:["Cabaret table", "Gwent table", "@maya", "@jordan"],lines:["Dandelion has the stage at nine, Priscilla after.", "The Gwent table is for fun only. Nobody plays for coin in here.", "Then deal me in, and save me a song."]},
+ 'sl-court':{label:"The Small Council Chamber",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Clerk of the council",x:796,y:71,size:.98,flip:true,seated:false}],order:["Council chair", "Brazier", "@maya", "@jordan"],lines:["The council sits within the hour. Mind where you stand.", "Tyrion Lannister has read your charges twice already.", "Then let him read my answer once."]},
  'sl-crandon':{label:"Crandon Park Beach",seats:[
   {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
@@ -538,11 +522,7 @@ export const locationLayouts:Record<LocationId,LocationLayout> = {
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
  ],order:["Suitcases","Ring light","@maya","@jordan"],
  lines:["Gate D, boarding in forty.", "Airport stream?", "Until they make us put the camera away."]},
- 'sl-police':{label:"Miami PD lobby",seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:["Vending","@maya","@jordan"],
- lines:["Sign in at the desk and wait.", "How long?", "Long enough that chat stops asking."]},
+ 'sl-police':{label:"The Gold Cloaks' Barracks",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Gold cloak",x:796,y:71,size:.98,flip:true,seated:false}],order:["Spear rack", "Duty table", "@maya", "@jordan"],lines:["Name, and what you were doing in Flea Bottom after curfew.", "The commander wants the paperwork before the bells.", "Write it down, then. I have nothing to hide."]},
  'sl-speedway':{label:"Homestead-Miami Speedway",seats:[
   {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
@@ -573,9 +553,19 @@ export const locationLayouts:Record<LocationId,LocationLayout> = {
   {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
  ],order:["Ring light","Planter","@maya","@jordan"],
  lines:["That screen is bigger than my apartment.", "Get under it and go live.", "Chat wants the whole tower in the shot."]},
- 'sl-yacht':{label:"Your yacht at Island Gardens",seats:[
-  {cast:'maya',label:'You',x:502,y:71,size:.98,seated:false},
-  {cast:'jordan',label:'Friend',x:796,y:71,size:.98,flip:true,seated:false},
- ],order:["Cooler","@maya","@jordan"],
- lines:["Island Gardens at sunset, music on, phones up.", "Who is on the guest list?", "Whoever chat thinks will cause the most drama."]},
+ 'sl-yacht':{label:"Your ship at the Grey Havens",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Mariner",x:796,y:71,size:.98,flip:true,seated:false}],order:["Swan prow", "Rope and chest", "@maya", "@jordan"],lines:["C\u00edrdan built her himself. She has never once taken on water.", "The tide turns at sunset. The Havens are quiet then.", "Then we sail with it, and let the shore watch us go."]},
+ 'fw-bree':{label:"Bree",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Barmaid",x:796,y:71,size:.98,flip:true,seated:false}],order:["Booth table", "Ale barrels", "@maya", "@jordan"],lines:["Wren, at your service. Barliman says your room is paid to the end of the week.", "There is a ranger in the corner who has not touched his ale.", "Let him watch. Every tale I tell starts at this bar."]},
+ 'fw-cairparavel':{label:"Cair Paravel",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Herald",x:796,y:71,size:.98,flip:true,seated:false}],order:["Banner stand", "Brazier", "@maya", "@jordan"],lines:["Four thrones, one hall and the whole Eastern Sea out of the arches.", "The Pevensies hold court here when the tide is up.", "Announce me, then. Loudly."]},
+ 'fw-castleblack':{label:"Castle Black",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Steward",x:796,y:71,size:.98,flip:true,seated:false}],order:["Mess table", "Barrels", "@maya", "@jordan"],lines:["Stew and black bread. The cook swears it is mutton.", "Samwell Tarly reads in that corner every night until the candles go out.", "Eat. The Wall does not get any warmer on an empty stomach."]},
+ 'fw-hobbiton':{label:"Hobbiton",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Innkeeper",x:796,y:71,size:.98,flip:true,seated:false}],order:["Table", "Barrels", "@maya", "@jordan"],lines:["A pint of the Green Dragon best, and mind the low beam.", "Bilbo Baggins paid for the whole room last birthday. Twice.", "Then the next round is on me, and the story is too."]},
+ 'fw-hogsmeade':{label:"Hogsmeade",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Barman",x:796,y:71,size:.98,flip:true,seated:false}],order:["Snug table", "Barrels", "@maya", "@jordan"],lines:["Two butterbeers, warm, and a seat by the fire.", "Madam Rosmerta says the snow will close the high road by nightfall.", "Good. A full pub on a snowed-in night is the best crowd there is."]},
+ 'fw-hogwarts':{label:"Hogwarts",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Prefect",x:796,y:71,size:.98,flip:true,seated:false}],order:["House table", "Owl lectern", "@maya", "@jordan"],lines:["The candles stay up all on their own. Do not ask how, just do not stand under one.", "Headmistress McGonagall wants the hall cleared before the feast.", "One deed in the Great Hall first. The portraits could use the gossip."]},
+ 'fw-kaermorhen':{label:"Kaer Morhen",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Sword master",x:796,y:71,size:.98,flip:true,seated:false}],order:["Training dummy", "Weapon rack", "@maya", "@jordan"],lines:["The logs swing faster than any drowner. Stay on your feet.", "Vesemir ran this yard for a hundred winters.", "Then a hundred and first will not hurt it. Swing the log."]},
+ 'fw-kingslanding':{label:"King's Landing",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Smith",x:796,y:71,size:.98,flip:true,seated:false}],order:["Armourer stall", "Anvil", "@maya", "@jordan"],lines:["Every blade on the Street of Steel is spoken for before it cools.", "Hal says the Red Keep sent for twenty swords this week alone.", "Then make the twenty-first mine, and make it sing."]},
+ 'fw-lanternwaste':{label:"The Lantern Waste",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Woodcutter",x:796,y:71,size:.98,flip:true,seated:false}],order:["Snowy pine", "Lamp-post", "@maya", "@jordan"],lines:["Nobody knows who lit the lamp first. It has never once gone out.", "Mr. Tumnus lives in the cave past the third fir.", "Then we walk to the lamp and tell the wood a story."]},
+ 'fw-minastirith':{label:"Minas Tirith",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Gate guard",x:796,y:71,size:.98,flip:true,seated:false}],order:["Stone bench", "Fountain", "@maya", "@jordan"],lines:["Corin of the Citadel guard. Speak softly in the Court of the Fountain.", "The White Tree has stood here longer than any of the kings.", "Then it has seen bigger deeds than mine. It will see one more."]},
+ 'fw-mountdoom':{label:"Mount Doom",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Guide",x:796,y:71,size:.98,flip:true,seated:false}],order:["Rocks left", "Rocks right", "@maya", "@jordan"],lines:["The ash is hot underfoot. Do not stop on the slope for long.", "The doorway up there is the Sammath Naur. Nobody goes in twice.", "One step at a time, then. The bards can sing the rest."]},
+ 'fw-rivendell':{label:"Rivendell",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Elven scribe",x:796,y:71,size:.98,flip:true,seated:false}],order:["Lectern", "Elven bench", "@maya", "@jordan"],lines:["The Hall of Fire opens at dusk. Elrond does not like the songs to start late.", "You can hear the falls from every room in the house.", "Write this one down, then. The bards will want it word for word."]},
+ 'fw-winterfell':{label:"Winterfell",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Master-at-arms",x:796,y:71,size:.98,flip:true,seated:false}],order:["Long table", "Weapon rack", "@maya", "@jordan"],lines:["Snow on the training yard again. The Great Hall fire has been going since dawn.", "Arya Stark had the yard to herself at sunrise. Nobody wanted a turn after her.", "Then I take a blade from the rack and give the hall something to talk about."]},
+ 'fw-novigrad':{label:"Novigrad",seats:[{cast:"maya",label:"You",x:502,y:71,size:.98,seated:false},{cast:"jordan",label:"Flower seller",x:796,y:71,size:.98,flip:true,seated:false}],order:["Fruit stall", "Notice board", "@maya", "@jordan"],lines:["Maera sells the best roses in Hierarch Square. Ask anyone.", "The notice board has three new contracts since this morning.", "Read them out loud. Half the square will follow us to see how it ends."]},
 };
