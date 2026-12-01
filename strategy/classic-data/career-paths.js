@@ -203,8 +203,8 @@ export const PATHS=[
     {id:'platinum',name:'Be sung in every hall',how:'Have one of your tales sung in a hundred halls.',check:q=>q.certCount('Platinum')>0},
     {id:'endorse',name:'Patrons and a tour',how:'Show up for a merchant house’s offer, and ride a tour of the great halls.',check:q=>q.offer('brand-endorsement')>0&&q.tours.length>0},
    ]},
-   {id:'peak',name:'The peak or the fall',line:'Honest trade, a family, and something back for Bywater.',goals:[
-    {id:'business',name:'Build an honest trade',how:'Put your sigil on a shop in Hogsmeade, and own land.',check:q=>q.brand()&&q.owns('Real Estate')>0},
+   {id:'peak',name:'The peak or the fall',line:'Honest work, a family, and something back for Bywater.',goals:[
+    {id:'business',name:'Build an honest business',how:'Put your sigil on a shop in Hogsmeade, and own land.',check:q=>q.brand()&&q.owns('Real Estate')>0},
     {id:'give-back',name:'Give back to Bywater',how:'Throw a free feast on the Party Field in Hobbiton, or give gold to the Bywater poor.',check:q=>q.move('piedmont.blockparty')+q.action('celebrity.donation')>0},
     {id:'parent',name:'Become a parent',how:'Start a family from your circle.',check:q=>q.kids()>0},
     {id:'awards',name:'Ride with the greatest and win an honour',how:'Ride with an S-list hero and win any honour.',check:q=>q.offer('collab-offer',3)+q.action('fame.collab',3)>0&&q.awards.length>0},
@@ -254,8 +254,8 @@ export const PATHS=[
   ]},
 
  {id:'mogul',name:'Merchant prince',title:'Merchant Prince',icon:'💼',stat:FAME,look:LOOK.gold,origin:'the-block',
-  tagline:'From selling pipe-weed at the Bree market to a trading house of your own.',
-  story:'Goods out of a pony cart, a mentor’s real shop, a breakout season. Then the house: cloth, shares in ships, apprentices of your own, halls in several cities.',
+  tagline:'From selling pies at the Bree market to a merchant house of your own.',
+  story:'Goods out of a pony cart, a mentor’s real shop, a breakout season. Then the house: cloth, ships of your own, apprentices of your own, halls in several cities.',
   chapters:[
    {id:'grind',name:'The grind',line:'Market days, taverns and a company that looks out for each other.',goals:[
     {id:'cypher',name:'Work the market',how:'Haggle at the Bree market.',check:q=>q.move('studio.freestyle')>0},
@@ -269,9 +269,9 @@ export const PATHS=[
     {id:'endorse',name:'Your first great merchant offer',how:'Show up for a merchant house’s offer at B-list or above.',check:q=>q.offer('brand-endorsement',2)>0},
     {id:'home',name:'A house in the Shire',how:'Buy a house in the Realms.',check:q=>q.owns('Real Estate')>0&&q.s.player.properties.some(p=>p.type==='Real Estate'&&(p.city||'vicecity')==='vicecity')},
    ]},
-   {id:'empire',name:'The trading house',line:'Cloth, ships and apprentices of your own.',goals:[
+   {id:'empire',name:'The merchant house',line:'Cloth, ships and apprentices of your own.',goals:[
     {id:'clothing',name:'Open a cloth house',how:'Put your colours on cloth sold in Hogsmeade.',check:q=>q.brand('Fashion')},
-    {id:'equity',name:'Take shares in a voyage',how:'Buy into a merchant ship when the offer comes.',needs:'investments',check:q=>q.log('investment.made')>0},
+    {id:'equity',name:'Commission a ship',how:'Pay for a merchant ship to be built in Novigrad harbour when the offer comes.',needs:'investments',check:q=>q.log('investment.made')>0},
     {id:'sign',name:'Take on apprentices',how:'Found your own company and take someone on.',needs:'own-label',check:q=>q.log('label.signed')>0},
     {id:'feud',name:'Win a feud with a rival',how:'Win a feud with a rival before they win it from you.',check:q=>q.feudsWon()>0},
    ]},
@@ -284,7 +284,7 @@ export const PATHS=[
   ],
   scars:[
    {id:'bad-deal',name:'The bargain that cost a fortune',line:'Put your seal to something you shouldn’t have.',check:q=>q.event('bad-contract')>0},
-   {id:'label-war',name:'The house war',line:'A public feud with a rival trading house.',check:q=>q.drama('feud:started')>0},
+   {id:'label-war',name:'The house war',line:'A public feud with a rival merchant house.',check:q=>q.drama('feud:started')>0},
    {id:'bridges',name:'Burned bridges',line:'Fell out with someone who was there at the start.',check:q=>q.handout('old-manager')+q.passed('collab-offer')>0&&q.exes().length+q.drama('feud:lost')>0},
   ]},
 

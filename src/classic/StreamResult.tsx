@@ -88,9 +88,9 @@ export function StreamResult({rec,label='Continue',onContinue}:{rec:StreamRec;la
  const brand=BRAND[rec.platform]||BRAND.twitch,clipBrand=BRAND[rec.platform==='twitch'?'youtube':'twitch'];
  const rise=useRef(new Animated.Value(0)).current,crowd=useRef(new Animated.Value(0)).current,stamp=useRef(new Animated.Value(0)).current,ring=useRef(new Animated.Value(0)).current,cta=useRef(new Animated.Value(0)).current,dot=useRef(new Animated.Value(0)).current;
  const tiles=[
-  {value:rec.followers,prefix:'+',label:rec.platform==='youtube'?'subscribers':'followers',icon:'person-add',color:brand.color,pop:'heart'},
+  {value:rec.followers,prefix:'+',label:'bannermen',icon:'person-add',color:brand.color,pop:'heart'},
   rec.clips?{value:rec.clips,prefix:'+',label:`on ${rec.clipsOn}`,icon:clipBrand.icon,color:clipBrand.color,pop:'play'}:null,
-  rec.tips?{value:rec.tips,prefix:'$',label:'tips',icon:'cash',color:V.amber,pop:'logo-usd'}:null,
+  rec.tips?{value:rec.tips,prefix:'$',label:'tribute',icon:'cash',color:V.amber,pop:'logo-usd'}:null,
  ];
  const shown=tiles.filter(Boolean) as NonNullable<typeof tiles[number]>[];
  const HERO=1100,TILES=HERO+380;
@@ -111,9 +111,9 @@ export function StreamResult({rec,label='Continue',onContinue}:{rec:StreamRec;la
  return <>
   <Animated.View style={[s.card,{opacity:rise,transform:[{translateY:rise.interpolate({inputRange:[0,1],outputRange:[40,0]})}]}]}>
    {/* A tap on the card skips straight to the totals. */}
-   <Pressable accessibilityRole="summary" accessibilityLabel={`Live on ${rec.platformName}. ${fmt(rec.viewers)} watching${rec.peak?', a new peak':''}.`} onPress={()=>{if(!done)setSkip(true);}}>
+   <Pressable accessibilityRole="summary" accessibilityLabel={`Sung across ${rec.platformName}. ${fmt(rec.viewers)} onlookers${rec.peak?', your biggest crowd yet':''}.`} onPress={()=>{if(!done)setSkip(true);}}>
     <View style={s.head}>
-     <View style={s.live}><Animated.View style={[s.liveDot,{opacity:dot.interpolate({inputRange:[0,1],outputRange:[1,.35]})}]}/><Text style={s.liveText}>LIVE</Text></View>
+     <View style={s.live}><Animated.View style={[s.liveDot,{opacity:dot.interpolate({inputRange:[0,1],outputRange:[1,.35]})}]}/><Text style={s.liveText}>THE DEED</Text></View>
      <View style={[s.platform,{backgroundColor:brand.color}]}><Ionicons name={brand.icon} size={12} color="#fff"/><Text style={s.platformText}>{rec.platformName}</Text></View>
      {rec.banned?<Text style={s.banned} numberOfLines={1}>{rec.banned} has you suspended</Text>:null}
     </View>
@@ -123,14 +123,14 @@ export function StreamResult({rec,label='Continue',onContinue}:{rec:StreamRec;la
        <Ionicons name="eye" size={22} color={V.pink} style={{marginTop:6}}/>
        <Text style={s.heroValue} numberOfLines={1} adjustsFontSizeToFit>{short(viewers)}</Text>
       </View>
-      <Text style={s.heroLabel}>watching</Text>
+      <Text style={s.heroLabel}>onlookers</Text>
      </View>
      <View style={s.crowdWrap}>
       <Crowd peak={rec.peak} progress={crowd} color={V.pink}/>
       {rec.peak?<>
        <Animated.View pointerEvents="none" style={[s.ring,{opacity:ring.interpolate({inputRange:[0,.2,1],outputRange:[0,.8,0]}),transform:[{scale:ring.interpolate({inputRange:[0,1],outputRange:[.3,2.4]})}]}]}/>
        <Animated.View style={[s.stamp,{opacity:stamp,transform:[{scale:stamp.interpolate({inputRange:[0,1],outputRange:[2.2,1]})},{rotate:stamp.interpolate({inputRange:[0,1],outputRange:['-24deg','-8deg']})}]}]}>
-        <Ionicons name="trending-up" size={12} color="#fff"/><Text style={s.stampText}>NEW PEAK</Text>
+        <Ionicons name="trending-up" size={12} color="#fff"/><Text style={s.stampText}>BIGGEST CROWD</Text>
        </Animated.View>
       </>:null}
      </View>

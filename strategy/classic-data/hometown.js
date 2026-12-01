@@ -74,7 +74,7 @@ export const HOME_SCENES=[
  // ---- Sellsword from Bree ----
  T('st-start','small-town','mama',['start'],'Barliman says you’ve taken the room over the yard at The Prancing Pony. Is it true? Come by the stall at the West Gate.','I’ll bring you a pork pie. You look thin every time I see you.'),
  T('st-eat','small-town','mama',['quiet'],'Are you eating proper meals, or living on Barliman’s ale and stale bread?','Mrs. Butterbur told me what you ordered. I have spies, my love.'),
- T('st-bestie','small-town','bestie',['quiet'],'The Greyfield Lances drank your health at Sarn Ford last night. Even the captain.','Every carter on the Greenway asks if I know you. I tell them I taught you to hold a sword.'),
+ T('st-bestie','small-town','bestie',['quiet'],'The Greyfield Lances drank to you at Sarn Ford last night. Even the captain.','Every carter on the Greenway asks if I know you. I tell them I taught you to hold a sword.'),
  T('st-bestie-lvl','small-town','bestie',['levelup'],'There are more people singing about you than there are in all of Bree now.','Truly. I counted at the market. Lost count.'),
  T('st-cousin','small-town','cousin',['quiet'],'The hayloft in Staddle is yours whenever you need it. Just stop sharpening your sword at midnight.','The cows can’t sleep. Neither can I.'),
  T('st-cousin-home','small-town','cousin',['home'],'A house of your OWN? Who will keep the cows awake in Staddle now?','I’ll miss it. Tell no one I said so.'),

@@ -26,12 +26,12 @@ const fmt=(n:number)=>Math.abs(Math.round(n)).toLocaleString('en-US');
 function chips(o:Option,baseViewers:number){
  const out:{icon:any;text:string;up:boolean}[]=[];
  const dv=baseViewers?(o.fx.viewers-baseViewers)/baseViewers:0;
- if(Math.abs(dv)>=.05)out.push({icon:'eye',text:`${dv>0?'+':'−'}${Math.round(Math.abs(dv)*100)}% viewers`,up:dv>0});
- const unit=o.rec.platform==='youtube'?'subscribers':'followers',df=o.fx.followers+o.fx.clips;
+ if(Math.abs(dv)>=.05)out.push({icon:'eye',text:`${dv>0?'+':'−'}${Math.round(Math.abs(dv)*100)}% onlookers`,up:dv>0});
+ const unit='bannermen',df=o.fx.followers+o.fx.clips;
  if(df)out.push({icon:'person-add',text:`${fmt(df)} ${df>0?'more':'fewer'} ${unit}`,up:df>0});
- if(o.fx.tips)out.push({icon:'cash',text:`${usd(Math.abs(o.fx.tips))} ${o.fx.tips>0?'more':'less'} in tips`,up:o.fx.tips>0});
+ if(o.fx.tips)out.push({icon:'cash',text:`${usd(Math.abs(o.fx.tips))} ${o.fx.tips>0?'more':'less'} in tribute`,up:o.fx.tips>0});
  if(o.fx.cash)out.push({icon:'wallet',text:`${o.fx.cash>0?'+':'−'}${usd(Math.abs(o.fx.cash))}`,up:o.fx.cash>0});
- if(o.fx.heat>0)out.push({icon:'flame',text:'Controversy',up:false});
+ if(o.fx.heat>0)out.push({icon:'flame',text:'Scandal',up:false});
  if(o.fx.heat<0)out.push({icon:'leaf',text:'Cooled down',up:true});
  if(o.fx.burn>0)out.push({icon:'battery-dead',text:'Draining',up:false});
  if(o.fx.burn<0)out.push({icon:'battery-charging',text:'Recharged',up:true});
@@ -57,8 +57,8 @@ export function StreamMoment({moment,name,picked,baseViewers,onPick,onContinue,l
  const fx=o?chips(o,baseViewers):[];
  return <Animated.View style={[s.card,{opacity:enter,transform:[{translateY:enter.interpolate({inputRange:[0,1],outputRange:[40,0]})}]}]}>
   <View style={s.head}>
-   <View style={s.live}><View style={s.liveDot}/><Text style={s.liveText}>LIVE</Text></View>
-   <Text style={s.kicker}>{o?'How it went':moment.kind==='controversy'?'Controversy':'Awkward moment'}</Text>
+   <View style={s.live}><View style={s.liveDot}/><Text style={s.liveText}>⚔</Text></View>
+   <Text style={s.kicker}>{o?'How it went':moment.kind==='controversy'?'Scandal':'A moment'}</Text>
   </View>
   {!o?<>
    {moment.post?<View style={s.post}>
