@@ -22,7 +22,7 @@ import {PIN_AT_RIO,RioExtras} from './rio';
 import newyorkMeta from '../../../assets/city/newyork/map.json';
 import {NewYorkExtras} from './newyork';
 import viceMeta from '../../../assets/city/vicecity/map.json';
-import {ViceCityExtras} from './vicecity';
+import {PIN_AT_REALMS,ViceCityExtras} from './vicecity';
 import {STREAM_UI} from './stream';
 
 export type CityExtrasProps={k:number;night:boolean};
@@ -45,8 +45,8 @@ export const CARS={day:require('../../../assets/city/cars-day.webp'),night:requi
 export const CITY_ART:Record<string,CityArt>={
  vicecity:{day:require('../../../assets/city/vicecity/day.webp'),night:require('../../../assets/city/vicecity/night.webp'),meta:viceMeta as any,
   cars:{day:require('../../../assets/city/vicecity/cars-day.webp'),night:require('../../../assets/city/vicecity/cars-night.webp')},
-  pinAt:{designdistrict:[370,72],home:[700,157],club:[601,282],events:[962,229],edgewater:[880,96],frost:[1071,338],bayfront:[1166,420],metromover:[920,384],worldcenter:[770,369],knightcenter:[1060,425],gym:[520,572],police:[700,533],court:[381,403],mia:[150,650],versailles:[321,849],loandepot:[577,905],birdbowl:[300,1048],venetianpool:[880,850],umiami:[1110,962],vizcaya:[1270,664],grovehouse:[1449,756],crandon:[1945,262],jungleisland:[1195,172],yacht:[1352,262],speedway:[1794,984]},
-  ground:{day:'#e7dfcb',night:'#0b1630'},Extras:ViceCityExtras,maxCars:60},
+  pinAt:PIN_AT_REALMS,
+  ground:{day:'#3f86a8',night:'#0a1630'},Extras:ViceCityExtras,maxCars:60},
  poppywood:{day:require('../../../assets/city/poppywood-day.webp'),night:require('../../../assets/city/poppywood-night.webp'),meta:poppywoodMeta as any,cars:CARS,
   pinAt:{arena:[1000,118],label:[989,336],events:[1296,232],court:[499,392],police:[219,478],club:[672,636],studio:[1290,598],backlot:[1590,452],jet:[1650,904],yacht:[640,1036],home:[677,186],wellness:[1764,248],lantern:[1003,888]},
   ground:{day:'#cfe4d8',night:'#0b1530'},Extras:PoppywoodExtras},
