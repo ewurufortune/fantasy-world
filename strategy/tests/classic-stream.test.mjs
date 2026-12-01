@@ -79,7 +79,7 @@ test('a stream that starts a controversy plays it as a two-choice scene straight
  const m=open(s).find(x=>!x.locked&&!x.wait&&!x.cost&&!x.needs);
  const r=S.doMove(s,m.id,m.at),mo=r.stream.moment;
  assert.equal(mo.kind,'controversy');
- assert.match(mo.post.who,/Dexerto/);
+ assert.match(mo.post.who,/Daily Prophet/);
  assert.equal(mo.options.length,2);
  assert.ok(mo.options[0].fx.heat<0&&mo.options[1].fx.heat>0,'one answer cools it down, the other makes it worse');
  s.stream.heat=1;SR.chooseMoment(s,mo.key,0);assert.equal(s.stream.heat,0);
@@ -135,13 +135,13 @@ test('a Big Stream: plan it, build hype with normal streams, and it goes live at
  assert.match(Big.bigView(s).formats.find(f=>f.id==='festival').locked,/Opens at 1M/);
  assert.throws(()=>Big.planBigStream(s,{format:'festival'}),/opens at 1M/);
  const line=Big.planBigStream(s,{format:'subathon',sponsor:'drink'});
- assert.match(line,/goes live in 2 weeks/);
+ assert.match(line,/sets out in 2 weeks/);
  assert.throws(()=>Big.planBigStream(s,{format:'premiere'}),/already have/);
  s.energy.current=100;
  const m=open(s).find(x=>!x.locked&&!x.wait&&!x.cost&&!x.needs);
  const r=S.doMove(s,m.id,m.at);
  assert.ok(r.stream.hype&&r.stream.hype.hype>=1,'streaming builds hype');
- assert.match(SR.streamNotes(r.stream).join(' '),/Hype for your subathon/);
+ assert.match(SR.streamNotes(r.stream).join(' '),/Talk of your quest, A night-long vigil on the Wall/);
  const peakBefore=s.stream.streams;
  C.nextWeek(s);assert.ok(s.stream.big,'not yet');
  const w=C.nextWeek(s);
@@ -170,9 +170,9 @@ test('fights and tournaments have results, and practice helps',()=>{
  assert.ok(results.has('win')&&results.has('loss'),'you can win or lose');
  const s=game();SR.ensureStream(s);
  assert.equal(Deals.practice(s,'fight'),0);
- Deals.notePractice(s,'fightarena.train');Deals.notePractice(s,'fightarena.train');
+ Deals.notePractice(s,'kaermorhen.spar');Deals.notePractice(s,'kaermorhen.spar');
  assert.equal(Deals.practice(s,'fight'),1,'once a week counts');
- s.week+=1;Deals.notePractice(s,'fightarena.train');
+ s.week+=1;Deals.notePractice(s,'kaermorhen.spar');
  assert.equal(Deals.practice(s,'fight'),2);
  s.week+=10;assert.equal(Deals.practice(s,'fight'),0,'practice wears off');
  const places=new Set();
@@ -197,8 +197,8 @@ test('a brand deal sets a job: the right streams pay the rest, and a missed one 
 test('an exclusive platform contract locks your platform and pays subs more',()=>{
  const s=game();SR.ensureStream(s);s.stream.followers.twitch=50000;
  const o=Deals.offerOutcome(s,'sl-contract',2);
- assert.ok(o.contract.exclusive);assert.match(o.text,/exclusive to Twitch/);
- assert.throws(()=>SR.setPlatform(s,'youtube'),/exclusive to Twitch/);
+ assert.ok(o.contract.exclusive);assert.match(o.text,/You’re sworn to /);
+ assert.throws(()=>SR.setPlatform(s,'youtube'),/sworn to Westeros/);
  const w=C.nextWeek(s);
  assert.ok(w.stream.subPay>Math.round(Math.round(50000*.02)*2));
 });

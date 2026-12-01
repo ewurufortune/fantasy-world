@@ -139,32 +139,32 @@ export const FIXED_CITY={
 /** How often a social offer is for another city (map offers: 20%). Those are the trips with travel paid. */
 export const SOCIAL_AWAY_SHARE=.35;
 
-// ---------- Streamer Life's post types ----------
-// In Miami nobody posts a dance to their own song or a studio teaser: you post your setup, clips, collabs, IRL days
-// and the stream schedule, and the people who see it are Miami's (classic-data/vice-city.js VICE_OPPORTUNITIES).
-// None of them needs a song. They replace POST_TYPES in Miami (classic-socials.js postTypes). Ids keep the old
-// 'vc-' names so saves keep their history.
+// ---------- Fantasy World's post types (Going Live's, reskinned) ----------
+// In the Realms nobody posts a dance to their own song or a studio teaser: you send out word of your armour, your
+// horse, your room, your nights out and your deeds, and the people who see it are the Realms' (classic-data/vice-city.js
+// VICE_OPPORTUNITIES). None of them needs a song. They replace POST_TYPES in the Realms (classic-socials.js
+// postTypes). Ids keep the old 'vc-' names so saves keep their history.
 export const VICE_POST_TYPES=[
  // Instagram
- {id:'ig.vc-fit',app:'instagram',name:'Fit check',icon:'shirt-outline',stat:'starQuality',blurb:'Today’s stream fit, from the hoodie to the shoes.',caption:'stream fit today 😎',
-  why:'Saw the fit. We should talk about a merch collab.',opportunities:[{id:'sl-merch',chance:0.1},{id:'sl-brand',chance:0.08},{id:'vc-intro',chance:0.06}],cats:['grwm','glam']},
- {id:'ig.vc-ride',app:'instagram',name:'New ride',icon:'car-sport-outline',stat:'fame',blurb:'The car, the keys, and chat losing it.',caption:'just got the keys 🔑',
-  why:'That car in your post. Want to do a video with it?',opportunities:[{id:'sl-car',chance:0.1},{id:'sl-brand',chance:0.06}],cats:['flex']},
- {id:'ig.vc-boat',app:'instagram',name:'Setup tour',icon:'desktop-outline',stat:'celebrity',blurb:'The desk, the lights, the three monitors.',caption:'new setup just dropped 🖥️',
-  why:'Your setup post was clean. Our brand would look great on that desk.',opportunities:[{id:'sl-brand',chance:0.1},{id:'sl-collab',chance:0.06}],cats:['vlog','flex']},
- {id:'ig.vc-night',app:'instagram',name:'Night out',icon:'wine-outline',stat:'celebrity',blurb:'The club, the crew, every angle.',caption:'last night 🍾',
-  why:'You were the best thing at that party last night. Come to ours.',opportunities:[{id:'vc-hang-out',chance:0.12},{id:'sl-house-party',chance:0.08}],cats:['glam','vlog']},
- {id:'ig.vc-money',app:'instagram',name:'Milestone post',icon:'trophy-outline',stat:'fame',blurb:'A thank-you post with your follower count on it.',caption:'thank you for everything 💜',
-  why:'Congrats on the milestone. Want to celebrate it on our podcast?',opportunities:[{id:'sl-podcast',chance:0.08},{id:'sl-brand',chance:0.06}],cats:['flex']},
+ {id:'ig.vc-fit',app:'instagram',name:'Armour check',icon:'shirt-outline',stat:'starQuality',blurb:'Today’s armour, from the gorget to the boots.',caption:'fresh from Hal’s forge today ⚔️',
+  why:'Saw the armour. We should talk about putting your sigil on a run of tunics.',opportunities:[{id:'sl-merch',chance:0.1},{id:'sl-brand',chance:0.08},{id:'vc-intro',chance:0.06}],cats:['grwm','glam']},
+ {id:'ig.vc-ride',app:'instagram',name:'New horse',icon:'car-sport-outline',stat:'fame',blurb:'The horse, the saddle, and the whole yard losing its mind.',caption:'meet my new horse 🐎',
+  why:'That horse in your portrait. Want to ride it in our procession?',opportunities:[{id:'sl-car',chance:0.1},{id:'sl-brand',chance:0.06}],cats:['flex']},
+ {id:'ig.vc-boat',app:'instagram',name:'Room tour',icon:'desktop-outline',stat:'celebrity',blurb:'Your room at The Prancing Pony: the maps, the candles, the sword on the wall.',caption:'my corner of the Pony 🕯️',
+  why:'Your room was handsome. Our sweets would look grand on that table.',opportunities:[{id:'sl-brand',chance:0.1},{id:'sl-collab',chance:0.06}],cats:['vlog','flex']},
+ {id:'ig.vc-night',app:'instagram',name:'Night at The Chameleon',icon:'wine-outline',stat:'celebrity',blurb:'Priscilla on stage, your company at the front table, every angle.',caption:'last night at The Chameleon 🍷',
+  why:'You were the best thing at The Chameleon last night. Come to our feast.',opportunities:[{id:'vc-hang-out',chance:0.12},{id:'sl-house-party',chance:0.08}],cats:['glam','vlog']},
+ {id:'ig.vc-money',app:'instagram',name:'Milestone proclamation',icon:'trophy-outline',stat:'fame',blurb:'A herald’s thank-you with your bannermen counted on it.',caption:'to every one of you who rides with me 🛡️',
+  why:'Congratulations on the milestone. Dandelion wants to put it in a ballad.',opportunities:[{id:'sl-podcast',chance:0.08},{id:'sl-brand',chance:0.06}],cats:['flex']},
  // TikTok
- {id:'tt.vc-drive',app:'tiktok',name:'Best clip',icon:'film-outline',stat:'starQuality',blurb:'The ten seconds from last night’s stream everyone is sharing.',caption:'chat was NOT ready 😭',
-  why:'Saw your clip. We should do a stream together.',opportunities:[{id:'sl-collab',chance:0.12},{id:'sl-guest',chance:0.06}],cats:['vlog','flex']},
- {id:'tt.vc-crib',app:'tiktok',name:'Room tour',icon:'home-outline',stat:'fame',blurb:'Where the magic happens. And the mess.',caption:'stream room tour 🏠',
-  why:'Nice place. You should see the Grove House.',opportunities:[{id:'sl-house-party',chance:0.08},{id:'sl-collab',chance:0.06}],cats:['flex','vlog']},
- {id:'tt.vc-live',app:'tiktok',name:'Go live',icon:'radio-outline',stat:'celebrity',blurb:'An hour with your followers. They send gifts.',caption:'LIVE now 🔴',gifts:true,
-  why:'I caught your live. The whole city was in the chat.',opportunities:[{id:'sl-guest',chance:0.06},{id:'sl-collab',chance:0.05}]},
- {id:'tt.vc-story',app:'tiktok',name:'Storytime',icon:'chatbubbles-outline',stat:'celebrity',blurb:'The story you only tell close friends.',caption:'storytime: the stream that went wrong',
-  why:'That storytime of yours. Come tell it on our podcast.',opportunities:[{id:'sl-podcast',chance:0.06},{id:'sl-talkshow',chance:0.04}]},
- {id:'tt.vc-haul',app:'tiktok',name:'PR unboxing',icon:'bag-handle-outline',stat:'starQuality',blurb:'Everything brands sent you this week, honest reviews.',caption:'unboxing, honest review 🛍️',
-  why:'Saw your unboxing. We want to send you something.',opportunities:[{id:'sl-brand',chance:0.1},{id:'sl-merch',chance:0.06}],cats:['ad','flex']},
+ {id:'tt.vc-drive',app:'tiktok',name:'Best moment',icon:'film-outline',stat:'starQuality',blurb:'The ten seconds of last night’s deed every tavern is retelling.',caption:'nobody was ready for that ⚔️',
+  why:'Heard the tale of your deed. We should ride out together.',opportunities:[{id:'sl-collab',chance:0.12},{id:'sl-guest',chance:0.06}],cats:['vlog','flex']},
+ {id:'tt.vc-crib',app:'tiktok',name:'Lodgings tour',icon:'home-outline',stat:'fame',blurb:'Where you sleep between quests. And the mess.',caption:'a look round my lodgings 🏠',
+  why:'Nice lodgings. You should see Bag End.',opportunities:[{id:'sl-house-party',chance:0.08},{id:'sl-collab',chance:0.06}],cats:['flex','vlog']},
+ {id:'tt.vc-live',app:'tiktok',name:'Hold court',icon:'radio-outline',stat:'celebrity',blurb:'An hour by the fire with your bannermen. They throw tribute.',caption:'by the fire at the Pony now 🔥',gifts:true,
+  why:'I was in the taproom last night. Half of Bree was listening to you.',opportunities:[{id:'sl-guest',chance:0.06},{id:'sl-collab',chance:0.05}]},
+ {id:'tt.vc-story',app:'tiktok',name:'A tale',icon:'chatbubbles-outline',stat:'celebrity',blurb:'The story you only tell close friends.',caption:'a tale: the quest that went wrong',
+  why:'That tale of yours. Come and tell it at the Hall of Fire.',opportunities:[{id:'sl-podcast',chance:0.06},{id:'sl-talkshow',chance:0.04}]},
+ {id:'tt.vc-haul',app:'tiktok',name:'Gifts from the houses',icon:'bag-handle-outline',stat:'starQuality',blurb:'Everything the great houses sent you this week, honest verdicts.',caption:'what the houses sent me, honestly 🎁',
+  why:'Saw you open the gifts. Honeydukes wants to send you something.',opportunities:[{id:'sl-brand',chance:0.1},{id:'sl-merch',chance:0.06}],cats:['ad','flex']},
 ];

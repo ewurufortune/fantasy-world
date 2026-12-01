@@ -60,7 +60,7 @@ test('only moments that fit the place and your size come up',()=>{
  assert.ok(!park.includes('mom-walks-in')&&home.includes('mom-walks-in'),'mom walks in at home, not in the park');
  assert.ok(park.includes('stranger-no-film')&&!home.includes('stranger-no-film'));
  assert.ok(!park.includes('fan-cries')&&big.includes('fan-cries'),'nobody cries over a 40-follower streamer');
- assert.ok(eligible(st,{id:'mia.airport-irl',place:'mia',kit:'rest'},2).some(m=>m.id==='bumped-flight'));
+ assert.ok(eligible(st,{id:'vc.yacht.dolphins',place:'yacht',kit:'rest'},2).some(m=>m.id==='bumped-flight'));
 });
 
 test('picking a choice changes the stream: followers, tips, money and controversy',()=>{
