@@ -378,36 +378,36 @@ def brazier(x, y, z, flame_power=180):
 
 
 # ---------------------------------------------------------------- icon
-def blade(L=4.25, w=0.46, t=0.15, tip=1.1, z0=-2.6):
-    """A longsword blade from its point (z0) up to the guard: a diamond section with a fuller, tapering to the point."""
+def blade(z0=-2.4, z1=1.3, w0=0.5, t0=0.13, tip=0.75):
+    """A longsword blade from its point (z0) up to the guard (z1): a bevelled diamond section with a raised central
+    ridge, tapering all the way from the guard to a sharp point, so its two faces catch the light differently."""
+    steps = 40
     rings = []
-    steps = 24
     for i in range(steps + 1):
-        z = z0 + L * i / steps
+        z = z0 + (z1 - z0) * i / steps
+        t = (z - z0) / (z1 - z0)
+        ww = w0 * (0.42 + 0.58 * t)
         u = (z - z0) / tip
-        k = 1.0 if u >= 1 else math.sin(min(1, u) * math.pi / 2) ** 0.9
-        ww, tt = w * k * (1 - 0.08 * i / steps), t * max(k, 0.25)
-        rings.append([(ww, 0, z), (ww * 0.5, -tt * 0.55, z), (0, -tt, z), (-ww * 0.5, -tt * 0.55, z), (-ww, 0, z), (-ww * 0.5, tt * 0.55, z), (0, tt, z), (ww * 0.5, tt * 0.55, z)])
-    verts = [(0, 0, z0 - 0.06)]
+        if u < 1:
+            ww *= math.sin(u * math.pi / 2) ** 0.8
+        tt = t0 * max(ww / w0, 0.18)
+        # edge, bevel, ridge, bevel, edge, back bevel, back ridge, back bevel
+        rings.append([(ww, 0, z), (ww * 0.78, -tt * 0.32, z), (0, -tt, z), (-ww * 0.78, -tt * 0.32, z),
+                      (-ww, 0, z), (-ww * 0.78, tt * 0.32, z), (0, tt, z), (ww * 0.78, tt * 0.32, z)])
+    verts = [(0, 0, z0 - 0.02)]
     for r in rings: verts += r
-    faces = []
     n = 8
-    for j in range(n):
-        faces.append((0, 1 + (j + 1) % n, 1 + j))
+    faces = [(0, 1 + (j + 1) % n, 1 + j) for j in range(n)]
     for i in range(steps):
-        a, b = 1 + i * n, 1 + (i + 1) * n
+        a_, b_ = 1 + i * n, 1 + (i + 1) * n
         for j in range(n):
-            faces.append((a + j, a + (j + 1) % n, b + (j + 1) % n, b + j))
+            faces.append((a_ + j, a_ + (j + 1) % n, b_ + (j + 1) % n, b_ + j))
     top = 1 + steps * n
     faces.append(tuple(top + j for j in range(n)))
-    steel = mat('steel', (0.92, 0.95, 1.0), 0.05, 1.0, coat=1.0)
+    steel = mat('steel', (0.93, 0.96, 1.0), 0.04, 1.0, coat=1.0)
     o = from_data('Blade', verts, faces, steel)
-    bevel(o, 0.012, 2)
-    smooth(o, 35)
-    # fuller: a gold inlay line down the middle, both faces
-    gold = mat('gold-inlay', GOLD, 0.15, 1.0, coat=1.0)
-    for s in (-1, 1):
-        cyl((0, s * t * 0.98, z0 + tip + 0.2), (0, s * t * 0.98, z0 + L - 0.15), 0.035, gold, 12)
+    bevel(o, 0.006, 2)
+    smooth(o, 18)
     return o
 
 
@@ -441,18 +441,40 @@ def icon():
     bk = bpy.context.object; bk.scale = (34, 34, 1); put(bk, bm)
     # snowy peaks along the bottom, half lost in the night
     rockm = noise_color(mat('peak', (0.1, 0.13, 0.3), 0.8), (0.03, 0.04, 0.13), (0.07, 0.09, 0.22), 1.2, by_z=(-5.6, -4.2, (0.7, 0.78, 1.0)))
-    peaks('Peaks far', -18, 18, 11, -8.8, 5.0, 5, rockm, seed=5, depth=3, sharp=True)
+    peaks('Peaks far', -18, 18, 11, -9.6, 5.0, 5, rockm, seed=5, depth=3, sharp=True)
     rockn = noise_color(mat('peak2', (0.08, 0.1, 0.25), 0.75), (0.02, 0.03, 0.09), (0.05, 0.06, 0.16), 1.4, by_z=(-6.4, -5.4, (0.8, 0.86, 1.0)))
-    peaks('Peaks near', -15, 15, 8.5, -8.8, 3.4, 4, rockn, seed=9, depth=3, sharp=True)
+    peaks('Peaks near', -15, 15, 8.5, -9.6, 3.4, 4, rockn, seed=9, depth=3, sharp=True)
+    # the stone the sword is plunged into: a glossy slate boulder with frost on its shoulders
+    stonem = mat('slate', (0.007, 0.011, 0.03), 0.35, coat=0.6)
+    rnd = random.Random(31)
+    def boulder(loc, r, scl, subdiv=2, jit=0.13):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdiv, radius=r, location=loc)
+        o = bpy.context.object; o.scale = scl
+        for v in o.data.vertices:
+            v.co *= 1 + rnd.uniform(-jit, jit)
+        bevel(o, 0.03 * r, 2)
+        for p_ in o.data.polygons: p_.use_smooth = False
+        return put(o, stonem)
+    boulder((0, 0, -2.95), 1.0, (2.3, 1.6, 1.3))
+    for x, y, r in ((-2.05, -0.6, 0.55), (2.15, -0.4, 0.45), (1.35, -1.1, 0.32)):
+        boulder((x, y, -3.75 + r * 0.6), r, (1.3, 1, 0.8), 1, 0.1)
     # the sword
-    blade()
+    bl = blade()
+    bl.rotation_euler.z = math.radians(24)
+    # a bright studio card behind the camera-left, so the steel and gold have something to mirror
+    card = emission('studio-card', (1.0, 0.97, 0.92), 3.0)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(-6, -24, 2), rotation=(math.radians(90), 0, math.radians(-14)))
+    c_ = bpy.context.object; c_.scale = (9, 7, 1); put(c_, card); c_.visible_camera = False
+    card2 = emission('studio-card2', (0.55, 0.65, 1.0), 1.2)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(7, -24, 1), rotation=(math.radians(90), 0, math.radians(14)))
+    c2 = bpy.context.object; c2.scale = (6, 7, 1); put(c2, card2); c2.visible_camera = False
     gold = mat('gold', GOLD, 0.12, 1.0, coat=1.0)
     gold2 = mat('gold-deep', (0.95, 0.5, 0.12), 0.14, 1.0, coat=1.0)
     grip = mat('grip', (0.03, 0.09, 0.42), 0.22, 0.0, coat=1.0)
     ruby = mat('ruby', (0.75, 0.02, 0.06), 0.04, 0.0, coat=1.0, spec=1.0)
     sapph = mat('sapphire', (0.02, 0.15, 0.85), 0.04, 0.0, coat=1.0, spec=1.0)
     emer = mat('emerald', (0.02, 0.55, 0.22), 0.04, 0.0, coat=1.0, spec=1.0)
-    gz = 1.65
+    gz = 1.38
     box((0, 0, gz), (2.5, 0.42, 0.34), gold, bev=0.14)
     for sx in (-1, 1):
         ball((sx * 1.36, 0, gz + 0.06), 0.27, gold2)
@@ -465,7 +487,7 @@ def icon():
     ball((0, 0, gz + 1.55), 0.34, gold)
     ball((0, -0.27, gz + 1.55), 0.15, sapph, (1, 0.55, 1))
     # the crown, tipped towards the camera, the blade through it
-    cz = -2.25
+    cz = -1.45
     band = mat('crown', GOLD, 0.1, 1.0, coat=1.0)
     bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.55, depth=0.66, location=(0, 0, 0), end_fill_type='NOTHING')
     b = bpy.context.object
@@ -492,17 +514,19 @@ def icon():
     bpy.ops.object.convert(target='MESH')
     bpy.ops.object.join()
     crown_o = bpy.context.object
-    crown_o.location = (0, 0, cz)
-    crown_o.rotation_euler = (math.radians(-16), math.radians(4), 0)
-    # lights: soft key top-left, warm rim right, cool rim left, a long strip for the shine stripe, glints from below
-    area((-5, -9, 8), (0, 0, 0), 2600, 4.5, (1, .96, .9))
-    area((6, -3, 3), (0, 0, 0.5), 1500, 2.0, (1.0, 0.75, 0.45))
-    area((-6, 2, 2), (0, 0, 0), 1100, 2.5, (0.45, 0.6, 1.0))
-    area((0, -7, 4.5), (0, 0, 0.6), 900, 0.5, (1, 1, 1), sy=7)
+    crown_o.scale = (0.72, 0.72, 0.72)
+    crown_o.location = (0.15, -0.35, cz)
+    crown_o.rotation_euler = (math.radians(-24), math.radians(12), math.radians(10))
+    # lights: soft key top-left, strong rim lights behind both sides, long strips for the shine stripes, a glint fill
+    area((-5, -9, 8), (0, 0, 0), 2400, 4.5, (1, .96, .9))
+    area((-5.5, 5, 4), (0, 0, 0), 4200, 3.0, (0.5, 0.65, 1.0))
+    area((5.5, 5, 3), (0, 0, 0), 3800, 3.0, (1.0, 0.72, 0.4))
+    area((0, -7, 4.5), (0, 0, 0.6), 1100, 0.5, (1, 1, 1), sy=7)
+    area((-3, -8, 0), (0, 0, 0), 600, 0.4, (1, 1, 1), sy=9)
     area((0, -6, -6), (0, 0, -1), 500, 4, (0.6, 0.7, 1.0))
-    area((-9, -12, 1.5), (0, 0, 0.5), 1400, 6, (0.9, 0.95, 1.0), sy=12)
-    area((7, -12, 1.5), (0, 0, 0.5), 160, 6, (0.5, 0.6, 1.0), sy=12)
-    camera((0, -15.5, 0.9), (0, 0, -0.25), 44, sensor_fit='HORIZONTAL')
+    area((-9, -12, 1.5), (0, 0, 0.5), 1600, 6, (0.9, 0.95, 1.0), sy=12)
+    area((7, -12, 1.5), (0, 0, 0.5), 220, 6, (0.5, 0.6, 1.0), sy=12)
+    camera((0, -15.5, 0.6), (0, 0, -0.42), 47, sensor_fit='HORIZONTAL')
     s.render.filepath = os.path.join(OUT, 'icon.png')
 
 
