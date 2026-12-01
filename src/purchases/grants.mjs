@@ -1,4 +1,4 @@
-export const CASH_AMOUNTS={sl_cash_30k:30,sl_cash_100k:100,sl_cash_250k:250,sl_cash_600k:600};
+export const CASH_AMOUNTS={fw_cash_30k:30,fw_cash_100k:100,fw_cash_250k:250,fw_cash_600k:600};
 export const ENTITLEMENT='premium';
 // Call with freshly fetched CustomerInfo. Subscriptions pay nothing here: what they give is applied in the game itself.
 export function eligibleGrants(info,ledger){
