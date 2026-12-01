@@ -267,7 +267,7 @@ test('court mail: a reminder the week your case is in session, once, and word th
  assert.equal(m.length,1);assert.equal(m[0].subject,'Your court date is this week');
  assert.match(m[0].from,/Courthouse Clerk/);
  assert.match(m[0].body,/The promoter v\. you/);assert.match(m[0].body,/because you missed their party/);
- assert.match(m[0].body,/settle for \$/);
+ assert.match(m[0].body,/settle for [\d,]+ gold/);
  D.arrive(s,'court');assert.equal(courtMail(s).length,1,'no second reminder');
  // Skip it: the judgment lands and the mail says so.
  const cash=s.player.money;week(s);
