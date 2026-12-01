@@ -12,11 +12,11 @@ test('both stores sell four cash packs and the Premium and God Mode monthly and 
  for(const platform of ['ios','android']){
  const items=catalog.productsForPlatform(platform);
  assert.equal(items.filter(p=>p.kind==='cash').length,4);
- assert.deepEqual(items.filter(catalog.isSubscription).map(p=>p.id),['sl_premium_monthly','sl_premium_yearly','sl_godmode_monthly','sl_godmode_yearly']);
+ assert.deepEqual(items.filter(catalog.isSubscription).map(p=>p.id),['fw_premium_monthly','fw_premium_yearly','fw_godmode_monthly','fw_godmode_yearly']);
  }
- assert.deepEqual(catalog.PRODUCTS.filter(catalog.isSubscription).map(p=>[p.id,p.usd]),[['sl_premium_monthly',2.99],['sl_premium_yearly',12],['sl_godmode_monthly',8.99],['sl_godmode_yearly',30]]);
- assert.equal(catalog.tierOf(catalog.PRODUCTS.find(p=>p.id==='sl_godmode_yearly')),'god');
- assert.equal(catalog.tierOf(catalog.PRODUCTS.find(p=>p.id==='sl_cash_30k')),null);
+ assert.deepEqual(catalog.PRODUCTS.filter(catalog.isSubscription).map(p=>[p.id,p.usd]),[['fw_premium_monthly',2.99],['fw_premium_yearly',12],['fw_godmode_monthly',8.99],['fw_godmode_yearly',30]]);
+ assert.equal(catalog.tierOf(catalog.PRODUCTS.find(p=>p.id==='fw_godmode_yearly')),'god');
+ assert.equal(catalog.tierOf(catalog.PRODUCTS.find(p=>p.id==='fw_cash_30k')),null);
 });
 const files=new Map();globalThis.__membershipHarness={FS:{documentDirectory:'test/',getInfoAsync:async p=>({exists:files.has(p)}),readAsStringAsync:async p=>files.get(p),writeAsStringAsync:async(p,s)=>files.set(p,s)},Platform:{OS:'android'},PREMIUM_ENTITLEMENT:catalog.PREMIUM_ENTITLEMENT,GOD_MODE_ENTITLEMENT:catalog.GOD_MODE_ENTITLEMENT};
 const member=await compile('../src/purchases/membership.ts','const {FS,Platform,PREMIUM_ENTITLEMENT,GOD_MODE_ENTITLEMENT}=globalThis.__membershipHarness;\n');

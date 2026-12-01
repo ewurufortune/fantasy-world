@@ -1,23 +1,22 @@
 import {useFonts} from 'expo-font';
 
-// Streamer Life's look (layout A, "floating dock", picked by Fortune): light and plain, not thematic.
-//  · Screens are a cool off-white, cards are white and float. Anything you can tap is raised: a soft lip and shadow.
-//  · One accent, COBALT, for Next Week, the chosen tab and progress. GREEN only for money. RED only for "live" and alerts.
-//  · Text is near-black, secondary text cool grey. Platform colours (Twitch purple, YouTube red) stay on their own badges.
-//  · Text laid over a photo (heroes, tiles with art) uses `onArt` (white) on a dark scrim, whatever the page colour is.
-//  · Live numbers (viewers, followers, timecodes) are set in mono.
-// The keys keep their old names (midnight, velvet, cyan, amber...) so every screen picks the new look up by role:
+// Fantasy World's look: parchment pages and leather-bound cards with gold trim, readable in daylight.
+//  · Screens are warm parchment, cards are a lighter vellum and float. Anything you can tap is raised: a soft lip and shadow.
+//  · One accent, LAPIS, for Next Week, the chosen tab and progress. GOLD only for money. CRIMSON only for alerts.
+//  · Text is iron-gall ink, secondary text faded umber. Realm colours stay on their own banners.
+//  · Text laid over a painting (heroes, tiles with art) uses `onArt` (white) on a dark scrim.
+// The keys keep their old names (midnight, velvet, cyan, amber...) so every screen picks the look up by role:
 //  midnight/water = background · velvet = card · plush = raised/pressed · moon = text · chrome = secondary text
-//  cyan = on/up (cobalt) · amber = money (green) · pink = live/alert (red) · onArt = text over pictures.
+//  cyan = on/up (lapis) · amber = money (gold) · pink = alert (crimson) · onArt = text over pictures.
 export const V={
- midnight:'#F4F6F9',water:'#ECEFF4',velvet:'#FFFFFF',plush:'#FFFFFF',
- chrome:'#5B636E',moon:'#17191D',mute:'#7A828D',dim:'#B3BAC4',hair:'rgba(16,24,40,.10)',
- cyan:'#2F5BEA',pink:'#E0442F',pinkCore:'#9B2A1A',amber:'#13824F',amberDeep:'#0E6A40',
- paper:'#F4F2ED',paperEdge:'#E3DFD6',dayTeal:'#1E9E6A',roof:'#E0442F',ink:'#141416',inkSoft:'#6E6C68',
- // Raised controls: the lip under a white button, the soft box behind a chosen tab, the lip under the cobalt button.
- lip:'#D4D9E2',well:'#EEF2FD',accentDeep:'#1F3FAE',
- // Text and marks over photos, always on a dark scrim.
- onArt:'#FFFFFF',onArtSoft:'rgba(255,255,255,.78)',
+ midnight:'#EFE5CF',water:'#E6DABF',velvet:'#FBF5E6',plush:'#FFFAEE',
+ chrome:'#6B5A45',moon:'#24180F',mute:'#857259',dim:'#BFAE90',hair:'rgba(60,38,16,.14)',
+ cyan:'#2D4F94',pink:'#A8261C',pinkCore:'#6E140D',amber:'#9A6A12',amberDeep:'#7A520A',
+ paper:'#F4ECD8',paperEdge:'#DCCDAA',dayTeal:'#3F7A3A',roof:'#A8261C',ink:'#1E140C',inkSoft:'#6E5E4A',
+ // Raised controls: the lip under a vellum button, the soft box behind a chosen tab, the lip under the lapis button.
+ lip:'#CDBB95',well:'#E7E2EE',accentDeep:'#1E3770',
+ // Text and marks over paintings, always on a dark scrim.
+ onArt:'#FFFFFF',onArtSoft:'rgba(255,255,255,.80)',
 };
 /** The old graphite "studio" palette, kept for the character creator's camera viewfinder (its own screen, owned separately). */
 export const STUDIO={...V,
@@ -29,25 +28,25 @@ export const STUDIO={...V,
 export const LIVE=V.pink,GOOD=V.cyan;
 
 /**
- * Type. Everyday UI uses ONE family, DM Sans, in a fixed weight scale:
- *   body 500 · semi 600 (labels, ledger rows) · caps 700 (kickers, buttons, tabs, card names) · heavy 800 (titles, money).
- * DM Mono (`mono`, `receipt`) is for live numbers and overlay labels: viewer counts, timecodes, "● LIVE".
- * One file per weight so iOS, Android and the web draw the same letters.
+ * Type. Everyday UI uses ONE family, Alegreya Sans, in a fixed weight scale:
+ *   body 500 · semi 700 (labels, ledger rows) · caps 800 (kickers, buttons, tabs, card names) · heavy 900 (money).
+ * Titles and showcase moments use Cinzel Bold (`display`, `serif`), the carved-stone capitals.
+ * Numbers (`mono`, `receipt`) use Alegreya Sans Bold. One file per weight so iOS, Android and the web match.
+ * (The GL* family keys are internal names kept from the template.)
  */
 export const F={
  body:'GLSans',semi:'GLSansSemi',caps:'GLSansBold',heavy:'GLSansHeavy',
- // Older names, kept pointing at the solid scale so every screen reads the same.
- serif:'GLSansHeavy',serifSemi:'GLSansBold',serifItalic:'GLSansHeavy',tube:'GLSansHeavy',mono:'GLMono',num:'GLSansHeavy',
- // Showcase moments (the weekly summary, the title) use the heavy weight and mono, never a second display face.
- display:'GLSansHeavy',displayItalic:'GLSansHeavy',receipt:'GLMono',
+ serif:'FWDisplay',serifSemi:'GLSansBold',serifItalic:'FWDisplay',tube:'FWDisplay',mono:'GLMono',num:'GLSansHeavy',
+ display:'FWDisplay',displayItalic:'FWDisplay',receipt:'GLMono',
 };
 export function useGoingLiveFonts(){
  const [ready]=useFonts({
-  GLSans:require('../../../assets/fonts/going-live/DMSans-Medium.ttf'),
-  GLSansSemi:require('../../../assets/fonts/going-live/DMSans-SemiBold.ttf'),
-  GLSansBold:require('../../../assets/fonts/going-live/DMSans-Bold.ttf'),
-  GLSansHeavy:require('../../../assets/fonts/going-live/DMSans-ExtraBold.ttf'),
-  GLMono:require('../../../assets/fonts/going-live/DMMono-Medium.ttf'),
+  GLSans:require('../../../assets/fonts/fantasy-world/AlegreyaSans-Medium.ttf'),
+  GLSansSemi:require('../../../assets/fonts/fantasy-world/AlegreyaSans-Bold.ttf'),
+  GLSansBold:require('../../../assets/fonts/fantasy-world/AlegreyaSans-ExtraBold.ttf'),
+  GLSansHeavy:require('../../../assets/fonts/fantasy-world/AlegreyaSans-Black.ttf'),
+  GLMono:require('../../../assets/fonts/fantasy-world/AlegreyaSans-Bold.ttf'),
+  FWDisplay:require('../../../assets/fonts/fantasy-world/Cinzel-Bold.ttf'),
  });
  return ready;
 }

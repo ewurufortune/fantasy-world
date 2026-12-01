@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "Going Live",
-    "slug": "streamer-life",
+    "name": "Fantasy World",
+    "slug": "fantasy-world",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/branding/going-live-icon.png",
+    "icon": "./assets/branding/fantasy-world-icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#101113",
+    "backgroundColor": "#120E0A",
     "plugins": [
       "expo-status-bar",
       [
         "expo-image-picker",
         {
-          "photosPermission": "Going Live uses your photos only when you choose one, for example as a profile or post picture.",
+          "photosPermission": "Fantasy World uses your photos only when you choose one, for example as a profile or post picture.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -20,13 +20,13 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/branding/going-live-splash.png",
+          "image": "./assets/branding/fantasy-world-splash.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#101113",
+          "backgroundColor": "#120E0A",
           "dark": {
-            "image": "./assets/branding/going-live-splash.png",
-            "backgroundColor": "#101113"
+            "image": "./assets/branding/fantasy-world-splash.png",
+            "backgroundColor": "#120E0A"
           }
         }
       ],
@@ -34,7 +34,7 @@
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.fortuneewuru.streamerlife",
+      "bundleIdentifier": "com.fortuneewuru.fantasyworld",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -74,33 +74,33 @@
       "requireFullScreen": true
     },
     "android": {
-      "package": "com.fortuneewuru.streamerlife",
-      "icon": "./assets/branding/going-live-icon.png",
+      "package": "com.fortuneewuru.fantasyworld",
+      "icon": "./assets/branding/fantasy-world-icon.png",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/branding/going-live-adaptive-foreground.png",
-        "backgroundImage": "./assets/branding/going-live-adaptive-background.png",
-        "monochromeImage": "./assets/branding/going-live-adaptive-monochrome.png",
-        "backgroundColor": "#121315"
+        "foregroundImage": "./assets/branding/fantasy-world-adaptive-foreground.png",
+        "backgroundImage": "./assets/branding/fantasy-world-adaptive-background.png",
+        "monochromeImage": "./assets/branding/fantasy-world-adaptive-monochrome.png",
+        "backgroundColor": "#120E0A"
       },
       "blockedPermissions": [
         "com.google.android.gms.permission.AD_ID"
       ]
     },
     "web": {
-      "favicon": "./assets/branding/going-live-favicon.png"
+      "favicon": "./assets/branding/fantasy-world-favicon.png"
     },
     "owner": "fortuneewuru",
-    "scheme": "streamerlife",
+    "scheme": "fantasyworld",
     "extra": {
       "eas": {
-        "projectId": "32f8ad07-8dee-4f86-982f-72fc91e28f63"
+        "projectId": "e41434a8-c924-48c2-b188-612a2e689fb4"
       }
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/32f8ad07-8dee-4f86-982f-72fc91e28f63"
+      "url": "https://u.expo.dev/e41434a8-c924-48c2-b188-612a2e689fb4"
     }
   }
 }

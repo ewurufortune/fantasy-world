@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createDeliveryQueue} from '../src/purchases/delivery.mjs';
-const info={requestDate:'2026-10-04T12:00:00Z',nonSubscriptionTransactions:[{transactionIdentifier:'paid-1',productIdentifier:'sl_cash_100k',purchaseDate:'2026-10-04T12:01:00Z'}]};
+const info={requestDate:'2026-10-04T12:00:00Z',nonSubscriptionTransactions:[{transactionIdentifier:'paid-1',productIdentifier:'fw_cash_100k',purchaseDate:'2026-10-04T12:01:00Z'}]};
 function storage(){
  const state={ledger:null,campaign:{funds:20},failSave:false,failAck:false};
  const copy=x=>structuredClone(x);
