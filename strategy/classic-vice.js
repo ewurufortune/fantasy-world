@@ -28,7 +28,7 @@ export const homeRoomOf=id=>streamCity(id)?.homeRoom||null;
 let keep=null;
 export function inViceWorld(c,all){
  if(!c)return false;if(c.vice)return true;
- if(!keep){const roles=new Set(['rapper']);keep=new Set([...all.filter(x=>(x.roles||[]).some(r=>roles.has(r))).map(x=>x.id),...KEEP_POP]);}
+ if(!keep)keep=new Set(KEEP_POP);
  return keep.has(c.id);
 }
-export const KEEP_POP=['latin_2','latin_1','social_camilacabello','social_rosala','social_beyonc','slobodan','social_parishilton'];
+export const KEEP_POP=[];
