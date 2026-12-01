@@ -4,11 +4,14 @@ import names from './proper-names.mjs';
 import fr from './fr.mjs';
 import {reviewed} from './overrides.mjs';
 export const LANGUAGES=[{id:'en',label:'English'},{id:'pt-BR',label:'Português (Brasil)'},{id:'fr',label:'Français'}];
+// Fantasy World launches in English: the catalogs from Going Live don't cover the fantasy text yet. Add a locale back
+// here once its catalog covers the game again (scripts/localization-coverage.test.mjs checks every offered locale).
+export const OFFERED_LANGUAGES=LANGUAGES.filter(l=>l.id==='en');
 const vocabulary=(dict,locale)=>Object.fromEntries(Object.entries(dict).flatMap(([key,value])=>[[key,supportVocabulary(value,locale)],[supportVocabulary(key),supportVocabulary(value,locale)]]));
 const dictionaries={'pt-BR':vocabulary({...pt,...reviewed['pt-BR']},'pt-BR'),fr:vocabulary({...fr,...reviewed.fr},'fr')};
 let language='en';const listeners=new Set();
 export const getLanguage=()=>language;
-export const validLanguage=value=>LANGUAGES.some(l=>l.id===value)?value:'en';
+export const validLanguage=value=>OFFERED_LANGUAGES.some(l=>l.id===value)?value:'en';
 export function setLanguage(value){const next=validLanguage(value);if(next===language)return;language=next;for(const fn of listeners)fn();}
 export function subscribeLanguage(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
 const properNames=new Set([...names,'Essential Popstar 2'].map(name=>name.toLowerCase()));

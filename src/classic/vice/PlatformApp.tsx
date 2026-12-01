@@ -106,7 +106,7 @@ function Rankings({L,game,board,unit}:{L:Look;game:any;board:any;unit:string}){
   <Text style={[a.num,{color:L.soft}]}>{fmt(r.followers)}</Text>
  </View>;};
  return <View>
-  <Text style={[a.note,{color:L.soft}]}>{`${plat.name}’s top ${SR.RANK_SIZE} heroes by ${unit}. Updated every Next Week.${you.rank>SR.RANK_SIZE?` You need ${fmt(Math.max(0,board.cutoff-you.followers))} more to make it.`:''}`}</Text>
+  <Text style={[a.note,{color:L.soft}]}>{`${board.name}’s top ${SR.RANK_SIZE} heroes by ${unit}. Updated every Next Week.${you.rank>SR.RANK_SIZE?` You need ${fmt(Math.max(0,board.cutoff-you.followers))} more to make it.`:''}`}</Text>
   {board.rows.map(row)}
   {you.rank>SR.RANK_SIZE?row(you):null}
  </View>;

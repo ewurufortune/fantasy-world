@@ -6,13 +6,15 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {t} from '../src/localization/index.mjs';
 import {reviewed} from '../src/localization/overrides.mjs';
+import {OFFERED_LANGUAGES} from '../src/localization/index.mjs';
+const OFFERED=OFFERED_LANGUAGES.map(l=>l.id);
 const require=createRequire(import.meta.url);
 const {collect}=require('./localization/extract.cjs');
 // Developer-only screens and raw name pools that are never shown as sentences.
 const IGNORED=/DevCopyLook|classic-data\/names\.js/;
 const MINIMUM=0.9;
 const {texts,origins}=collect();
-for(const locale of ['pt-BR','fr']){
+for(const locale of OFFERED.filter(id=>id!=='en')){
  test(`${locale}: at least ${MINIMUM*100}% of current game text is translated`,()=>{
   const raw=JSON.parse(readFileSync(new URL(`../src/localization/${locale}.json`,import.meta.url),'utf8'));
   let total=0,done=0;const missing={};

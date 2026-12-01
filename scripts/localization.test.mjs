@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {t,setLanguage,getLanguage,subscribeLanguage} from '../src/localization/index.mjs';
 import {reviewed} from '../src/localization/overrides.mjs';
+import {OFFERED_LANGUAGES} from '../src/localization/index.mjs';
+const OFFERED=OFFERED_LANGUAGES.map(l=>l.id);
 import {runtime as E} from '../src/strategy/engine-runtime.js';
 import {createStory,startQuest,storyLine,playerPronouns,STORY_QUESTS} from '../src/story-mode/engine.mjs';
 import {defaultAppearance} from '../src/character.mjs';
 const tokens=s=>(s.match(/\{\w+\}/g)||[]).sort();
-for(const language of ['pt-BR','fr']){
+for(const language of OFFERED.filter(id=>id!=='en')){
  test(`${language}: all extracted strings preserve substitution tokens`,()=>{
   const source=JSON.parse(readFileSync(new URL('../src/localization/source.json',import.meta.url),'utf8'));
   const raw=JSON.parse(readFileSync(new URL(`../src/localization/${language}.json`,import.meta.url),'utf8'));
@@ -50,7 +52,7 @@ test('reviewed menus, numbered chapters and compound labels remain complete',()=
  assert.equal(t('Supporters contribute 12 funds.','fr'),'Les soutiens contribuent à hauteur de 12 fonds.');
 });
 test('translated story emphasis stays balanced',()=>{
- for(const locale of ['pt-BR','fr']){
+ for(const locale of OFFERED.filter(id=>id!=='en')){
   const walk=v=>{if(!v||typeof v!=='object')return;for(const[k,x]of Object.entries(v)){if(['text','yes','no'].includes(k)&&typeof x==='string')assert.equal((t(x,locale).match(/\*\*/g)||[]).length,(x.match(/\*\*/g)||[]).length,x);else if(typeof x==='object')walk(x);}};STORY_QUESTS.forEach(walk);
  }
 });
