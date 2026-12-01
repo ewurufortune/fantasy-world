@@ -19,7 +19,7 @@ const APPS=[
  {name:'Browser',route:'browser',icon:IMG.apps.browser},
  {name:'IMDb',route:'imdb',icon:IMG.apps.imdb},
  {name:'Instagram',route:'instagram',icon:IMG.apps.instagram},
- {name:'Kick',route:'kick',icon:IMG.apps.kick},
+ {name:'The Continent',route:'kick',icon:IMG.apps.kick},
  {name:'Mail',route:'mail',icon:IMG.apps.mail},
  {name:'Messages',route:'messages',icon:IMG.apps.messages},
  {name:'Shopping',route:'luxury',icon:IMG.apps.shopping},
@@ -27,10 +27,10 @@ const APPS=[
  {name:'Ticket Master',route:'ticketmaster',icon:IMG.apps.ticketmaster},
  {name:'Travel',route:'travel',icon:IMG.apps.travel},
  {name:'TikTok',route:'tiktok',icon:IMG.apps.tiktok},
- {name:'Twitch',route:'twitch',icon:IMG.apps.twitch},
+ {name:'Westeros',route:'twitch',icon:IMG.apps.twitch},
  {name:'X',route:'x',icon:IMG.apps.x},
  {name:'YouTube',route:'youtube',icon:IMG.apps.youtube},
- {name:'YouTube',route:'ytchannel',icon:IMG.apps.youtube},
+ {name:'Middle-earth',route:'ytchannel',icon:IMG.apps.youtube},
  {name:'Your Brands',route:'brands',icon:IMG.apps.brands},
 ];
 export function AppsHub({game,act,go}:P){

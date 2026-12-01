@@ -9,7 +9,7 @@ import {productsForPlatform,PURCHASES_ENABLED,PREMIUM_ENTITLEMENT,GOD_MODE_ENTIT
 import {PRIVACY_POLICY_URL,TERMS_URL} from '../legal';
 import {baseId,buyProduct,findProduct,hasPremium,loadStore,manageSubscription,restoreStore} from './revenuecat';
 import type {DeliveryTarget} from './fulfillment';
-// Going Live is one game (Career Mode); the Strategy and Story Mode pages are Essential Popstar's leftovers. Each mode has its own store page. Cash is bought for the save the page was opened from: the Classic career that is
+// Fantasy World is one game (Career Mode); the Strategy and Story Mode pages are Essential Popstar's leftovers. Each mode has its own store page. Cash is bought for the save the page was opened from: the Classic career that is
 // open, or the strategy campaign. Premium is one membership for the whole game: it is not tied to a mode, so every page
 // sells the same plans and lists everything they unlock. The "premium" page (opened outside any save, from a locked save
 // slot or a locked start) sells Premium only, and keeps any cash still waiting until a save's store is opened.
@@ -17,11 +17,10 @@ export type StorePage='classic'|'campaign'|'premium';
 type Props={onBack:()=>void;page?:StorePage;target?:DeliveryTarget;saveName?:string};
 const NO_SAVE:DeliveryTarget={load:async()=>null,save:async()=>{},credit:()=>{}};
 const PREMIUM_GROUPS:{id:StorePage|'story'|'everywhere';title:string;items:string[]}[]=[
- {id:'classic',title:'Cities',items:['Fly to Tokyo (Shibuya Scramble, Akihabara Electric Town), São Paulo (Avenida Paulista), Sydney (the Opera House, Manly Beach), London (Camden Market) and Lagos (Yaba). Miami and Los Angeles stay free.']},
- {id:'everywhere',title:'Your career',items:['+50 energy: Next Week refills you to 150 instead of 100','All 5 save slots, not just slot 1','The Famous parent backstory: $250,000 and a name half of chat already knows']},
+ {id:'everywhere',title:'Your adventure',items:['+50 energy: Next Week refills you to 150 instead of 100','All 5 save slots, not just slot 1','The Highborn backstory: 250,000 gold and a family name every hall in the Realms already knows']},
 ];
 // God Mode is the top tier of the same subscription: everything above, plus these.
-const GOD_PERKS=['Everything in Premium','300 energy every week instead of 100','Double the followers from every stream'];
+const GOD_PERKS=['Everything in Premium','300 energy every week instead of 100','Double the bannermen from every deed'];
 const STORE_NAME=Platform.OS==='ios'?'App Store':'Google Play';
 const ACCOUNT=Platform.OS==='ios'?'Apple ID':'Google Play account';
 const UNAVAILABLE='Some items could not be loaded from the App Store. Check your connection and tap Refresh store, then try again.';

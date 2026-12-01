@@ -46,8 +46,7 @@ const SIGNS:Record<string,Sign[]>={
  ],
  court:[{text:w=>up(w.venue),x:600,y:154,size:32,color:'#6A5636',spacing:10,width:620}],
  home:[{text:w=>up(w.building||''),x:820,y:234,size:13,color:'#F4DFA8',spacing:3,width:236}],
- // Streamer Life's Miami front for the block you live in (scripts/blender-streamer/fronts.py): its black canopy.
- 'vicecity/home':[{text:w=>up(w.building||''),x:820,y:349,size:13,color:'#F3F0E6',spacing:3,width:200}],
+ // The Realms' home front (scripts/blender-fantasy-world/fronts.py) has "Your room at The Prancing Pony" built in.
 };
 // The hall's two boards between the columns carry the show's wall (or the hall's own name in a quiet week).
 const BOARDS=[155,455],BOARD_Y=230,BOARD_W=140,BOARD_H=180;

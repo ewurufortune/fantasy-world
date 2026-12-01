@@ -12,7 +12,7 @@ export default function SceneLoading({error,onBack,readyCount=0,total=1}:{error:
  const shimmer=useRef(new Animated.Value(0)).current;
  useEffect(()=>{const loop=Animated.loop(Animated.timing(shimmer,{toValue:1,duration:1800,easing:Easing.linear,useNativeDriver:true}));if(!error)loop.start();return()=>loop.stop();},[error,shimmer]);
  const pct=Math.max(0,Math.min(100,readyCount/Math.max(1,total)*100));
- return <ImageBackground accessibilityViewIsModal source={require('../assets/ui/going-live/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,backgroundColor:VM.dusk}]}>
+ return <ImageBackground accessibilityViewIsModal source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,backgroundColor:VM.dusk}]}>
   <View accessibilityRole="header" accessibilityLabel="Going Live" style={{position:'absolute',top:insets.top+56,left:0,right:0,alignItems:'center'}}>
    <Text accessible={false} translate={false} style={s.vice}>Going Live</Text>
    <Text accessible={false} translate={false} style={s.city}>A STREAMER LIFE SIM</Text>

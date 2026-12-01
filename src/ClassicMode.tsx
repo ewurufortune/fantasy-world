@@ -344,7 +344,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   </Modal>
   {bannerLayer}
   {storeLayer}
-  {route.name==='home'&&!mapShown?<LinearGradient colors={[V.midnight,V.water]} style={[StyleSheet.absoluteFill,s.loading]}><ActivityIndicator color={V.pink}/><Text style={[s.body,{color:V.chrome,fontFamily:F.body}]}>Going live in Miami…</Text></LinearGradient>:null}
+  {route.name==='home'&&!mapShown?<LinearGradient colors={[V.midnight,V.water]} style={[StyleSheet.absoluteFill,s.loading]}><ActivityIndicator color={V.pink}/><Text style={[s.body,{color:V.chrome,fontFamily:F.body}]}>Riding into the Realms…</Text></LinearGradient>:null}
   <Modal notices={false} visible={moment==='standing'} animationType="fade" onRequestClose={()=>afterStanding()}>
    <InsetView style={{flex:1,backgroundColor:V.midnight}}>{moment==='standing'&&report?.standing?<StreetStanding view={report.standing} week={report.standing.week} game={game} onPush={(id:string)=>!!act(g=>Ops.pushOperation(g,id),'Pushed for the week.')} onDone={()=>afterStanding()} onLedger={()=>afterStanding(true)}/>:null}</InsetView>
   </Modal>
@@ -383,7 +383,7 @@ function OutlinedText({text,style}:{text:string;style:any}){
  </View>;
 }
 const DOCK:Record<string,any>={home:require('../assets/live/dock/home.webp'),live:require('../assets/live/dock/live.webp'),apps:require('../assets/live/dock/apps.webp'),lifestyle:require('../assets/live/dock/life.webp'),next:require('../assets/live/dock/next.webp')};
-const TABS:{id:string;label:string;icon:string}[]=[{id:'home',label:'Home',icon:'home-outline'},{id:'live',label:'Live',icon:'radio-outline'},{id:'apps',label:'Apps',icon:'phone-portrait-outline'},{id:'lifestyle',label:'Life',icon:'diamond-outline'}];
+const TABS:{id:string;label:string;icon:string}[]=[{id:'home',label:'Home',icon:'home-outline'},{id:'live',label:'Deeds',icon:'shield-outline'},{id:'apps',label:'Apps',icon:'phone-portrait-outline'},{id:'lifestyle',label:'Life',icon:'diamond-outline'}];
 const vs=StyleSheet.create({
  card:{flexDirection:'row',alignItems:'center',gap:6,marginHorizontal:10,marginTop:4,marginBottom:8,paddingVertical:9,paddingLeft:10,paddingRight:10,borderRadius:18,backgroundColor:V.velvet,
   shadowColor:'#101828',shadowOpacity:.12,shadowRadius:12,shadowOffset:{width:0,height:4},elevation:4,zIndex:5},
@@ -689,11 +689,11 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
  const vice=isVice(game?.star?.city||'vicecity'),paid=(r.operations||[]).filter((e:any)=>e.event==='paid'&&e.amount>0),momentum=vice?opsMomentum(r.standing):null;
  return <ScrollView contentContainerStyle={{gap:8}}>
   <Text style={s.heading}>{game?WeekLabel(game,r.week-1):'Weekly'} financial report</Text>
-  {vice?<>{line('Subs this week',usd(r.stream?.subPay||0))}{r.stream?line('Followers',`${num(r.stream.total)} (Twitch ${num(r.stream.followers.twitch)} · YouTube ${num(r.stream.followers.youtube)} · Kick ${num(r.stream.followers.kick||0)})`):null}</>:line('Music & tour revenue',usd(r.income))}
+  {vice?<>{line('Tithes this week',usd(r.stream?.subPay||0))}{r.stream?line('Bannermen',`${num(r.stream.total)} (Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)})`):null}</>:line('Music & tour revenue',usd(r.income))}
   {/* Streamer Life: the week's big moments (your Big Stream's night, milestones, events opening, rivals) play as the
      weekly showcase before this report (WeeklyShowcase.tsx), so the report keeps to the money and the lines left over. */}
-  {vice&&r.stream?.big&&!r.showcase?.big?<Text style={s.caption}>{`🔴 ${r.stream.big.name}: ${num(r.stream.big.viewers)} watching, +${num(r.stream.big.followers)} followers.`}</Text>:null}
-  {vice&&r.stream?.milestones?.length&&!r.showcase?.milestones?<Text style={s.caption}>{`You passed ${r.stream.milestones.map((m:number)=>num(m)).join(', ')} followers. New actions are open on the map.`}</Text>:null}
+  {vice&&r.stream?.big&&!r.showcase?.big?<Text style={s.caption}>{`⚔️ ${r.stream.big.name}: ${num(r.stream.big.viewers)} onlookers, +${num(r.stream.big.followers)} bannermen.`}</Text>:null}
+  {vice&&r.stream?.milestones?.length&&!r.showcase?.milestones?<Text style={s.caption}>{`You passed ${r.stream.milestones.map((m:number)=>num(m)).join(', ')} bannermen. New deeds are open on the map.`}</Text>:null}
   {vice?(r.stream?.news||[]).filter((n:string)=>!r.showcase?.lines?.includes(n)).map((n:string,i:number)=><Text key={i} style={s.caption}>{n}</Text>):null}
   {!vice&&r.recouped?line('Paid back to your label (advance)',usd(r.recouped)):null}
   {!vice&&r.label?.shelved?<Text style={s.errorText}>Your label has shelved you. Release something soon or they’ll drop you.</Text>:null}
@@ -705,7 +705,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   {r.hotel?line(`Hotel: ${r.hotel.hotel}, ${r.hotel.city}`,`-${usd(r.hotel.rate)}`):null}
   {r.rent?.paid?line(r.rent.back?`Rent: ${r.rent.name}, ${r.rent.city} (with ${usd(r.rent.back)} back rent)`:`Rent: ${r.rent.name}, ${r.rent.city}`,`-${usd(r.rent.paid)}`):null}
   {r.debt>0?<View style={s.result}><Text style={[s.resultTitle,{color:'#a14c4c'}]}>{r.rent?'🏚️ Rent put you in debt':'💸 You\'re in debt'}</Text><Text style={s.resultBody}>{r.rent?`Rent of ${usd(r.rent.paid)} was taken and you're now ${usd(r.debt)} in debt.`:`You spent more than you had and you're now ${usd(r.debt)} in debt.`} You can't buy anything until you're back above zero. Stay in debt for two weeks and your creditors take you to court.</Text></View>:null}
-  {r.fade?<View style={s.result}><Text style={s.resultTitle}>{r.fade.warning?'🤫 It went quiet this week':`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={s.resultBody}>{r.fade.warning?(vice?'One more quiet week and chat starts to forget you. Go live somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
+  {r.fade?<View style={s.result}><Text style={s.resultTitle}>{r.fade.warning?'🤫 It went quiet this week':`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={s.resultBody}>{r.fade.warning?(vice?'One more quiet week and the Realms start to forget you. Do something somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
   {r.crisisFans?<Text style={s.errorText}>Unresolved crises are cooling your momentum.</Text>:null}
   {line(vice?'Net change':'Money',`${r.moneyChange>=0?'+':''}${usd(r.moneyChange)}`)}
   {!vice&&r.streams!=null?line('Streams',num(r.streams)):null}

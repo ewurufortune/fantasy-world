@@ -94,7 +94,11 @@ function PathCard({p,onPress}:{p:any;onPress:()=>void}){
 }
 
 /** The focus path's next goals: on the list and on the Star screen. */
+const REALMS_HIDE_FOCUS=true;
 export function FocusPanel({game,go,compact}:{game:any;go:(r:Route)=>void;compact?:boolean}){
+ // Fantasy World: the challenge goals still check Popstar's music numbers, so the panel stays hidden until they're
+ // rewritten against the Realms' deeds (the challenges keep their fantasy text).
+ if(REALMS_HIDE_FOCUS)return null;
  const f=PT.focusNext(game,compact?2:3);if(!f)return null;
  const L=f.look;
  return <Pressable accessibilityRole="button" accessibilityLabel={`Focus: ${f.name}. Open the challenge`} onPress={()=>{tapHaptic();go({name:'path',id:f.id});}} style={({pressed})=>[c.focus,pressed&&{opacity:.92}]}>

@@ -1,44 +1,46 @@
-# Essential Popstar 2 icon
+# Fantasy World branding
 
-Generated with the built-in image-generation tool on 2026-09-28.
+Rendered in Blender (Cycles) by `scripts/blender-fantasy-world/brand.py`, then built into the app's files by
+`scripts/build-fantasy-world-brand.cjs`, the same way Top Rope's branding is made:
 
-- `essential-popstar-2-icon.png`: opaque 1024 × 1024 native app icon.
-- `essential-popstar-2-favicon.png`: 64 × 64 browser icon.
-- `essential-popstar-2.ico`: 256 × 256 PNG-backed ICO export.
+```
+/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender-fantasy-world/brand.py -- icon    # artwork/fantasy-world/icon.png
+/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender-fantasy-world/brand.py -- title   # artwork/fantasy-world/title.png
+/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender-fantasy-world/brand.py -- menu    # artwork/fantasy-world/menu.png
+node scripts/build-fantasy-world-brand.cjs
+```
 
-Configured in `app.json`. Android uses the standard icon path rather than the previous template adaptive artwork. Existing template assets remain untouched. Install a new native build to update its home-screen icon.
+Add `--quick` for a half-size, low-sample check render. On this Mac Cycles falls back to the CPU (Blender 4.5 offers no
+Metal device for the Radeon Pro 560); a full icon takes a few minutes, the title and menu much longer.
 
-## Generation prompt
+## App icon
 
-Create a polished final square mobile game app icon for Essential Popstar 2, a glamorous celebrity-life drama game. Full bleed opaque square, no rounded corners (OS applies mask). One large sculpted glossy hot-pink five-point star with elegant metallic gold bevel, centered against a rich deep plum background with restrained magenta glow. A beautifully simplified silver stage microphone diagonally across the star, and a large glossy gold numeral '2' integrated into the lower-right of the central emblem. Premium playful 3D casual-game asset rendering, bright specular highlights, clean strong silhouette, glamorous stage lighting, 3 small tasteful sparkle glints. No people, no other lettering, no app store mockup, no border, no tiny details. Emblem including numeral entirely within central 62 percent of square so it survives Android circle mask and looks fantastic at 60px. Fill remaining background with subtle radiant purple color, not empty white. 1024x1024.
+A glossy, jelly, high-shine longsword standing point-down through a jewelled golden crown, on a deep lapis-to-night
+sky with snowy peaks along the bottom: the family's chunky coated-plastic look (Top Rope's ring corner, Going Live's
+toy camera). Three small glints are added by the build script. No franchise sigils or logos.
 
-# Going Live icon set
+- `fantasy-world-icon.png`: opaque 1024 x 1024 app and store icon (iOS, Android legacy, App Store, Play Store).
+- `fantasy-world-adaptive-foreground.png`: the render inside Android's 66% safe circle, on transparent.
+- `fantasy-world-adaptive-background.png`: a night-to-lapis gradient behind it.
+- `fantasy-world-adaptive-monochrome.png`: a sword-through-crown silhouette for Android themed icons.
+- `fantasy-world-favicon.png`: 48 x 48 web icon.
 
-## App icon: Versus (2026-11-30)
+## Splash
 
-Two of the game's Rive characters (Dash Delgado and Coco Lux, wearing the headset mic) baked at 3x from the rig, split-lit
-blue and red in front of the blurred Blender boxing-ring room, with rim light, bloom and grain. Fortune picked it ("7 Versus")
-from eight cinematic options; it replaces the glossy Toy Camera that went in on 2026-11-29 by mistake.
-Source: `scripts/going-live-icon-cinematic/` (`render.mjs <out> '<jobs json>'` bakes the cut-outs with Playwright,
-`icons.py rivals` composites; set `ICON_WORK` to the folder holding the `chars*/` renders).
+`fantasy-world-splash.png`: the FANTASY WORLD wordmark in Cinzel Bold (`assets/fonts/fantasy-world/Cinzel-Bold.ttf`), gold
+with a dark drop and a gilt rule, on transparent; `app.json` puts it on #120E0A.
 
-- `going-live-icon.png`: opaque 1024 × 1024 app and store icon (iOS, Android legacy, App Store, Play Store).
-- `going-live-adaptive-background.png`: the full picture; `going-live-adaptive-foreground.png` is empty, so the launcher
-  mask simply crops the picture's edges.
-- `going-live-adaptive-monochrome.png`: both characters' silhouette inside the 66% safe zone, for Android themed icons.
-- `going-live-favicon.png`: 48 × 48 web icon.
+## Title and menu
 
-The glossy Blender options (including the Toy Camera) can be re-rendered from `scripts/blender-going-live-icon/`.
+- `assets/ui/fantasy-world/title.webp` (1080 x 1920): a castle on a rock at dusk above a sea of clouds, seen from a stone
+  terrace with braziers and two banners. It keeps `src/GameLanding.tsx`'s geometry: camera 1.7 m up, level, horizon at
+  y 1000, the title models standing about 4.2 m away with their feet near y 1550, so the open terrace between the
+  braziers is where they stand.
+- `assets/ui/fantasy-world/menu-backdrop.webp` (1080 x 1920): the same castle nearer, as the light goes, darkened 42% so
+  menus read over it (`src/ViceMenu.tsx`, `src/SceneLoading.tsx`, the title's loading cover).
 
-Install a new native build to see the home-screen icon. Expo Go shows its own icon, not this one.
+Install a new native build to see the home-screen icon and splash. Expo Go shows its own icon.
 
-## Splash and title studio
+## Other folders here
 
-Drawn as SVG and rendered by `scripts/going-live-brand-art.cjs` (run it with Playwright and an output folder) on 2026-11-26.
-The mark is a camera viewfinder (four warm-white corners, #F3F1EC) around a red tally dot (#FF4B3A) on graphite:
-"you're on". It matches the in-app look in `src/classic/vice/theme.ts`.
-
-- `going-live-splash.png`: transparent mark for the splash screen on #101113.
-- `assets/ui/going-live/title.jpg` and `menu-backdrop.jpg`: the title studio (cyclorama wall, ring light) from the same script.
-
-Install a new native build to see the home-screen icon and splash.
+`products/` holds the product-line art the in-game brand designer uses; it is not app branding.

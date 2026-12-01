@@ -1,6 +1,6 @@
-// Miami's social feeds. In Popstar's cities, Instagram, TikTok and X fill up with the music industry. In Streamer
-// Life they come from the city's own streamers and creators (classic-data/vice-people.js) instead: stream days, collabs
-// and clips on Instagram and TikTok, and streamer drama on X (who sniped whose subathon record, who ended a collab).
+// The Realms' feeds (seeded from Going Live's). In Popstar's cities, Instagram, TikTok and X fill up with the music
+// industry. In Fantasy World they come from the Realms' heroes (classic-data/vice-people.js) instead: ravens, herald
+// proclamations and Daily Prophet notes about their deeds, and tavern gossip when two of them fall out.
 // These posts are kept apart from the music sim (s.viceSocial.posts), so nothing here is ever charted or sold.
 import {internals as I} from './classic.js';
 import {VICE_PEOPLE} from './classic-data/vice-city.js';
@@ -12,62 +12,62 @@ const FANS={S:2400000,A:900000,B:320000,C:110000,D:28000};
 export const fansOf=c=>FANS[c?.grade]||60000;
 const KEEP=60;
 
-/** Captions for the city's streamers' posts. {place} is filled with somewhere in the city. */
+/** What the Realms' heroes send out by raven, herald and broadsheet. {place} is filled with somewhere in the Realms. */
 export const VICE_CAPTIONS=[
- 'Live from {place} in 10 minutes 🔴',
- 'Ended stream at 6 AM. Worth it.',
- 'New setup just dropped 🖥️',
- 'Chat made me do this at {place}. I regret nothing.',
- 'Thank you for 100 gifted subs, you’re insane 💜',
- 'Collab with the GOAT tomorrow. Guess who 👀',
- 'Subathon timer says 3 days. My body says 3 hours.',
- 'Got kicked out of {place}. Clip in bio.',
- 'Day off. Phone off. Kidding, I’m going live.',
- 'Ranked grind tonight, come watch me lose 🎮',
- 'Thumbnail face practice 😮',
- '{place} at sunrise after a 14-hour stream 🌅',
- 'Merch restock tonight. Don’t sleep on it.',
- 'Who’s pulling up to {place}? 📍',
- 'Mod appreciation post. These people never sleep 🛡️',
- 'The Edgewater studio is finally done. Studio tour soon.',
- 'Mukbang at {place}. Pray for me.',
- 'Me and the crew went IRL and it went exactly as badly as you think',
- 'Raid me if you love me',
- 'Back where it all started: {place}',
+ 'Riding into {place} within the hour. Come and watch. 🐎',
+ 'Finished the tale at dawn. Worth every candle.',
+ 'New armour from Hal on the Street of Steel. I can finally lift my arms. ⚔️',
+ 'The crowd dared me to do it at {place}. I regret nothing.',
+ 'A hundred new bannermen in one night. I don’t know what to say except thank you. 🛡️',
+ 'Riding out with an old friend tomorrow. Guess who. 👀',
+ 'Three nights holding the gate. My legs say three hours.',
+ 'Thrown out of {place}. The bards have the rest.',
+ 'A day off. Sword on the wall. Who am I fooling, I’m going out.',
+ 'Gwent at The Chameleon tonight, for the fun of it. Come and watch Zoltan beat me. 🃏',
+ 'Practising my brave face for the portrait painter.',
+ '{place} at sunrise after fourteen hours in the saddle. 🌅',
+ 'New banners stitched. Come and get one before Hot Pie buys them all.',
+ 'Who’s riding to {place}? 📍',
+ 'A cup raised to my squires. They never sleep, and neither do I. 🍺',
+ 'My room at The Prancing Pony is finally fit for guests. Barliman says no more than six at a time.',
+ 'Second breakfast at {place}. Pray for me.',
+ 'Took the whole company to Weathertop and it went exactly as badly as you’d think.',
+ 'If you love me, send your bannermen.',
+ 'Back where it all started: {place}.',
 ];
-export const VICE_TAGS=['lumenbay','streamer','live','irl','subathon','twitchclips','gaming','fyp','foryou','clips','chat','contentcreator'];
-const PLACES=['Bayfront Park','Crandon Park','Versailles','Island Gardens','the Grove House','the Rickenbacker Causeway','the Design District','Bird Bowl','Club Space','The Biltmore','Jungle Island','the Venetian Pool'];
+export const VICE_TAGS=['therealms','deeds','bannermen','quest','tavern','tourney','heroes','ballad','sellsword','bards','greatquest','hallofheroes'];
+const PLACES=['Hierarch Square','the Winterfell training yard','The Prancing Pony','the Green Dragon in Bywater','The Three Broomsticks','the Wall at Castle Black','the Street of Steel','the Tourney Grounds','The Chameleon','the Hall of Fire in Rivendell','the Lantern Waste','the White Tree in Minas Tirith'];
 
-/** X drama between streamers: a stolen bit, a dead collab, a sniped record, a raid that went wrong. */
+/** Gossip between the heroes: a stolen move, a ride gone wrong, a broken oath, an insult at The Chameleon. */
 export const VICE_BEEF={
  start:[
-  'Funny how @{target} streamed my exact idea the day after I announced it.',
-  '@{target} ended our collab early and didn’t even say bye to chat. Noted.',
-  'Not @{target} buying viewers and calling it “organic growth”.',
-  'Saw @{target} at Bird Bowl trying to act like a pro. Cute.',
-  '@{target} had my name in their stream title again. Last warning.',
-  '@{target} raided me with 4 people and called it a raid.',
-  '@{target} knows what they said on stream. I’m not clipping it. Yet.',
+  'Funny how @{target} rode my exact route to Weathertop the day after I told The Prancing Pony I would.',
+  '@{target} left our hunt in the Wolfswood early and didn’t say a word to anyone. Noted.',
+  'Not @{target} paying Flea Bottom lads to cheer and calling it “bannermen.”',
+  'Saw @{target} at The Chameleon trying to play Gwent like Zoltan. Sweet.',
+  '@{target} had my name in their ballad again. Last warning.',
+  '@{target} swore an oath to ride with me to Rivendell and never turned up. I remember.',
+  '@{target} knows what they said in the Castle Black mess hall. I’m not repeating it. Yet.',
  ],
  startStan:[
-  '{name} has been streaming since before @{target} had a webcam.',
+  '{name} was fighting monsters before @{target} could hold a wooden sword.',
   '@{target} really thought they could come for {name}? Bold.',
-  'Everybody knows {name} is the real one. @{target} is just noise.',
-  'Watching @{target} try to keep up with {name} is the funniest thing on here.',
+  'Everyone knows {name} is the real thing. @{target} is just noise in the taproom.',
+  'Watching @{target} try to keep up with {name} is the best entertainment in Bree.',
  ],
  end:[
-  'Me and @{target} talked it out on stream. We’re good now.',
-  'Squashed it with @{target}. Collab coming soon.',
+  'Me and @{target} shared a cup at The Prancing Pony and talked it out. We’re good now.',
+  'Made peace with @{target}. We ride together next month.',
   'Respect to @{target} for the apology. Moving on.',
-  'All love with @{target}. The internet is big enough for both of us.',
+  'All love with @{target}. The Realms are big enough for both of us.',
  ],
  endStan:[
-  '{name} and @{target} on the same stream? Miami is healing.',
+  '{name} and @{target} at the same table? The Realms are healing.',
   'Glad {name} and @{target} sorted it out.',
   '{name} made peace with @{target}. That’s growth.',
  ],
 };
-const STAN=['Fan','Loyal','Army','Crew','Stan'];
+const STAN=['Sworn','Loyal','Banner','Squire','Bard'];
 
 export function ensureViceSocial(s){
  s.viceSocial||={posts:[],beefs:[]};
@@ -82,7 +82,7 @@ const handle=name=>`@${String(name).toLowerCase().replace(/[^a-z0-9]/g,'')}`;
 function makePost(s,c){
  const fans=fansOf(c),place=I.pick(s,PLACES);
  return {id:`vs${s.nextId++}`,type:'Content Creation',vice:true,name:I.pick(s,VICE_CAPTIONS).replace('{place}',place),tag:I.pick(s,VICE_TAGS),
-  isPlayerPackage:false,isReleased:true,collaborators:[{id:c.id,name:c.name,role:'Streamer',fans,quality:50,genre:''}],
+  isPlayerPackage:false,isReleased:true,collaborators:[{id:c.id,name:c.name,role:'Hero',fans,quality:50,genre:''}],
   weeksOut:0,releaseWeek:s.week,genre:'',weeklySales:[],totalSales:0,hype:0};
 }
 function tweet(s,author,content,{fans,stanOf=null,personId=null}){

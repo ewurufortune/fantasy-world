@@ -1,10 +1,10 @@
-// Streamer Life's weekly showcase: the week's notable moments, played as scenes after Next Week and before the weekly
-// report (src/classic/WeeklyShowcase.tsx draws them). Popstar's weekly spotlight (release day, radio, a sell-out) is all
-// about records, so Streamer Life had nothing to show there; this is its own version.
+// Fantasy World's weekly showcase (seeded from Going Live's): the week's notable moments, played as scenes after Next
+// Week and before the weekly report (src/classic/WeeklyShowcase.tsx draws them).
 //
-// What can play, most notable first: an offer to switch platforms (it ends on your answer, so it always plays), your Big Stream's night, passing your rival, a follower milestone, an event opening
-// in the city (Ultra, TwitchCon …), a rival calling you out, an ally's raid, getting your channel back, and the
-// controversy blowing over. At most MAX_SCENES play in a week; the rest stay as lines in the report. Raids and comebacks
+// What can play, most notable first: a rival realm asking for your oath (it ends on your answer, so it always plays),
+// your Great Quest, passing your rival in the Hall of Heroes, a bannermen milestone, a great event opening (Bilbo's
+// Birthday Party, the Quidditch Final …), a rival calling you out, an ally sending their bannermen, your banishment
+// lifted, and the scandal blowing over. At most MAX_SCENES play in a week; the rest stay as lines in the report. Raids and comebacks
 // can happen often, so each plays at most once in a while (COOLDOWN). Whatever plays is left out of the report, so the
 // same thing never shows twice.
 import {ensureStream,fmt,STREAM_EVENTS} from './classic-stream.js';
@@ -29,7 +29,7 @@ export function showcaseCandidates(s,result){
  for(const m of r.moments||[])if(m.type!=='rival-win')out.push({...m,key:`${m.type}-${m.id||m.platform||''}-${s.week}`});
  return out.sort((a,b)=>ORDER.indexOf(a.type)-ORDER.indexOf(b.type));
 }
-// The night's mail is titled like this (classic-stream-big.js), so the report can leave it out.
+// The Great Quest's mail is titled like this (classic-stream-big.js), so the report can leave it out.
 const bigSubject=n=>`${n.name}: ${fmt(n.viewers)} watching`;
 
 /** Picks this week's showcase and marks it in the save, so raids and comebacks don't play week after week.

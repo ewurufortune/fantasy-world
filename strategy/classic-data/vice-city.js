@@ -1,14 +1,14 @@
-// Streamer Life's own actions and opportunities. Every action here is a stream: classic-stream.js turns it into viewers,
-// followers, clips and tips on your main platform. Same shapes as classic-cities.js's opp() and move(), so
-// classic-star.js reads them like any others. They belong to Miami (internal city id 'vicecity').
+// Fantasy World's own actions and opportunities. Every action here is a deed: classic-stream.js turns it into
+// onlookers, bannermen, tales and tribute in your realm. Same shapes as classic-cities.js's opp() and move(), so
+// classic-star.js reads them like any others. They belong to the Realms (internal city id 'vicecity').
 // The stats stay the three: fame, celebrity and starQuality. Opportunities have five versions, D (small) to S (the
-// biggest in the city), and you get the one that matches your level.
-// Actions can open later: `followers` is the follower count that opens one, and `ev` ties an action to an event that
-// runs at that place for a few weeks once you cross its milestone (classic-stream.js STREAM_EVENTS).
-// The actions at Miami's own places are in classic-cities.js; the ones here are at the places every city has
-// (home, the club, the Arsht Center, the yacht, the police station, the courthouse) plus every event's actions.
-// Miami's people (classic-data/vice-people.js) join the celebrity roster here, and each opportunity's contacts are
-// the people who call with it.
+// biggest in the Realms), and you get the one that matches your level.
+// Actions can open later: `followers` is the bannermen count that opens one, and `ev` ties an action to a great event
+// at that place for a few weeks once you cross its milestone (classic-stream.js STREAM_EVENTS).
+// The actions at the Realms' own places are in classic-cities.js; the ones here are at the shared places (your room at
+// The Prancing Pony, The Chameleon, the Tourney Grounds, your ship, the Gold Cloaks, the small council) plus every
+// event's actions. The Realms' people (classic-data/vice-people.js) join the celebrity roster here, and each
+// opportunity's contacts are the people who call with it. Opportunity ids are the template's.
 
 import {STAR} from './star.js';
 import {vicePeople,viceVenues,streamCityPeople,streamCityVenues} from './vice-people.js';
@@ -44,200 +44,201 @@ const o=(id,chance)=>({id,chance});
 
 // ---------- actions at the places every city has ----------
 export const VICE_MOVES=[
- // Your apartment: the setup
- move('home','just-chatting','celebrity','Go live from your bedroom and just talk to chat','go live and just chat','sitdown',{minutes:120,restHours:10,opportunities:[o('sl-guest',.12),o('sl-collab',.1),o('sl-raid-train',.06),o('vc-hang-out',.06)]}),
- move('home','react','fame','React to the internet’s worst videos live','react to videos with chat','interview',{minutes:90,restHours:10,opportunities:[o('sl-podcast',.1),o('sl-collab',.1)]}),
- move('home','cook','starQuality','Cook a three-course meal on stream and burn all three','cook on stream','extra',{minutes:90,restHours:12,cost:[20,60,200,600,1500],opportunities:[o('sl-brand',.1),o('vc-hang-out',.06)]}),
- move('home','game-night','starQuality','Grind ranked until 4 AM with chat backseating','grind ranked all night','sitdown',{minutes:180,restHours:12,opportunities:[o('sl-showmatch',.12),o('sl-collab',.08),o('sl-early-access',.06),o('sl-speedrun',.05),o('sl-rp-server',.05)]}),
- move('home','duo-stream','celebrity','Duo stream with {with} from your couch','duo stream with {with}','party',{needs:'friend',minutes:120,restHours:12,opportunities:[o('sl-collab',.15),o('vc-hang-out',.12)]}),
- move('home','24-hour','fame','Stream for 24 hours straight','stream for 24 hours straight','hype',{minutes:300,restHours:72,followers:1000,opportunities:[o('sl-brand',.15),o('sl-guest',.12),o('sl-frontpage',.08),o('sl-charity',.08)]}),
- move('home','sleep-stream','celebrity','Fall asleep on stream and let chat watch','fall asleep on stream','rest',{minutes:240,restHours:24,followers:5000,opportunities:[o('sl-collab',.08)]}),
- move('home','unboxing','fame','Open the PR packages brands keep sending you','open your PR packages live','pose',{minutes:60,restHours:24,followers:25000,opportunities:[o('sl-brand',.2),o('sl-merch',.1),o('sl-early-access',.08),o('sl-adread',.05)]}),
- // The club: Club Space (nightlife IRL)
- move('club','club-irl','celebrity','Stream your night out at the club, phone in hand','stream your night out','party',{restHours:12,cost:[50,300,1500,6000,20000],opportunities:[o('sl-house-party',.15),o('vc-date',.08),o('vc-hang-out',.1)]}),
- move('club','dj-booth','fame','Talk your way into the DJ booth on camera','get into the DJ booth on camera','hype',{minutes:30,restHours:10,opportunities:[o('sl-celeb-guest',.08),o('sl-house-party',.1)]}),
- move('club','dance-off','starQuality','Start a dance-off in the middle of the floor','start a dance-off','dance',{restHours:10,opportunities:[o('sl-challenge',.12),o('vc-date',.08)]}),
- move('club','vip-table','celebrity','Get a VIP table and bring chat along','take a VIP table with chat watching','party',{needs:'entourage',restHours:12,cost:[400,2500,12000,40000,120000],followers:10000,opportunities:[o('sl-celeb-guest',.15),o('sl-brand',.1)]}),
- move('club','dance-with','celebrity','Dance with {with} on stream','dance with {with} on stream','dance',{needs:'partner',restHours:10,opportunities:[o('vc-hang-out',.15),o('sl-house-party',.1)]}),
- // The Arsht Center (theatre, galas and award nights)
- move('events','premiere','celebrity','Stream the red carpet at a film premiere','stream a premiere red carpet','entrance',{restHours:24,followers:5000,opportunities:[o('sl-talkshow',.12),o('sl-celeb-guest',.1),o('sl-documentary',.06),o('sl-reality',.05)]}),
- move('events','charity-gala','starQuality','Host a charity gala stream in a borrowed suit','host a charity gala stream','present',{cost:[300,2000,9000,30000,90000],followers:50000,opportunities:[o('sl-charity',.2),o('vc-intro',.1)]}),
- move('events','watch-party','fame','Rent the Arsht Center for a watch party with five hundred fans','throw a watch party at the Arsht Center','party',{minutes:180,restHours:48,cost:[1000,5000,20000,60000,150000],followers:100000,opportunities:[o('sl-meetup',.15),o('sl-brand',.12)]}),
- // The yacht (late game)
- move('yacht','yacht-stream','celebrity','Stream a day on the yacht with the whole crew','stream a yacht day','party',{needs:'entourage',restHours:24,cost:[2000,8000,30000,90000,240000],followers:250000,opportunities:[o('sl-house-party',.15),o('sl-brand',.12)]}),
- move('yacht','jet-ski','starQuality','Race jet skis around the yacht live','race jet skis off the yacht','hype',{minutes:60,restHours:16,followers:250000,opportunities:[o('sl-challenge',.15)]}),
- // Police station
- move('police','explain','starQuality','Explain to an officer, live, why you were on the roof','explain yourself to an officer on stream','interview',{minutes:45,restHours:24,hype:1.6,opportunities:[o('sl-podcast',.12),o('sl-talkshow',.06)]}),
- move('police','pick-up','celebrity','Pick up {with} after they got kicked out of the mall','pick up {with} from the station','sitdown',{needs:'friend',minutes:60,opportunities:[o('vc-hang-out',.15)]}),
- // Courthouse
- move('court','jury-duty','fame','Get called for jury duty and vlog the waiting room','vlog jury duty','sitdown',{minutes:120,restHours:48,opportunities:[o('sl-podcast',.1)]}),
- move('court','steps','fame','Talk to chat on the courthouse steps after a copyright hearing','talk to chat on the courthouse steps','interview',{minutes:45,restHours:24,followers:100000,opportunities:[o('sl-talkshow',.12)]}),
+ // Your room at The Prancing Pony
+ move('home','window','celebrity','Lean out of your window over the inn yard and talk to whoever passes','talk to passers-by from your window','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-guest',.1),o('sl-collab',.1),o('vc-hang-out',.08)]}),
+ move('home','sharpen','starQuality','Sharpen and oil your blade while the yard watches','sharpen your blade in the inn yard','extra',{minutes:60,restHours:10,opportunities:[o('sl-fight',.1),o('sl-showmatch',.06)]}),
+ move('home','cook','starQuality','Cook a coney stew in the Pony’s kitchen for the whole common room','cook stew for the common room','extra',{minutes:90,restHours:12,cost:[10,30,100,300,800],opportunities:[o('sl-brand',.1),o('vc-hang-out',.06)]}),
+ move('home','maps','fame','Spread your maps on the table and plan a route nobody has ridden','plan a new route over your maps','interview',{minutes:120,restHours:12,opportunities:[o('sl-trip',.12),o('sl-speedrun',.06),o('sl-creator-group',.05)]}),
+ move('home','tales-with','celebrity','Swap tales by your fire with {with}','swap tales by the fire with {with}','party',{needs:'friend',minutes:120,restHours:12,opportunities:[o('sl-collab',.15),o('vc-hang-out',.12)]}),
+ move('home','vigil','fame','Hold a night-long vigil with your door open to anyone','hold a night-long vigil','hype',{minutes:300,restHours:72,followers:1000,opportunities:[o('sl-brand',.15),o('sl-guest',.12),o('sl-frontpage',.08),o('sl-charity',.08)]}),
+ move('home','gifts','fame','Open the gifts the great houses keep sending you','open the great houses’ gifts','pose',{minutes:60,restHours:24,followers:25000,opportunities:[o('sl-brand',.2),o('sl-merch',.1),o('sl-early-access',.08),o('sl-adread',.05)]}),
+ // The Chameleon (Dandelion's cabaret, Novigrad)
+ move('club','cabaret','celebrity','Take a front table at The Chameleon and stay for every act','spend the night at The Chameleon','party',{restHours:12,cost:[20,100,500,2000,8000],opportunities:[o('sl-house-party',.15),o('vc-date',.08),o('vc-hang-out',.1)]}),
+ move('club','stage','fame','Talk Dandelion into letting you on stage between Priscilla’s sets','get up on The Chameleon’s stage','hype',{minutes:30,restHours:10,opportunities:[o('sl-celeb-guest',.08),o('sl-podcast',.1),o('sl-reality',.05)]}),
+ move('club','gwent','starQuality','Play Gwent against Zoltan Chivay for the fun of it','play Gwent with Zoltan','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-showmatch',.12),o('vc-hang-out',.06)]}),
+ move('club','dance','starQuality','Start a reel on The Chameleon’s floor','start a reel at The Chameleon','dance',{restHours:10,opportunities:[o('sl-challenge',.1),o('vc-date',.08)]}),
+ move('club','balcony','celebrity','Take the balcony box with your company','take the balcony box at The Chameleon','party',{needs:'entourage',restHours:12,cost:[200,1000,5000,20000,60000],followers:10000,opportunities:[o('sl-celeb-guest',.15),o('sl-brand',.1)]}),
+ move('club','dance-with','celebrity','Dance with {with} while Priscilla sings','dance with {with} at The Chameleon','dance',{needs:'partner',restHours:10,opportunities:[o('vc-hang-out',.15),o('sl-house-party',.1)]}),
+ // The Tourney Grounds (outside King's Landing)
+ move('events','tilt','starQuality','Ride a pass at the quintain in front of the stands','tilt at the quintain','entrance',{restHours:24,opportunities:[o('sl-showmatch',.14),o('sl-fight',.08)]}),
+ move('events','melee','fame','Join the open melee and stay on your feet','fight in the open melee','stormoff',{restHours:24,followers:5000,hype:1.4,opportunities:[o('sl-fight',.15),o('sl-showmatch',.1),o('sl-celeb-guest',.06)]}),
+ move('events','charity-joust','starQuality','Ride a charity joust for the Flea Bottom orphans','ride a charity joust','present',{cost:[100,500,2000,8000,25000],followers:50000,opportunities:[o('sl-charity',.2),o('vc-intro',.1)]}),
+ move('events','host-feast','fame','Pay for a feast in the pavilions for five hundred of your bannermen','throw a feast at the Tourney Grounds','party',{minutes:180,restHours:48,cost:[1000,5000,20000,60000,150000],followers:100000,opportunities:[o('sl-meetup',.15),o('sl-brand',.12)]}),
+ // Your ship at the Grey Havens (late game)
+ move('yacht','sail-out','celebrity','Sail out past the Havens with your whole company','sail out from the Grey Havens','party',{needs:'entourage',restHours:24,cost:[1000,4000,15000,50000,120000],followers:250000,opportunities:[o('sl-house-party',.15),o('sl-brand',.12)]}),
+ move('yacht','dolphins','starQuality','Race the dolphins from the bow at full sail','race dolphins from the bow','hype',{minutes:60,restHours:16,followers:250000,opportunities:[o('sl-challenge',.15)]}),
+ // The Gold Cloaks' barracks
+ move('police','explain','starQuality','Explain to the Gold Cloaks why you were on the roof of the Sept','explain yourself to the Gold Cloaks','interview',{minutes:45,restHours:24,hype:1.6,opportunities:[o('sl-podcast',.12),o('sl-talkshow',.06)]}),
+ move('police','bail','celebrity','Pay the fine for {with}, who started a brawl in Flea Bottom','pay the fine for {with}','sitdown',{needs:'friend',minutes:60,opportunities:[o('vc-hang-out',.15)]}),
+ // The Small Council Chamber
+ move('court','petition','fame','Wait all day to petition the small council','petition the small council','sitdown',{minutes:120,restHours:48,opportunities:[o('sl-podcast',.1)]}),
+ move('court','steps','fame','Speak to the crowd on the Red Keep steps after your hearing','speak on the Red Keep steps','interview',{minutes:45,restHours:24,followers:100000,opportunities:[o('sl-talkshow',.12)]}),
 
  // ---------- event actions (only while the event is on) ----------
- // Ultra Music Festival at Bayfront Park (1K)
- move('bayfront','eat-everything','fame','Eat something from every food stall at the festival','eat your way through the festival','extra',{ev:'nightmarket',minutes:120,restHours:24,cost:[30,100,300,900,2000],opportunities:[o('sl-collab',.15),o('sl-brand',.1)]}),
- move('bayfront','ride-cam','starQuality','Dance in front of the main stage with a camera strapped to your head','dance at the main stage on stream','hype',{ev:'nightmarket',minutes:45,restHours:24,opportunities:[o('sl-challenge',.15)]}),
- // TwitchCon at the Knight Center (10K)
- move('knightcenter','show-floor','fame','Stream the TwitchCon show floor and play every demo','stream the TwitchCon show floor','present',{ev:'twitchcon',minutes:180,restHours:24,opportunities:[o('sl-showmatch',.2),o('sl-brand',.12),o('sl-early-access',.12),o('sl-speedrun',.08)]}),
- move('knightcenter','booth-meet','celebrity','Meet your fans at a booth they made for you','meet fans at TwitchCon','pose',{ev:'twitchcon',minutes:120,restHours:24,opportunities:[o('sl-meetup',.15),o('sl-merch',.1)]}),
- move('knightcenter','crash-panel','celebrity','Sneak your camera into a sold-out panel','crash a TwitchCon panel','stormoff',{ev:'twitchcon',minutes:60,restHours:24,opportunities:[o('sl-podcast',.12),o('sl-collab',.1),o('sl-creator-group',.06)]}),
- // Misfits Boxing Fight Night at loanDepot park (50K)
- move('loandepot','weigh-in','fame','Stare down your opponent at the weigh-in, live','stare down your opponent at the weigh-in','stormoff',{ev:'fightnight',minutes:60,restHours:24,opportunities:[o('sl-fight',.25)]}),
- move('loandepot','ringside','celebrity','Stream from ringside and lose your mind at every punch','stream from ringside','hype',{ev:'fightnight',minutes:120,restHours:24,opportunities:[o('sl-celeb-guest',.12),o('sl-collab',.1)]}),
- // Sidemen Charity Match on Crandon Park Beach (100K)
- move('crandon','play-match','starQuality','Play ninety minutes in the charity match with a chest cam on','play in the charity match','hype',{ev:'charitymatch',minutes:120,restHours:24,opportunities:[o('sl-football',.2),o('sl-charity',.12)]}),
- move('crandon','celebrate','celebrity','Score and do your celebration in front of the whole internet','do your goal celebration','entrance',{ev:'charitymatch',minutes:30,restHours:24,opportunities:[o('sl-brand',.15),o('sl-talkshow',.08)]}),
- // Cleetus and Cars at the speedway (250K)
- move('speedway','test-drive','starQuality','Make a drag pass in a hypercar with chat picking the tune','make a drag pass in a hypercar','hype',{ev:'carshow',minutes:60,restHours:24,opportunities:[o('sl-car',.25)]}),
- move('speedway','buy-live','fame','Buy a supercar in the pits live and let chat pick the colour','buy a supercar live','entrance',{ev:'carshow',minutes:60,restHours:72,cost:[20000,60000,150000,300000,600000],opportunities:[o('sl-car',.15),o('sl-brand',.12)]}),
- // The World IRL Tour (500K)
- move('mia','flight-stream','celebrity','Stream the whole overseas flight','stream the flight','sitdown',{ev:'worldtour',minutes:240,restHours:24,opportunities:[o('sl-trip',.2)]}),
- move('mia','arrival','fame','Land and get swarmed by fans at the arrivals gate','get swarmed at arrivals','entrance',{ev:'worldtour',minutes:60,restHours:24,hype:1.8,opportunities:[o('sl-meetup',.15),o('sl-celeb-guest',.1)]}),
- // The Streamer Awards (1M, every December)
- move('events','gold-carpet','celebrity','Stream the red carpet and interview everyone who walks it','stream the red carpet','entrance',{ev:'awards',minutes:90,restHours:12,opportunities:[o('sl-talkshow',.15),o('sl-celeb-guest',.12)]}),
- move('events','front-row','fame','Sneak your camera into the front row and react to every category','react live from the front row','hype',{ev:'awards',minutes:120,restHours:12,opportunities:[o('sl-podcast',.15)]}),
- move('events','crash-stage','celebrity','Run on stage during Kai Cenat’s acceptance speech','crash the stage','stormoff',{ev:'awards',minutes:30,restHours:24,hype:2,opportunities:[o('sl-talkshow',.2),o('sl-collab',.12),o('sl-documentary',.08)]}),
- move('events','afterparty','celebrity','Stream the afterparty until security takes your phone','stream the afterparty','party',{ev:'awards',minutes:150,restHours:12,opportunities:[o('sl-house-party',.2),o('vc-date',.1)]}),
+ // Bilbo's Birthday Party in Hobbiton (1K)
+ move('hobbiton','feast','fame','Eat from every table at Bilbo’s party','eat your way through Bilbo’s party','extra',{ev:'nightmarket',minutes:120,restHours:24,cost:[0,0,0,0,0],opportunities:[o('sl-collab',.15),o('sl-brand',.1)]}),
+ move('hobbiton','fireworks','starQuality','Help Gandalf set off the dragon firework','set off Gandalf’s dragon firework','hype',{ev:'nightmarket',minutes:45,restHours:24,hype:1.5,opportunities:[o('sl-challenge',.15),o('sl-celeb-guest',.06)]}),
+ // The Quidditch Final at Hogwarts (10K)
+ move('hogwarts','final-stands','fame','Cheer from the top of the stands at the Quidditch Final','cheer at the Quidditch Final','hype',{ev:'twitchcon',minutes:180,restHours:24,opportunities:[o('sl-football',.2),o('sl-brand',.12)]}),
+ move('hogwarts','commentary','celebrity','Join Lee Jordan in the commentary box for a quarter','commentate the final with Lee Jordan','interview',{ev:'twitchcon',minutes:60,restHours:24,opportunities:[o('sl-podcast',.15),o('sl-frontpage',.1)]}),
+ move('hogwarts','pitch-invasion','celebrity','Fly onto the pitch to congratulate the winners','fly onto the pitch at the final','stormoff',{ev:'twitchcon',minutes:30,restHours:24,hype:1.6,opportunities:[o('sl-talkshow',.12),o('sl-collab',.1)]}),
+ // The Council of Elrond in Rivendell (50K)
+ move('rivendell','council-seat','starQuality','Take a seat at the Council of Elrond and speak','speak at the Council of Elrond','interview',{ev:'fightnight',minutes:120,restHours:24,opportunities:[o('sl-creator-group',.2),o('sl-contract',.1)]}),
+ move('rivendell','volunteer','fame','Stand up and say you’ll go','volunteer at the Council of Elrond','entrance',{ev:'fightnight',minutes:30,restHours:24,hype:1.6,opportunities:[o('sl-trip',.2),o('sl-frontpage',.1)]}),
+ // Priscilla sings at The Chameleon (100K)
+ move('club','wolven-storm','celebrity','Get a seat at the front for The Wolven Storm','hear Priscilla sing The Wolven Storm','sitdown',{ev:'charitymatch',minutes:120,restHours:24,opportunities:[o('sl-podcast',.15),o('sl-celeb-guest',.1)]}),
+ move('club','duet','fame','Sing a duet with Priscilla in front of all Novigrad','sing a duet with Priscilla','entrance',{ev:'charitymatch',minutes:30,restHours:24,hype:1.6,opportunities:[o('sl-brand',.15),o('sl-talkshow',.08)]}),
+ // The Lighting of the Beacons at Minas Tirith (250K)
+ move('minastirith','light-beacon','starQuality','Climb Amon Dîn and light the first beacon','light the beacon on Amon Dîn','hype',{ev:'carshow',minutes:120,restHours:24,opportunities:[o('sl-car',.15),o('sl-frontpage',.12)]}),
+ move('minastirith','ride-west','fame','Ride the beacon road to Rohan with the answer','ride the beacon road to Rohan','entrance',{ev:'carshow',minutes:180,restHours:72,opportunities:[o('sl-car',.15),o('sl-contract',.1)]}),
+ // The Coronation at Cair Paravel (500K)
+ move('cairparavel','knighted','celebrity','Kneel before High King Peter and be knighted','be knighted at Cair Paravel','entrance',{ev:'worldtour',minutes:60,restHours:24,hype:1.8,opportunities:[o('sl-contract',.15),o('sl-celeb-guest',.1)]}),
+ move('cairparavel','faun-dance','starQuality','Dance with the fauns on the lawn all night','dance with the fauns at the coronation','dance',{ev:'worldtour',minutes:180,restHours:24,opportunities:[o('sl-house-party',.15),o('sl-meetup',.1)]}),
+ // The Tourney of the Hand (1M, every December)
+ move('events','procession','celebrity','Ride the champions’ procession past every stand','ride the champions’ procession','entrance',{ev:'awards',minutes:90,restHours:12,opportunities:[o('sl-talkshow',.15),o('sl-celeb-guest',.12)]}),
+ move('events','joust-final','fame','Ride in the final joust in front of the king','ride in the final joust','hype',{ev:'awards',minutes:120,restHours:12,opportunities:[o('sl-showmatch',.15)]}),
+ move('events','crown-of-beauty','celebrity','Crown your love the queen of love and beauty in front of the court','name the queen of love and beauty','stormoff',{ev:'awards',minutes:30,restHours:24,hype:2,opportunities:[o('sl-talkshow',.2),o('sl-collab',.12),o('sl-documentary',.08)]}),
+ move('events','victory-feast','celebrity','Stay at the victory feast until the Hand sends everyone home','stay at the victory feast','party',{ev:'awards',minutes:150,restHours:12,opportunities:[o('sl-house-party',.2),o('vc-date',.1)]}),
 ];
 
 // ---------- opportunities ----------
 export const VICE_OPPORTUNITIES=[
  // ---- people (dates, nights out, introductions) ----
  opp('vc-hang-out','club','celebrity',{blurb:'One of your people wants a night out.',kit:'party',call:'hangout',minutes:120,
-  names:['{who} wants late-night croquetas at Versailles','{who} wants you at Bird Bowl for Friday cosmic bowling','{who} has two tickets to the Heat at Kaseya Center','{who} wants you at their table at Club Space','{who} wants you on their yacht off Star Island this weekend'],
-  did:()=>'It turns into a long night with too many stories. Half of it ended up on stream anyway.'}),
+  names:['{who} wants a pint and a pipe-free corner at the Prancing Pony','{who} wants you at The Three Broomsticks for butterbeer','{who} has two seats for Priscilla at The Chameleon','{who} wants you at their table at the Green Dragon','{who} wants you aboard their ship off the Grey Havens this week'],
+  did:()=>'It turned into a long night with too many stories. Half of them will be songs by morning.'}),
  opp('vc-date','club','starQuality',{blurb:'A date, if you want one.',kit:'flirt',call:'date',minutes:150,
-  names:['{who} wants cafecito at the Versailles ventanita','{who} wants a picnic in Bayfront Park','{who} wants to go dancing at Club Space','{who} wants a sunset walk through the Vizcaya gardens','{who} wants a weekend in Key West, cameras off'],
-  did:()=>'You kept the camera off for once. Chat is already shipping you two.'}),
- opp('vc-intro','birdbowl','celebrity',{blurb:'An introduction worth making.',kit:'interview',call:'intro',minutes:90,
-  names:['{who} wants you to meet {who2} at Bird Bowl','{who} wants you to meet {who2} at E11EVEN','{who} wants you to meet {who2} over stone crabs at Joe’s','{who} wants you to meet {who2} at the Grove House','{who} wants you to meet {who2} on a yacht off Fisher Island'],
-  did:()=>'A handshake, a long talk, a follow back. You have a new name in your phone.'}),
- // ---- streaming ----
- opp('sl-collab','edgewater','celebrity',{blurb:'A streamer wants to collab.',caller:'a streamer',kit:'party',minutes:120,
-  names:['Duo stream with {caller|Noah Blake} after a raid','Co-stream NBA 2K launch night with {caller|Duke Dennis}','Join {caller|Ludwig}’s four-person chess boxing stream','Headline a collab with {caller|Pokimane}','Co-stream a whole weekend with {caller|Kai Cenat}'],
-  cash:[0,200,1500,8000,30000],leadsTo:[o('sl-guest',.15),o('sl-house-party',.1)],contactLine:'Our chats would love each other. Let’s do something.',
-  did:()=>'Two chats, one stream. Your follower count climbed the whole time.'}),
- opp('sl-guest','grovehouse','fame',{blurb:'A guest spot on another channel.',caller:'a streamer',kit:'interview',minutes:90,
-  names:['Guest on {caller|Priya Dev}’s late-night stream','Guest on {caller|Valkyrae}’s Just Chatting show','Guest on a Grove House stream with {caller|Fanum}','Sit on the couch for {caller|Kai Cenat}’s subathon','Be the surprise guest on {caller|IShowSpeed}’s birthday stream'],
-  cash:[0,0,1000,5000,20000],leadsTo:[o('sl-collab',.15),o('sl-podcast',.1)],contactLine:'Pull up. Chat keeps asking for you.',
-  did:()=>'You only meant to stay an hour. Their chat followed you home.'}),
- opp('sl-podcast','worldcenter','fame',{blurb:'A podcast wants you on.',caller:'a podcast booker',kit:'interview',minutes:90,
-  names:['Clip King’s two-mic podcast above a Bird Road vape shop','Alix Earle’s Hot Mess podcast','Drink Champs at their Miami studio','Impaulsive in front of a studio audience','The Joe Rogan Experience in Austin'],
-  cash:[0,300,2000,10000,40000],leadsTo:[o('sl-talkshow',.12),o('sl-brand',.1)],contactLine:'Three hours, no edits. Tell the story.',
-  did:()=>'Three hours of stories. The clips are already everywhere.'}),
- opp('sl-brand','worldcenter','fame',{blurb:'A brand wants a sponsored stream.',caller:'a brand manager',kit:'present',minutes:60,
-  names:['Pollo Tropical sponsors one stream','Secretlab sends a chair and a cheque','G Fuel sponsors a month of streams','Samsung builds a Galaxy campaign around you','Nike makes you the face of a campaign'],
-  cash:[200,1500,9000,45000,180000],leadsTo:[o('sl-merch',.12),o('sl-contract',.06)],contactLine:'We love what you do. Mention us twice an hour?',
-  did:()=>'You read the ad, chat spammed the emote, and the money cleared by morning.'}),
- opp('sl-contract','worldcenter','starQuality',{blurb:'A platform wants to sign you.',caller:'a platform partnerships manager',kit:'deal',minutes:90,
-  names:['A Twitch Partner badge and a 70/30 split','A YouTube signing bonus to stream there first','A one-year Twitch exclusive','A multi-year YouTube exclusive','The biggest Twitch contract ever signed'],
-  cash:[1000,8000,50000,250000,1000000],leadsTo:[o('sl-brand',.12),o('sl-talkshow',.08)],contactLine:'We think you belong here. Let’s talk numbers.',
-  did:()=>'You signed. The announcement clip has more views than anything you’ve ever posted.'}),
- opp('sl-meetup','bayfront','celebrity',{blurb:'Fans want a meetup.',caller:'a meetup organiser',kit:'pose',minutes:120,
-  names:['Meet twenty fans at the Versailles ventanita','A meet and greet by the Bayfront Park fountain','A pop-up under the Worldcenter screens','A sold-out fan event at the Knight Center','A meetup so big the city closes Ocean Drive'],
-  cash:[0,500,3000,15000,60000],leadsTo:[o('sl-merch',.12),o('sl-charity',.08)],contactLine:'They’ve been asking for months. Let’s give them a day.',
-  did:()=>'Hugs, selfies, signed foreheads. The crowd was on every stream in the city.'}),
- opp('sl-charity','events','starQuality',{blurb:'A charity wants a fundraiser stream.',caller:'a charity fundraiser',kit:'present',minutes:180,
-  names:['A bake-sale stream for the Miami-Dade Animal Shelter','A 12-hour fundraiser for St. Jude','A charity marathon with Pokimane, Ludwig and QTCinderella','A record-breaking fundraiser for Feeding South Florida','Host a global telethon for UNICEF'],
-  cash:[0,0,0,0,0],leadsTo:[o('sl-talkshow',.1),o('sl-meetup',.1)],contactLine:'Every dollar matters. Your chat could change lives.',
-  did:()=>'You hit the goal, then doubled it. Chat cried. You cried.'}),
- opp('sl-celeb-guest','grovehouse','celebrity',{blurb:'A celebrity wants to come on your stream.',caller:'a celebrity’s manager',kit:'party',minutes:90,
-  names:['DJ Rico Vega from Power 96 pulls up','Coco Lux wants a segment','Noah Lyles wants to race you in a game','Camila Cabello wants to promote her album on your stream','Beyoncé wants your couch'],
-  cash:[0,0,0,0,0],leadsTo:[o('sl-talkshow',.12),o('sl-collab',.1)],contactLine:'They’re a big fan. Can they come through?',
-  did:()=>'Your chat went quiet for one second, then lost its mind.'}),
- opp('sl-fight','gym','starQuality',{blurb:'A promoter wants you in the ring.',caller:'a fight promoter',kit:'stormoff',minutes:150,
-  names:['Spar on stream at the 5th Street Gym','An undercard bout on a Misfits Boxing card','The co-main event against Jynxzi','The main event at loanDepot park','A pay-per-view against Jake Paul'],
-  cash:[500,5000,30000,150000,600000],leadsTo:[o('sl-brand',.12),o('sl-talkshow',.1)],contactLine:'The internet wants to see it. Name your weight.',
-  did:()=>'Win or lose, nobody streamed anything else that night.'}),
- opp('sl-football','crandon','starQuality',{blurb:'There’s a match with your name on it.',caller:'a match organiser',kit:'hype',minutes:120,
-  names:['Five-a-side with chat on the sand at Lummus Park','A streamer street match in Wynwood','ChrisMD’s creator team against ex-Inter Miami pros','Captain the creator side at the charity match at Chase Stadium','Walk out at Chase Stadium with Inter Miami'],
-  cash:[0,500,3000,15000,60000],leadsTo:[o('sl-celeb-guest',.1),o('sl-brand',.1)],contactLine:'We need a striker who can draw a crowd.',
-  did:()=>'You hit one shot clean, and that clip will outlive everyone.'}),
- opp('sl-trip','mia','fame',{blurb:'An IRL trip is on the table.',caller:'your travel manager',kit:'entrance',minutes:240,
-  names:['A road trip down the Overseas Highway to Key West','A weekend IRL at the Orlando theme parks','A week of IRL streams in Tokyo','An IRL tour from London to Rome','A world tour on a chartered Gulfstream with a camera crew'],
-  cash:[0,0,2000,10000,40000],cost:[100,800,4000,15000,40000],leadsTo:[o('sl-meetup',.12),o('sl-collab',.1)],contactLine:'New city, new chat. Pack light.',
-  did:()=>'Every street you walked filled up behind you. The clips crossed every language.'}),
- opp('sl-showmatch','birdbowl','starQuality',{blurb:'There’s a tournament spot open.',caller:'a tournament organiser',kit:'sitdown',minutes:180,
-  names:['A Bird Bowl Friday bracket','A Fortnite creator showmatch online with Tfue','A $50,000 Rocket League tournament at the Miami Beach Convention Center','Captain a team at the TwitchCon showmatch','The creator showmatch before the League of Legends Worlds final'],
-  cash:[100,1000,6000,30000,120000],leadsTo:[o('sl-collab',.12),o('sl-brand',.08)],contactLine:'We need a name on the bracket. Bring your best.',
-  did:()=>'Close games, loud chat. Someone made an edit of your best play in minutes.'}),
- opp('sl-talkshow','events','celebrity',{blurb:'A TV show wants you.',caller:'a TV booker',kit:'interview',minutes:90,
-  names:['A segment on WPLG Local 10’s morning news','A guest spot on Univision’s Despierta América','A seat on the Tonight Show couch','A prime-time interview on 60 Minutes','Guest-host Jimmy Kimmel Live! for one night'],
-  cash:[0,1000,5000,20000,80000],leadsTo:[o('sl-brand',.12),o('sl-podcast',.1)],contactLine:'Old media wants a piece. Show them how it’s done.',
-  did:()=>'Your mum finally understands what you do for a living.'}),
- opp('sl-merch','designdistrict','fame',{blurb:'A merch deal is on the table.',caller:'a merch designer',kit:'pose',minutes:90,
-  names:['Print fifty catchphrase shirts at Calle Ocho Tees','A hoodie drop with Jay Styles','A Fanatics merch line that sells out in an hour','A capsule with Kith','Your own clothing line in Bloomingdale’s at Aventura Mall'],
-  cash:[300,2500,15000,70000,250000],leadsTo:[o('sl-meetup',.1),o('sl-brand',.1)],contactLine:'Your chat would wear this. Let’s print it.',
-  did:()=>'Sold out before the stream ended. Chat wants a restock.'}),
- opp('sl-car','speedway','starQuality',{blurb:'A car is in it for you.',caller:'a car brand’s marketing manager',kit:'entrance',minutes:90,
-  names:['Wrap your old Honda Civic in your logo','Braman Motors lends you a Porsche 911 for a week','Build a Mustang for a Homestead-Miami Speedway track day with Cleetus McFarland','Lamborghini gives you a Revuelto for content','A one-of-one Pagani built around your channel'],
-  cash:[0,0,5000,25000,100000],leadsTo:[o('sl-brand',.12)],contactLine:'Drive it, film it, keep it if chat loves it.',
-  did:()=>'Engine noises, chat spam and a reveal everyone clipped.'}),
- opp('sl-house-party','grovehouse','celebrity',{blurb:'There’s a party at the Grove House.',caller:'a content house manager',kit:'party',minutes:150,
-  names:['A small party in Noah Blake’s Brickell apartment','A Grove House pool party','A rooftop party at Sugar in Brickell with half the city’s streamers','The Grove House anniversary party','The Streamer Awards afterparty everyone streams from at once'],
-  cost:[0,100,500,2000,0],leadsTo:[o('sl-collab',.15),o('vc-intro',.1)],contactLine:'Come through. Bring your camera. Or don’t.',
-  did:()=>'Five streams pointed at one pool. You were in all of them.'}),
- opp('sl-challenge','metromover','fame',{blurb:'A dare, live on stream.',caller:'a creator',kit:'hype',minutes:60,
-  names:['Eat a Carolina Reaper on the Metromover','Race Noah Lyles round Bayfront Park','Swim across the Venetian Pool in jeans','Spend 24 hours in a glass box under the Worldcenter screens','Ride the Metromover for 24 hours straight'],
-  cash:[0,300,2000,10000,40000],leadsTo:[o('sl-collab',.12),o('sl-brand',.08)],contactLine:'Dare you. Chat already says you will.',
-  did:()=>'You did it. You regret some of it. The clip is everywhere.'}),
- // ---- sponsors ----
- opp('sl-early-access','worldcenter','fame',{blurb:'A game publisher wants you on their new game.',caller:'a game publisher’s community manager',kit:'present',minutes:120,
-  names:['Devolver Digital sends early keys to its next indie','Annapurna Interactive gives you a first look at its new release','Activision’s early-access weekend for the next Call of Duty','Nintendo’s reveal stream for its biggest game of the year','Rockstar lets you play its next game before anyone else'],
-  cash:[150,1000,6000,30000,120000],leadsTo:[o('sl-showmatch',.12),o('sl-brand',.08)],contactLine:'You play it first, on stream, before anyone else. A few rules apply.',
-  did:()=>'You played it before anyone else. Chat had a hundred questions and you answered every one.'}),
- opp('sl-adread','worldcenter','fame',{blurb:'The sponsor everyone skips wants an ad read.',caller:'an influencer agency’s account manager',kit:'deal',minutes:60,
-  names:['RAID: Shadow Legends wants a shout-out','Temu wants a weekend of streams','NordVPN wants a month of streams','Shein wants you as its face','RAID: Shadow Legends wants you exclusive for the biggest ad deal in streaming'],
-  cash:[800,6000,40000,200000,800000],leadsTo:[o('sl-podcast',.08)],contactLine:'The money is real. Chat will skip it, then roast you for it.',
-  did:()=>'You read the ad. The money cleared. Chat spammed the skip button the whole time.'}),
- // ---- collabs ----
- opp('sl-raid-train','edgewater','celebrity',{blurb:'There’s a raid train and you’re on it.',caller:'a streamer',kit:'party',minutes:120,
-  names:['A raid train with Noah Blake and Priya Dev','Emiru’s Friday raid train','A Miami raid train from Dash Delgado to Tiny Tee','CaseOh’s raid train of top-50 streamers','Kai Cenat’s Mafiathon raid train'],
-  leadsTo:[o('sl-collab',.15),o('sl-creator-group',.06)],contactLine:'Everyone raids the next one. You’re after me.',
-  did:()=>'Raid after raid, chat after chat. Every one of them stopped at yours.'}),
- opp('sl-creator-group','grovehouse','celebrity',{blurb:'A creator group wants you in.',caller:'a creator group’s manager',kit:'party',minutes:120,
-  names:['Noah Blake’s group chat of Brickell streamers asks you in','Dash Delgado’s IRL crew wants a new member','The Grove House crew wants you for a season','AMP wants you in its next video','The Sidemen want you in the group'],
-  cash:[0,0,2000,10000,40000],leadsTo:[o('sl-collab',.15),o('sl-house-party',.1)],contactLine:'Group videos, group streams, a group chat that never sleeps.',
-  did:()=>'You filmed the announcement video in one take. Both chats lost it.'}),
- // ---- platform ----
- opp('sl-frontpage','worldcenter','fame',{blurb:'The platform wants to feature you.',caller:'a platform partnerships manager',kit:'present',minutes:90,
-  names:['A spot in Twitch’s Rising Stars row','A Just Chatting front-page feature on Twitch','A Twitch homepage banner for a night','The main Twitch homepage slot on a Friday','The Twitch front page on Streamer Awards night'],
-  leadsTo:[o('sl-contract',.1),o('sl-brand',.1)],contactLine:'You’re on the front page tonight. Make it count.',
-  did:()=>'New faces in chat all night. Half of them stayed.'}),
- opp('sl-platform-offer','worldcenter','starQuality',{blurb:'A new platform is throwing money at streamers.',caller:'a rival platform’s recruiter',kit:'deal',minutes:60,
-  names:['Kick pays you to stream there for one night','Rumble wants you for a weekend','A month on Kick','A summer exclusive on Kick','Kick offers the biggest money anyone has offered a streamer'],
+  names:['{who} wants to share honey cakes by the Brandywine','{who} wants a moonlit walk by the falls in Rivendell','{who} wants to dance at The Chameleon','{who} wants to ride out to the Lantern Waste and watch the snow','{who} wants a week sailing to Tol Eressëa, just the two of you'],
+  did:()=>'No crowd, no bards, for once. The whole inn is already whispering about you two.'}),
+ opp('vc-intro','bree','celebrity',{blurb:'An introduction worth making.',kit:'interview',call:'intro',minutes:90,
+  names:['{who} wants you to meet {who2} at the Prancing Pony','{who} wants you to meet {who2} at the Rosemary and Thyme','{who} wants you to meet {who2} over supper in the Tower of the Hand','{who} wants you to meet {who2} in Elrond’s library','{who} wants you to meet {who2} at High King Peter’s table'],
+  did:()=>'A handshake, a long talk and a promise to ride together one day. You have a new name to call on.'}),
+ // ---- deeds ----
+ opp('sl-collab','bree','celebrity',{blurb:'A hero wants to ride out with you.',caller:'a hero',kit:'party',minutes:120,
+  names:['Clear the Barrow-downs with {caller|Podrick Payne}','Hunt a griffin near White Orchard with {caller|Eskel}','Ride the Wolfswood with {caller|Jon Snow}','Hunt a basilisk in the sewers of Novigrad with {caller|Geralt of Rivia}','Ride east with {caller|Aragorn} and a company of Rangers'],
+  cash:[0,200,1500,8000,30000],leadsTo:[o('sl-guest',.15),o('sl-house-party',.1)],contactLine:'Two swords are better than one. Ride with me.',
+  did:()=>'Two names in one song now. Your bannermen grew the whole way home.'}),
+ opp('sl-guest','winterfell','fame',{blurb:'A seat at someone else’s high table.',caller:'a lord’s steward',kit:'interview',minutes:90,
+  names:['Sit at Barliman Butterbur’s table on market day','Sit with Sansa Stark at a Winterfell feast','Join Tyrion Lannister for supper in the Tower of the Hand','Be Elrond’s honoured guest at a Rivendell feast','Sit at Daenerys Targaryen’s right hand at Dragonstone'],
+  cash:[0,0,1000,5000,20000],leadsTo:[o('sl-collab',.15),o('sl-podcast',.1)],contactLine:'There’s a chair kept for you. Don’t be late.',
+  did:()=>'You meant to stay an hour. Their whole hall knows your name now.'}),
+ opp('sl-podcast','club','fame',{blurb:'A bard wants to make a song of you.',caller:'a bard',kit:'interview',minutes:90,
+  names:['A Bree minstrel wants your story for a ballad','Podrick Payne wants to sing your tale at Winterfell','Dandelion wants to write your ballad at The Chameleon','Priscilla wants to sing your song across the Continent','Luna Lovegood wants your story on the front of The Quibbler'],
+  cash:[0,300,2000,10000,40000],leadsTo:[o('sl-talkshow',.12),o('sl-brand',.1)],contactLine:'Tell me everything. I’ll make it rhyme.',
+  did:()=>'Three hours of stories. The song is already in every tavern on the East Road.'}),
+ opp('sl-brand','hogsmeade','fame',{blurb:'A merchant wants your name on their wares.',caller:'a merchant',kit:'present',minutes:60,
+  names:['Hot Pie wants your face on his direwolf loaves','Honeydukes makes a toffee named after you','Madam Malkin’s makes your cloak its window piece','Weasleys’ Wizard Wheezes builds a whole range around you','Dáin of Erebor wants you to wear his smiths’ mail across the Realms'],
+  cash:[200,1500,9000,45000,180000],leadsTo:[o('sl-merch',.12),o('sl-contract',.06)],contactLine:'Wear it, mention it, and the gold is yours.',
+  did:()=>'You wore it, the crowd noticed, and the gold arrived by morning.'}),
+ opp('sl-contract','kingslanding','starQuality',{blurb:'A crown wants your oath.',caller:'a royal steward',kit:'deal',minutes:90,
+  names:['A post in the Bree town watch','A captaincy in the Guard of the Citadel at Minas Tirith','A knighthood and a year’s oath to Winterfell','A seat in Gondor’s royal guard, sworn to King Elessar','A place on the Kingsguard of the Iron Throne'],
+  cash:[1000,8000,50000,250000,1000000],leadsTo:[o('sl-brand',.12),o('sl-talkshow',.08)],contactLine:'The crown has noticed you. Kneel, and be rewarded.',
+  did:()=>'You swore. The heralds cried it from every gate by noon.'}),
+ opp('sl-meetup','bree','celebrity',{blurb:'Your admirers want to meet you.',caller:'a town crier',kit:'pose',minutes:120,
+  names:['Twenty admirers waiting in the Prancing Pony yard','A crowd at the Hierarch Square fountain in Novigrad','A gathering on the Hogsmeade high street','A thousand people on the Pelennor Fields','A crowd so big King’s Landing closes the Mud Gate'],
+  cash:[0,500,3000,15000,60000],leadsTo:[o('sl-merch',.12),o('sl-charity',.08)],contactLine:'They’ve been asking for weeks. Give them a day.',
+  did:()=>'Hands shaken, children lifted onto shoulders, tokens signed. Every bard in town saw it.'}),
+ opp('sl-charity','minastirith','starQuality',{blurb:'There are people who need help.',caller:'a healer',kit:'present',minutes:180,
+  names:['Feed the Flea Bottom orphans for a week','Raise gold for the Houses of Healing in Minas Tirith','Rebuild the Shire mill with Samwise and Lucy Pevensie','Raise the gold to rebuild Winterfell’s broken tower','Fund the free hospital of St. Mungo’s for a year'],
+  cash:[0,0,0,0,0],leadsTo:[o('sl-talkshow',.1),o('sl-meetup',.1)],contactLine:'Every coin matters. Your name could fill the chest.',
+  did:()=>'You filled the chest, then filled another. People wept. So did you.'}),
+ opp('sl-celeb-guest','rivendell','celebrity',{blurb:'A legend wants to join you.',caller:'a legend’s herald',kit:'party',minutes:90,
+  names:['Tormund Giantsbane wants to drink with you','Priscilla wants to sing at your fire','Legolas wants to shoot alongside you','Harry Potter wants to see what the fuss is about','Gandalf turns up at your door, exactly when he means to'],
+  cash:[0,0,0,0,0],leadsTo:[o('sl-talkshow',.12),o('sl-collab',.1)],contactLine:'They’ve heard the songs. May they come?',
+  did:()=>'The crowd went silent for one breath, then roared.'}),
+ opp('sl-fight','kaermorhen','starQuality',{blurb:'Someone wants to cross swords with you.',caller:'a master-at-arms',kit:'stormoff',minutes:150,
+  names:['Spar with Bronn in a Flea Bottom yard','A duel with Lambert at Kaer Morhen','Fight Brienne of Tarth in front of the Winterfell garrison','Champion a lady’s cause in a trial by combat at the Red Keep','A duel with Geralt of Rivia in Hierarch Square'],
+  cash:[500,5000,30000,150000,600000],leadsTo:[o('sl-brand',.12),o('sl-talkshow',.1)],contactLine:'People want to see it. Name the day.',
+  did:()=>'Win or lose, nobody talked about anything else for a week.'}),
+ opp('sl-football','hogwarts','starQuality',{blurb:'There’s a Quidditch match with your name on it.',caller:'a Quidditch captain',kit:'hype',minutes:120,
+  names:['A pick-up game on the Weasleys’ orchard pitch','A friendly against the Hogwarts staff team','Play Chaser for the Holyhead Harpies reserves','Seeker in a charity match on the Hogwarts pitch','Play for England at the Quidditch World Cup'],
+  cash:[0,500,3000,15000,60000],leadsTo:[o('sl-celeb-guest',.1),o('sl-brand',.1)],contactLine:'We need someone the crowd will come to see.',
+  did:()=>'One clean catch, and they’ll be talking about it for years.'}),
+ opp('sl-trip','bree','fame',{blurb:'A journey is on the table.',caller:'a guide',kit:'entrance',minutes:240,
+  names:['Walk the East Road to Weathertop and back','Ride the Kingsroad from Winterfell to King’s Landing','Sail to Braavos and see the Titan','Cross the Misty Mountains to the Lonely Mountain','Sail the Dawn Treader to the edge of the world'],
+  cash:[0,0,2000,10000,40000],cost:[50,400,2000,8000,20000],leadsTo:[o('sl-meetup',.12),o('sl-collab',.1)],contactLine:'New roads, new songs. Pack light.',
+  did:()=>'Every town you passed through came out to see you. The tale crossed every border.'}),
+ opp('sl-showmatch','events','starQuality',{blurb:'There’s a place open in the lists.',caller:'a tourney marshal',kit:'sitdown',minutes:180,
+  names:['The squires’ bracket at the Tourney Grounds','An archery contest at Cair Paravel','The joust at Lord Tyrell’s tourney in Highgarden','A place in the melee at the Tourney of the Hand','The final joust before the Iron Throne'],
+  cash:[100,1000,6000,30000,120000],leadsTo:[o('sl-collab',.12),o('sl-brand',.08)],contactLine:'We need a name the crowd knows. Bring your best lance.',
+  did:()=>'Close passes, a loud crowd. The heralds were singing your best ride before you’d unhelmed.'}),
+ opp('sl-talkshow','kingslanding','celebrity',{blurb:'A court wants to hear from you.',caller:'a herald',kit:'interview',minutes:90,
+  names:['Speak at the Bree moot','Address the lords at Winterfell','Speak before the small council in King’s Landing','Address all Gondor from the Citadel steps','Speak before the Wizengamot in the Ministry of Magic'],
+  cash:[0,1000,5000,20000,80000],leadsTo:[o('sl-brand',.12),o('sl-podcast',.1)],contactLine:'The great and the good want to hear you. Choose your words.',
+  did:()=>'Even the old lords nodded. Your mother would be proud.'}),
+ opp('sl-merch','kingslanding','fame',{blurb:'Craftsmen want to make your sigil.',caller:'a guild master',kit:'pose',minutes:90,
+  names:['Paint fifty shields with your sigil in Bree','Hal stitches your sigil on cloaks on the Street of Steel','Madam Malkin’s sells your colours in Diagon Alley','The weavers of Novigrad hang your banner across the Continent','Your sigil on every banner from Winterfell to Cair Paravel'],
+  cash:[300,2500,15000,70000,250000],leadsTo:[o('sl-meetup',.1),o('sl-brand',.1)],contactLine:'Your bannermen would wear it. Let’s make it.',
+  did:()=>'Sold out before the market closed. Everyone wants more.'}),
+ opp('sl-car','minastirith','starQuality',{blurb:'A mount is in it for you.',caller:'a horse master',kit:'entrance',minutes:90,
+  names:['A sturdy Bree-land pony','A Dornish sand steed from the royal stables','A horse of Rohan from Éowyn’s own herd','A Hippogriff from Hagrid’s paddock','Daenerys offers a ride on Drogon'],
+  cash:[0,0,5000,25000,100000],leadsTo:[o('sl-brand',.12)],contactLine:'Ride it, show it off, keep it if it takes to you.',
+  did:()=>'Hooves, wings, a crowd that gasped. Everyone remembers the arrival.'}),
+ opp('sl-house-party','hobbiton','celebrity',{blurb:'There’s a feast and you’re invited.',caller:'a host',kit:'party',minutes:150,
+  names:['A supper in Merry and Pippin’s smial in Buckland','A feast at the Green Dragon','A Winterfell harvest feast with half the North','A Rivendell midsummer feast','The victory feast after the Tourney of the Hand'],
+  cost:[0,10,50,200,0],leadsTo:[o('sl-collab',.15),o('vc-intro',.1)],contactLine:'Come hungry. Bring a song.',
+  did:()=>'Five bards round one table. You were in every one of their songs.'}),
+ opp('sl-challenge','bree','fame',{blurb:'A dare, in front of everyone.',caller:'a rival',kit:'hype',minutes:60,
+  names:['Out-drink Gimli at the Prancing Pony','Race Legolas up the stairs of Minas Tirith','Swim the Brandywine in your armour','Spend a night alone beyond the Wall','Out-shoot Legolas and Susan Pevensie on the same day'],
+  cash:[0,300,2000,10000,40000],leadsTo:[o('sl-collab',.12),o('sl-brand',.08)],contactLine:'Dare you. Everyone says you will.',
+  did:()=>'You did it. You regret some of it. Everyone is telling the story.'}),
+ // ---- patrons ----
+ opp('sl-early-access','hogsmeade','fame',{blurb:'A wizard wants you to try something new.',caller:'a wizard',kit:'present',minutes:120,
+  names:['George Weasley wants you to try his newest Skiving Snackbox','Madam Malkin’s wants you in the first cloak of its new range','Elrond wants you to carry his smiths’ newest blade before anyone else','Yennefer wants you to step through her newest portal, if you dare','Galadriel wants you to have a gift, given only to you'],
+  cash:[150,1000,6000,30000,120000],leadsTo:[o('sl-showmatch',.12),o('sl-brand',.08)],contactLine:'You try it first, in front of everyone. A few rules apply.',
+  did:()=>'You tried it before anyone else. The crowd had a hundred questions and you answered every one.'}),
+ opp('sl-adread','bree','fame',{blurb:'The patron everyone groans at wants a word from you.',caller:'a merchant',kit:'deal',minutes:60,
+  names:['Hot Pie wants you to shout about his pies','Bronn wants you to mention his new castle’s wine','Ron Weasley wants you in a Chudley Cannons scarf','Sigismund Dijkstra wants you seen at his bathhouses','Bronn wants you as the face of his whole Highgarden estate'],
+  cash:[800,6000,40000,200000,800000],leadsTo:[o('sl-podcast',.08)],contactLine:'The gold is real. People will groan, then laugh about it.',
+  did:()=>'You said the words. The gold arrived. Everyone groaned the whole time.'}),
+ // ---- companies ----
+ opp('sl-raid-train','novigrad','celebrity',{blurb:'There’s a chain of feasts and you’re on it.',caller:'a host',kit:'party',minutes:120,
+  names:['A chain of tavern songs from Bree to Archet','Dandelion’s Friday round of the Novigrad taverns','A Gondor beacon feast from Minas Tirith to Edoras','A hall-to-hall feast across the North','The great feast-chain across every realm on Midsummer'],
+  leadsTo:[o('sl-collab',.15),o('sl-creator-group',.06)],contactLine:'Every hall sends its guests on to the next. You’re after me.',
+  did:()=>'Hall after hall, crowd after crowd. Every one of them stopped at yours.'}),
+ opp('sl-creator-group','castleblack','celebrity',{blurb:'A company wants you in.',caller:'a company captain',kit:'party',minutes:120,
+  names:['The Bree Rangers ask you to ride with them','The Brotherhood Without Banners wants you for a season','The Night’s Watch rangers want you beyond the Wall','Dumbledore’s Army meets again and wants you in','A new Fellowship forms, and they want you'],
+  cash:[0,0,2000,10000,40000],leadsTo:[o('sl-collab',.15),o('sl-house-party',.1)],contactLine:'Ride together, feast together, a company that never sleeps.',
+  did:()=>'You swore in front of the whole company. Both your names are in the same song now.'}),
+ // ---- heralds ----
+ opp('sl-frontpage','kingslanding','fame',{blurb:'The heralds want to proclaim you.',caller:'a herald',kit:'present',minutes:90,
+  names:['Your name cried at the Bree West Gate','Your deeds proclaimed in Hierarch Square','Your face on the front page of the Daily Prophet','The heralds cry your name from every gate in King’s Landing','Proclaimed in every realm on the eve of the Tourney of the Hand'],
+  leadsTo:[o('sl-contract',.1),o('sl-brand',.1)],contactLine:'Tonight the whole realm hears your name. Make it count.',
+  did:()=>'New faces at every door. Half of them swore to you.'}),
+ opp('sl-platform-offer','novigrad','starQuality',{blurb:'A rival crown is throwing gold at heroes.',caller:'a rival realm’s envoy',kit:'deal',minutes:60,
+  names:['Redania pays you to ride under its banner for one night','Skellige wants you for a week of raids','A month with Nilfgaard’s cavalry','A summer sworn to the Emperor of Nilfgaard','Nilfgaard offers the most gold anyone has offered a sword'],
   cash:[2000,15000,90000,400000,1500000],leadsTo:[o('sl-podcast',.1),o('sl-talkshow',.06)],contactLine:'We pay more than anyone. That’s the whole pitch.',
-  did:()=>'The cheque cleared. The stream was quieter than you’re used to.'}),
- // ---- competition ----
- opp('sl-speedrun','birdbowl','starQuality',{blurb:'A speedrun marathon wants a runner.',caller:'a marathon organiser',kit:'sitdown',minutes:180,
-  names:['A Bird Bowl speedrun night','An online Mario Kart 8 speedrun race','A charity run at Awesome Games Done Quick','The headline slot at Summer Games Done Quick','Race the Super Mario 64 world record holder live'],
-  cash:[100,800,5000,25000,100000],leadsTo:[o('sl-showmatch',.12),o('sl-charity',.08)],contactLine:'Practise the route. Chat will notice every mistake.',
-  did:()=>'Frame-perfect when it mattered. The splits are already on a hundred clips.'}),
- opp('sl-rp-server','edgewater','celebrity',{blurb:'A roleplay server wants you as a character.',caller:'a server owner',kit:'extra',minutes:180,
-  names:['A walk-on cop on Eclipse RP','A regular character on Prodigy RP','A gang lead on NoPixel’s public server','A main character on NoPixel','Your own storyline that all of NoPixel follows'],
-  leadsTo:[o('sl-collab',.12),o('sl-raid-train',.08)],contactLine:'We wrote a character for you. Stay in it.',
-  did:()=>'You stayed in character for six hours. Chat made fan art of him by morning.'}),
- // ---- media ----
- opp('sl-documentary','events','celebrity',{blurb:'A film crew wants to follow you.',caller:'a documentary producer',kit:'interview',minutes:150,
-  names:['A University of Miami student film about you','A short web documentary for VICE','A feature for Netflix','A docuseries for Prime Video','The HBO documentary everyone talks about this year'],
-  cash:[0,500,5000,25000,100000],leadsTo:[o('sl-talkshow',.12),o('sl-reality',.08)],contactLine:'We’ll be the camera behind your camera.',
-  did:()=>'They filmed you filming. The trailer already has more views than most of your streams.'}),
- opp('sl-reality','events','celebrity',{blurb:'A reality show wants streamers.',caller:'a TV producer',kit:'party',minutes:150,
-  names:['A Grove House reality series on YouTube','An episode of MTV’s Ex on the Beach','A season of Netflix’s Too Hot to Handle','A lead role on Love Island USA','Your own reality series on Netflix'],
-  cash:[0,2000,15000,60000,250000],leadsTo:[o('sl-talkshow',.12),o('sl-podcast',.1)],contactLine:'Cameras everywhere, drama guaranteed.',
-  did:()=>'You were the one everyone talked about after every episode.'}),
- opp('sl-book','worldcenter','fame',{blurb:'A publisher wants your story.',caller:'a book editor',kit:'deal',minutes:90,
-  names:['Self-publish an e-book of your best stories on Kindle','Gallery Books wants a memoir','Penguin Random House wants a memoir','A Simon & Schuster deal for a New York Times bestseller','A global book deal with HarperCollins'],
-  cash:[500,3000,20000,80000,300000],leadsTo:[o('sl-podcast',.12),o('sl-talkshow',.1)],contactLine:'Your chat would read it. Their parents would too.',
-  did:()=>'You wrote the first chapter live. Chat edited it.'}),
+  did:()=>'The gold cleared. The crowds were quieter than you’re used to.'}),
+ // ---- contests ----
+ opp('sl-speedrun','kaermorhen','starQuality',{blurb:'There’s a race with a record to beat.',caller:'a race marshal',kit:'sitdown',minutes:180,
+  names:['Race the Bree post-rider to Archet','Run the Gauntlet against Ciri','Ride from Edoras to Minas Tirith in one night','Race Ciri and Kelpie round the walls of Novigrad','Beat Shadowfax’s record across the Riddermark'],
+  cash:[100,800,5000,25000,100000],leadsTo:[o('sl-showmatch',.12),o('sl-charity',.08)],contactLine:'Learn the road. The crowd will see every stumble.',
+  did:()=>'Perfect when it mattered. The heralds are still arguing about the time.'}),
+ opp('sl-rp-server','novigrad','celebrity',{blurb:'A troupe wants you in their play.',caller:'a troupe master',kit:'extra',minutes:180,
+  names:['A walk-on in a Bree mummers’ show','A part in a Novigrad street play','The second lead at the Chameleon theatre','The lead in a Braavos mummers’ play about the Mad King','Your own play, staged in every realm'],
+  leadsTo:[o('sl-collab',.12),o('sl-raid-train',.08)],contactLine:'We wrote a part for you. Stay in it.',
+  did:()=>'You stayed in character for six hours. Children were acting it out by morning.'}),
+ // ---- chroniclers ----
+ opp('sl-documentary','rivendell','celebrity',{blurb:'A chronicler wants to follow you.',caller:'a chronicler',kit:'interview',minutes:150,
+  names:['A young scribe from Bree wants to write you down','A Citadel acolyte wants your story for the archives','Samwell Tarly wants a chapter on you for the Citadel','Bilbo wants to put you in his next book','Your life recorded in the Red Book of Westmarch'],
+  cash:[0,500,5000,25000,100000],leadsTo:[o('sl-talkshow',.12),o('sl-reality',.08)],contactLine:'I’ll be the quill behind your sword.',
+  did:()=>'They wrote down everything. People are already quoting it back at you.'}),
+ opp('sl-reality','novigrad','celebrity',{blurb:'A troupe wants to stage your life.',caller:'a playwright',kit:'party',minutes:150,
+  names:['A Bree puppet show about you','A Novigrad comedy about your misadventures','A tragedy about you at the Chameleon','A Braavosi play about you that tours the Free Cities','Your life staged in King’s Landing for the court'],
+  cash:[0,2000,15000,60000,250000],leadsTo:[o('sl-talkshow',.12),o('sl-podcast',.1)],contactLine:'Masks, songs and drama guaranteed.',
+  did:()=>'You were the one everybody talked about after every show.'}),
+ opp('sl-book','hogsmeade','fame',{blurb:'A publisher wants your story.',caller:'a publisher',kit:'deal',minutes:90,
+  names:['A pamphlet of your tales printed in Bree','Flourish and Blotts wants your memoir','Obscurus Books wants your memoir','The Citadel wants your memoir for every maester','Your tale bound and sold in every realm'],
+  cash:[500,3000,20000,80000,300000],leadsTo:[o('sl-podcast',.12),o('sl-talkshow',.1)],contactLine:'Your bannermen would read it. Their children would too.',
+  did:()=>'You wrote the first chapter by candlelight. Everyone wants the second.'}),
 ];
 
 // ---------- calls of their own ----------
-// At Next Week the city brings calls of its own, not only after something you did on the map (classic-star.js
-// viceWeekCalls): one a week from the places you streamed lately. Most work comes in person after an action instead
+// At Next Week the world brings calls of its own, not only after something you did on the map (classic-star.js
+// viceWeekCalls): one a week from the places you visited lately. Most work comes in person after an action instead
 // (classic-star.js VICE_IN_PERSON_SHARE). Dates, nights out and introductions stay personal.
 export const VICE_WEEK_CALLS={base:1,live:0};
-// Streamer Life has no operations, so nothing below brings extra calls. Kept so classic-star.js reads the same shape.
+// Fantasy World has no operations, so nothing below brings extra calls. Kept so classic-star.js reads the same shape.
 export const VICE_OP_LEADS={};
 export const VICE_PUSH_CALLS=[];
 export const VICE_OP_WHY={setup:[],running:[]};

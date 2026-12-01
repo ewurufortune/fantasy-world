@@ -1,20 +1,18 @@
-// Streamer Life: things to do with the phone away. Every place in the streamer world has one or two of these beside
-// its streams. Nothing goes out live, so there are no viewers, followers or tips. Instead an off-camera action:
-//  - takes burnout down (`ease`, classic-wellness.js afterMove),
-//  - gives more XP than a stream at the same place would (`xpMul`, classic-star.js moveInfo),
-//  - gives you something to talk about: your next stream draws more viewers (`boost`, classic-stream.js streamMove).
-// The scene plays plainly, or now and then as a group chat or a Close Friends story (src/classic/frames/offcam-plans.ts).
-// This file imports nothing from the game, so classic-cities.js can attach these before it builds its move lists.
-
+// Fantasy World: quiet hours. Every place on the map has one or two of these beside its deeds. Nobody is watching, so
+// there are no onlookers, bannermen or tribute. Instead a quiet-hours action:
+//  - takes weariness down (`ease`, classic-wellness.js afterMove),
+//  - gives more XP than a deed at the same place would (`xpMul`, classic-star.js moveInfo),
+//  - gives you a story to tell: your next deed draws more onlookers (`boost`, classic-stream.js streamMove).
+// (Internal names say "offcam", from the template.) This file imports nothing from the game.
 /** What each kind of off-camera action does. `stat` is where its XP goes. */
 export const OFFCAM_KINDS={
- rest:{ease:14,xpMul:1.25,boost:.10,stat:'starQuality',kit:'rest',note:'📵 Phone off · rest'},
- practice:{ease:6,xpMul:1.75,boost:.15,stat:'starQuality',kit:'extra',note:'📵 Off camera · practice'},
- people:{ease:10,xpMul:1.5,boost:.18,stat:'celebrity',kit:'sitdown',note:'📵 Off camera · your people'},
- treat:{ease:12,xpMul:1.25,boost:.12,stat:'celebrity',kit:'rest',note:'📵 Off camera · treat yourself',cost:[25,45,90,180,350]},
- scout:{ease:5,xpMul:1.5,boost:.30,stat:'fame',kit:'interview',note:'📵 Off camera · plan something big'},
+ rest:{ease:14,xpMul:1.25,boost:.10,stat:'starQuality',kit:'rest',note:'🕯️ Quiet hours · rest'},
+ practice:{ease:6,xpMul:1.75,boost:.15,stat:'starQuality',kit:'extra',note:'🕯️ Quiet hours · practice'},
+ people:{ease:10,xpMul:1.5,boost:.18,stat:'celebrity',kit:'sitdown',note:'🕯️ Quiet hours · your people'},
+ treat:{ease:12,xpMul:1.25,boost:.12,stat:'celebrity',kit:'rest',note:'🕯️ Quiet hours · treat yourself',cost:[25,45,90,180,350]},
+ scout:{ease:5,xpMul:1.5,boost:.30,stat:'fame',kit:'interview',note:'🕯️ Quiet hours · plan something big'},
 };
-/** How much the next stream can be boosted at most, however many off-camera actions you stack up. */
+/** How much the next deed can be boosted at most, however many quiet hours you stack up. */
 export const MAX_BOOST=.45;
 /** How many weeks the stories you came back with stay fresh. */
 export const BOOST_WEEKS=3;
@@ -22,141 +20,38 @@ export const BOOST_WEEKS=3;
 // [place, key, kind, what the player is seen doing (src/classic/stream-activities.mjs OFFCAM), name]
 // The name is what the tile says; the scene reads "You <name, lower-cased>."
 const ROWS=[
- // ---- Miami ----
- ['bayfront','offcam-plan','scout','quietWalk','Walk the park with your phone off and plan your next big stream'],
- ['worldcenter','offcam-workshop','practice','plan','Sit in on a creator workshop and take notes, camera off'],
- ['designdistrict','offcam-shop','treat','quietWalk','Shop for yourself for once: no haul, no camera'],
- ['edgewater','offcam-edit','practice','editing','Edit a week of videos with the studio lights off'],
- ['grovehouse','offcam-late','people','catchUp','Stay up talking with the house after the cameras go off'],
- ['birdbowl','offcam-bowl','people','catchUp','Bowl a few frames with old friends, nobody filming'],
- ['speedway','offcam-lesson','practice','thrill','Take a real driving lesson on the skid pad, no cameras'],
- ['jungleisland','offcam-keepers','rest','animals','Help the keepers at feeding time before the park opens'],
- ['frost','offcam-tank','rest','unwind','Sit by the shark tank on a quiet weekday and just watch'],
- ['vizcaya','offcam-read','rest','unwind','Read on a bench in the gardens till closing'],
- ['venetianpool','offcam-swim','rest','swimming','Swim laps in the grotto with no camera on you'],
- ['umiami','offcam-class','practice','plan','Audit a media class from the back row'],
- ['loandepot','offcam-family','people','fan','Watch the game from the cheap seats with your family'],
- ['gym','offcam-train','practice','boxing','Train with your phone in the locker'],
- ['crandon','offcam-nap','rest','unwind','Fall asleep on the sand with your phone at home'],
- ['metromover','offcam-ideas','scout','plan','Ride the loop with headphones in and write down stream ideas'],
- ['versailles','offcam-cafecito','treat','quietEat','Have a cafecito and pastelitos with your phone face down'],
- ['knightcenter','offcam-talk','practice','plan','Go to a creator talk as a regular ticket holder'],
- ['mia','offcam-pickup','people','catchUp','Pick a friend up from arrivals, no camera'],
- // ---- Tokyo ----
- ['tk-scramble','offcam-watch','scout','unwind','People-watch the scramble from the café window, phone away'],
- ['tk-shibuyasky','offcam-morning','rest','unwind','Go up on a quiet weekday morning and just look at the city'],
- ['tk-donki','offcam-errands','treat','quietWalk','Buy what you actually need at Don Quijote, no haul'],
- ['tk-konbini','offcam-onigiri','rest','quietEat','Eat an onigiri at the window counter with your phone in your bag'],
- ['tk-takeshita','offcam-friend','people','catchUp','Spend the afternoon on Takeshita with a friend from home'],
- ['tk-yoyogi','offcam-grass','rest','unwind','Lie on the grass in Yoyogi with your phone switched off'],
- ['tk-goldengai','offcam-master','people','catchUp','Sit in a six-seat bar and just talk to the bar master'],
- ['tk-akiba','offcam-repair','practice','crafting','Learn to fix your own capture card at a repair counter'],
- ['tk-arcade','offcam-combos','practice','gaming','Practise the fighting game alone on a weekday until the combos stick'],
- ['tk-sensoji','offcam-dawn','rest','quietWalk','Visit Senso-ji at dawn before the crowds, phone in your bag'],
- ['tk-tsukiji','offcam-knife','practice','crafting','Take a knife-skills lesson from a stall owner, camera off'],
- ['tk-seaside','offcam-beach','rest','quietWalk','Walk the Odaiba beach alone at night with no phone'],
- ['tk-bigsight','offcam-study','practice','plan','Go to a convention as a regular visitor and study the booths'],
- // ---- Los Angeles ----
- ['la-smpier','offcam-wheel','people','catchUp','Ride the Ferris wheel with someone who knew you before all this'],
- ['la-venice','offcam-lift','practice','lifting','Lift at Muscle Beach early: no phone, no mirror selfies'],
- ['la-erewhon','offcam-smoothie','treat','quietEat','Drink your smoothie in the car with the phone in the glovebox'],
- ['la-creatorhouse','offcam-pool','people','catchUp','Hang out by the pool after the house turns the cameras off'],
- ['la-runyon','offcam-hike','rest','hiking','Hike Runyon alone with no phone and no playlist'],
- ['la-hollywoodsign','offcam-year','scout','plan','Sit under the Sign and write down where you want to be in a year'],
- ['la-griffith','offcam-planetarium','rest','unwind','Watch the planetarium show with your phone left in the car'],
- ['la-comedystore','offcam-study','practice','unwind','Watch the late show from the back and study how they work a room'],
- ['la-rodeo','offcam-onething','treat','quietWalk','Buy one nice thing for yourself and don’t post it'],
- ['la-walkoffame','offcam-dawn','scout','quietWalk','Walk the Boulevard at 6 AM and work out your next big idea'],
- ['la-pinks','offcam-chilidog','treat','quietEat','Eat a chili dog in the line with your phone in your pocket'],
- ['la-melrose','offcam-film','practice','plan','Learn to shoot film from the camera shop owner on Melrose'],
- ['la-paramount','offcam-acting','practice','stageQuiet','Take an acting class on the lot, no cameras of your own'],
- ['la-thegrove','offcam-family','people','catchUp','Take your family to lunch at The Grove'],
- ['la-koreatown','offcam-spa','treat','unwind','Spend an evening at a Koreatown spa with your phone in a locker'],
- ['la-cryptoarena','offcam-seats','people','fan','Watch the game from regular seats with friends, no stream'],
- ['la-artsdistrict','offcam-edit','practice','editing','Spend a full day editing with the loft’s cameras switched off'],
- ['la-sofi','offcam-cousins','people','fan','Go to the game with your cousins and keep your phone in your pocket'],
- ['la-lax','offcam-goodbye','people','catchUp','Drop a friend at departures and actually say goodbye'],
- // ---- São Paulo ----
- ['sp-paulista','offcam-spots','scout','quietWalk','Walk Paulista with your phone off and find new stream spots'],
- ['sp-masp','offcam-easels','rest','unwind','Spend an afternoon with the glass easels: no commentary, no camera'],
- ['sp-batman','offcam-learn','practice','crafting','Paint a small piece with the crew, off camera, just to learn'],
- ['sp-ibirapuera','offcam-run','rest','running','Run the lake loop alone with no tracker and no phone'],
- ['sp-mercadao','offcam-slow','treat','quietEat','Eat a mortadella sandwich slowly at the counter, phone face down'],
- ['sp-liberdade','offcam-ramen','people','catchUp','Have ramen with a local friend who doesn’t watch you'],
- ['sp-25marco','offcam-haggle','practice','catchUp','Learn to haggle properly from a stallholder, off camera'],
- ['sp-allianz','offcam-torcida','people','fan','Sing with the torcida: no phone, just the match'],
- ['sp-pacaembu','offcam-street','people','ballSport','Play a street match with the locals, nobody filming'],
- ['sp-interlagos','offcam-karting','practice','thrill','Take a proper karting lesson with no camera on your helmet'],
- ['sp-anhembi','offcam-samba','practice','dancing','Take a private samba lesson before the school’s rehearsal'],
- ['sp-expo','offcam-study','practice','plan','Walk the games fair as a regular visitor and study the booths'],
- ['sp-dedge','offcam-dance','people','dancing','Dance all night with your phone in the cloakroom'],
- ['sp-italia','offcam-dinner','treat','quietEat','Have dinner on the 41st floor with your phone left in the car'],
- ['sp-studio','offcam-portuguese','practice','catchUp','Learn real Portuguese with a tutor at the loft, camera off'],
- ['sp-farialima','offcam-agent','scout','catchUp','Have coffee with an agent, off the record, about next year'],
- ['sp-estadao','offcam-pernil','rest','quietEat','Eat a pernil sandwich at 4 AM with nobody watching'],
- ['sp-gru','offcam-pickup','people','catchUp','Pick up a friend from arrivals and drive them into the city'],
- // ---- Sydney ----
- ['sy-opera','offcam-steps','rest','unwind','Sit on the Opera House steps at sunset with your phone switched off'],
- ['sy-bridge','offcam-dawn','scout','quietWalk','Walk the bridge at dawn and think up your next big stream'],
- ['sy-quay','offcam-ferry','rest','unwind','Ride the Manly ferry with no phone, just the harbour'],
- ['sy-rocks','offcam-pint','people','catchUp','Have a quiet drink with locals who have no idea who you are'],
- ['sy-botanic','offcam-read','rest','unwind','Read under a fig tree by Farm Cove till the light goes'],
- ['sy-luna','offcam-mates','people','thrill','Ride everything with your mates: no heart-rate monitor, no camera'],
- ['sy-taronga','offcam-volunteer','people','animals','Volunteer a morning at the wildlife hospital, no camera'],
- ['sy-manly','offcam-surf','practice','balance','Take a surf lesson with no camera on the board'],
- ['sy-icc','offcam-panel','practice','plan','Sit at the back of a creator panel and take notes'],
- ['sy-fishmarket','offcam-chips','treat','quietEat','Eat fish and chips on the wharf with your phone in your bag'],
- ['sy-newtown','offcam-records','rest','quietWalk','Dig through the record shops for yourself, nothing for chat'],
- ['sy-studio','offcam-edit','practice','editing','Edit at the studio all night with the stream key unplugged'],
- ['sy-scg','offcam-hill','people','fan','Watch the cricket from the Hill with mates, no stream'],
- ['sy-bondi','offcam-swim','rest','swimming','Do the sunrise swim with the regulars, phone at home'],
- ['sy-icebergs','offcam-laps','rest','swimming','Swim slow laps in the ocean pool with nobody filming'],
- ['sy-ivy','offcam-dance','people','dancing','Dance with your friends at The Ivy, phone in the cloakroom'],
- ['sy-theatre','offcam-film','practice','unwind','Watch a festival film like everyone else in the room'],
- ['sy-rosebay','offcam-jetty','rest','unwind','Sit on the jetty and watch the seaplanes, phone off'],
- ['sy-airport','offcam-arrivals','people','catchUp','Wait at arrivals for someone you love'],
- // ---- London ----
- ['ld-camden','offcam-towpath','rest','quietWalk','Walk the canal towpath with no phone'],
- ['ld-primrose','offcam-clouds','rest','unwind','Lie on Primrose Hill and watch the clouds go over London'],
- ['ld-kingscross','offcam-coffee','scout','catchUp','Have a quiet coffee with someone from the platform, off the record'],
- ['ld-soho','offcam-scripts','practice','plan','Write next week’s scripts at the counter, camera in your bag'],
- ['ld-piccadilly','offcam-midnight','scout','quietWalk','Walk through Piccadilly at midnight and dream up something bigger'],
- ['ld-hydepark','offcam-serpentine','rest','swimming','Swim in the Serpentine with the regulars, phone on the bank'],
- ['ld-southbank','offcam-early','practice','balance','Practise skating in the Undercroft at 7 AM when nobody’s there'],
- ['ld-wembley','offcam-camp','practice','boxing','Do a fight-camp session with your phone in the locker'],
- ['ld-highgate','offcam-roast','people','catchUp','Stay for Sunday roast at the Highgate House, cameras off'],
- ['ld-chicken','offcam-bus','treat','quietEat','Eat a two-piece on the bus home: no review, no score'],
- ['ld-boxpark','offcam-mates','people','fan','Watch the England game with your mates, phone in your pocket'],
- ['ld-bricklane','offcam-beigel','rest','quietEat','Eat a salt beef beigel at 3 AM with nobody watching'],
- ['ld-studio','offcam-edit','practice','editing','Spend a day learning to edit properly, the studio lights off'],
- ['ld-marshes','offcam-league','people','ballSport','Play Sunday league for a team that doesn’t know who you are'],
- ['ld-stadium','offcam-family','people','fan','Watch the match from the stands with your family, no stream'],
- ['ld-westfield','offcam-shop','treat','quietWalk','Do your own shopping at Westfield: no haul, no camera'],
- ['ld-excel','offcam-study','practice','plan','Walk the con floor as a fan and study what draws a crowd'],
- ['ld-airport','offcam-weekend','treat','unwind','Take a weekend hop to Europe and don’t post a thing'],
- // ---- Lagos ----
- ['lg-yaba','offcam-edit','practice','editing','Edit by generator light with the stream switched off'],
- ['lg-balogun','offcam-sellers','people','catchUp','Spend the afternoon with the fabric sellers, no camera'],
- ['lg-freedom','offcam-band','rest','unwind','Sit through the Sunday band with your phone in your pocket'],
- ['lg-onikan','offcam-train','practice','boxing','Train with the Lagos boxers, phone in your bag'],
- ['lg-cms','offcam-ideas','scout','plan','Ride a danfo across the city and write down ideas'],
- ['lg-banana','offcam-late','people','catchUp','Stay up talking with the house after the skits are done'],
- ['lg-link','offcam-run','rest','running','Run the Link Bridge at sunrise with no tracker'],
- ['lg-civic','offcam-agency','scout','catchUp','Have a quiet meeting with an agency about the next year'],
- ['lg-quilox','offcam-dance','people','dancing','Dance with your friends at Quilox, phone in your pocket'],
- ['lg-eko','offcam-crowd','practice','fan','Watch an Eko concert from the crowd like any other fan'],
- ['lg-landmark','offcam-cabana','rest','unwind','Lie in a cabana and watch the Atlantic, phone off'],
- ['lg-atlantic','offcam-dusk','rest','quietWalk','Walk the sea wall at dusk with nobody filming'],
- ['lg-admiralty','offcam-suya','treat','quietEat','Eat suya in the car with your phone in the glovebox'],
- ['lg-nike','offcam-sketch','practice','crafting','Sit with a painter in the gallery and learn to sketch'],
- ['lg-lcc','offcam-canopy','rest','quietWalk','Walk the canopy alone at opening time, phone off'],
+ ['winterfell','offcam-godswood','rest','unwind','Sit under the heart tree in the godswood until the snow stops'],
+ ['winterfell','offcam-springs','rest','swimming','Soak in the hot springs under the castle with nobody about'],
+ ['castleblack','offcam-ravens','people','catchUp','Help Sam feed the ravens and talk until the candles burn down'],
+ ['castleblack','offcam-yard','practice','boxing','Practise your sword forms alone in the yard before the watch changes'],
+ ['kingslanding','offcam-smith','practice','crafting','Learn to fold steel at Hal’s forge on the Street of Steel'],
+ ['kingslanding','offcam-lemoncakes','treat','quietEat','Buy lemon cakes on the Street of Sisters and eat them on the walls'],
+ ['minastirith','offcam-archives','practice','plan','Read old maps in the Citadel archives until a guard sends you home'],
+ ['minastirith','offcam-walls','scout','quietWalk','Walk the seventh circle at dusk and plan your next big deed'],
+ ['rivendell','offcam-library','rest','unwind','Read in Elrond’s library with the waterfalls for company'],
+ ['rivendell','offcam-hall','people','catchUp','Listen to the elves sing in the Hall of Fire, not saying a word'],
+ ['hobbiton','offcam-garden','rest','quietWalk','Help Sam weed the garden at Bag End'],
+ ['hobbiton','offcam-second-breakfast','treat','quietEat','Have second breakfast at the Green Dragon, then elevenses'],
+ ['bree','offcam-corner','scout','plan','Sit in the Prancing Pony’s dark corner and listen to the travellers'],
+ ['bree','offcam-pony','people','catchUp','Groom your pony in the stable yard and swap news with the stable lad'],
+ ['hogwarts','offcam-greenhouse','practice','crafting','Repot Mandrakes with Neville in Greenhouse Three, earmuffs on'],
+ ['hogwarts','offcam-lake','rest','unwind','Sit by the Black Lake and watch the giant squid'],
+ ['hogsmeade','offcam-honeydukes','treat','quietEat','Fill a bag at Honeydukes and eat it on the way up the hill'],
+ ['hogsmeade','offcam-broomsticks','people','catchUp','Share a butterbeer with an old friend at The Three Broomsticks'],
+ ['novigrad','offcam-market','scout','quietWalk','Walk the Novigrad fish market at dawn and hear what’s being said'],
+ ['novigrad','offcam-fountain','rest','unwind','Sit by the Hierarch Square fountain and let the city go past'],
+ ['kaermorhen','offcam-gauntlet','practice','running','Run the Gauntlet at Kaer Morhen alone until you stop falling'],
+ ['kaermorhen','offcam-stew','people','catchUp','Eat Vesemir’s terrible stew and hear the old witcher stories'],
+ ['cairparavel','offcam-shore','rest','quietWalk','Walk the shore below Cair Paravel at low tide'],
+ ['cairparavel','offcam-archery','practice','balance','Practise archery with Queen Susan on the castle lawn'],
+ ['lanternwaste','offcam-tea','people','catchUp','Take tea and sardines on toast in Mr. Tumnus’s cave'],
+ ['lanternwaste','offcam-lamp','rest','unwind','Stand under the lamp-post and watch the snow fall'],
+ ['mountdoom','offcam-plan','scout','plan','Study the road up the mountain from the ash plain, and plan'],
 ];
-// Home goes wherever you live (classic-star.js streamMoveHere), so its off-camera actions belong to Miami (vc.home.…).
+// Home goes wherever you live (classic-star.js streamMoveHere), so its quiet hours belong to the Realms (vc.home.…).
 const HOME_ROWS=[
- ['home','offcam-sleep','rest','unwind','Sleep in with your phone on airplane mode'],
- ['home','offcam-call','people','callHome','Call home and catch up properly'],
- ['home','offcam-cook','treat','quietEat','Cook yourself a real dinner, no stream'],
- ['home','offcam-whiteboard','scout','plan','Plan a month of streams on the whiteboard'],
+ ['home','offcam-sleep','rest','unwind','Sleep until noon in your room over the inn yard'],
+ ['home','offcam-letters','people','callHome','Write letters home by candlelight'],
 ];
 
 const lowerFirst=t=>t[0].toLowerCase()+t.slice(1);
@@ -204,20 +99,20 @@ export function takeFresh(st,week){
  return b?{boost:b,from}:null;
 }
 
-// What the scene says after an off-camera action: how it felt, then what it did for you.
+// What the scene says after quiet hours: how it felt, then what it did for you.
 const FELT={
- rest:['Nobody asked you to say hi to anyone. It was quiet in your head for once.','Two hours with no notifications. Your shoulders came down from your ears.','You forgot to check the numbers. That’s the whole point.'],
- practice:['No chat to perform for, so you got to be bad at it until you weren’t.','With nobody watching you tried the hard version, and failed, and tried again.','You learned more in an hour off camera than in a week of streams.'],
- people:['Nobody called you by your handle once.','You laughed at things that would never make a clip.','For a few hours you were just someone’s friend again.'],
- treat:['You did it for you. Not for content.','It tasted better without a camera in its face.','No thumbnail, no caption. Just nice.'],
- scout:['By the end you had a page of ideas, and one of them is really good.','You worked out what your next big stream should be.','You came back with a plan, not a clip.'],
+ rest:['Nobody asked you to tell the story again. It was quiet in your head for once.','Two hours with no one wanting anything from you. Your shoulders came down from your ears.','You forgot to count your bannermen. That’s the whole point.'],
+ practice:['No crowd to perform for, so you got to be bad at it until you weren’t.','With nobody watching you tried the hard way, and failed, and tried again.','You learned more in an hour alone than in a week of deeds.'],
+ people:['Nobody called you by your title once.','You laughed at things no bard would ever sing about.','For a few hours you were just someone’s friend again.'],
+ treat:['You did it for you. Not for a song.','It tasted better with no one watching.','No crowd, no herald. Just nice.'],
+ scout:['By the end you had a page of ideas, and one of them is really good.','You worked out what your next big deed should be.','You came back with a plan, not a story.'],
 };
 /** The lines the scene shows after an off-camera action, with what it did: burnout, and the next stream's boost. */
 export function offcamLines(m,{eased,boost,pick=0}){
  const felt=FELT[m.offKind]||FELT.rest;
  const out=[felt[Math.abs(pick)%felt.length]];
  // Burnout itself stays hidden (classic-wellness.js), so the scene says how it feels.
- out.push(`📵 Off camera: no viewers, no tips.${eased>=10?' You feel a lot less burnt out.':eased>0?' You feel a little less burnt out.':''}`);
- if(boost)out.push(`You’ve got stories nobody’s heard yet. Your next stream draws ${Math.round(boost*100)}% more viewers.`);
+ out.push(`🕯️ Quiet hours: no onlookers, no tribute.${eased>=10?' You feel a lot less weary.':eased>0?' You feel a little less weary.':''}`);
+ if(boost)out.push(`You’ve got stories nobody’s heard yet. Your next deed draws ${Math.round(boost*100)}% more onlookers.`);
  return out;
 }

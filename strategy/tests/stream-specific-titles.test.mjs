@@ -36,17 +36,21 @@ test('the person a title names makes the call, and a streamer who walks up takes
  const s=C.createClassicGame({name:'Nova',seed:3});S.ensureStar(s);
  const o=S.opportunity('sl-collab');
  const phoned=S.starInternals.makeOffer(s,o,4,'test');
- assert.equal(S.offerName(phoned),'Co-stream a whole weekend with Kai Cenat');
- assert.equal(phoned.caller?.name,'Kai Cenat');
- const met=S.starInternals.makeOffer(s,o,4,'test',{face:S.celebrityNamed('Pokimane')});
- assert.equal(S.offerName(met),'Co-stream a whole weekend with Pokimane');
+ assert.equal(S.offerName(phoned),'Ride east with Aragorn and a company of Rangers');
+ assert.equal(phoned.caller?.name,'Aragorn');
+ const met=S.starInternals.makeOffer(s,o,4,'test',{face:S.celebrityNamed('Legolas')});
+ assert.equal(S.offerName(met),'Ride east with Legolas and a company of Rangers');
 });
-test('in London a Miami everyday opportunity is called in by a London local, never a Miami one',()=>{
- const s=C.createClassicGame({name:'Nova',seed:3});S.ensureStar(s);S.flyTo(s,'sl_london');S.ensureStar(s);
- for(const id of ['sl-celeb-guest','sl-brand','sl-meetup','sl-talkshow','sl-fight']){
-  const made=S.starInternals.makeOffer(s,S.opportunity(id),1,'test');
-  const miami=made.caller?.id&&!STREAM_PEOPLE.some(p=>p.id===made.caller.id)&&S.celebrityNamed(made.caller.name)?.vice;
-  assert.ok(!miami,`${id}: ${made.caller?.name} is one of Miami's people`);
+// Fantasy World has no other cities to fly to (STREAM_CITIES is empty), so the old London check becomes the Realms' own:
+// an everyday opportunity is called in by one of the Realms' people, never a leftover Popstar celebrity.
+test('in the Realms an everyday opportunity is called in by one of the Realms’ own people',()=>{
+ for(const seed of [3,4,5]){
+  const s=C.createClassicGame({name:'Nova',seed});S.ensureStar(s);
+  for(const id of ['sl-celeb-guest','sl-brand','sl-meetup','sl-talkshow','sl-fight']){
+   const made=S.starInternals.makeOffer(s,S.opportunity(id),1,'test');
+   if(!made.caller?.name)continue;
+   assert.ok(S.celebrityNamed(made.caller.name)?.vice,`${id}: ${made.caller.name} is not one of the Realms' people`);
+  }
  }
 });
 test('a brand job is for the brand the offer names',()=>{
