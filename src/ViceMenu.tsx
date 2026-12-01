@@ -13,7 +13,7 @@ export const VM={
 };
 
 export function ViceBackdrop({children,style}:{children?:ReactNode;style?:StyleProp<ViewStyle>}){
- return <ImageBackground source={require('../assets/ui/going-live/menu-backdrop.webp')} resizeMode="cover" style={[{flex:1,backgroundColor:VM.dusk},style]}>
+ return <ImageBackground source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[{flex:1,backgroundColor:VM.dusk},style]}>
   <LinearGradient pointerEvents="none" colors={['rgba(16,17,19,.15)','rgba(16,17,19,.55)','rgba(16,17,19,.88)']} locations={[0,.45,1]} style={StyleSheet.absoluteFill}/>
   {children}
  </ImageBackground>;

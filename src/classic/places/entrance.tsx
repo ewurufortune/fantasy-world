@@ -98,7 +98,7 @@ export const EntranceStill=memo(function EntranceStill({plan,words}:{plan:Entran
  },[plan]);
  const all=[...layers,{y:plan.player.y,node:<You key="you" plan={plan} X={X} Y={Y} s={s}/>}].sort((a,b)=>a.y-b.y);
  return <View pointerEvents="none" style={[StyleSheet.absoluteFill,{backgroundColor:plan.sky,overflow:'hidden'}]}>
-  <Image source={FRONTS[plan.art]||STREAM_FRONT_ART[plan.art]||FRONTS.label} resizeMode="stretch" style={{position:'absolute',left:ox,top:oy,width:ART_W*s,height:ART_H*s}}/>
+  <Image source={STREAM_FRONT_ART[plan.art]||FRONTS[plan.art]||FRONTS.label} resizeMode="stretch" style={{position:'absolute',left:ox,top:oy,width:ART_W*s,height:ART_H*s}}/>
   {words?<EntranceSigns art={plan.art} words={words} X={X} Y={Y} s={s}/>:null}
   <Image source={SOFT} tintColor="#fff0d2" style={{position:'absolute',opacity:.5,left:X(DOOR_X-130),top:Y(DOOR_Y-220),width:260*s,height:260*s}}/>
   {all.map(l=>l.node)}

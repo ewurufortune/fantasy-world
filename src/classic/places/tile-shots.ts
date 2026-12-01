@@ -287,8 +287,9 @@ for(const p of LUMEN_PLACES){
 // event's actions are in that event's venue: TwitchCon's show floor at the Knight Center, the Misfits ring at loanDepot
 // park, the charity match pitch at Crandon Park and the Streamer Awards stage at the Arsht Center.
 const EVENT_ROOMS:Record<string,LocationId>={twitchcon:'gl-convention',fightnight:'gl-ring',charitymatch:'gl-pitch',awards:'gl-awards'};
-// Miami's own rooms for the places every city has (scripts/blender-streamer/rooms.py): Club Space's Terrace, the
-// Arsht Center's house, a Gerstein courtroom, the Miami PD lobby and your yacht's aft deck at Island Gardens.
+// The Realms' rooms for the places every city has (scripts/blender-fantasy-world/rooms.py, keeping Going Live's ids):
+// The Chameleon's cabaret stage, the Tourney Grounds, the Small Council chamber, the Gold Cloaks' barracks and your
+// swan-prowed ship at the Grey Havens; home is your room at The Prancing Pony (gl-setup).
 const SHARED_ROOMS:Record<string,LocationId>={club:'sl-club',events:'sl-arsht',court:'sl-court',police:'sl-police',yacht:'sl-yacht'};
 const goingLive:Record<string,number>={},goingLivePoses:Record<string,Record<number,number>>={};
 for(const m of VICE_MOVES as any[]){
