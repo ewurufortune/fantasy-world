@@ -1,0 +1,35 @@
+import {luxuryFinishes} from '../luxury-finishes';
+
+// A picture for every home in the Luxury Store, so no two homes share one. Blender renders from
+// scripts/blender-homes/homes.py; three homes keep the store's original paintings.
+export const HOME_ART:Record<string,number>={
+ 'Beverly Hills Mansion':require('../../assets/luxury/homes/beverly-hills-mansion.png'),
+ 'Manhattan Penthouse':require('../../assets/luxury/homes/manhattan-penthouse.webp'),
+ 'Private Island Villa':require('../../assets/luxury/homes/private-island-villa.png'),
+ 'Malibu Beachfront Estate':require('../../assets/luxury/homes/malibu-beachfront-estate.png'),
+ 'Aspen Ski Chalet':require('../../assets/luxury/homes/aspen-ski-chalet.webp'),
+ 'Hamptons Oceanfront Home':require('../../assets/luxury/homes/hamptons-oceanfront-home.webp'),
+ 'Napa Valley Vineyard Estate':require('../../assets/luxury/homes/napa-valley-vineyard-estate.webp'),
+ 'Palm Springs Desert Retreat':require('../../assets/luxury/homes/palm-springs-desert-retreat.webp'),
+ 'Seattle Lakefront Home':require('../../assets/luxury/homes/seattle-lakefront-home.webp'),
+ 'Austin Hill Country Estate':require('../../assets/luxury/homes/austin-hill-country-estate.webp'),
+ 'Chicago Penthouse':require('../../assets/luxury/homes/chicago-penthouse.webp'),
+ 'Denver Mountain Home':require('../../assets/luxury/homes/denver-mountain-home.webp'),
+ 'Portland Craftsman':require('../../assets/luxury/homes/portland-craftsman.webp'),
+ 'San Francisco Victorian':require('../../assets/luxury/homes/san-francisco-victorian.webp'),
+ 'Bel Air Luxury Estate':require('../../assets/luxury/homes/bel-air-luxury-estate.png'),
+ 'Central Park West Penthouse':require('../../assets/luxury/homes/central-park-west-penthouse.webp'),
+ 'Maui Oceanfront Villa':require('../../assets/luxury/homes/maui-oceanfront-villa.png'),
+ 'Telluride Mountain Retreat':require('../../assets/luxury/homes/telluride-mountain-retreat.webp'),
+ 'Santa Barbara Coastal Estate':require('../../assets/luxury/homes/santa-barbara-coastal-estate.webp'),
+ 'Greenwich Country Estate':require('../../assets/luxury/homes/greenwich-country-estate.webp'),
+ 'Fort Lauderdale Waterfront Home':require('../../assets/luxury/homes/fort-lauderdale-waterfront-home.png'),
+ 'Scottsdale Desert Oasis':require('../../assets/luxury/homes/scottsdale-desert-oasis.png'),
+ 'Atlanta Luxury Home':require('../../assets/luxury/homes/atlanta-luxury-home.webp'),
+ 'Minneapolis Lakefront Home':require('../../assets/luxury/homes/minneapolis-lakefront-home.png'),
+ 'Nashville Farmhouse':require('../../assets/luxury/homes/nashville-farmhouse.webp'),
+ 'St. Louis Colonial':require('../../assets/luxury/homes/st-louis-colonial.png'),
+ 'Kansas City Craftsman':luxuryFinishes['starter-home'].pearl,
+ 'Boston Brownstone':luxuryFinishes.townhouse.graphite,
+ 'Miami Beach Waterfront Mansion':luxuryFinishes['waterfront-villa'].sapphire,
+};

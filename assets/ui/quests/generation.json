@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen",
+  "prompts": [
+    "Use case: ui-mockup. Create a single unchecked quest checkbox icon for a glossy popstar mobile life-sim game. Front-facing square with softly rounded corners, thick polished chrome silver bevel, lavender enamel inner rim, recessed pearl white EMPTY center. Chunky readable silhouette at 28px, highlights concentrated along top edge, fine dark plum outline. Flat front view, centered and occupies 85% of a square canvas. No checkmark, no letters, no extra symbols. Transparent background, genuine alpha, no backdrop or checkerboard. One icon only.",
+    "Use case: ui-mockup. Create a single CHECKED quest checkbox icon for a glossy popstar mobile life-sim game. Front-facing square with softly rounded corners, thick polished chrome silver bevel, lavender enamel inner rim, recessed pearl white center with one large bold lavender-purple checkmark. Chunky readable silhouette at 28px, highlights concentrated along top edge, fine dark plum outline. Flat front view, centered and occupies 85% of a square canvas. No letters, no extra symbols. Transparent background, genuine alpha, no backdrop or checkerboard. One icon only."
+  ],
+  "sourceFiles": [
+    "exec-affe9332-925f-4600-8585-235af979957a.png",
+    "exec-fe61adb2-4422-4bdb-95ee-6793d5fdee08.png"
+  ]
+}

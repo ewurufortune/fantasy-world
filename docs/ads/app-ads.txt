@@ -1,0 +1,6 @@
+# app-ads.txt for Essential Popstar 2
+# Host this file at the root of the developer website listed on the App Store
+# and Google Play pages, e.g. https://yourdomain.com/app-ads.txt
+google.com, pub-9491511023770486, DIRECT, f08c47fec0942fa0
+# Add the lines each mediation network shows in its dashboard below this one
+# (AppLovin, Meta Audience Network, Unity Ads, Mintegral).

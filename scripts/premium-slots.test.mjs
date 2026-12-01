@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+const files=new Map();let membership={expiresAt:Date.now()+10000},campaign={day:7,playerIdentity:{profile:{name:'Felicity'}}};
+globalThis.__slotHarness={FS:{documentDirectory:'local/',getInfoAsync:async p=>({exists:files.has(p)}),readAsStringAsync:async p=>{if(!files.has(p))throw Error('Missing file');return files.get(p);},writeAsStringAsync:async(p,s)=>files.set(p,s)},readMembership:async()=>membership,loadCampaign:async()=>structuredClone(campaign),saveCampaign:async s=>{campaign={...s,membership};}};
+let source=fs.readFileSync(new URL('../src/purchases/save-slots.ts',import.meta.url),'utf8').replace(/^import .*;$/gm,'');
+source='const {FS,readMembership,loadCampaign,saveCampaign}=globalThis.__slotHarness;\n'+source;
+const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText;
+const slots=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+test('two extra slots preserve independent careers; a third new slot is rejected',async()=>{await slots.saveSlot(1);campaign.day=14;await slots.saveSlot(2);assert.deepEqual((await slots.listSlots()).map(s=>s?.day??null),[7,14,null]);await assert.rejects(slots.saveSlot(3),/read-only/);assert.equal(files.size,2);});
+test('expired membership cannot save extras but can recover them without old benefits',async()=>{membership=null;await assert.rejects(slots.saveSlot(1),/locked/);await slots.loadSlot(1);assert.equal(campaign.day,7);assert.equal(campaign.membership,null);});
+test('legacy third save remains loadable and no existing file is erased',async()=>{files.set('local/ep2-premium-slot-3.json',JSON.stringify({day:30}));await slots.loadSlot(3);assert.equal(campaign.day,30);assert.equal(files.size,3);await assert.rejects(slots.loadSlot(0),/Invalid/);});

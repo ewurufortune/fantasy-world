@@ -1,0 +1,37 @@
+<!doctype html><html><body style="margin:0;background:#fff"><div id=out style="display:flex;flex-wrap:wrap"></div>
+<script type=module>
+import Rive from './canvas_advanced.mjs';
+const r=await Rive({locateFile:()=>'./adv.wasm'});
+const defaults=await (await fetch('defaults.json')).json();window.looks=await (await fetch('looks.json')).json();
+async function loadFile(url){const bytes=new Uint8Array(await (await fetch(url)).arrayBuffer());return await r.load(bytes);}
+window.files={};
+window.render=async function(url,{look=null,action=0,times=[0.5],w=300,h=312,appearance={},posture=0,crop=null,label='',inputs={},fire=[]}={}){
+  const file=window.files[url]||(window.files[url]=await loadFile(url));
+  const out=[];
+  for(const t of times){
+    const art=file.defaultArtboard();const vm=file.defaultArtboardViewModel(art).defaultInstance();
+    const sm=new r.StateMachineInstance(art.stateMachineByIndex(0),art);sm.bindViewModelInstance(vm);
+    for(const [k,v] of Object.entries({...defaults,...(look?window.looks[look]:{}),...appearance})){const p=vm.number(k);if(p)p.value=v;}
+    vm.number('postureMode').value=posture;
+    sm.advanceAndApply(0.05);art.advance(0.05);
+    vm.number('storyAction').value=action;vm.trigger('playStoryAction').trigger();
+    const inp={};for(let i=0;i<sm.inputCount();i++){const x=sm.input(i);inp[x.name]=x;}
+    for(const [k,v] of Object.entries(inputs)){const x=inp[k];if(x)(x.asBool?.()||x.asNumber?.()||x).value=v;}
+    for(const k of fire){const x=inp[k];if(x)(x.asTrigger?.()||x).fire();}
+    let el=0;const dt=1/60;sm.advanceAndApply(0);
+    const ev=[];while(el<t){sm.advanceAndApply(dt);el+=dt;for(let i=0;i<sm.reportedEventCount();i++)ev.push(sm.reportedEventAt(i).name+'@'+el.toFixed(2));}
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.title=label+' t='+t;
+    const wrap=document.createElement('div');wrap.style.cssText='display:inline-block;text-align:center;font:12px sans-serif;border:1px solid #ddd';wrap.append(c,Object.assign(document.createElement('div'),{textContent:label+' '+t+'s '+ev.join(',')}));
+    document.getElementById('out').append(wrap);
+    const rd=r.makeRenderer(c);rd.clear();rd.save();
+    const b=crop||{minX:0,minY:0,maxX:art.bounds.maxX,maxY:art.bounds.maxY};
+    rd.align(r.Fit.contain,r.Alignment.center,{minX:0,minY:0,maxX:w,maxY:h},b);
+    art.draw(rd);rd.restore();rd.flush();
+    out.push(sm.stateChangedCount?.()??null);
+    sm.delete();art.delete();
+  }
+  r.resolveAnimationFrame?.();
+  return out;
+};
+window.ready=true;
+</script></body></html>

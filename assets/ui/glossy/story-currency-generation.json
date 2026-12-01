@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "file": "story-cash.png",
+      "prompt": "Create a single game UI currency icon: one thick wad of green paper cash held by a pale cream paper band, three-quarter view. Glossy polished 2000s social simulation game inventory art, chunky clean silhouette, bright green notes, beveled highlights, thin purple outer edge, legible at 40 pixels. Centered object fills 85 percent of square canvas. Actual transparent background. No coins, no other objects, no words, no background shadow or panel."
+    },
+    {
+      "file": "story-gem.png",
+      "prompt": "Create a single game UI currency icon: ONE beautiful cyan blue faceted diamond gem, broad brilliant-cut top and pointed bottom, slight three-quarter tilt. Glossy polished 2000s social simulation game inventory art, chunky clear silhouette, luminous turquoise facets, white specular glints, thin purple outer edge. Centered object fills 85 percent of square canvas. Actual transparent background. No pile, no other objects, no text, no background panel or ground shadow. Must read instantly at 40 pixels."
+    }
+  ]
+}

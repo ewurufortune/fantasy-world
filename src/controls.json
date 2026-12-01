@@ -1,0 +1,2834 @@
+[
+  {
+    "name": "femaleHairStyle",
+    "label": "Female hair style",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "female hair 1"
+      },
+      {
+        "value": 2,
+        "label": "female hair 2"
+      },
+      {
+        "value": 3,
+        "label": "female hair 3"
+      },
+      {
+        "value": 4,
+        "label": "female hair 4"
+      },
+      {
+        "value": 5,
+        "label": "female hair 5"
+      },
+      {
+        "value": 6,
+        "label": "female hair 6"
+      },
+      {
+        "value": 7,
+        "label": "female hair 7"
+      },
+      {
+        "value": 8,
+        "label": "Female hair 8"
+      },
+      {
+        "value": 9,
+        "label": "Female hair 9"
+      },
+      {
+        "value": 10,
+        "label": "Female hair 10"
+      },
+      {
+        "value": 11,
+        "label": "Female hair 11"
+      },
+      {
+        "value": 12,
+        "label": "Female hair 12"
+      },
+      {
+        "value": 13,
+        "label": "Female hair 13"
+      },
+      {
+        "value": 14,
+        "label": "Shoulder-length straight"
+      },
+      {
+        "value": 15,
+        "label": "Shoulder-length waves"
+      },
+      {
+        "value": 16,
+        "label": "Bouncy curls"
+      },
+      {
+        "value": 17,
+        "label": "Shoulder-length braids"
+      },
+      {
+        "value": 18,
+        "label": "High ponytail"
+      },
+      {
+        "value": 19,
+        "label": "Layered blowout"
+      }
+    ]
+  },
+  {
+    "name": "sideFringe",
+    "label": "Side fringe",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Tucked behind ear"
+      },
+      {
+        "value": 1,
+        "label": "In front of ear"
+      }
+    ]
+  },
+  {
+    "name": "backChestPocket",
+    "label": "Back chest pocket",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "pocket-flap"
+      },
+      {
+        "value": 2,
+        "label": "pocket-pointed 2"
+      },
+      {
+        "value": 3,
+        "label": "pocket-rounded 2"
+      }
+    ]
+  },
+  {
+    "name": "backExtendedSleeveVariant",
+    "label": "Back extended sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 15"
+      },
+      {
+        "value": 2,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 16"
+      },
+      {
+        "value": 3,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 17"
+      },
+      {
+        "value": 4,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 18"
+      },
+      {
+        "value": 5,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 19"
+      },
+      {
+        "value": 6,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 20"
+      },
+      {
+        "value": 7,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 21"
+      },
+      {
+        "value": 8,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 22"
+      },
+      {
+        "value": 9,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 23"
+      },
+      {
+        "value": 10,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 24"
+      },
+      {
+        "value": 11,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 25"
+      },
+      {
+        "value": 12,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 26"
+      },
+      {
+        "value": 13,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 27"
+      },
+      {
+        "value": 14,
+        "label": "Back Arm - Sleeves - Extended Short Sleeves - Variant 28"
+      }
+    ]
+  },
+  {
+    "name": "backFullSleeveVariant",
+    "label": "Back full sleeve variant",
+    "group": "Sleeves",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Arm - Sleeves - Full Arm Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backHipPocket",
+    "label": "Back hip pocket",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "pocket-slanted 2"
+      }
+    ]
+  },
+  {
+    "name": "backShinPants2Variant",
+    "label": "Back shin pants2 variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Leg - Shin Pants 2 - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Leg - Shin Pants 2 - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Leg - Shin Pants 2 - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Leg - Shin Pants 2 - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Leg - Shin Pants 2 - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Leg - Shin Pants 2 - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Leg - Shin Pants 2 - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Leg - Shin Pants 2 - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Leg - Shin Pants 2 - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Leg - Shin Pants 2 - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Leg - Shin Pants 2 - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Leg - Shin Pants 2 - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Leg - Shin Pants 2 - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Leg - Shin Pants 2 - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backShinPantsVariant",
+    "label": "Back shin pants variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Leg - Shin Pants - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Leg - Shin Pants - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Leg - Shin Pants - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Leg - Shin Pants - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Leg - Shin Pants - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Leg - Shin Pants - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Leg - Shin Pants - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Leg - Shin Pants - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Leg - Shin Pants - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Leg - Shin Pants - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Leg - Shin Pants - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Leg - Shin Pants - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Leg - Shin Pants - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Leg - Shin Pants - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backShinStyle",
+    "label": "Back shin style",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Pants"
+      },
+      {
+        "value": 2,
+        "label": "Pants2"
+      }
+    ]
+  },
+  {
+    "name": "backShoe",
+    "label": "Back shoe",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Formal shoe"
+      },
+      {
+        "value": 2,
+        "label": "Canvas"
+      },
+      {
+        "value": 3,
+        "label": "Sneakers"
+      },
+      {
+        "value": 4,
+        "label": "Boots"
+      }
+    ]
+  },
+  {
+    "name": "backShortSleeveVariant",
+    "label": "Back short sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Arm - Sleeves - Short Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backShoulderSleeveVariant",
+    "label": "Back shoulder sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Arm - Sleeves - Shoulder Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backSleeveStyle",
+    "label": "Back sleeve style",
+    "group": "Sleeves",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Shoulder"
+      },
+      {
+        "value": 2,
+        "label": "Short"
+      },
+      {
+        "value": 3,
+        "label": "Extended"
+      }
+    ]
+  },
+  {
+    "name": "backThighPantsVariant",
+    "label": "Back thigh pants variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Leg - Thigh Pants - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Leg - Thigh Pants - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Leg - Thigh Pants - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Leg - Thigh Pants - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Leg - Thigh Pants - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Leg - Thigh Pants - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Leg - Thigh Pants - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Leg - Thigh Pants - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Leg - Thigh Pants - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Leg - Thigh Pants - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Leg - Thigh Pants - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Leg - Thigh Pants - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Leg - Thigh Pants - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Leg - Thigh Pants - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backThighShortsVariant",
+    "label": "Back thigh shorts variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Leg - Shorts - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Leg - Shorts - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Leg - Shorts - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Leg - Shorts - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Leg - Shorts - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Leg - Shorts - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Leg - Shorts - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Leg - Shorts - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Leg - Shorts - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Leg - Shorts - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Leg - Shorts - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Leg - Shorts - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Leg - Shorts - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Leg - Shorts - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "backThighStyle",
+    "label": "Back thigh style",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Pants"
+      },
+      {
+        "value": 2,
+        "label": "Shorts"
+      }
+    ]
+  },
+  {
+    "name": "bodyType",
+    "label": "Body type",
+    "group": "Face & body",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Original"
+      },
+      {
+        "value": 1,
+        "label": "Female"
+      }
+    ]
+  },
+  {
+    "name": "collar",
+    "label": "Collar",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "collar 1"
+      },
+      {
+        "value": 2,
+        "label": "collar 2"
+      }
+    ]
+  },
+  {
+    "name": "eyebrows",
+    "label": "Eyebrows",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Neutral"
+      },
+      {
+        "value": 2,
+        "label": "Docile"
+      },
+      {
+        "value": 3,
+        "label": "Angry"
+      }
+    ]
+  },
+  {
+    "name": "eyes",
+    "label": "Eyes",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "Open"
+      },
+      {
+        "value": 2,
+        "label": "Closed"
+      }
+    ]
+  },
+  {
+    "name": "femaleShirtStyle",
+    "label": "Female shirt style",
+    "group": "Clothing",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Style 1"
+      },
+      {
+        "value": 2,
+        "label": "Style 2"
+      },
+      {
+        "value": 3,
+        "label": "Style 3"
+      },
+      {
+        "value": 4,
+        "label": "Style 4"
+      },
+      {
+        "value": 5,
+        "label": "Style 5"
+      },
+      {
+        "value": 6,
+        "label": "Style 6"
+      },
+      {
+        "value": 7,
+        "label": "Style 7"
+      },
+      {
+        "value": 8,
+        "label": "Style 8"
+      },
+      {
+        "value": 9,
+        "label": "Style 9"
+      },
+      {
+        "value": 10,
+        "label": "Cowl"
+      },
+      {
+        "value": 11,
+        "label": "Strapless"
+      },
+      {
+        "value": 12,
+        "label": "Surplice"
+      },
+      {
+        "value": 13,
+        "label": "Square neck"
+      },
+      {
+        "value": 14,
+        "label": "Spaghetti strap"
+      },
+      {
+        "value": 15,
+        "label": "Sweetheart"
+      },
+      {
+        "value": 16,
+        "label": "Cowl cutout"
+      },
+      {
+        "value": 17,
+        "label": "Strapless cutout"
+      },
+      {
+        "value": 18,
+        "label": "Surplice cutout"
+      },
+      {
+        "value": 19,
+        "label": "Square neck cutout"
+      },
+      {
+        "value": 20,
+        "label": "Spaghetti strap cutout"
+      },
+      {
+        "value": 21,
+        "label": "Sweetheart cutout"
+      }
+    ]
+  },
+  {
+    "name": "femaleShirtVariant",
+    "label": "Female shirt variant",
+    "group": "Clothing",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "suit fabric black"
+      },
+      {
+        "value": 2,
+        "label": "suit fabric blue"
+      },
+      {
+        "value": 4,
+        "label": "suit fabric biege"
+      },
+      {
+        "value": 3,
+        "label": "suit fabric deep plum"
+      },
+      {
+        "value": 5,
+        "label": "suit fabric grey"
+      },
+      {
+        "value": 6,
+        "label": "Black Leather"
+      },
+      {
+        "value": 7,
+        "label": "red leather"
+      },
+      {
+        "value": 8,
+        "label": "Copy of Blue Velvet"
+      },
+      {
+        "value": 9,
+        "label": "Blue Velvet"
+      },
+      {
+        "value": 10,
+        "label": "red velvet"
+      },
+      {
+        "value": 11,
+        "label": "Copy of Background Merged"
+      },
+      {
+        "value": 12,
+        "label": "Background Merged"
+      },
+      {
+        "value": 13,
+        "label": "chrome 2"
+      },
+      {
+        "value": 14,
+        "label": "chrome 1"
+      },
+      {
+        "value": 15,
+        "label": "jeans"
+      }
+    ]
+  },
+  {
+    "name": "frontChestPocket",
+    "label": "Front chest pocket",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "pocket-flap 2"
+      },
+      {
+        "value": 2,
+        "label": "pocket-pointed"
+      },
+      {
+        "value": 3,
+        "label": "pocket-rounded"
+      }
+    ]
+  },
+  {
+    "name": "frontExtendedSleeveVariant",
+    "label": "Front extended sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Arm - Sleeves - Extended Short Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontHipPocket",
+    "label": "Front hip pocket",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "pocket-slanted"
+      }
+    ]
+  },
+  {
+    "name": "frontShinPants2Variant",
+    "label": "Front shin pants2 variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Leg - Shin Pants 2 - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Leg - Shin Pants 2 - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Leg - Shin Pants 2 - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Leg - Shin Pants 2 - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Leg - Shin Pants 2 - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Leg - Shin Pants 2 - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Leg - Shin Pants 2 - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Leg - Shin Pants 2 - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Leg - Shin Pants 2 - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Leg - Shin Pants 2 - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Leg - Shin Pants 2 - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Leg - Shin Pants 2 - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Leg - Shin Pants 2 - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Leg - Shin Pants 2 - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontShinPantsVariant",
+    "label": "Front shin pants variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Leg - Shin Pants - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Leg - Shin Pants - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Leg - Shin Pants - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Leg - Shin Pants - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Leg - Shin Pants - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Leg - Shin Pants - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Leg - Shin Pants - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Leg - Shin Pants - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Leg - Shin Pants - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Leg - Shin Pants - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Leg - Shin Pants - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Leg - Shin Pants - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Leg - Shin Pants - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Leg - Shin Pants - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontShinStyle",
+    "label": "Front shin style",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Pants"
+      },
+      {
+        "value": 2,
+        "label": "Pants2"
+      }
+    ]
+  },
+  {
+    "name": "frontShortSleeveVariant",
+    "label": "Front short sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Arm - Sleeves - Short Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontShoulderSleeveVariant",
+    "label": "Front shoulder sleeve variant",
+    "group": "Sleeves",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Arm - Sleeves - Shoulder Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontThighShortsVariant",
+    "label": "Front thigh shorts variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Back Leg - Shorts - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Back Leg - Shorts - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Back Leg - Shorts - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Back Leg - Shorts - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Back Leg - Shorts - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Back Leg - Shorts - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Back Leg - Shorts - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Back Leg - Shorts - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Back Leg - Shorts - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Back Leg - Shorts - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Back Leg - Shorts - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Back Leg - Shorts - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Back Leg - Shorts - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Back Leg - Shorts - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "headStyle",
+    "label": "Head style",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "head_base"
+      },
+      {
+        "value": 2,
+        "label": "base_head1"
+      },
+      {
+        "value": 3,
+        "label": "base_head2.png"
+      },
+      {
+        "value": 4,
+        "label": "base_head3.png"
+      },
+      {
+        "value": 5,
+        "label": "base_head4"
+      },
+      {
+        "value": 6,
+        "label": "base_head5"
+      },
+      {
+        "value": 7,
+        "label": "New 1"
+      },
+      {
+        "value": 8,
+        "label": "New 2"
+      },
+      {
+        "value": 9,
+        "label": "New 3"
+      },
+      {
+        "value": 11,
+        "label": "Full rounded beard"
+      },
+      {
+        "value": 12,
+        "label": "Goatee"
+      }
+    ]
+  },
+  {
+    "name": "lips",
+    "label": "Lips",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "value": 11,
+        "label": "11"
+      },
+      {
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "value": 13,
+        "label": "13"
+      },
+      {
+        "value": 14,
+        "label": "14"
+      },
+      {
+        "value": 15,
+        "label": "15"
+      }
+    ]
+  },
+  {
+    "name": "mouth",
+    "label": "Mouth",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "value": 11,
+        "label": "11"
+      },
+      {
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "value": 13,
+        "label": "13"
+      },
+      {
+        "value": 14,
+        "label": "14"
+      },
+      {
+        "value": 15,
+        "label": "15"
+      }
+    ]
+  },
+  {
+    "name": "nose",
+    "label": "Nose",
+    "group": "Face & body",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "nose 1"
+      },
+      {
+        "value": 2,
+        "label": "nose 2"
+      }
+    ]
+  },
+  {
+    "name": "shirtFastener",
+    "label": "Shirt fastener",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "button-down-long"
+      },
+      {
+        "value": 2,
+        "label": "zipper-long"
+      }
+    ]
+  },
+  {
+    "name": "skinTone",
+    "label": "Skin tone",
+    "group": "Face & body",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Original"
+      },
+      {
+        "value": 1,
+        "label": "Brown"
+      }
+    ]
+  },
+  {
+    "name": "waistClothingVariant",
+    "label": "Waist clothing variant",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Pelvis - Clothing - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Pelvis - Clothing - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Pelvis - Clothing - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Pelvis - Clothing - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Pelvis - Clothing - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Pelvis - Clothing - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Pelvis - Clothing - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Pelvis - Clothing - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Pelvis - Clothing - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Pelvis - Clothing - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Pelvis - Clothing - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Pelvis - Clothing - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Pelvis - Clothing - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Pelvis - Clothing - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "earrings",
+    "label": "Earrings",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Earrings - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Earrings - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Earrings - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Earrings - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Earrings - Variant 05"
+      }
+    ]
+  },
+  {
+    "name": "frontFullSleeveVariant",
+    "label": "Front full sleeve variant",
+    "group": "Sleeves",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Arm - Sleeves - Full Arm Sleeves - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontShoe",
+    "label": "Front shoe",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Formal shoe"
+      },
+      {
+        "value": 2,
+        "label": "Canvas"
+      },
+      {
+        "value": 3,
+        "label": "Sneakers"
+      },
+      {
+        "value": 4,
+        "label": "Boots"
+      }
+    ]
+  },
+  {
+    "name": "frontSleeveStyle",
+    "label": "Front sleeve style",
+    "group": "Sleeves",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Shoulder"
+      },
+      {
+        "value": 2,
+        "label": "Short"
+      },
+      {
+        "value": 3,
+        "label": "Extended"
+      }
+    ]
+  },
+  {
+    "name": "frontThighPantsVariant",
+    "label": "Front thigh pants variant",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Front Leg - Thigh Pants - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Front Leg - Thigh Pants - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Front Leg - Thigh Pants - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Front Leg - Thigh Pants - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Front Leg - Thigh Pants - Variant 05"
+      },
+      {
+        "value": 6,
+        "label": "Front Leg - Thigh Pants - Variant 06"
+      },
+      {
+        "value": 7,
+        "label": "Front Leg - Thigh Pants - Variant 07"
+      },
+      {
+        "value": 8,
+        "label": "Front Leg - Thigh Pants - Variant 08"
+      },
+      {
+        "value": 9,
+        "label": "Front Leg - Thigh Pants - Variant 09"
+      },
+      {
+        "value": 10,
+        "label": "Front Leg - Thigh Pants - Variant 10"
+      },
+      {
+        "value": 11,
+        "label": "Front Leg - Thigh Pants - Variant 11"
+      },
+      {
+        "value": 12,
+        "label": "Front Leg - Thigh Pants - Variant 12"
+      },
+      {
+        "value": 13,
+        "label": "Front Leg - Thigh Pants - Variant 13"
+      },
+      {
+        "value": 14,
+        "label": "Front Leg - Thigh Pants - Variant 14"
+      }
+    ]
+  },
+  {
+    "name": "frontThighStyle",
+    "label": "Front thigh style",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Pants"
+      },
+      {
+        "value": 2,
+        "label": "Shorts"
+      }
+    ]
+  },
+  {
+    "name": "hairSet",
+    "label": "Hair set",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Male"
+      },
+      {
+        "value": 2,
+        "label": "Female"
+      }
+    ]
+  },
+  {
+    "name": "headwear",
+    "label": "Headwear",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 2,
+        "label": "Headwear and Footwear - Variant 04"
+      },
+      {
+        "value": 3,
+        "label": "Headwear and Footwear - Variant 05"
+      },
+      {
+        "value": 4,
+        "label": "Headwear and Footwear - Variant 06"
+      },
+      {
+        "value": 5,
+        "label": "Headwear and Footwear - Variant 07"
+      },
+      {
+        "value": 9,
+        "label": "Headwear and Footwear - Variant 11"
+      },
+      {
+        "value": 10,
+        "label": "Headwear and Footwear - Variant 12"
+      },
+      {
+        "value": 11,
+        "label": "Headwear and Footwear - Variant 13"
+      },
+      {
+        "value": 12,
+        "label": "Headwear and Footwear - Variant 14"
+      },
+      {
+        "value": 13,
+        "label": "Headwear and Footwear - Variant 15"
+      },
+      {
+        "value": 14,
+        "label": "Headwear and Footwear - Variant 16"
+      },
+      {
+        "value": 15,
+        "label": "Headwear and Footwear - Variant 17"
+      },
+      {
+        "value": 16,
+        "label": "Headwear and Footwear - Variant 18"
+      },
+      {
+        "value": 17,
+        "label": "Headwear and Footwear - Variant 19"
+      },
+      {
+        "value": 18,
+        "label": "Bandana face covering"
+      },
+      {
+        "value": 19,
+        "label": "Ski mask"
+      },
+      {
+        "value": 20,
+        "label": "Ghutra and agal"
+      },
+      {
+        "value": 21,
+        "label": "Baseball cap"
+      },
+      {
+        "value": 22,
+        "label": "Military helmet"
+      },
+      {
+        "value": 23,
+        "label": "Backward cap"
+      },
+      {
+        "value": 24,
+        "label": "Motorcycle helmet"
+      },
+      {
+        "value": 25,
+        "label": "Beanie"
+      }
+    ]
+  },
+  {
+    "name": "maleHairStyle",
+    "label": "Male hair style",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "hair 1"
+      },
+      {
+        "value": 2,
+        "label": "hair 2"
+      },
+      {
+        "value": 3,
+        "label": "hair 3"
+      },
+      {
+        "value": 4,
+        "label": "hair 4"
+      },
+      {
+        "value": 5,
+        "label": "hair 5"
+      },
+      {
+        "value": 6,
+        "label": "hair 6"
+      },
+      {
+        "value": 7,
+        "label": "hair 7"
+      },
+      {
+        "value": 8,
+        "label": "hair 8"
+      },
+      {
+        "value": 9,
+        "label": "hair 9"
+      },
+      {
+        "value": 10,
+        "label": "Male hair 10"
+      },
+      {
+        "value": 11,
+        "label": "Male hair 11"
+      },
+      {
+        "value": 12,
+        "label": "Male hair 12"
+      },
+      {
+        "value": 13,
+        "label": "Male hair 13"
+      },
+      {
+        "value": 14,
+        "label": "Male hair 14"
+      }
+    ]
+  },
+  {
+    "name": "necklace",
+    "label": "Necklace",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Necklaces - Variant 01"
+      },
+      {
+        "value": 2,
+        "label": "Necklaces - Variant 02"
+      },
+      {
+        "value": 3,
+        "label": "Necklaces - Variant 03"
+      },
+      {
+        "value": 4,
+        "label": "Necklaces - Variant 04"
+      },
+      {
+        "value": 5,
+        "label": "Short iced Cuban chain"
+      },
+      {
+        "value": 6,
+        "label": "Medium iced tennis chain"
+      },
+      {
+        "value": 7,
+        "label": "Long iced rope chain"
+      }
+    ]
+  },
+  {
+    "name": "shirtStyle",
+    "label": "Shirt style",
+    "group": "Clothing",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Tucked"
+      },
+      {
+        "value": 2,
+        "label": "Untucked"
+      },
+      {
+        "value": 3,
+        "label": "Turtleneck"
+      },
+      {
+        "value": 4,
+        "label": "V-neck tucked"
+      },
+      {
+        "value": 5,
+        "label": "V-neck untucked"
+      },
+      {
+        "value": 6,
+        "label": "Crewneck"
+      },
+      {
+        "value": 7,
+        "label": "Varsity jacket"
+      },
+      {
+        "value": 8,
+        "label": "V-neck"
+      },
+      {
+        "value": 9,
+        "label": "Blazer"
+      },
+      {
+        "value": 10,
+        "label": "Button-down"
+      }
+    ]
+  },
+  {
+    "name": "shirtVariant",
+    "label": "Shirt variant",
+    "group": "Clothing",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "value": 11,
+        "label": "11"
+      },
+      {
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "value": 13,
+        "label": "13"
+      },
+      {
+        "value": 14,
+        "label": "14"
+      }
+    ]
+  },
+  {
+    "name": "glasses",
+    "label": "Glasses",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Glasses 1 (previous headwear 1)"
+      },
+      {
+        "value": 2,
+        "label": "Glasses 2 (previous headwear 6)"
+      },
+      {
+        "value": 3,
+        "label": "Glasses 3 (previous headwear 7)"
+      },
+      {
+        "value": 4,
+        "label": "Glasses 4 (previous headwear 8)"
+      }
+    ]
+  },
+  {
+    "name": "hairColor",
+    "label": "Hair color",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Original"
+      },
+      {
+        "value": 1,
+        "label": "Black"
+      },
+      {
+        "value": 2,
+        "label": "Brown"
+      },
+      {
+        "value": 3,
+        "label": "Light platinum"
+      },
+      {
+        "value": 4,
+        "label": "Blonde"
+      }
+    ]
+  },
+  {
+    "name": "vestStyle",
+    "label": "Outerwear",
+    "group": "Clothing",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Police vest"
+      },
+      {
+        "value": 2,
+        "label": "Tactical vest"
+      },
+      {
+        "value": 3,
+        "label": "Worker vest"
+      },
+      {
+        "value": 4,
+        "label": "Jacket \u2014 Pink"
+      },
+      {
+        "value": 5,
+        "label": "Jacket \u2014 Navy"
+      },
+      {
+        "value": 6,
+        "label": "Jacket \u2014 Olive"
+      },
+      {
+        "value": 7,
+        "label": "Jacket \u2014 Cream"
+      },
+      {
+        "value": 8,
+        "label": "Varsity jacket"
+      },
+      {
+        "value": 9,
+        "label": "Blazer"
+      }
+    ]
+  },
+  {
+    "name": "outerwearVariant",
+    "label": "Outerwear texture",
+    "group": "Clothing",
+    "default": 1,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "value": 11,
+        "label": "11"
+      },
+      {
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "value": 13,
+        "label": "13"
+      },
+      {
+        "value": 14,
+        "label": "14"
+      }
+    ]
+  },
+  {
+    "name": "lipColor",
+    "label": "Lip color",
+    "group": "Face & body",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Original"
+      },
+      {
+        "value": 1,
+        "label": "Pink"
+      },
+      {
+        "value": 2,
+        "label": "Rose"
+      },
+      {
+        "value": 3,
+        "label": "Berry"
+      },
+      {
+        "value": 4,
+        "label": "Warm nude"
+      },
+      {
+        "value": 5,
+        "label": "Deep rose brown"
+      },
+      {
+        "value": 6,
+        "label": "Cocoa"
+      },
+      {
+        "value": 7,
+        "label": "Soft black"
+      }
+    ]
+  },
+  {
+    "name": "shoeColor",
+    "label": "Shoe color",
+    "group": "Legs & shoes",
+    "default": 1,
+    "options": [
+      {
+        "value": 1,
+        "label": "White"
+      },
+      {
+        "value": 2,
+        "label": "Charcoal"
+      },
+      {
+        "value": 3,
+        "label": "Black"
+      },
+      {
+        "value": 4,
+        "label": "Tan"
+      },
+      {
+        "value": 5,
+        "label": "Brown"
+      },
+      {
+        "value": 6,
+        "label": "Navy"
+      },
+      {
+        "value": 7,
+        "label": "Burgundy"
+      },
+      {
+        "value": 8,
+        "label": "Olive"
+      }
+    ]
+  },
+  {
+    "name": "wristAccessory",
+    "label": "Wrist accessory",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Watch"
+      },
+      {
+        "value": 2,
+        "label": "Bracelet"
+      }
+    ]
+  },
+  {
+    "name": "musicMode",
+    "label": "Performance",
+    "group": "Music",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Handheld microphone"
+      },
+      {
+        "value": 2,
+        "label": "Standing microphone"
+      },
+      {
+        "value": 3,
+        "label": "Headset microphone"
+      },
+      {
+        "value": 4,
+        "label": "DJ booth"
+      },
+      {
+        "value": 5,
+        "label": "Drum kit"
+      },
+      {
+        "value": 6,
+        "label": "Electric guitar"
+      },
+      {
+        "value": 7,
+        "label": "Acoustic guitar"
+      },
+      {
+        "value": 8,
+        "label": "Keyboard"
+      }
+    ]
+  },
+  {
+    "name": "bootShinLength",
+    "label": "Boot height",
+    "group": "Legs & shoes",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Tall"
+      },
+      {
+        "value": 1,
+        "label": "Short"
+      }
+    ]
+  },
+  {
+    "name": "talkMode",
+    "label": "Talking / singing",
+    "group": "Music",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Off"
+      },
+      {
+        "value": 1,
+        "label": "On"
+      }
+    ]
+  },
+  {
+    "name": "pendant",
+    "label": "Pendant",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Cross"
+      },
+      {
+        "value": 2,
+        "label": "VXR"
+      },
+      {
+        "value": 3,
+        "label": "NVC"
+      },
+      {
+        "value": 4,
+        "label": "Crown"
+      },
+      {
+        "value": 5,
+        "label": "Star"
+      }
+    ]
+  },
+  {
+    "name": "headwearColor",
+    "label": "Headwear color",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Original / Silver"
+      },
+      {
+        "value": 1,
+        "label": "Red"
+      },
+      {
+        "value": 2,
+        "label": "Navy"
+      },
+      {
+        "value": 3,
+        "label": "Black"
+      }
+    ]
+  },
+  {
+    "name": "jewelryColor",
+    "label": "Jewelry color",
+    "group": "Hair & details",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Silver"
+      },
+      {
+        "value": 1,
+        "label": "Gold"
+      },
+      {
+        "value": 2,
+        "label": "Rose gold"
+      },
+      {
+        "value": 3,
+        "label": "Black"
+      }
+    ]
+  }
+]

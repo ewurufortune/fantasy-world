@@ -1,0 +1,4858 @@
+{
+"types": {
+"13": {
+"name": "Drawable",
+"super": "Node"
+},
+"48": {
+"name": "DrawTarget",
+"super": "Component"
+},
+"592": {
+"name": "CustomPropertyColor",
+"super": "CustomProperty"
+},
+"653": {
+"name": "FocusData",
+"super": "Component"
+},
+"631": {
+"name": "ScriptInputBoolean",
+"super": "CustomPropertyBoolean"
+},
+"136": {
+"name": "BitmapCache",
+"super": "Component"
+},
+"130": {
+"name": "CustomPropertyString",
+"super": "CustomProperty"
+},
+"38": {
+"name": "TransformComponent",
+"super": "WorldTransformComponent"
+},
+"626": {
+"name": "ScriptInputColor",
+"super": "CustomPropertyColor"
+},
+"129": {
+"name": "CustomPropertyBoolean",
+"super": "CustomProperty"
+},
+"167": {
+"name": "CustomProperty",
+"super": "Component"
+},
+"618": {
+"name": "ScriptInputTrigger",
+"super": "CustomPropertyTrigger"
+},
+"127": {
+"name": "CustomPropertyNumber",
+"super": "CustomProperty"
+},
+"1039": {
+"name": "ComponentOrigin",
+"super": "Component"
+},
+"10": {
+"name": "Component",
+"super": "Core"
+},
+"612": {
+"name": "ScriptInputViewModelProperty",
+"super": "CustomProperty"
+},
+"513": {
+"name": "ForegroundLayoutDrawable",
+"super": "Drawable"
+},
+"621": {
+"name": "ScriptInputArtboard",
+"super": "CustomProperty"
+},
+"627": {
+"name": "ScriptInputString",
+"super": "CustomPropertyString"
+},
+"131": {
+"name": "OpenUrlEvent",
+"super": "Event"
+},
+"613": {
+"name": "CustomPropertyTrigger",
+"super": "CustomProperty"
+},
+"147": {
+"name": "Solo",
+"super": "Node"
+},
+"154": {
+"name": "LayerMask",
+"super": "Component"
+},
+"648": {
+"name": "ArtboardListMapRule",
+"super": "Component"
+},
+"1": {
+"name": "Artboard",
+"super": "LayoutComponent"
+},
+"148": {
+"name": "Joystick",
+"super": "Component"
+},
+"49": {
+"name": "DrawRules",
+"super": "ContainerComponent"
+},
+"11": {
+"name": "ContainerComponent",
+"super": "Component"
+},
+"92": {
+"name": "NestedArtboard",
+"super": "Drawable"
+},
+"128": {
+"name": "Event",
+"super": "CustomPropertyGroup"
+},
+"23": {
+"name": "Backboard",
+"super": "Core"
+},
+"451": {
+"name": "NestedArtboardLeaf",
+"super": "NestedArtboard"
+},
+"2": {
+"name": "Node",
+"super": "TransformComponent"
+},
+"548": {
+"name": "CustomPropertyGroup",
+"super": "ContainerComponent"
+},
+"153": {
+"name": "SelectionStyle",
+"super": "Core"
+},
+"611": {
+"name": "ScriptInputNumber",
+"super": "CustomPropertyNumber"
+},
+"559": {
+"name": "ArtboardComponentList",
+"super": "Drawable"
+},
+"616": {
+"name": "CustomPropertyEnum",
+"super": "CustomProperty"
+},
+"452": {
+"name": "NestedArtboardLayout",
+"super": "NestedArtboard"
+},
+"407": {
+"name": "AudioEvent",
+"super": "Event"
+},
+"409": {
+"name": "LayoutComponent",
+"super": "Drawable"
+},
+"91": {
+"name": "WorldTransformComponent",
+"super": "ContainerComponent"
+},
+"93": {
+"name": "NestedAnimation",
+"super": "ContainerComponent"
+},
+"446": {
+"name": "DataBind",
+"super": "Core"
+},
+"567": {
+"name": "BindablePropertyInteger",
+"super": "BindableProperty"
+},
+"590": {
+"name": "BindablePropertyList",
+"super": "BindableProperty"
+},
+"596": {
+"name": "BindablePropertyId",
+"super": "BindableProperty"
+},
+"597": {
+"name": "BindablePropertyArtboard",
+"super": "BindablePropertyId"
+},
+"662": {
+"name": "BindablePropertyViewModel",
+"super": "BindablePropertyId"
+},
+"9": {
+"name": "BindableProperty",
+"super": "Core"
+},
+"471": {
+"name": "BindablePropertyString",
+"super": "BindableProperty"
+},
+"473": {
+"name": "BindablePropertyNumber",
+"super": "BindableProperty"
+},
+"643": {
+"name": "DataBindPath",
+"super": "Core"
+},
+"588": {
+"name": "BindablePropertyAsset",
+"super": "BindablePropertyId"
+},
+"474": {
+"name": "BindablePropertyEnum",
+"super": "BindableProperty"
+},
+"475": {
+"name": "BindablePropertyColor",
+"super": "BindableProperty"
+},
+"472": {
+"name": "BindablePropertyBoolean",
+"super": "BindableProperty"
+},
+"503": {
+"name": "BindablePropertyTrigger",
+"super": "BindablePropertyInteger"
+},
+"447": {
+"name": "DataBindContext",
+"super": "DataBind"
+},
+"530": {
+"name": "DataConverterStringPad",
+"super": "DataConverter"
+},
+"514": {
+"name": "DataConverterSystemDegsToRads",
+"super": "DataConverterOperationValue"
+},
+"490": {
+"name": "DataConverterToString",
+"super": "DataConverter"
+},
+"535": {
+"name": "DataConverterBooleanNegate",
+"super": "DataConverter"
+},
+"499": {
+"name": "DataConverterGroup",
+"super": "DataConverter"
+},
+"517": {
+"name": "DataConverterOperationViewModel",
+"super": "DataConverterOperation"
+},
+"515": {
+"name": "DataConverterSystemNormalizer",
+"super": "DataConverterOperationValue"
+},
+"519": {
+"name": "DataConverterRangeMapper",
+"super": "DataConverter"
+},
+"489": {
+"name": "DataConverterRounder",
+"super": "DataConverter"
+},
+"534": {
+"name": "DataConverterInterpolator",
+"super": "DataConverter"
+},
+"498": {
+"name": "DataConverterGroupItem",
+"super": "Core"
+},
+"177": {
+"name": "DataConverterStringTemplate",
+"super": "DataConverter"
+},
+"617": {
+"name": "DataConverterToNumber",
+"super": "DataConverter"
+},
+"591": {
+"name": "DataConverterListToLength",
+"super": "DataConverter"
+},
+"568": {
+"name": "DataConverterNumberToList",
+"super": "DataConverter"
+},
+"488": {
+"name": "DataConverter",
+"super": "Core"
+},
+"536": {
+"name": "DataConverterFormula",
+"super": "DataConverter"
+},
+"532": {
+"name": "DataConverterStringTrim",
+"super": "DataConverter"
+},
+"500": {
+"name": "DataConverterOperationValue",
+"super": "DataConverterOperation"
+},
+"531": {
+"name": "DataConverterStringRemoveZeros",
+"super": "DataConverter"
+},
+"516": {
+"name": "DataConverterOperation",
+"super": "DataConverter"
+},
+"504": {
+"name": "DataConverterTrigger",
+"super": "DataConverter"
+},
+"540": {
+"name": "FormulaTokenParenthesisClose",
+"super": "FormulaTokenParenthesis"
+},
+"543": {
+"name": "FormulaTokenValue",
+"super": "FormulaToken"
+},
+"545": {
+"name": "FormulaTokenInput",
+"super": "FormulaToken"
+},
+"542": {
+"name": "FormulaTokenFunction",
+"super": "FormulaTokenParenthesis"
+},
+"537": {
+"name": "FormulaToken",
+"super": "Core"
+},
+"544": {
+"name": "FormulaTokenParenthesisOpen",
+"super": "FormulaTokenParenthesis"
+},
+"541": {
+"name": "FormulaTokenOperation",
+"super": "FormulaToken"
+},
+"538": {
+"name": "FormulaTokenArgumentSeparator",
+"super": "FormulaToken"
+},
+"539": {
+"name": "FormulaTokenParenthesis",
+"super": "FormulaToken"
+},
+"157": {
+"name": "StringTemplateArgumentString",
+"super": "StringTemplateArgument"
+},
+"156": {
+"name": "StringTemplateArgument",
+"super": "Core"
+},
+"176": {
+"name": "StringTemplateArgumentNumber",
+"super": "StringTemplateArgument"
+},
+"35": {
+"name": "CubicMirroredVertex",
+"super": "CubicVertex"
+},
+"14": {
+"name": "PathVertex",
+"super": "Vertex"
+},
+"16": {
+"name": "PointsPath",
+"super": "PointsCommonPath"
+},
+"51": {
+"name": "Polygon",
+"super": "ParametricPath"
+},
+"107": {
+"name": "Vertex",
+"super": "ContainerComponent"
+},
+"620": {
+"name": "PointsCommonPath",
+"super": "Path"
+},
+"5": {
+"name": "StraightVertex",
+"super": "PathVertex"
+},
+"7": {
+"name": "Rectangle",
+"super": "ParametricPath"
+},
+"3": {
+"name": "Shape",
+"super": "Drawable"
+},
+"52": {
+"name": "Star",
+"super": "Polygon"
+},
+"6": {
+"name": "CubicDetachedVertex",
+"super": "CubicVertex"
+},
+"109": {
+"name": "Mesh",
+"super": "ContainerComponent"
+},
+"619": {
+"name": "ListPath",
+"super": "PointsCommonPath"
+},
+"34": {
+"name": "CubicAsymmetricVertex",
+"super": "CubicVertex"
+},
+"12": {
+"name": "Path",
+"super": "Node"
+},
+"36": {
+"name": "CubicVertex",
+"super": "PathVertex"
+},
+"100": {
+"name": "Image",
+"super": "Drawable"
+},
+"8": {
+"name": "Triangle",
+"super": "ParametricPath"
+},
+"108": {
+"name": "MeshVertex",
+"super": "Vertex"
+},
+"15": {
+"name": "ParametricPath",
+"super": "Path"
+},
+"111": {
+"name": "ContourMeshVertex",
+"super": "MeshVertex"
+},
+"4": {
+"name": "Ellipse",
+"super": "ParametricPath"
+},
+"42": {
+"name": "ClippingShape",
+"super": "Component"
+},
+"1089": {
+"name": "AngularGradient",
+"super": "LinearGradient"
+},
+"113": {
+"name": "PaintImage",
+"super": "Component"
+},
+"21": {
+"name": "ShapePaint",
+"super": "ContainerComponent"
+},
+"20": {
+"name": "Fill",
+"super": "ShapePaint"
+},
+"22": {
+"name": "LinearGradient",
+"super": "ContainerComponent"
+},
+"17": {
+"name": "RadialGradient",
+"super": "LinearGradient"
+},
+"533": {
+"name": "Feather",
+"super": "ContainerComponent"
+},
+"18": {
+"name": "SolidColor",
+"super": "Component"
+},
+"19": {
+"name": "GradientStop",
+"super": "Component"
+},
+"645": {
+"name": "GroupEffect",
+"super": "ContainerComponent"
+},
+"644": {
+"name": "TargetEffect",
+"super": "Component"
+},
+"507": {
+"name": "Dash",
+"super": "Component"
+},
+"24": {
+"name": "Stroke",
+"super": "ShapePaint"
+},
+"47": {
+"name": "TrimPath",
+"super": "Component"
+},
+"506": {
+"name": "DashPath",
+"super": "ContainerComponent"
+},
+"571": {
+"name": "TextInputCursor",
+"super": "TextInputDrawable"
+},
+"144": {
+"name": "TextStyleAxis",
+"super": "Component"
+},
+"546": {
+"name": "TextTargetModifier",
+"super": "TextModifier"
+},
+"134": {
+"name": "Text",
+"super": "Drawable"
+},
+"573": {
+"name": "TextStyle",
+"super": "TextStyleReference"
+},
+"161": {
+"name": "TextShapeModifier",
+"super": "TextModifier"
+},
+"162": {
+"name": "TextVariationModifier",
+"super": "TextShapeModifier"
+},
+"158": {
+"name": "TextModifierRange",
+"super": "ContainerComponent"
+},
+"569": {
+"name": "TextInput",
+"super": "Drawable"
+},
+"570": {
+"name": "TextInputDrawable",
+"super": "Drawable"
+},
+"575": {
+"name": "TextInputSelectedText",
+"super": "TextInputDrawable"
+},
+"1069": {
+"name": "TextStyleBackground",
+"super": "ContainerComponent"
+},
+"1101": {
+"name": "TextStyleGlobal",
+"super": "TextStyleReference"
+},
+"159": {
+"name": "TextModifierGroup",
+"super": "ContainerComponent"
+},
+"547": {
+"name": "TextFollowPathModifier",
+"super": "TextTargetModifier"
+},
+"160": {
+"name": "TextModifier",
+"super": "Component"
+},
+"164": {
+"name": "TextStyleFeature",
+"super": "Component"
+},
+"1100": {
+"name": "TextStyleReference",
+"super": "ContainerComponent"
+},
+"574": {
+"name": "TextInputSelection",
+"super": "TextInputDrawable"
+},
+"135": {
+"name": "TextValueRun",
+"super": "Component"
+},
+"137": {
+"name": "TextStylePaint",
+"super": "TextStyle"
+},
+"572": {
+"name": "TextInputText",
+"super": "TextInputDrawable"
+},
+"103": {
+"name": "FileAsset",
+"super": "Asset"
+},
+"529": {
+"name": "ScriptAsset",
+"super": "TextAsset"
+},
+"1071": {
+"name": "ScriptModuleAsset",
+"super": "FileAsset"
+},
+"406": {
+"name": "AudioAsset",
+"super": "ExportAudio"
+},
+"141": {
+"name": "FontAsset",
+"super": "FileAsset"
+},
+"105": {
+"name": "ImageAsset",
+"super": "DrawableAsset"
+},
+"971": {
+"name": "TextAsset",
+"super": "FileAsset"
+},
+"99": {
+"name": "Asset",
+"super": "Core"
+},
+"106": {
+"name": "FileAssetContents",
+"super": "Core"
+},
+"104": {
+"name": "DrawableAsset",
+"super": "FileAsset"
+},
+"970": {
+"name": "ShaderAsset",
+"super": "TextAsset"
+},
+"649": {
+"name": "BlobAsset",
+"super": "FileAsset"
+},
+"642": {
+"name": "ManifestAsset",
+"super": "FileAsset"
+},
+"422": {
+"name": "ExportAudio",
+"super": "FileAsset"
+},
+"629": {
+"name": "ScriptedDataConverter",
+"super": "DataConverter"
+},
+"640": {
+"name": "ScriptedPathEffect",
+"super": "ContainerComponent"
+},
+"603": {
+"name": "ScriptedDrawable",
+"super": "Drawable"
+},
+"637": {
+"name": "ScriptedLayout",
+"super": "ScriptedDrawable"
+},
+"972": {
+"name": "ScriptedInterpolator",
+"super": "KeyFrameInterpolator"
+},
+"110": {
+"name": "ScriptedTransition",
+"super": "ScriptedDrawable"
+},
+"668": {
+"name": "SemanticData",
+"super": "Component"
+},
+"81": {
+"name": "IKConstraint",
+"super": "TargetedConstraint"
+},
+"82": {
+"name": "DistanceConstraint",
+"super": "TargetedConstraint"
+},
+"89": {
+"name": "RotationConstraint",
+"super": "TransformComponentConstraint"
+},
+"90": {
+"name": "TransformSpaceConstraint",
+"super": "TargetedConstraint"
+},
+"88": {
+"name": "ScaleConstraint",
+"super": "TransformComponentConstraintY"
+},
+"86": {
+"name": "TransformComponentConstraintY",
+"super": "TransformComponentConstraint"
+},
+"79": {
+"name": "Constraint",
+"super": "Component"
+},
+"87": {
+"name": "TranslationConstraint",
+"super": "TransformComponentConstraintY"
+},
+"85": {
+"name": "TransformComponentConstraint",
+"super": "TransformSpaceConstraint"
+},
+"83": {
+"name": "TransformConstraint",
+"super": "TransformSpaceConstraint"
+},
+"520": {
+"name": "DraggableConstraint",
+"super": "Constraint"
+},
+"165": {
+"name": "FollowPathConstraint",
+"super": "TransformSpaceConstraint"
+},
+"625": {
+"name": "ListFollowPathConstraint",
+"super": "FollowPathConstraint"
+},
+"80": {
+"name": "TargetedConstraint",
+"super": "Constraint"
+},
+"524": {
+"name": "ClampedScrollPhysics",
+"super": "ScrollPhysics"
+},
+"523": {
+"name": "ScrollPhysics",
+"super": "Component"
+},
+"525": {
+"name": "ElasticScrollPhysics",
+"super": "ScrollPhysics"
+},
+"522": {
+"name": "ScrollBarConstraint",
+"super": "DraggableConstraint"
+},
+"521": {
+"name": "ScrollConstraint",
+"super": "DraggableConstraint"
+},
+"494": {
+"name": "AxisY",
+"super": "Axis"
+},
+"606": {
+"name": "ArtboardComponentListOverride",
+"super": "Component"
+},
+"1068": {
+"name": "GridItemPlacement",
+"super": "Component"
+},
+"1066": {
+"name": "LayoutParticipant",
+"super": "LayoutNodeStyle"
+},
+"508": {
+"name": "NSlicedNode",
+"super": "Node"
+},
+"493": {
+"name": "NSlicer",
+"super": "ContainerComponent"
+},
+"1057": {
+"name": "LayoutNodeStyle",
+"super": "LayoutSizingStyle"
+},
+"1056": {
+"name": "LayoutSizingStyle",
+"super": "Component"
+},
+"420": {
+"name": "LayoutComponentStyle",
+"super": "LayoutSizingStyle"
+},
+"492": {
+"name": "Axis",
+"super": "Component"
+},
+"1058": {
+"name": "GridTrack",
+"super": "Component"
+},
+"491": {
+"name": "NSlicerTileMode",
+"super": "Component"
+},
+"495": {
+"name": "AxisX",
+"super": "Axis"
+},
+"598": {
+"name": "ViewModelPropertyArtboard",
+"super": "ViewModelProperty"
+},
+"1034": {
+"name": "ViewModelPropertyAssetFont",
+"super": "ViewModelPropertyAsset"
+},
+"1043": {
+"name": "ViewModelPropertyAssetBlob",
+"super": "ViewModelPropertyAsset"
+},
+"438": {
+"name": "DataEnumCustom",
+"super": "DataEnum"
+},
+"586": {
+"name": "ViewModelInstanceAsset",
+"super": "ViewModelInstanceValue"
+},
+"511": {
+"name": "ViewModelPropertyEnumSystem",
+"super": "ViewModelPropertyEnum"
+},
+"445": {
+"name": "DataEnumValue",
+"super": "Core"
+},
+"429": {
+"name": "ViewModelComponent",
+"super": "Core"
+},
+"439": {
+"name": "ViewModelPropertyEnumCustom",
+"super": "ViewModelPropertyEnum"
+},
+"509": {
+"name": "ViewModelPropertyEnum",
+"super": "ViewModelProperty"
+},
+"599": {
+"name": "ViewModelInstanceArtboard",
+"super": "ViewModelInstanceValue"
+},
+"437": {
+"name": "ViewModelInstance",
+"super": "ContainerComponent"
+},
+"501": {
+"name": "ViewModelInstanceTrigger",
+"super": "ViewModelInstanceValue"
+},
+"443": {
+"name": "ViewModelPropertyString",
+"super": "ViewModelProperty"
+},
+"432": {
+"name": "ViewModelInstanceEnum",
+"super": "ViewModelInstanceValue"
+},
+"436": {
+"name": "ViewModelPropertyViewModel",
+"super": "ViewModelProperty"
+},
+"566": {
+"name": "ViewModelInstanceSymbolListIndex",
+"super": "ViewModelInstanceSymbol"
+},
+"431": {
+"name": "ViewModelPropertyNumber",
+"super": "ViewModelProperty"
+},
+"1035": {
+"name": "ViewModelInstanceAssetFont",
+"super": "ViewModelInstanceAsset"
+},
+"444": {
+"name": "ViewModelInstanceViewModel",
+"super": "ViewModelInstanceValue"
+},
+"435": {
+"name": "ViewModel",
+"super": "ViewModelComponent"
+},
+"434": {
+"name": "ViewModelPropertyList",
+"super": "ViewModelProperty"
+},
+"426": {
+"name": "ViewModelInstanceColor",
+"super": "ViewModelInstanceValue"
+},
+"512": {
+"name": "DataEnumSystem",
+"super": "DataEnum"
+},
+"427": {
+"name": "ViewModelInstanceListItem",
+"super": "Core"
+},
+"584": {
+"name": "ViewModelPropertyAsset",
+"super": "ViewModelProperty"
+},
+"565": {
+"name": "ViewModelInstanceSymbol",
+"super": "ViewModelInstanceValue"
+},
+"585": {
+"name": "ViewModelPropertyAssetImage",
+"super": "ViewModelPropertyAsset"
+},
+"587": {
+"name": "ViewModelInstanceAssetImage",
+"super": "ViewModelInstanceAsset"
+},
+"433": {
+"name": "ViewModelInstanceString",
+"super": "ViewModelInstanceValue"
+},
+"428": {
+"name": "ViewModelInstanceValue",
+"super": "Component"
+},
+"442": {
+"name": "ViewModelInstanceNumber",
+"super": "ViewModelInstanceValue"
+},
+"1044": {
+"name": "ViewModelInstanceAssetBlob",
+"super": "ViewModelInstanceAsset"
+},
+"441": {
+"name": "ViewModelInstanceList",
+"super": "ViewModelInstanceValue"
+},
+"502": {
+"name": "ViewModelPropertyTrigger",
+"super": "ViewModelProperty"
+},
+"563": {
+"name": "ViewModelPropertySymbol",
+"super": "ViewModelProperty"
+},
+"448": {
+"name": "ViewModelPropertyBoolean",
+"super": "ViewModelProperty"
+},
+"564": {
+"name": "ViewModelPropertySymbolListIndex",
+"super": "ViewModelPropertySymbol"
+},
+"440": {
+"name": "ViewModelPropertyColor",
+"super": "ViewModelProperty"
+},
+"430": {
+"name": "ViewModelProperty",
+"super": "ViewModelComponent"
+},
+"510": {
+"name": "DataEnum",
+"super": "Core"
+},
+"449": {
+"name": "ViewModelInstanceBoolean",
+"super": "ViewModelInstanceValue"
+},
+"664": {
+"name": "KeyboardInput",
+"super": "UserInput"
+},
+"670": {
+"name": "SemanticInput",
+"super": "UserInput"
+},
+"974": {
+"name": "GamepadInput",
+"super": "UserInput"
+},
+"663": {
+"name": "UserInput",
+"super": "Core"
+},
+"66": {
+"name": "StateMachineLayerComponent",
+"super": "Core"
+},
+"63": {
+"name": "EntryState",
+"super": "LayerState"
+},
+"124": {
+"name": "NestedNumber",
+"super": "NestedInput"
+},
+"50": {
+"name": "KeyFrameId",
+"super": "InterpolatingKeyFrame"
+},
+"170": {
+"name": "InterpolatingKeyFrame",
+"super": "KeyFrame"
+},
+"123": {
+"name": "NestedBool",
+"super": "NestedInput"
+},
+"26": {
+"name": "KeyedProperty",
+"super": "Core"
+},
+"163": {
+"name": "CubicInterpolatorComponent",
+"super": "Component"
+},
+"169": {
+"name": "StateMachineFireEvent",
+"super": "StateMachineFireAction"
+},
+"593": {
+"name": "TransitionSelfComparator",
+"super": "TransitionComparator"
+},
+"647": {
+"name": "ScriptedTransitionCondition",
+"super": "TransitionCondition"
+},
+"114": {
+"name": "StateMachineListenerSingle",
+"super": "StateMachineListener"
+},
+"476": {
+"name": "TransitionCondition",
+"super": "Core"
+},
+"118": {
+"name": "ListenerNumberChange",
+"super": "ListenerInputChange"
+},
+"138": {
+"name": "CubicValueInterpolator",
+"super": "CubicInterpolator"
+},
+"528": {
+"name": "BlendState1DViewModel",
+"super": "BlendState1D"
+},
+"75": {
+"name": "BlendAnimation1D",
+"super": "BlendAnimation"
+},
+"497": {
+"name": "TransitionArtboardCondition",
+"super": "TransitionViewModelCondition"
+},
+"117": {
+"name": "ListenerBoolChange",
+"super": "ListenerInputChange"
+},
+"97": {
+"name": "NestedLinearAnimation",
+"super": "NestedAnimation"
+},
+"54": {
+"name": "StateMachineComponent",
+"super": "Core"
+},
+"28": {
+"name": "CubicEaseInterpolator",
+"super": "CubicInterpolator"
+},
+"139": {
+"name": "CubicInterpolator",
+"super": "KeyFrameInterpolator"
+},
+"53": {
+"name": "StateMachine",
+"super": "Animation"
+},
+"30": {
+"name": "KeyFrameDouble",
+"super": "InterpolatingKeyFrame"
+},
+"630": {
+"name": "TransitionValueArtboardComparator",
+"super": "TransitionValueIdComparator"
+},
+"450": {
+"name": "KeyFrameUint",
+"super": "InterpolatingKeyFrame"
+},
+"60": {
+"name": "LayerState",
+"super": "StateMachineLayerComponent"
+},
+"654": {
+"name": "StateMachineListener",
+"super": "StateMachineComponent"
+},
+"71": {
+"name": "TransitionBoolCondition",
+"super": "TransitionValueCondition"
+},
+"483": {
+"name": "TransitionValueColorComparator",
+"super": "TransitionValueComparator"
+},
+"29": {
+"name": "KeyFrame",
+"super": "Core"
+},
+"1037": {
+"name": "FocusActionClear",
+"super": "FocusAction"
+},
+"56": {
+"name": "StateMachineNumber",
+"super": "StateMachineInput"
+},
+"58": {
+"name": "StateMachineTrigger",
+"super": "StateMachineInput"
+},
+"27": {
+"name": "Animation",
+"super": "Core"
+},
+"484": {
+"name": "TransitionValueNumberComparator",
+"super": "TransitionValueComparator"
+},
+"121": {
+"name": "NestedInput",
+"super": "Component"
+},
+"76": {
+"name": "BlendState1DInput",
+"super": "BlendState1D"
+},
+"98": {
+"name": "NestedRemapAnimation",
+"super": "NestedLinearAnimation"
+},
+"142": {
+"name": "KeyFrameString",
+"super": "InterpolatingKeyFrame"
+},
+"115": {
+"name": "ListenerTriggerChange",
+"super": "ListenerInputChange"
+},
+"487": {
+"name": "ListenerViewModelChange",
+"super": "ListenerAction"
+},
+"61": {
+"name": "AnimationState",
+"super": "AdvanceableState"
+},
+"25": {
+"name": "KeyedObject",
+"super": "Core"
+},
+"96": {
+"name": "NestedSimpleAnimation",
+"super": "NestedLinearAnimation"
+},
+"168": {
+"name": "ListenerFireEvent",
+"super": "ListenerAction"
+},
+"652": {
+"name": "FocusActionTarget",
+"super": "FocusAction"
+},
+"482": {
+"name": "TransitionViewModelCondition",
+"super": "TransitionCondition"
+},
+"672": {
+"name": "FocusActionTraversal",
+"super": "FocusAction"
+},
+"174": {
+"name": "ElasticInterpolator",
+"super": "KeyFrameInterpolator"
+},
+"126": {
+"name": "ListenerAlignTarget",
+"super": "ListenerAction"
+},
+"84": {
+"name": "KeyFrameBool",
+"super": "InterpolatingKeyFrame"
+},
+"614": {
+"name": "StateMachineFireTrigger",
+"super": "StateMachineFireAction"
+},
+"671": {
+"name": "FocusAction",
+"super": "ListenerAction"
+},
+"1038": {
+"name": "TransitionFocusCondition",
+"super": "TransitionViewModelCondition"
+},
+"59": {
+"name": "StateMachineBool",
+"super": "StateMachineInput"
+},
+"646": {
+"name": "ScriptedListenerAction",
+"super": "ListenerAction"
+},
+"95": {
+"name": "NestedStateMachine",
+"super": "NestedAnimation"
+},
+"505": {
+"name": "TransitionValueTriggerComparator",
+"super": "TransitionValueComparator"
+},
+"68": {
+"name": "TransitionTriggerCondition",
+"super": "TransitionInputCondition"
+},
+"37": {
+"name": "KeyFrameColor",
+"super": "InterpolatingKeyFrame"
+},
+"175": {
+"name": "KeyFrameInterpolator",
+"super": "Core"
+},
+"602": {
+"name": "TransitionValueAssetComparator",
+"super": "TransitionValueIdComparator"
+},
+"496": {
+"name": "TransitionPropertyArtboardComparator",
+"super": "TransitionPropertyComparator"
+},
+"527": {
+"name": "BlendState1D",
+"super": "BlendState"
+},
+"1067": {
+"name": "KeyFrameInt",
+"super": "InterpolatingKeyFrame"
+},
+"481": {
+"name": "TransitionValueBooleanComparator",
+"super": "TransitionValueComparator"
+},
+"667": {
+"name": "TransitionPropertyComponentComparator",
+"super": "TransitionPropertyComparator"
+},
+"116": {
+"name": "ListenerInputChange",
+"super": "ListenerAction"
+},
+"485": {
+"name": "TransitionValueEnumComparator",
+"super": "TransitionValueIdComparator"
+},
+"62": {
+"name": "AnyState",
+"super": "LayerState"
+},
+"145": {
+"name": "AdvanceableState",
+"super": "LayerState"
+},
+"477": {
+"name": "TransitionComparator",
+"super": "Core"
+},
+"480": {
+"name": "TransitionValueComparator",
+"super": "TransitionComparator"
+},
+"69": {
+"name": "TransitionValueCondition",
+"super": "TransitionInputCondition"
+},
+"486": {
+"name": "TransitionValueStringComparator",
+"super": "TransitionValueComparator"
+},
+"55": {
+"name": "StateMachineInput",
+"super": "StateMachineComponent"
+},
+"57": {
+"name": "StateMachineLayer",
+"super": "StateMachineComponent"
+},
+"67": {
+"name": "TransitionInputCondition",
+"super": "TransitionCondition"
+},
+"74": {
+"name": "BlendAnimation",
+"super": "Core"
+},
+"72": {
+"name": "BlendState",
+"super": "LayerState"
+},
+"122": {
+"name": "NestedTrigger",
+"super": "NestedInput"
+},
+"171": {
+"name": "KeyFrameCallback",
+"super": "KeyFrame"
+},
+"77": {
+"name": "BlendAnimationDirect",
+"super": "BlendAnimation"
+},
+"65": {
+"name": "StateTransition",
+"super": "StateMachineLayerComponent"
+},
+"78": {
+"name": "BlendStateTransition",
+"super": "StateTransition"
+},
+"601": {
+"name": "TransitionValueIdComparator",
+"super": "TransitionValueComparator"
+},
+"64": {
+"name": "ExitState",
+"super": "LayerState"
+},
+"73": {
+"name": "BlendStateDirect",
+"super": "BlendState"
+},
+"478": {
+"name": "TransitionPropertyComparator",
+"super": "TransitionComparator"
+},
+"125": {
+"name": "ListenerAction",
+"super": "Core"
+},
+"615": {
+"name": "StateMachineFireAction",
+"super": "Core"
+},
+"31": {
+"name": "LinearAnimation",
+"super": "Animation"
+},
+"479": {
+"name": "TransitionPropertyViewModelComparator",
+"super": "TransitionPropertyComparator"
+},
+"70": {
+"name": "TransitionNumberCondition",
+"super": "TransitionValueCondition"
+},
+"659": {
+"name": "ListenerInputTypeEvent",
+"super": "ListenerInputType"
+},
+"658": {
+"name": "ListenerInputType",
+"super": "Core"
+},
+"666": {
+"name": "ListenerInputTypeText",
+"super": "ListenerInputType"
+},
+"660": {
+"name": "ListenerInputTypeViewModel",
+"super": "ListenerInputType"
+},
+"155": {
+"name": "ListenerInputTypePointerButton",
+"super": "ListenerInputType"
+},
+"669": {
+"name": "ListenerInputTypeSemantic",
+"super": "ListenerInputType"
+},
+"665": {
+"name": "ListenerInputTypeKeyboard",
+"super": "ListenerInputType"
+},
+"973": {
+"name": "ListenerInputTypeGamepad",
+"super": "ListenerInputType"
+},
+"41": {
+"name": "RootBone",
+"super": "Bone"
+},
+"44": {
+"name": "Tendon",
+"super": "Component"
+},
+"40": {
+"name": "Bone",
+"super": "SkeletalComponent"
+},
+"43": {
+"name": "Skin",
+"super": "ContainerComponent"
+},
+"46": {
+"name": "CubicWeight",
+"super": "Weight"
+},
+"39": {
+"name": "SkeletalComponent",
+"super": "TransformComponent"
+},
+"45": {
+"name": "Weight",
+"super": "Component"
+}
+},
+"props": {
+"23": {
+"name": "blendModeValue",
+"type": "CoreUintType",
+"owner": "Drawable"
+},
+"450": {
+"name": "additiveAmount",
+"type": "CoreUintType",
+"owner": "Drawable"
+},
+"129": {
+"name": "drawableFlags",
+"type": "CoreUintType",
+"owner": "Drawable"
+},
+"119": {
+"name": "drawableId",
+"type": "CoreIdType",
+"owner": "DrawTarget"
+},
+"120": {
+"name": "placementValue",
+"type": "CoreUintType",
+"owner": "DrawTarget"
+},
+"836": {
+"name": "propertyValue",
+"type": "CoreColorType",
+"owner": "CustomPropertyColor"
+},
+"1033": {
+"name": "focusFlags",
+"type": "CoreUintType",
+"owner": "FocusData"
+},
+"953": {
+"name": "canFocus",
+"type": "?",
+"owner": "FocusData"
+},
+"954": {
+"name": "canTouch",
+"type": "?",
+"owner": "FocusData"
+},
+"955": {
+"name": "canTraverse",
+"type": "?",
+"owner": "FocusData"
+},
+"956": {
+"name": "edgeBehaviorValue",
+"type": "CoreUintType",
+"owner": "FocusData"
+},
+"417": {
+"name": "resolution",
+"type": "CoreDoubleType",
+"owner": "BitmapCache"
+},
+"418": {
+"name": "cacheFlags",
+"type": "CoreUintType",
+"owner": "BitmapCache"
+},
+"419": {
+"name": "cacheEnabled",
+"type": "?",
+"owner": "BitmapCache"
+},
+"420": {
+"name": "dither",
+"type": "?",
+"owner": "BitmapCache"
+},
+"246": {
+"name": "propertyValue",
+"type": "CoreStringType",
+"owner": "CustomPropertyString"
+},
+"15": {
+"name": "rotation",
+"type": "CoreDoubleType",
+"owner": "TransformComponent"
+},
+"16": {
+"name": "scaleX",
+"type": "CoreDoubleType",
+"owner": "TransformComponent"
+},
+"17": {
+"name": "scaleY",
+"type": "CoreDoubleType",
+"owner": "TransformComponent"
+},
+"245": {
+"name": "propertyValue",
+"type": "CoreBoolType",
+"owner": "CustomPropertyBoolean"
+},
+"449": {
+"name": "nameId",
+"type": "CoreUintType",
+"owner": "CustomProperty"
+},
+"243": {
+"name": "propertyValue",
+"type": "CoreDoubleType",
+"owner": "CustomPropertyNumber"
+},
+"1040": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "ComponentOrigin"
+},
+"1041": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "ComponentOrigin"
+},
+"4": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "Component"
+},
+"5": {
+"name": "parentId",
+"type": "CoreIdType",
+"owner": "Component"
+},
+"866": {
+"name": "dataBindPathIds",
+"type": "CoreBytesType",
+"owner": "ScriptInputViewModelProperty"
+},
+"876": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "ScriptInputArtboard"
+},
+"248": {
+"name": "url",
+"type": "CoreStringType",
+"owner": "OpenUrlEvent"
+},
+"249": {
+"name": "targetValue",
+"type": "CoreUintType",
+"owner": "OpenUrlEvent"
+},
+"869": {
+"name": "fire",
+"type": "?",
+"owner": "CustomPropertyTrigger"
+},
+"870": {
+"name": "propertyValue",
+"type": "CoreUintType",
+"owner": "CustomPropertyTrigger"
+},
+"296": {
+"name": "activeComponentId",
+"type": "CoreIdType",
+"owner": "Solo"
+},
+"459": {
+"name": "sourceId",
+"type": "CoreIdType",
+"owner": "LayerMask"
+},
+"460": {
+"name": "maskFlags",
+"type": "CoreUintType",
+"owner": "LayerMask"
+},
+"455": {
+"name": "maskModeValue",
+"type": "?",
+"owner": "LayerMask"
+},
+"456": {
+"name": "isVisible",
+"type": "?",
+"owner": "LayerMask"
+},
+"457": {
+"name": "sourceDraws",
+"type": "?",
+"owner": "LayerMask"
+},
+"461": {
+"name": "useCustomBounds",
+"type": "?",
+"owner": "LayerMask"
+},
+"458": {
+"name": "resolution",
+"type": "CoreDoubleType",
+"owner": "LayerMask"
+},
+"462": {
+"name": "boundsX",
+"type": "CoreDoubleType",
+"owner": "LayerMask"
+},
+"463": {
+"name": "boundsY",
+"type": "CoreDoubleType",
+"owner": "LayerMask"
+},
+"464": {
+"name": "boundsWidth",
+"type": "CoreDoubleType",
+"owner": "LayerMask"
+},
+"465": {
+"name": "boundsHeight",
+"type": "CoreDoubleType",
+"owner": "LayerMask"
+},
+"934": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "ArtboardListMapRule"
+},
+"935": {
+"name": "viewModelId",
+"type": "CoreIdType",
+"owner": "ArtboardListMapRule"
+},
+"11": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "Artboard"
+},
+"12": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "Artboard"
+},
+"236": {
+"name": "defaultStateMachineId",
+"type": "CoreIdType",
+"owner": "Artboard"
+},
+"583": {
+"name": "viewModelId",
+"type": "CoreIdType",
+"owner": "Artboard"
+},
+"299": {
+"name": "x",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"300": {
+"name": "y",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"303": {
+"name": "posX",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"304": {
+"name": "posY",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"307": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"308": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"305": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"306": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "Joystick"
+},
+"301": {
+"name": "xId",
+"type": "CoreIdType",
+"owner": "Joystick"
+},
+"302": {
+"name": "yId",
+"type": "CoreIdType",
+"owner": "Joystick"
+},
+"312": {
+"name": "joystickFlags",
+"type": "CoreUintType",
+"owner": "Joystick"
+},
+"313": {
+"name": "handleSourceId",
+"type": "CoreIdType",
+"owner": "Joystick"
+},
+"121": {
+"name": "drawTargetId",
+"type": "CoreIdType",
+"owner": "DrawRules"
+},
+"197": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "NestedArtboard"
+},
+"582": {
+"name": "dataBindPathIds",
+"type": "CoreBytesType",
+"owner": "NestedArtboard"
+},
+"895": {
+"name": "isPaused",
+"type": "CoreBoolType",
+"owner": "NestedArtboard"
+},
+"907": {
+"name": "speed",
+"type": "CoreDoubleType",
+"owner": "NestedArtboard"
+},
+"908": {
+"name": "quantize",
+"type": "CoreDoubleType",
+"owner": "NestedArtboard"
+},
+"1014": {
+"name": "isStateful",
+"type": "CoreBoolType",
+"owner": "NestedArtboard"
+},
+"395": {
+"name": "trigger",
+"type": "?",
+"owner": "Event"
+},
+"538": {
+"name": "fit",
+"type": "CoreUintType",
+"owner": "NestedArtboardLeaf"
+},
+"1098": {
+"name": "fitToLayoutParent",
+"type": "CoreBoolType",
+"owner": "NestedArtboardLeaf"
+},
+"644": {
+"name": "alignmentX",
+"type": "CoreDoubleType",
+"owner": "NestedArtboardLeaf"
+},
+"645": {
+"name": "alignmentY",
+"type": "CoreDoubleType",
+"owner": "NestedArtboardLeaf"
+},
+"13": {
+"name": "x",
+"type": "CoreDoubleType",
+"owner": "Node"
+},
+"9": {
+"name": "xArtboard",
+"type": "?",
+"owner": "Node"
+},
+"14": {
+"name": "y",
+"type": "CoreDoubleType",
+"owner": "Node"
+},
+"10": {
+"name": "yArtboard",
+"type": "?",
+"owner": "Node"
+},
+"806": {
+"name": "computedLocalX",
+"type": "?",
+"owner": "Node"
+},
+"807": {
+"name": "computedLocalY",
+"type": "?",
+"owner": "Node"
+},
+"808": {
+"name": "computedWorldX",
+"type": "?",
+"owner": "Node"
+},
+"809": {
+"name": "computedWorldY",
+"type": "?",
+"owner": "Node"
+},
+"864": {
+"name": "computedRootX",
+"type": "?",
+"owner": "Node"
+},
+"865": {
+"name": "computedRootY",
+"type": "?",
+"owner": "Node"
+},
+"810": {
+"name": "computedWidth",
+"type": "?",
+"owner": "Node"
+},
+"811": {
+"name": "computedHeight",
+"type": "?",
+"owner": "Node"
+},
+"447": {
+"name": "highlightColor",
+"type": "CoreColorType",
+"owner": "SelectionStyle"
+},
+"448": {
+"name": "cornerRadius",
+"type": "CoreDoubleType",
+"owner": "SelectionStyle"
+},
+"800": {
+"name": "listSource",
+"type": "CoreIdType",
+"owner": "ArtboardComponentList"
+},
+"872": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "CustomPropertyEnum"
+},
+"873": {
+"name": "enumId",
+"type": "CoreIdType",
+"owner": "CustomPropertyEnum"
+},
+"663": {
+"name": "instanceWidth",
+"type": "CoreDoubleType",
+"owner": "NestedArtboardLayout"
+},
+"664": {
+"name": "instanceHeight",
+"type": "CoreDoubleType",
+"owner": "NestedArtboardLayout"
+},
+"665": {
+"name": "instanceWidthUnitsValue",
+"type": "CoreUintType",
+"owner": "NestedArtboardLayout"
+},
+"666": {
+"name": "instanceHeightUnitsValue",
+"type": "CoreUintType",
+"owner": "NestedArtboardLayout"
+},
+"667": {
+"name": "instanceWidthScaleType",
+"type": "CoreUintType",
+"owner": "NestedArtboardLayout"
+},
+"668": {
+"name": "instanceHeightScaleType",
+"type": "CoreUintType",
+"owner": "NestedArtboardLayout"
+},
+"408": {
+"name": "assetId",
+"type": "CoreIdType",
+"owner": "AudioEvent"
+},
+"196": {
+"name": "clip",
+"type": "CoreBoolType",
+"owner": "LayoutComponent"
+},
+"7": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "LayoutComponent"
+},
+"8": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "LayoutComponent"
+},
+"494": {
+"name": "styleId",
+"type": "CoreIdType",
+"owner": "LayoutComponent"
+},
+"706": {
+"name": "fractionalWidth",
+"type": "CoreDoubleType",
+"owner": "LayoutComponent"
+},
+"707": {
+"name": "fractionalHeight",
+"type": "CoreDoubleType",
+"owner": "LayoutComponent"
+},
+"18": {
+"name": "opacity",
+"type": "CoreDoubleType",
+"owner": "WorldTransformComponent"
+},
+"198": {
+"name": "animationId",
+"type": "CoreIdType",
+"owner": "NestedAnimation"
+},
+"586": {
+"name": "propertyKey",
+"type": "CoreUintType",
+"owner": "DataBind"
+},
+"587": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "DataBind"
+},
+"660": {
+"name": "converterId",
+"type": "CoreIdType",
+"owner": "DataBind"
+},
+"686": {
+"name": "propertyValue",
+"type": "CoreUintType",
+"owner": "BindablePropertyInteger"
+},
+"835": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "BindablePropertyList"
+},
+"823": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "BindablePropertyId"
+},
+"635": {
+"name": "propertyValue",
+"type": "CoreStringType",
+"owner": "BindablePropertyString"
+},
+"636": {
+"name": "propertyValue",
+"type": "CoreDoubleType",
+"owner": "BindablePropertyNumber"
+},
+"920": {
+"name": "path",
+"type": "CoreBytesType",
+"owner": "DataBindPath"
+},
+"921": {
+"name": "isRelative",
+"type": "CoreBoolType",
+"owner": "DataBindPath"
+},
+"637": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "BindablePropertyEnum"
+},
+"638": {
+"name": "propertyValue",
+"type": "CoreColorType",
+"owner": "BindablePropertyColor"
+},
+"634": {
+"name": "propertyValue",
+"type": "CoreBoolType",
+"owner": "BindablePropertyBoolean"
+},
+"588": {
+"name": "sourcePathIds",
+"type": "CoreBytesType",
+"owner": "DataBindContext"
+},
+"743": {
+"name": "length",
+"type": "CoreUintType",
+"owner": "DataConverterStringPad"
+},
+"744": {
+"name": "text",
+"type": "CoreStringType",
+"owner": "DataConverterStringPad"
+},
+"745": {
+"name": "padType",
+"type": "CoreUintType",
+"owner": "DataConverterStringPad"
+},
+"764": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "DataConverterToString"
+},
+"765": {
+"name": "decimals",
+"type": "CoreUintType",
+"owner": "DataConverterToString"
+},
+"766": {
+"name": "colorFormat",
+"type": "CoreStringType",
+"owner": "DataConverterToString"
+},
+"711": {
+"name": "sourcePathIds",
+"type": "CoreBytesType",
+"owner": "DataConverterOperationViewModel"
+},
+"713": {
+"name": "interpolationType",
+"type": "CoreUintType",
+"owner": "DataConverterRangeMapper"
+},
+"714": {
+"name": "interpolatorId",
+"type": "CoreIdType",
+"owner": "DataConverterRangeMapper"
+},
+"715": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "DataConverterRangeMapper"
+},
+"716": {
+"name": "minInput",
+"type": "CoreDoubleType",
+"owner": "DataConverterRangeMapper"
+},
+"717": {
+"name": "maxInput",
+"type": "CoreDoubleType",
+"owner": "DataConverterRangeMapper"
+},
+"718": {
+"name": "minOutput",
+"type": "CoreDoubleType",
+"owner": "DataConverterRangeMapper"
+},
+"719": {
+"name": "maxOutput",
+"type": "CoreDoubleType",
+"owner": "DataConverterRangeMapper"
+},
+"669": {
+"name": "decimals",
+"type": "CoreUintType",
+"owner": "DataConverterRounder"
+},
+"757": {
+"name": "interpolationType",
+"type": "CoreUintType",
+"owner": "DataConverterInterpolator"
+},
+"758": {
+"name": "interpolatorId",
+"type": "CoreIdType",
+"owner": "DataConverterInterpolator"
+},
+"756": {
+"name": "duration",
+"type": "CoreDoubleType",
+"owner": "DataConverterInterpolator"
+},
+"679": {
+"name": "converterId",
+"type": "CoreIdType",
+"owner": "DataConverterGroupItem"
+},
+"485": {
+"name": "openDelimiter",
+"type": "CoreStringType",
+"owner": "DataConverterStringTemplate"
+},
+"486": {
+"name": "closeDelimiter",
+"type": "CoreStringType",
+"owner": "DataConverterStringTemplate"
+},
+"816": {
+"name": "viewModelId",
+"type": "CoreIdType",
+"owner": "DataConverterNumberToList"
+},
+"662": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "DataConverter"
+},
+"887": {
+"name": "randomModeValue",
+"type": "CoreUintType",
+"owner": "DataConverterFormula"
+},
+"746": {
+"name": "trimType",
+"type": "CoreUintType",
+"owner": "DataConverterStringTrim"
+},
+"681": {
+"name": "operationValue",
+"type": "CoreDoubleType",
+"owner": "DataConverterOperationValue"
+},
+"682": {
+"name": "operationType",
+"type": "CoreUintType",
+"owner": "DataConverterOperation"
+},
+"777": {
+"name": "operationValue",
+"type": "CoreDoubleType",
+"owner": "FormulaTokenValue"
+},
+"776": {
+"name": "functionType",
+"type": "CoreUintType",
+"owner": "FormulaTokenFunction"
+},
+"775": {
+"name": "operationType",
+"type": "CoreUintType",
+"owner": "FormulaTokenOperation"
+},
+"482": {
+"name": "propertyValue",
+"type": "CoreStringType",
+"owner": "StringTemplateArgumentString"
+},
+"481": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "StringTemplateArgument"
+},
+"483": {
+"name": "propertyValue",
+"type": "CoreDoubleType",
+"owner": "StringTemplateArgumentNumber"
+},
+"82": {
+"name": "rotation",
+"type": "CoreDoubleType",
+"owner": "CubicMirroredVertex"
+},
+"83": {
+"name": "distance",
+"type": "CoreDoubleType",
+"owner": "CubicMirroredVertex"
+},
+"125": {
+"name": "points",
+"type": "CoreUintType",
+"owner": "Polygon"
+},
+"126": {
+"name": "cornerRadius",
+"type": "CoreDoubleType",
+"owner": "Polygon"
+},
+"24": {
+"name": "x",
+"type": "CoreDoubleType",
+"owner": "Vertex"
+},
+"25": {
+"name": "y",
+"type": "CoreDoubleType",
+"owner": "Vertex"
+},
+"32": {
+"name": "isClosed",
+"type": "CoreBoolType",
+"owner": "PointsCommonPath"
+},
+"26": {
+"name": "radius",
+"type": "CoreDoubleType",
+"owner": "StraightVertex"
+},
+"164": {
+"name": "linkCornerRadius",
+"type": "CoreBoolType",
+"owner": "Rectangle"
+},
+"31": {
+"name": "cornerRadiusTL",
+"type": "CoreDoubleType",
+"owner": "Rectangle"
+},
+"161": {
+"name": "cornerRadiusTR",
+"type": "CoreDoubleType",
+"owner": "Rectangle"
+},
+"162": {
+"name": "cornerRadiusBL",
+"type": "CoreDoubleType",
+"owner": "Rectangle"
+},
+"163": {
+"name": "cornerRadiusBR",
+"type": "CoreDoubleType",
+"owner": "Rectangle"
+},
+"781": {
+"name": "length",
+"type": "?",
+"owner": "Shape"
+},
+"127": {
+"name": "innerRadius",
+"type": "CoreDoubleType",
+"owner": "Star"
+},
+"84": {
+"name": "inRotation",
+"type": "CoreDoubleType",
+"owner": "CubicDetachedVertex"
+},
+"85": {
+"name": "inDistance",
+"type": "CoreDoubleType",
+"owner": "CubicDetachedVertex"
+},
+"86": {
+"name": "outRotation",
+"type": "CoreDoubleType",
+"owner": "CubicDetachedVertex"
+},
+"87": {
+"name": "outDistance",
+"type": "CoreDoubleType",
+"owner": "CubicDetachedVertex"
+},
+"223": {
+"name": "triangleIndexBytes",
+"type": "CoreBytesType",
+"owner": "Mesh"
+},
+"874": {
+"name": "listSource",
+"type": "CoreIdType",
+"owner": "ListPath"
+},
+"79": {
+"name": "rotation",
+"type": "CoreDoubleType",
+"owner": "CubicAsymmetricVertex"
+},
+"80": {
+"name": "inDistance",
+"type": "CoreDoubleType",
+"owner": "CubicAsymmetricVertex"
+},
+"81": {
+"name": "outDistance",
+"type": "CoreDoubleType",
+"owner": "CubicAsymmetricVertex"
+},
+"128": {
+"name": "pathFlags",
+"type": "CoreUintType",
+"owner": "Path"
+},
+"770": {
+"name": "isHole",
+"type": "CoreBoolType",
+"owner": "Path"
+},
+"206": {
+"name": "assetId",
+"type": "CoreIdType",
+"owner": "Image"
+},
+"380": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "Image"
+},
+"381": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "Image"
+},
+"974": {
+"name": "fit",
+"type": "CoreUintType",
+"owner": "Image"
+},
+"975": {
+"name": "alignmentX",
+"type": "CoreDoubleType",
+"owner": "Image"
+},
+"976": {
+"name": "alignmentY",
+"type": "CoreDoubleType",
+"owner": "Image"
+},
+"1076": {
+"name": "samplerFilter",
+"type": "CoreUintType",
+"owner": "Image"
+},
+"1077": {
+"name": "samplerWrapX",
+"type": "CoreUintType",
+"owner": "Image"
+},
+"1078": {
+"name": "samplerWrapY",
+"type": "CoreUintType",
+"owner": "Image"
+},
+"215": {
+"name": "u",
+"type": "CoreDoubleType",
+"owner": "MeshVertex"
+},
+"216": {
+"name": "v",
+"type": "CoreDoubleType",
+"owner": "MeshVertex"
+},
+"20": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "ParametricPath"
+},
+"21": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "ParametricPath"
+},
+"123": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "ParametricPath"
+},
+"124": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "ParametricPath"
+},
+"92": {
+"name": "sourceId",
+"type": "CoreIdType",
+"owner": "ClippingShape"
+},
+"93": {
+"name": "fillRule",
+"type": "CoreUintType",
+"owner": "ClippingShape"
+},
+"94": {
+"name": "isVisible",
+"type": "CoreBoolType",
+"owner": "ClippingShape"
+},
+"118": {
+"name": "colorRed",
+"type": "?",
+"owner": "/tmp/claude-0/rive-runtime/include/rive/generated/shapes/paint/color_channels_base.hpp"
+},
+"136": {
+"name": "colorGreen",
+"type": "?",
+"owner": "/tmp/claude-0/rive-runtime/include/rive/generated/shapes/paint/color_channels_base.hpp"
+},
+"210": {
+"name": "colorBlue",
+"type": "?",
+"owner": "/tmp/claude-0/rive-runtime/include/rive/generated/shapes/paint/color_channels_base.hpp"
+},
+"218": {
+"name": "colorAlpha",
+"type": "?",
+"owner": "/tmp/claude-0/rive-runtime/include/rive/generated/shapes/paint/color_channels_base.hpp"
+},
+"415": {
+"name": "imageAssetId",
+"type": "CoreIdType",
+"owner": "PaintImage"
+},
+"269": {
+"name": "imageSamplerFilter",
+"type": "CoreUintType",
+"owner": "PaintImage"
+},
+"270": {
+"name": "imageSamplerWrapX",
+"type": "CoreUintType",
+"owner": "PaintImage"
+},
+"271": {
+"name": "imageSamplerWrapY",
+"type": "CoreUintType",
+"owner": "PaintImage"
+},
+"416": {
+"name": "imageScaleX",
+"type": "CoreDoubleType",
+"owner": "PaintImage"
+},
+"368": {
+"name": "imageScaleY",
+"type": "CoreDoubleType",
+"owner": "PaintImage"
+},
+"369": {
+"name": "imageOffsetX",
+"type": "CoreDoubleType",
+"owner": "PaintImage"
+},
+"410": {
+"name": "imageOffsetY",
+"type": "CoreDoubleType",
+"owner": "PaintImage"
+},
+"411": {
+"name": "imageRotation",
+"type": "CoreDoubleType",
+"owner": "PaintImage"
+},
+"412": {
+"name": "imageSizeMode",
+"type": "CoreUintType",
+"owner": "PaintImage"
+},
+"487": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "PaintImage"
+},
+"41": {
+"name": "isVisible",
+"type": "CoreBoolType",
+"owner": "ShapePaint"
+},
+"747": {
+"name": "blendModeValue",
+"type": "CoreUintType",
+"owner": "ShapePaint"
+},
+"452": {
+"name": "additiveAmount",
+"type": "CoreUintType",
+"owner": "ShapePaint"
+},
+"40": {
+"name": "fillRule",
+"type": "CoreUintType",
+"owner": "Fill"
+},
+"42": {
+"name": "startX",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"33": {
+"name": "startY",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"34": {
+"name": "endX",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"35": {
+"name": "endY",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"46": {
+"name": "opacity",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"1103": {
+"name": "transformX",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"1104": {
+"name": "transformY",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"1105": {
+"name": "transformRotation",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"1106": {
+"name": "transformScaleX",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"1107": {
+"name": "transformScaleY",
+"type": "CoreDoubleType",
+"owner": "LinearGradient"
+},
+"748": {
+"name": "spaceValue",
+"type": "CoreUintType",
+"owner": "Feather"
+},
+"749": {
+"name": "strength",
+"type": "CoreDoubleType",
+"owner": "Feather"
+},
+"750": {
+"name": "offsetX",
+"type": "CoreDoubleType",
+"owner": "Feather"
+},
+"751": {
+"name": "offsetY",
+"type": "CoreDoubleType",
+"owner": "Feather"
+},
+"752": {
+"name": "inner",
+"type": "CoreBoolType",
+"owner": "Feather"
+},
+"37": {
+"name": "colorValue",
+"type": "CoreColorType",
+"owner": "SolidColor"
+},
+"38": {
+"name": "colorValue",
+"type": "CoreColorType",
+"owner": "GradientStop"
+},
+"39": {
+"name": "position",
+"type": "CoreDoubleType",
+"owner": "GradientStop"
+},
+"922": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "TargetEffect"
+},
+"692": {
+"name": "length",
+"type": "CoreDoubleType",
+"owner": "Dash"
+},
+"693": {
+"name": "lengthIsPercentage",
+"type": "CoreBoolType",
+"owner": "Dash"
+},
+"47": {
+"name": "thickness",
+"type": "CoreDoubleType",
+"owner": "Stroke"
+},
+"48": {
+"name": "cap",
+"type": "CoreUintType",
+"owner": "Stroke"
+},
+"49": {
+"name": "join",
+"type": "CoreUintType",
+"owner": "Stroke"
+},
+"50": {
+"name": "transformAffectsStroke",
+"type": "CoreBoolType",
+"owner": "Stroke"
+},
+"470": {
+"name": "position",
+"type": "CoreUintType",
+"owner": "Stroke"
+},
+"114": {
+"name": "start",
+"type": "CoreDoubleType",
+"owner": "TrimPath"
+},
+"115": {
+"name": "end",
+"type": "CoreDoubleType",
+"owner": "TrimPath"
+},
+"116": {
+"name": "offset",
+"type": "CoreDoubleType",
+"owner": "TrimPath"
+},
+"117": {
+"name": "modeValue",
+"type": "CoreUintType",
+"owner": "TrimPath"
+},
+"690": {
+"name": "offset",
+"type": "CoreDoubleType",
+"owner": "DashPath"
+},
+"691": {
+"name": "offsetIsPercentage",
+"type": "CoreBoolType",
+"owner": "DashPath"
+},
+"289": {
+"name": "tag",
+"type": "CoreUintType",
+"owner": "TextStyleAxis"
+},
+"288": {
+"name": "axisValue",
+"type": "CoreDoubleType",
+"owner": "TextStyleAxis"
+},
+"778": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "TextTargetModifier"
+},
+"281": {
+"name": "alignValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"284": {
+"name": "sizingValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"287": {
+"name": "overflowValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"285": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "Text"
+},
+"286": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "Text"
+},
+"366": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "Text"
+},
+"367": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "Text"
+},
+"371": {
+"name": "paragraphSpacing",
+"type": "CoreDoubleType",
+"owner": "Text"
+},
+"377": {
+"name": "originValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"683": {
+"name": "wrapValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"446": {
+"name": "wordBreakValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"685": {
+"name": "verticalAlignValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"703": {
+"name": "fitFromBaseline",
+"type": "CoreBoolType",
+"owner": "Text"
+},
+"315": {
+"name": "fitFontSizeResizesBox",
+"type": "CoreBoolType",
+"owner": "Text"
+},
+"932": {
+"name": "textRunListSource",
+"type": "CoreIdType",
+"owner": "Text"
+},
+"1026": {
+"name": "verticalTrimValue",
+"type": "CoreUintType",
+"owner": "Text"
+},
+"1027": {
+"name": "verticalTrimTopValue",
+"type": "?",
+"owner": "Text"
+},
+"1028": {
+"name": "verticalTrimBottomValue",
+"type": "?",
+"owner": "Text"
+},
+"274": {
+"name": "fontSize",
+"type": "CoreDoubleType",
+"owner": "TextStyle"
+},
+"370": {
+"name": "lineHeight",
+"type": "CoreDoubleType",
+"owner": "TextStyle"
+},
+"390": {
+"name": "letterSpacing",
+"type": "CoreDoubleType",
+"owner": "TextStyle"
+},
+"279": {
+"name": "fontAssetId",
+"type": "CoreIdType",
+"owner": "TextStyle"
+},
+"320": {
+"name": "axisTag",
+"type": "CoreUintType",
+"owner": "TextVariationModifier"
+},
+"321": {
+"name": "axisValue",
+"type": "CoreDoubleType",
+"owner": "TextVariationModifier"
+},
+"327": {
+"name": "modifyFrom",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"336": {
+"name": "modifyTo",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"334": {
+"name": "strength",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"316": {
+"name": "unitsValue",
+"type": "CoreUintType",
+"owner": "TextModifierRange"
+},
+"325": {
+"name": "typeValue",
+"type": "CoreUintType",
+"owner": "TextModifierRange"
+},
+"326": {
+"name": "modeValue",
+"type": "CoreUintType",
+"owner": "TextModifierRange"
+},
+"333": {
+"name": "clamp",
+"type": "CoreBoolType",
+"owner": "TextModifierRange"
+},
+"317": {
+"name": "falloffFrom",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"318": {
+"name": "falloffTo",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"319": {
+"name": "offset",
+"type": "CoreDoubleType",
+"owner": "TextModifierRange"
+},
+"378": {
+"name": "runId",
+"type": "CoreIdType",
+"owner": "TextModifierRange"
+},
+"817": {
+"name": "text",
+"type": "CoreStringType",
+"owner": "TextInput"
+},
+"818": {
+"name": "selectionRadius",
+"type": "CoreDoubleType",
+"owner": "TextInput"
+},
+"979": {
+"name": "multiline",
+"type": "CoreBoolType",
+"owner": "TextInput"
+},
+"222": {
+"name": "alignValue",
+"type": "CoreUintType",
+"owner": "TextInput"
+},
+"1094": {
+"name": "verticalAlignValue",
+"type": "CoreUintType",
+"owner": "TextInput"
+},
+"1095": {
+"name": "obscured",
+"type": "CoreBoolType",
+"owner": "TextInput"
+},
+"1099": {
+"name": "selectAllOnFocus",
+"type": "CoreBoolType",
+"owner": "TextInput"
+},
+"489": {
+"name": "maxCharacters",
+"type": "CoreUintType",
+"owner": "TextInput"
+},
+"490": {
+"name": "maxLines",
+"type": "CoreUintType",
+"owner": "TextInput"
+},
+"1071": {
+"name": "cornerRadius",
+"type": "CoreDoubleType",
+"owner": "TextStyleBackground"
+},
+"493": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "TextStyleGlobal"
+},
+"335": {
+"name": "modifierFlags",
+"type": "CoreUintType",
+"owner": "TextModifierGroup"
+},
+"328": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"329": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"324": {
+"name": "opacity",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"322": {
+"name": "x",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"323": {
+"name": "y",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"332": {
+"name": "rotation",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"330": {
+"name": "scaleX",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"331": {
+"name": "scaleY",
+"type": "CoreDoubleType",
+"owner": "TextModifierGroup"
+},
+"779": {
+"name": "radial",
+"type": "CoreBoolType",
+"owner": "TextFollowPathModifier"
+},
+"782": {
+"name": "orient",
+"type": "CoreBoolType",
+"owner": "TextFollowPathModifier"
+},
+"783": {
+"name": "start",
+"type": "CoreDoubleType",
+"owner": "TextFollowPathModifier"
+},
+"784": {
+"name": "end",
+"type": "CoreDoubleType",
+"owner": "TextFollowPathModifier"
+},
+"785": {
+"name": "strength",
+"type": "CoreDoubleType",
+"owner": "TextFollowPathModifier"
+},
+"786": {
+"name": "offset",
+"type": "CoreDoubleType",
+"owner": "TextFollowPathModifier"
+},
+"356": {
+"name": "tag",
+"type": "CoreUintType",
+"owner": "TextStyleFeature"
+},
+"357": {
+"name": "featureValue",
+"type": "CoreUintType",
+"owner": "TextStyleFeature"
+},
+"272": {
+"name": "styleId",
+"type": "CoreIdType",
+"owner": "TextValueRun"
+},
+"268": {
+"name": "text",
+"type": "CoreStringType",
+"owner": "TextValueRun"
+},
+"204": {
+"name": "assetId",
+"type": "CoreUintType",
+"owner": "FileAsset"
+},
+"359": {
+"name": "cdnUuid",
+"type": "CoreBytesType",
+"owner": "FileAsset"
+},
+"362": {
+"name": "cdnBaseUrl",
+"type": "CoreStringType",
+"owner": "FileAsset"
+},
+"893": {
+"name": "generatorFunctionRef",
+"type": "CoreUintType",
+"owner": "ScriptAsset"
+},
+"914": {
+"name": "isModule",
+"type": "CoreBoolType",
+"owner": "ScriptAsset"
+},
+"1022": {
+"name": "serializedImplementedMethods",
+"type": "CoreUintType",
+"owner": "ScriptAsset"
+},
+"1087": {
+"name": "language",
+"type": "CoreUintType",
+"owner": "ScriptModuleAsset"
+},
+"1073": {
+"name": "samplerFilter",
+"type": "CoreUintType",
+"owner": "ImageAsset"
+},
+"1074": {
+"name": "samplerWrapX",
+"type": "CoreUintType",
+"owner": "ImageAsset"
+},
+"1075": {
+"name": "samplerWrapY",
+"type": "CoreUintType",
+"owner": "ImageAsset"
+},
+"926": {
+"name": "folderPath",
+"type": "CoreStringType",
+"owner": "TextAsset"
+},
+"203": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "Asset"
+},
+"212": {
+"name": "bytes",
+"type": "CoreBytesType",
+"owner": "FileAssetContents"
+},
+"911": {
+"name": "signature",
+"type": "CoreBytesType",
+"owner": "FileAssetContents"
+},
+"207": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "DrawableAsset"
+},
+"208": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "DrawableAsset"
+},
+"530": {
+"name": "volume",
+"type": "CoreDoubleType",
+"owner": "ExportAudio"
+},
+"892": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedDataConverter"
+},
+"912": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedPathEffect"
+},
+"848": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedDrawable"
+},
+"1015": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedInterpolator"
+},
+"273": {
+"name": "activeComponentId",
+"type": "CoreIdType",
+"owner": "ScriptedTransition"
+},
+"414": {
+"name": "listSource",
+"type": "CoreIdType",
+"owner": "ScriptedTransition"
+},
+"982": {
+"name": "role",
+"type": "CoreUintType",
+"owner": "SemanticData"
+},
+"983": {
+"name": "label",
+"type": "CoreStringType",
+"owner": "SemanticData"
+},
+"984": {
+"name": "value",
+"type": "CoreStringType",
+"owner": "SemanticData"
+},
+"985": {
+"name": "hint",
+"type": "CoreStringType",
+"owner": "SemanticData"
+},
+"986": {
+"name": "headingLevel",
+"type": "CoreUintType",
+"owner": "SemanticData"
+},
+"987": {
+"name": "traitFlags",
+"type": "CoreUintType",
+"owner": "SemanticData"
+},
+"988": {
+"name": "stateFlags",
+"type": "CoreUintType",
+"owner": "SemanticData"
+},
+"989": {
+"name": "isExpandable",
+"type": "?",
+"owner": "SemanticData"
+},
+"990": {
+"name": "isSelectable",
+"type": "?",
+"owner": "SemanticData"
+},
+"991": {
+"name": "isCheckable",
+"type": "?",
+"owner": "SemanticData"
+},
+"992": {
+"name": "isToggleable",
+"type": "?",
+"owner": "SemanticData"
+},
+"993": {
+"name": "isRequirable",
+"type": "?",
+"owner": "SemanticData"
+},
+"994": {
+"name": "isEnablable",
+"type": "?",
+"owner": "SemanticData"
+},
+"995": {
+"name": "isFocusable",
+"type": "?",
+"owner": "SemanticData"
+},
+"996": {
+"name": "isExpanded",
+"type": "?",
+"owner": "SemanticData"
+},
+"997": {
+"name": "isSelected",
+"type": "?",
+"owner": "SemanticData"
+},
+"998": {
+"name": "isChecked",
+"type": "?",
+"owner": "SemanticData"
+},
+"1000": {
+"name": "isToggled",
+"type": "?",
+"owner": "SemanticData"
+},
+"1001": {
+"name": "isRequired",
+"type": "?",
+"owner": "SemanticData"
+},
+"1002": {
+"name": "isDisabled",
+"type": "?",
+"owner": "SemanticData"
+},
+"1003": {
+"name": "isFocused",
+"type": "?",
+"owner": "SemanticData"
+},
+"1004": {
+"name": "isHidden",
+"type": "?",
+"owner": "SemanticData"
+},
+"1005": {
+"name": "isLiveRegion",
+"type": "?",
+"owner": "SemanticData"
+},
+"1006": {
+"name": "isReadOnly",
+"type": "?",
+"owner": "SemanticData"
+},
+"1007": {
+"name": "isModal",
+"type": "?",
+"owner": "SemanticData"
+},
+"1008": {
+"name": "isObscured",
+"type": "?",
+"owner": "SemanticData"
+},
+"1009": {
+"name": "isMultiline",
+"type": "?",
+"owner": "SemanticData"
+},
+"174": {
+"name": "invertDirection",
+"type": "CoreBoolType",
+"owner": "IKConstraint"
+},
+"175": {
+"name": "parentBoneCount",
+"type": "CoreUintType",
+"owner": "IKConstraint"
+},
+"177": {
+"name": "distance",
+"type": "CoreDoubleType",
+"owner": "DistanceConstraint"
+},
+"178": {
+"name": "modeValue",
+"type": "CoreUintType",
+"owner": "DistanceConstraint"
+},
+"179": {
+"name": "sourceSpaceValue",
+"type": "CoreUintType",
+"owner": "TransformSpaceConstraint"
+},
+"180": {
+"name": "destSpaceValue",
+"type": "CoreUintType",
+"owner": "TransformSpaceConstraint"
+},
+"185": {
+"name": "copyFactorY",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraintY"
+},
+"186": {
+"name": "minValueY",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraintY"
+},
+"187": {
+"name": "maxValueY",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraintY"
+},
+"192": {
+"name": "doesCopyY",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraintY"
+},
+"193": {
+"name": "minY",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraintY"
+},
+"194": {
+"name": "maxY",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraintY"
+},
+"172": {
+"name": "strength",
+"type": "CoreDoubleType",
+"owner": "Constraint"
+},
+"195": {
+"name": "minMaxSpaceValue",
+"type": "CoreUintType",
+"owner": "TransformComponentConstraint"
+},
+"182": {
+"name": "copyFactor",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraint"
+},
+"183": {
+"name": "minValue",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraint"
+},
+"184": {
+"name": "maxValue",
+"type": "CoreDoubleType",
+"owner": "TransformComponentConstraint"
+},
+"188": {
+"name": "offset",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraint"
+},
+"189": {
+"name": "doesCopy",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraint"
+},
+"190": {
+"name": "min",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraint"
+},
+"191": {
+"name": "max",
+"type": "CoreBoolType",
+"owner": "TransformComponentConstraint"
+},
+"372": {
+"name": "originX",
+"type": "CoreDoubleType",
+"owner": "TransformConstraint"
+},
+"373": {
+"name": "originY",
+"type": "CoreDoubleType",
+"owner": "TransformConstraint"
+},
+"722": {
+"name": "directionValue",
+"type": "CoreUintType",
+"owner": "DraggableConstraint"
+},
+"363": {
+"name": "distance",
+"type": "CoreDoubleType",
+"owner": "FollowPathConstraint"
+},
+"364": {
+"name": "orient",
+"type": "CoreBoolType",
+"owner": "FollowPathConstraint"
+},
+"365": {
+"name": "offset",
+"type": "CoreBoolType",
+"owner": "FollowPathConstraint"
+},
+"888": {
+"name": "distanceEnd",
+"type": "CoreDoubleType",
+"owner": "ListFollowPathConstraint"
+},
+"889": {
+"name": "distanceOffset",
+"type": "CoreDoubleType",
+"owner": "ListFollowPathConstraint"
+},
+"173": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "TargetedConstraint"
+},
+"731": {
+"name": "constraintId",
+"type": "CoreIdType",
+"owner": "ScrollPhysics"
+},
+"728": {
+"name": "friction",
+"type": "CoreDoubleType",
+"owner": "ElasticScrollPhysics"
+},
+"729": {
+"name": "speedMultiplier",
+"type": "CoreDoubleType",
+"owner": "ElasticScrollPhysics"
+},
+"730": {
+"name": "elasticFactor",
+"type": "CoreDoubleType",
+"owner": "ElasticScrollPhysics"
+},
+"725": {
+"name": "scrollConstraintId",
+"type": "CoreIdType",
+"owner": "ScrollBarConstraint"
+},
+"734": {
+"name": "autoSize",
+"type": "CoreBoolType",
+"owner": "ScrollBarConstraint"
+},
+"759": {
+"name": "scrollOffsetX",
+"type": "CoreDoubleType",
+"owner": "ScrollConstraint"
+},
+"760": {
+"name": "scrollOffsetY",
+"type": "CoreDoubleType",
+"owner": "ScrollConstraint"
+},
+"761": {
+"name": "scrollPercentX",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"762": {
+"name": "scrollPercentY",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"763": {
+"name": "scrollIndex",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"724": {
+"name": "snap",
+"type": "CoreBoolType",
+"owner": "ScrollConstraint"
+},
+"727": {
+"name": "physicsTypeValue",
+"type": "CoreUintType",
+"owner": "ScrollConstraint"
+},
+"726": {
+"name": "physicsId",
+"type": "CoreIdType",
+"owner": "ScrollConstraint"
+},
+"850": {
+"name": "virtualize",
+"type": "CoreBoolType",
+"owner": "ScrollConstraint"
+},
+"221": {
+"name": "virtualizeBuffer",
+"type": "CoreUintType",
+"owner": "ScrollConstraint"
+},
+"851": {
+"name": "infinite",
+"type": "CoreBoolType",
+"owner": "ScrollConstraint"
+},
+"891": {
+"name": "interactive",
+"type": "CoreBoolType",
+"owner": "ScrollConstraint"
+},
+"894": {
+"name": "threshold",
+"type": "CoreDoubleType",
+"owner": "ScrollConstraint"
+},
+"1023": {
+"name": "velocityX",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"1024": {
+"name": "velocityY",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"1025": {
+"name": "scrollActive",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"1029": {
+"name": "dragMultiplier",
+"type": "CoreDoubleType",
+"owner": "ScrollConstraint"
+},
+"1069": {
+"name": "computedContentWidth",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"1070": {
+"name": "computedContentHeight",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"466": {
+"name": "scrollFlags",
+"type": "CoreUintType",
+"owner": "ScrollConstraint"
+},
+"467": {
+"name": "wheelInteractive",
+"type": "?",
+"owner": "ScrollConstraint"
+},
+"858": {
+"name": "artboardId",
+"type": "CoreIdType",
+"owner": "ArtboardComponentListOverride"
+},
+"859": {
+"name": "instanceWidth",
+"type": "CoreDoubleType",
+"owner": "ArtboardComponentListOverride"
+},
+"860": {
+"name": "instanceHeight",
+"type": "CoreDoubleType",
+"owner": "ArtboardComponentListOverride"
+},
+"856": {
+"name": "instanceWidthUnitsValue",
+"type": "CoreUintType",
+"owner": "ArtboardComponentListOverride"
+},
+"861": {
+"name": "instanceHeightUnitsValue",
+"type": "CoreUintType",
+"owner": "ArtboardComponentListOverride"
+},
+"862": {
+"name": "instanceWidthScaleType",
+"type": "CoreUintType",
+"owner": "ArtboardComponentListOverride"
+},
+"863": {
+"name": "instanceHeightScaleType",
+"type": "CoreUintType",
+"owner": "ArtboardComponentListOverride"
+},
+"1047": {
+"name": "gridColumn",
+"type": "CoreIntType",
+"owner": "GridItemPlacement"
+},
+"1048": {
+"name": "gridRow",
+"type": "CoreIntType",
+"owner": "GridItemPlacement"
+},
+"1049": {
+"name": "gridColumnSpan",
+"type": "CoreUintType",
+"owner": "GridItemPlacement"
+},
+"1050": {
+"name": "gridRowSpan",
+"type": "CoreUintType",
+"owner": "GridItemPlacement"
+},
+"697": {
+"name": "initialWidth",
+"type": "CoreDoubleType",
+"owner": "NSlicedNode"
+},
+"698": {
+"name": "initialHeight",
+"type": "CoreDoubleType",
+"owner": "NSlicedNode"
+},
+"699": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "NSlicedNode"
+},
+"700": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "NSlicedNode"
+},
+"1066": {
+"name": "width",
+"type": "CoreDoubleType",
+"owner": "LayoutNodeStyle"
+},
+"1067": {
+"name": "height",
+"type": "CoreDoubleType",
+"owner": "LayoutNodeStyle"
+},
+"1057": {
+"name": "fractionalWidth",
+"type": "CoreDoubleType",
+"owner": "LayoutNodeStyle"
+},
+"1058": {
+"name": "fractionalHeight",
+"type": "CoreDoubleType",
+"owner": "LayoutNodeStyle"
+},
+"502": {
+"name": "minWidth",
+"type": "CoreDoubleType",
+"owner": "LayoutSizingStyle"
+},
+"500": {
+"name": "maxWidth",
+"type": "CoreDoubleType",
+"owner": "LayoutSizingStyle"
+},
+"503": {
+"name": "minHeight",
+"type": "CoreDoubleType",
+"owner": "LayoutSizingStyle"
+},
+"501": {
+"name": "maxHeight",
+"type": "CoreDoubleType",
+"owner": "LayoutSizingStyle"
+},
+"627": {
+"name": "minWidthUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"629": {
+"name": "maxWidthUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"628": {
+"name": "minHeightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"630": {
+"name": "maxHeightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"655": {
+"name": "layoutWidthScaleType",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"656": {
+"name": "layoutHeightScaleType",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"451": {
+"name": "hugUnbounded",
+"type": "CoreBoolType",
+"owner": "LayoutSizingStyle"
+},
+"607": {
+"name": "widthUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"608": {
+"name": "heightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"1046": {
+"name": "justifySelfValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"596": {
+"name": "displayValue",
+"type": "CoreUintType",
+"owner": "LayoutSizingStyle"
+},
+"498": {
+"name": "gapHorizontal",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"499": {
+"name": "gapVertical",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"504": {
+"name": "borderLeft",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"505": {
+"name": "borderRight",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"506": {
+"name": "borderTop",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"507": {
+"name": "borderBottom",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"508": {
+"name": "marginLeft",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"509": {
+"name": "marginRight",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"510": {
+"name": "marginTop",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"511": {
+"name": "marginBottom",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"512": {
+"name": "paddingLeft",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"513": {
+"name": "paddingRight",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"514": {
+"name": "paddingTop",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"515": {
+"name": "paddingBottom",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"516": {
+"name": "positionLeft",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"517": {
+"name": "positionRight",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"518": {
+"name": "positionTop",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"519": {
+"name": "positionBottom",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"621": {
+"name": "positionLeftUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"622": {
+"name": "positionRightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"623": {
+"name": "positionTopUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"624": {
+"name": "positionBottomUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"523": {
+"name": "flexBasis",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"524": {
+"name": "aspectRatio",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"546": {
+"name": "aspectRatioAxisValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"591": {
+"name": "interpolatorId",
+"type": "CoreIdType",
+"owner": "LayoutComponentStyle"
+},
+"592": {
+"name": "interpolationTime",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"705": {
+"name": "flexBasisUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"632": {
+"name": "layoutAlignmentType",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"589": {
+"name": "animationStyleType",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"590": {
+"name": "interpolationType",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"597": {
+"name": "positionTypeValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"598": {
+"name": "flexDirectionValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"599": {
+"name": "directionValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"604": {
+"name": "flexWrapValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"605": {
+"name": "overflowValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"606": {
+"name": "intrinsicallySizedValue",
+"type": "CoreBoolType",
+"owner": "LayoutComponentStyle"
+},
+"609": {
+"name": "borderLeftUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"610": {
+"name": "borderRightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"611": {
+"name": "borderTopUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"612": {
+"name": "borderBottomUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"613": {
+"name": "marginLeftUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"614": {
+"name": "marginRightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"615": {
+"name": "marginTopUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"616": {
+"name": "marginBottomUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"617": {
+"name": "paddingLeftUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"618": {
+"name": "paddingRightUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"619": {
+"name": "paddingTopUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"620": {
+"name": "paddingBottomUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"625": {
+"name": "gapHorizontalUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"626": {
+"name": "gapVerticalUnitsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"1045": {
+"name": "justifyItemsValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"1059": {
+"name": "layoutTypeValue",
+"type": "CoreUintType",
+"owner": "LayoutComponentStyle"
+},
+"639": {
+"name": "linkCornerRadius",
+"type": "CoreBoolType",
+"owner": "LayoutComponentStyle"
+},
+"640": {
+"name": "cornerRadiusTL",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"641": {
+"name": "cornerRadiusTR",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"642": {
+"name": "cornerRadiusBL",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"643": {
+"name": "cornerRadiusBR",
+"type": "CoreDoubleType",
+"owner": "LayoutComponentStyle"
+},
+"675": {
+"name": "offset",
+"type": "CoreDoubleType",
+"owner": "Axis"
+},
+"676": {
+"name": "normalized",
+"type": "CoreBoolType",
+"owner": "Axis"
+},
+"1063": {
+"name": "trackValue",
+"type": "CoreDoubleType",
+"owner": "GridTrack"
+},
+"1065": {
+"name": "trackMaxValue",
+"type": "CoreDoubleType",
+"owner": "GridTrack"
+},
+"1061": {
+"name": "collection",
+"type": "CoreUintType",
+"owner": "GridTrack"
+},
+"1062": {
+"name": "trackType",
+"type": "CoreUintType",
+"owner": "GridTrack"
+},
+"1064": {
+"name": "trackMaxType",
+"type": "CoreUintType",
+"owner": "GridTrack"
+},
+"672": {
+"name": "patchIndex",
+"type": "CoreUintType",
+"owner": "NSlicerTileMode"
+},
+"673": {
+"name": "style",
+"type": "CoreUintType",
+"owner": "NSlicerTileMode"
+},
+"572": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "DataEnumCustom"
+},
+"824": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceAsset"
+},
+"708": {
+"name": "enumType",
+"type": "CoreUintType",
+"owner": "ViewModelPropertyEnumSystem"
+},
+"578": {
+"name": "key",
+"type": "CoreStringType",
+"owner": "DataEnumValue"
+},
+"579": {
+"name": "value",
+"type": "CoreStringType",
+"owner": "DataEnumValue"
+},
+"557": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "ViewModelComponent"
+},
+"574": {
+"name": "enumId",
+"type": "CoreIdType",
+"owner": "ViewModelPropertyEnumCustom"
+},
+"846": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceArtboard"
+},
+"566": {
+"name": "viewModelId",
+"type": "CoreIdType",
+"owner": "ViewModelInstance"
+},
+"687": {
+"name": "propertyValue",
+"type": "CoreUintType",
+"owner": "ViewModelInstanceTrigger"
+},
+"1016": {
+"name": "fire",
+"type": "?",
+"owner": "ViewModelInstanceTrigger"
+},
+"560": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceEnum"
+},
+"565": {
+"name": "viewModelReferenceId",
+"type": "CoreIdType",
+"owner": "ViewModelPropertyViewModel"
+},
+"814": {
+"name": "propertyValue",
+"type": "CoreUintType",
+"owner": "ViewModelInstanceSymbolListIndex"
+},
+"577": {
+"name": "propertyValue",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceViewModel"
+},
+"981": {
+"name": "viewModelType",
+"type": "CoreUintType",
+"owner": "ViewModel"
+},
+"555": {
+"name": "propertyValue",
+"type": "CoreColorType",
+"owner": "ViewModelInstanceColor"
+},
+"709": {
+"name": "enumType",
+"type": "CoreUintType",
+"owner": "DataEnumSystem"
+},
+"549": {
+"name": "viewModelId",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceListItem"
+},
+"550": {
+"name": "viewModelInstanceId",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceListItem"
+},
+"561": {
+"name": "propertyValue",
+"type": "CoreStringType",
+"owner": "ViewModelInstanceString"
+},
+"554": {
+"name": "viewModelPropertyId",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceValue"
+},
+"575": {
+"name": "propertyValue",
+"type": "CoreDoubleType",
+"owner": "ViewModelInstanceNumber"
+},
+"966": {
+"name": "listSource",
+"type": "CoreIdType",
+"owner": "ViewModelInstanceList"
+},
+"875": {
+"name": "symbolTypeValue",
+"type": "CoreUintType",
+"owner": "ViewModelProperty"
+},
+"957": {
+"name": "componentProps",
+"type": "CoreUintType",
+"owner": "ViewModelProperty"
+},
+"593": {
+"name": "propertyValue",
+"type": "CoreBoolType",
+"owner": "ViewModelInstanceBoolean"
+},
+"971": {
+"name": "keyType",
+"type": "CoreUintType",
+"owner": "KeyboardInput"
+},
+"972": {
+"name": "keyPhase",
+"type": "CoreUintType",
+"owner": "KeyboardInput"
+},
+"973": {
+"name": "modifiers",
+"type": "CoreUintType",
+"owner": "KeyboardInput"
+},
+"1010": {
+"name": "actionType",
+"type": "CoreUintType",
+"owner": "SemanticInput"
+},
+"1021": {
+"name": "kind",
+"type": "CoreUintType",
+"owner": "GamepadInput"
+},
+"1018": {
+"name": "mapping",
+"type": "CoreUintType",
+"owner": "GamepadInput"
+},
+"1019": {
+"name": "inputIndex",
+"type": "CoreUintType",
+"owner": "GamepadInput"
+},
+"1020": {
+"name": "buttonPhase",
+"type": "CoreUintType",
+"owner": "GamepadInput"
+},
+"239": {
+"name": "nestedValue",
+"type": "CoreDoubleType",
+"owner": "NestedNumber"
+},
+"122": {
+"name": "value",
+"type": "CoreIdType",
+"owner": "KeyFrameId"
+},
+"68": {
+"name": "interpolationType",
+"type": "CoreUintType",
+"owner": "InterpolatingKeyFrame"
+},
+"69": {
+"name": "interpolatorId",
+"type": "CoreIdType",
+"owner": "InterpolatingKeyFrame"
+},
+"238": {
+"name": "nestedValue",
+"type": "CoreBoolType",
+"owner": "NestedBool"
+},
+"53": {
+"name": "propertyKey",
+"type": "CoreUintType",
+"owner": "KeyedProperty"
+},
+"337": {
+"name": "x1",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolatorComponent"
+},
+"338": {
+"name": "y1",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolatorComponent"
+},
+"339": {
+"name": "x2",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolatorComponent"
+},
+"340": {
+"name": "y2",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolatorComponent"
+},
+"392": {
+"name": "eventId",
+"type": "CoreIdType",
+"owner": "StateMachineFireEvent"
+},
+"931": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedTransitionCondition"
+},
+"225": {
+"name": "listenerTypeValue",
+"type": "CoreUintType",
+"owner": "StateMachineListenerSingle"
+},
+"399": {
+"name": "eventId",
+"type": "CoreIdType",
+"owner": "StateMachineListenerSingle"
+},
+"868": {
+"name": "viewModelPathIds",
+"type": "CoreBytesType",
+"owner": "StateMachineListenerSingle"
+},
+"229": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "ListenerNumberChange"
+},
+"166": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "BlendAnimation1D"
+},
+"228": {
+"name": "value",
+"type": "CoreUintType",
+"owner": "ListenerBoolChange"
+},
+"200": {
+"name": "mix",
+"type": "CoreDoubleType",
+"owner": "NestedLinearAnimation"
+},
+"138": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "StateMachineComponent"
+},
+"63": {
+"name": "x1",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolator"
+},
+"64": {
+"name": "y1",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolator"
+},
+"65": {
+"name": "x2",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolator"
+},
+"66": {
+"name": "y2",
+"type": "CoreDoubleType",
+"owner": "CubicInterpolator"
+},
+"70": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "KeyFrameDouble"
+},
+"631": {
+"name": "value",
+"type": "CoreUintType",
+"owner": "KeyFrameUint"
+},
+"536": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "LayerState"
+},
+"224": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "StateMachineListener"
+},
+"535": {
+"name": "phaseValue",
+"type": "CoreUintType",
+"owner": "StateMachineListener"
+},
+"651": {
+"name": "value",
+"type": "CoreColorType",
+"owner": "TransitionValueColorComparator"
+},
+"67": {
+"name": "frame",
+"type": "CoreUintType",
+"owner": "KeyFrame"
+},
+"140": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "StateMachineNumber"
+},
+"55": {
+"name": "name",
+"type": "CoreStringType",
+"owner": "Animation"
+},
+"652": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "TransitionValueNumberComparator"
+},
+"237": {
+"name": "inputId",
+"type": "CoreIdType",
+"owner": "NestedInput"
+},
+"167": {
+"name": "inputId",
+"type": "CoreIdType",
+"owner": "BlendState1DInput"
+},
+"202": {
+"name": "time",
+"type": "CoreDoubleType",
+"owner": "NestedRemapAnimation"
+},
+"280": {
+"name": "value",
+"type": "CoreStringType",
+"owner": "KeyFrameString"
+},
+"453": {
+"name": "inputValue",
+"type": "CoreUintType",
+"owner": "ListenerViewModelChange"
+},
+"454": {
+"name": "inputValueIndex",
+"type": "CoreUintType",
+"owner": "ListenerViewModelChange"
+},
+"149": {
+"name": "animationId",
+"type": "CoreIdType",
+"owner": "AnimationState"
+},
+"51": {
+"name": "objectId",
+"type": "CoreIdType",
+"owner": "KeyedObject"
+},
+"199": {
+"name": "speed",
+"type": "CoreDoubleType",
+"owner": "NestedSimpleAnimation"
+},
+"201": {
+"name": "isPlaying",
+"type": "CoreBoolType",
+"owner": "NestedSimpleAnimation"
+},
+"389": {
+"name": "eventId",
+"type": "CoreIdType",
+"owner": "ListenerFireEvent"
+},
+"952": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "FocusActionTarget"
+},
+"650": {
+"name": "opValue",
+"type": "CoreUintType",
+"owner": "TransitionViewModelCondition"
+},
+"1011": {
+"name": "traversalKind",
+"type": "CoreUintType",
+"owner": "FocusActionTraversal"
+},
+"405": {
+"name": "easingValue",
+"type": "CoreUintType",
+"owner": "ElasticInterpolator"
+},
+"406": {
+"name": "amplitude",
+"type": "CoreDoubleType",
+"owner": "ElasticInterpolator"
+},
+"407": {
+"name": "period",
+"type": "CoreDoubleType",
+"owner": "ElasticInterpolator"
+},
+"240": {
+"name": "targetId",
+"type": "CoreIdType",
+"owner": "ListenerAlignTarget"
+},
+"541": {
+"name": "preserveOffset",
+"type": "CoreBoolType",
+"owner": "ListenerAlignTarget"
+},
+"181": {
+"name": "value",
+"type": "CoreBoolType",
+"owner": "KeyFrameBool"
+},
+"871": {
+"name": "viewModelPathIds",
+"type": "CoreBytesType",
+"owner": "StateMachineFireTrigger"
+},
+"141": {
+"name": "value",
+"type": "CoreBoolType",
+"owner": "StateMachineBool"
+},
+"930": {
+"name": "scriptAssetId",
+"type": "CoreIdType",
+"owner": "ScriptedListenerAction"
+},
+"689": {
+"name": "value",
+"type": "CoreUintType",
+"owner": "TransitionValueTriggerComparator"
+},
+"88": {
+"name": "value",
+"type": "CoreColorType",
+"owner": "KeyFrameColor"
+},
+"677": {
+"name": "propertyType",
+"type": "CoreUintType",
+"owner": "TransitionPropertyArtboardComparator"
+},
+"1068": {
+"name": "value",
+"type": "CoreIntType",
+"owner": "KeyFrameInt"
+},
+"647": {
+"name": "value",
+"type": "CoreBoolType",
+"owner": "TransitionValueBooleanComparator"
+},
+"977": {
+"name": "objectId",
+"type": "CoreIdType",
+"owner": "TransitionPropertyComponentComparator"
+},
+"978": {
+"name": "propertyKey",
+"type": "CoreUintType",
+"owner": "TransitionPropertyComponentComparator"
+},
+"227": {
+"name": "inputId",
+"type": "CoreIdType",
+"owner": "ListenerInputChange"
+},
+"400": {
+"name": "nestedInputId",
+"type": "CoreIdType",
+"owner": "ListenerInputChange"
+},
+"292": {
+"name": "speed",
+"type": "CoreDoubleType",
+"owner": "AdvanceableState"
+},
+"156": {
+"name": "opValue",
+"type": "CoreUintType",
+"owner": "TransitionValueCondition"
+},
+"654": {
+"name": "value",
+"type": "CoreStringType",
+"owner": "TransitionValueStringComparator"
+},
+"155": {
+"name": "inputId",
+"type": "CoreIdType",
+"owner": "TransitionInputCondition"
+},
+"165": {
+"name": "animationId",
+"type": "CoreIdType",
+"owner": "BlendAnimation"
+},
+"401": {
+"name": "fire",
+"type": "?",
+"owner": "NestedTrigger"
+},
+"168": {
+"name": "inputId",
+"type": "CoreIdType",
+"owner": "BlendAnimationDirect"
+},
+"297": {
+"name": "mixValue",
+"type": "CoreDoubleType",
+"owner": "BlendAnimationDirect"
+},
+"298": {
+"name": "blendSource",
+"type": "CoreUintType",
+"owner": "BlendAnimationDirect"
+},
+"151": {
+"name": "stateToId",
+"type": "CoreIdType",
+"owner": "StateTransition"
+},
+"152": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "StateTransition"
+},
+"158": {
+"name": "duration",
+"type": "CoreUintType",
+"owner": "StateTransition"
+},
+"160": {
+"name": "exitTime",
+"type": "CoreUintType",
+"owner": "StateTransition"
+},
+"349": {
+"name": "interpolationType",
+"type": "CoreUintType",
+"owner": "StateTransition"
+},
+"350": {
+"name": "interpolatorId",
+"type": "CoreIdType",
+"owner": "StateTransition"
+},
+"537": {
+"name": "randomWeight",
+"type": "CoreUintType",
+"owner": "StateTransition"
+},
+"171": {
+"name": "exitBlendAnimationId",
+"type": "CoreIdType",
+"owner": "BlendStateTransition"
+},
+"653": {
+"name": "value",
+"type": "CoreIdType",
+"owner": "TransitionValueIdComparator"
+},
+"980": {
+"name": "flags",
+"type": "CoreUintType",
+"owner": "ListenerAction"
+},
+"393": {
+"name": "occursValue",
+"type": "CoreUintType",
+"owner": "StateMachineFireAction"
+},
+"56": {
+"name": "fps",
+"type": "CoreUintType",
+"owner": "LinearAnimation"
+},
+"57": {
+"name": "duration",
+"type": "CoreUintType",
+"owner": "LinearAnimation"
+},
+"58": {
+"name": "speed",
+"type": "CoreDoubleType",
+"owner": "LinearAnimation"
+},
+"59": {
+"name": "loopValue",
+"type": "CoreUintType",
+"owner": "LinearAnimation"
+},
+"60": {
+"name": "workStart",
+"type": "CoreUintType",
+"owner": "LinearAnimation"
+},
+"61": {
+"name": "workEnd",
+"type": "CoreUintType",
+"owner": "LinearAnimation"
+},
+"62": {
+"name": "enableWorkArea",
+"type": "CoreBoolType",
+"owner": "LinearAnimation"
+},
+"376": {
+"name": "quantize",
+"type": "CoreBoolType",
+"owner": "LinearAnimation"
+},
+"157": {
+"name": "value",
+"type": "CoreDoubleType",
+"owner": "TransitionNumberCondition"
+},
+"962": {
+"name": "eventId",
+"type": "CoreIdType",
+"owner": "ListenerInputTypeEvent"
+},
+"965": {
+"name": "listenerTypeValue",
+"type": "CoreUintType",
+"owner": "ListenerInputType"
+},
+"963": {
+"name": "viewModelPathIds",
+"type": "CoreBytesType",
+"owner": "ListenerInputTypeViewModel"
+},
+"468": {
+"name": "pointerButtonValue",
+"type": "CoreUintType",
+"owner": "ListenerInputTypePointerButton"
+},
+"90": {
+"name": "x",
+"type": "CoreDoubleType",
+"owner": "RootBone"
+},
+"91": {
+"name": "y",
+"type": "CoreDoubleType",
+"owner": "RootBone"
+},
+"95": {
+"name": "boneId",
+"type": "CoreIdType",
+"owner": "Tendon"
+},
+"96": {
+"name": "xx",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"97": {
+"name": "yx",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"98": {
+"name": "xy",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"99": {
+"name": "yy",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"100": {
+"name": "tx",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"101": {
+"name": "ty",
+"type": "CoreDoubleType",
+"owner": "Tendon"
+},
+"89": {
+"name": "length",
+"type": "CoreDoubleType",
+"owner": "Bone"
+},
+"104": {
+"name": "xx",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"105": {
+"name": "yx",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"106": {
+"name": "xy",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"107": {
+"name": "yy",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"108": {
+"name": "tx",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"109": {
+"name": "ty",
+"type": "CoreDoubleType",
+"owner": "Skin"
+},
+"110": {
+"name": "inValues",
+"type": "CoreUintType",
+"owner": "CubicWeight"
+},
+"111": {
+"name": "inIndices",
+"type": "CoreUintType",
+"owner": "CubicWeight"
+},
+"112": {
+"name": "outValues",
+"type": "CoreUintType",
+"owner": "CubicWeight"
+},
+"113": {
+"name": "outIndices",
+"type": "CoreUintType",
+"owner": "CubicWeight"
+},
+"102": {
+"name": "values",
+"type": "CoreUintType",
+"owner": "Weight"
+},
+"103": {
+"name": "indices",
+"type": "CoreUintType",
+"owner": "Weight"
+}
+}
+}

@@ -1,0 +1,25 @@
+import Text from './CampaignText';
+import {liveArt} from './live-art';
+import {runtime} from './strategy/engine-runtime';
+import {formatFunds} from './strategy/currency.mjs';
+import {dancerHats,dancerCount} from './stage-dancers.mjs';
+import {useState} from 'react';
+import {Modal,View,Pressable,ScrollView,ImageBackground} from 'react-native';
+import {InsetView} from './SafeInsets';
+import ConcertScene from './ConcertScene';
+import {GameButton} from './GameUI';
+import {useCampaignAppearance} from './CampaignPortrait';
+import {defaultAppearance} from './character.mjs';
+import {stageSets} from './concert-extra-assets';
+export const defaultStage={color:'#925aff',setIndex:0,platforms:0,sides:0,centers:0,rigs:0,dancers:0};
+export default function StagePlanner({value,onChange,appearance:player}:{value:any;onChange:(v:any)=>void;appearance?:any}){
+ const [headwear]=useState(()=>dancerHats[Math.floor(Math.random()*dancerHats.length)]);
+ const [open,setOpen]=useState(false),campaign=useCampaignAppearance(),appearance=player||campaign||defaultAppearance,d={...defaultStage,headwear,...value};
+ const budget=(runtime as any).stageProduction(d);
+ const patch=(v:any)=>onChange({...d,...v});
+ return <><Pressable accessibilityRole="button" accessibilityLabel="Design your stage" onPress={()=>setOpen(true)} style={{borderRadius:22,overflow:'hidden',backgroundColor:'#170e2c'}}><ImageBackground source={liveArt.stage} resizeMode="cover" style={{height:230,justifyContent:'flex-end'}}><View style={{padding:22,gap:10,backgroundColor:'#120d2988'}}><Text style={{color:'white',fontSize:24,fontWeight:'900'}}>Your show, your design</Text><Text style={{color:'#eee5ff',fontSize:13}}>Choose your lights, scenery and dancers.</Text><View style={{alignSelf:'flex-start',backgroundColor:'white',borderRadius:24,paddingVertical:12,paddingHorizontal:20,marginTop:5}}><Text style={{color:'#301950',fontWeight:'800'}}>Edit stage  →</Text></View></View></ImageBackground></Pressable><View style={{flexDirection:'row',alignItems:'center',gap:10,padding:16,borderRadius:15,backgroundColor:'#fff'}}><View style={{width:22,height:22,borderRadius:11,backgroundColor:d.color}}/><View style={{flex:1,gap:4}}><Text style={{color:'#17375e',fontWeight:'700'}}>Stage {d.platforms+1} · {stageSets[d.setIndex]?.name==='Off'?'No extra scenery':stageSets[d.setIndex]?.name}</Text><Text style={{color:'#73839a',fontSize:12}}>{dancerCount(d.dancers)?'2 backup dancers':'Solo performance'}</Text></View></View><View style={{backgroundColor:'#fff',borderRadius:16,padding:16,gap:12}}><View style={{flexDirection:'row',justifyContent:'space-between'}}><Text style={{color:'#17375e',fontSize:21,fontWeight:'800'}}>{formatFunds(budget.cost)}<Text style={{fontSize:12,fontWeight:'400'}}> / show</Text></Text><Text style={{color:'#17375e',fontWeight:'700'}}>{budget.people} crew</Text></View>{budget.breakdown.map((item:any)=><View key={item.name} style={{flexDirection:'row',justifyContent:'space-between'}}><Text translate={false} style={{color:'#73839a',fontSize:12}}>{item.name}</Text><Text style={{color:'#17375e',fontSize:12}}>{formatFunds(item.cost)}</Text></View>)}</View><Modal visible={open} animationType="fade" onRequestClose={()=>setOpen(false)}><View style={{flex:1}}><ConcertScene designer playerAppearance={appearance} performing hidePerformanceControls stageDesign={d} onBack={()=>setOpen(false)} sceneActions={<></>}/><InsetView edges={['bottom']} style={{backgroundColor:'#21172eee',padding:12,gap:10}}>
+ <ScrollView horizontal style={{flexGrow:0}} contentContainerStyle={{gap:10}}>{['#925aff','#f340ac','#3ccdfa','#ffb53d','#ec4545','#44ed97'].map(color=><Pressable key={color} accessibilityRole="radio" accessibilityLabel={`Stage color ${color}`} accessibilityState={{checked:d.color===color}} onPress={()=>patch({color})} style={{width:40,height:40,borderRadius:20,backgroundColor:color,borderWidth:3,borderColor:d.color===color?'white':'transparent'}}/>)}</ScrollView>
+ <ScrollView horizontal style={{flexGrow:0}} contentContainerStyle={{gap:8}}>{[['Set',stageSets[d.setIndex].name,()=>patch({setIndex:(d.setIndex+1)%stageSets.length})],['Stage',d.platforms+1,()=>patch({platforms:(d.platforms+1)%3})],['Screens',d.centers+1,()=>patch({centers:(d.centers+1)%7})],['Wings',d.sides+1,()=>patch({sides:(d.sides+1)%6})],['Lights',d.rigs+1,()=>patch({rigs:(d.rigs+1)%3})],['Dancers',dancerCount(d.dancers),()=>patch({dancers:dancerCount(d.dancers)?0:2})]].map(([label,val,fn]:any)=><Pressable key={label} accessibilityRole="button" onPress={fn} style={{padding:12,borderRadius:14,backgroundColor:'#60476b'}}><Text style={{color:'white'}}>{label}: {val}</Text></Pressable>)}</ScrollView>
+ <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{color:'white',fontSize:16,fontWeight:'800'}}>{formatFunds(budget.cost)} / show</Text><Text style={{color:'#d8cbea',fontSize:13}}>{budget.people} crew</Text></View><GameButton selected label="Use this stage" onPress={()=>{onChange({...d,dancers:dancerCount(d.dancers)});setOpen(false);}}/>
+ </InsetView></View></Modal></>;
+}

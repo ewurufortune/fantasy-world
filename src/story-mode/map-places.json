@@ -1,0 +1,114 @@
+{
+  "unwanted-favorite-01": {
+    "x": 292,
+    "y": 130,
+    "name": "Meet your uncle",
+    "icon": "★",
+    "type": "cafe"
+  },
+  "unwanted-favorite-02": {
+    "x": 660,
+    "y": 380,
+    "name": "The Lantern",
+    "icon": "♫",
+    "type": "club"
+  },
+  "celebrity-01": {
+    "x": 410,
+    "y": 220,
+    "name": "Juniper Café",
+    "icon": "☕",
+    "type": "cafe"
+  },
+  "star-quality-01": {
+    "x": 825,
+    "y": 190,
+    "name": "Bodak’s rehearsal room",
+    "icon": "♫",
+    "type": "rehearsal"
+  },
+  "unwanted-favorite-03": {
+    "x": 410,
+    "y": 220,
+    "name": "Juniper Café",
+    "icon": "☕",
+    "type": "cafe"
+  },
+  "celebrity-02": {
+    "x": 410,
+    "y": 220,
+    "name": "Juniper Café",
+    "icon": "☕",
+    "type": "cafe"
+  },
+  "star-quality-02": {
+    "x": 900,
+    "y": 360,
+    "name": "Westhaven Arts Centre",
+    "icon": "♫",
+    "type": "rehearsal"
+  },
+  "unwanted-favorite-04": {
+    "x": 660,
+    "y": 380,
+    "name": "The Lantern",
+    "icon": "♫",
+    "type": "club"
+  },
+  "celebrity-03": {
+    "x": 535,
+    "y": 125,
+    "name": "Lori’s rooftop",
+    "icon": "✦",
+    "type": "rooftop"
+  },
+  "star-quality-03": {
+    "x": 900,
+    "y": 360,
+    "name": "Westhaven Arts Centre",
+    "icon": "♫",
+    "type": "rehearsal"
+  },
+  "fame-05": {
+    "x": 710,
+    "y": 130,
+    "name": "The Velvet Room",
+    "icon": "✦",
+    "type": "rooftop"
+  },
+  "fame-06": {
+    "x": 695,
+    "y": 65,
+    "name": "Inez’s rooftop dinner",
+    "icon": "✦",
+    "type": "rooftop"
+  },
+  "fame-07": {
+    "x": 800,
+    "y": 130,
+    "name": "Bodak’s house",
+    "icon": "♫",
+    "type": "livingroom"
+  },
+  "fame-08": {
+    "x": 790,
+    "y": 515,
+    "name": "Bellwether Hotel",
+    "icon": "✦",
+    "type": "hotel"
+  },
+  "fame-09": {
+    "x": 790,
+    "y": 515,
+    "name": "Bellwether Hotel",
+    "icon": "✦",
+    "type": "hotel"
+  },
+  "romance-01": {
+    "x": 410,
+    "y": 220,
+    "name": "Juniper Café",
+    "icon": "♥",
+    "type": "cafe"
+  }
+}

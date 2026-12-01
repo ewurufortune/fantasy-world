@@ -1,0 +1,26 @@
+// The Luxury Store's designer bags, rendered in Blender by scripts/blender/luxury-bags.py and sized by
+// scripts/build-luxury-bags.py. Keyed by the store item's name in strategy/classic-data/luxury.js.
+export const bagArt:Record<string,number>={
+ 'Armani Le Sac 11 Bag':require('../../assets/luxury/bags/bag-le-sac-11.webp'),
+ 'Alexander McQueen Heroine Bag':require('../../assets/luxury/bags/bag-heroine.webp'),
+ 'Valentino Rockstud Bag':require('../../assets/luxury/bags/bag-rockstud.webp'),
+ 'Saint Laurent Sac de Jour':require('../../assets/luxury/bags/bag-sac-de-jour.webp'),
+ 'Dolce & Gabbana Sicily Bag':require('../../assets/luxury/bags/bag-sicily.webp'),
+ 'Givenchy Antigona Bag':require('../../assets/luxury/bags/bag-antigona.webp'),
+ 'Yves Saint Laurent LouLou Bag':require('../../assets/luxury/bags/bag-loulou.webp'),
+ 'Miu Miu Matelassé Bag':require('../../assets/luxury/bags/bag-matelasse.webp'),
+ 'Burberry Lola Bag':require('../../assets/luxury/bags/bag-lola.webp'),
+ 'Tom Ford Alix Bag':require('../../assets/luxury/bags/bag-alix.webp'),
+ 'Balenciaga City Bag':require('../../assets/luxury/bags/bag-city.webp'),
+ 'Dior Lady Dior Bag':require('../../assets/luxury/bags/bag-lady-dior.webp'),
+ 'Fendi Peekaboo Bag':require('../../assets/luxury/bags/bag-peekaboo.webp'),
+ 'Balmain B-Buzz Bag':require('../../assets/luxury/bags/bag-b-buzz.webp'),
+ 'Chanel Classic Flap Bag':require('../../assets/luxury/bags/bag-classic-flap.webp'),
+ 'Prada Galleria Bag':require('../../assets/luxury/bags/bag-galleria.webp'),
+ 'Bottega Veneta Pouch':require('../../assets/luxury/bags/bag-pouch.webp'),
+ 'Gucci Dionysus Bag':require('../../assets/luxury/bags/bag-dionysus.webp'),
+ 'Louis Vuitton Neverfull':require('../../assets/luxury/bags/bag-neverfull.webp'),
+ 'Michael Kors Whitney Bag':require('../../assets/luxury/bags/bag-whitney.webp'),
+ 'Celine Luggage Tote':require('../../assets/luxury/bags/bag-luggage.webp'),
+ 'Hermès Birkin Bag':require('../../assets/luxury/bags/bag-birkin.webp'),
+};

@@ -1,0 +1,2136 @@
+{
+  "title": "Our Own Stage",
+  "version": 3,
+  "missions": [
+    {
+      "id": "answers",
+      "title": "Find your way in",
+      "branch": "start",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": true,
+      "requires": [],
+      "edge": "Dante’s booker knows artists who need help. Meet her to open three routes into the industry.",
+      "completedSummary": "You’re in. Help me break Sterling’s grip on shows, help Gabe fight his manager, or ask Camille about publicity. You choose who to visit.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "I came back to Los Angeles because Zaréa needs me. My sister said someone was blackmailing her before she went into hospital.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I used to manage her. Lovelace’s people shut me out after she signed with them. I need your help getting back in.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then give me somewhere to start.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Meet Nia at the café. She can introduce you to the artists and staff who still talk to me.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Nia Calderón. I book shows for Dante. You must be {playerName}. Three people could use your help.",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "cafe",
+          "npc": "nia",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "cafe",
+          "npc": "nia",
+          "seated": false,
+          "label": "Meet Nia and get the contacts",
+          "tactic": "Meet With",
+          "outcome": "Dante’s booker knows artists who need help. Meet her to open three routes into the industry.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Dante’s at the office, Gabe’s backstage, and Camille’s at the café. They each have their own fight. Go tell Dante you found me.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "cafe",
+          "npc": "nia",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You’re in. Help me break Sterling’s grip on shows, help Gabe fight his manager, or ask Camille about publicity. You choose who to visit.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "And if anyone knows what happened to Zaréa, I want to hear it.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "the-show",
+      "title": "Move the show",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "answers"
+      ],
+      "edge": "Sterling has a venue, but Ravyn has the fans. Play the replacement show so the crowd follows the artists.",
+      "completedSummary": "The venue owner called. He wants acts who can fill a room, not another excuse from Sterling.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling canceled Ravyn’s set because she wouldn’t sign with him. I’ve booked another room. Go help her put on the show.",
+          "action": 7,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What about her band? They still need paying.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I paid them. Ravyn’s bringing her fans. Give her an opening song while the band gets ready.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Ravyn Lenae. Thanks for coming, {playerName}. We’ve moved, we’re paid, and the crowd’s here. Ready to sing?",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "imani",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Nervous. But ready.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "rehearsal",
+          "npc": "imani",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "rehearsal",
+          "npc": "imani",
+          "seated": false,
+          "label": "Play the replacement show",
+          "tactic": "Organize Concert",
+          "outcome": "Sterling has a venue, but Ravyn has the fans. Play the replacement show so the crowd follows the artists.",
+          "seconds": 10,
+          "energy": 3,
+          "action": 1,
+          "musicMode": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "They stayed for my set! Sterling’s club lost its crowd. Go tell Dante this room was packed.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "imani",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The venue owner called. He wants acts who can fill a room, not another excuse from Sterling.",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "What would help you most after today?",
+          "action": 4,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "thank-you",
+          "options": [
+            {
+              "id": "connection",
+              "label": "Stay in touch. I could use a friend.",
+              "reply": "You have my number. Next time, you can call even when nothing is wrong.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "adrian",
+                "amount": 10
+              }
+            },
+            {
+              "id": "reach",
+              "label": "Share my next song with your followers.",
+              "reply": "Send it when you’re ready. I’ll give people a reason to listen.",
+              "reward": {
+                "kind": "reach",
+                "amount": 500,
+                "uses": 1,
+                "reason": "Move the show · artist support"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crew-choice",
+      "title": "Bring the crew",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "the-show"
+      ],
+      "edge": "The crew will risk leaving Sterling only if another paid shift is waiting. Offer the shifts Dante funded.",
+      "completedSummary": "We’ve got a crew. Sterling can threaten people, but now he can’t take away their only job.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling threatened to stop booking anyone who worked our show. Now the crew’s scared to come back.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Can we offer them work he doesn’t control?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Two paid shifts. I’ve set the money aside. Find Elliot backstage and ask who wants them.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Elliot. Sound engineer. Sterling can make my next month disappear with one call.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "backstage",
+          "npc": "elliot",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Dante has two paid shifts ready. You don’t have to walk away with nothing.",
+          "action": 26,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "backstage",
+          "npc": "elliot",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "backstage",
+          "npc": "elliot",
+          "seated": false,
+          "label": "Recruit the crew for paid shifts",
+          "tactic": "Recruit Character",
+          "outcome": "The crew will risk leaving Sterling only if another paid shift is waiting. Offer the shifts Dante funded.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Three of us are coming. Knowing we can still pay rent changes things. Tell Dante to send the dates.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "backstage",
+          "npc": "elliot",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’ve got a crew. Sterling can threaten people, but now he can’t take away their only job.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Keep those shifts paid. We asked them to trust us.",
+          "action": 6,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "empty-calendar",
+      "title": "Fill the empty night",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "crew-choice"
+      ],
+      "edge": "An empty Thursday earns the venue nothing. Offer a small independent night instead of asking it to drop Sterling entirely.",
+      "completedSummary": "We have a date Sterling doesn’t control. He’s offering Renata a discount to cancel it. She’s keeping our booking.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling told the club owner our shows are trouble. She’s refusing to meet me.",
+          "action": 17,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Why would she listen to me?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Her Thursday is empty. Offer one night with our paid crew and Ravyn’s audience. One night is a smaller risk.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Renata Velez. I own this club. I’m not throwing away my whole calendar for Dante.",
+          "action": 3,
+          "eyebrows": 3,
+          "target": "player",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "We’re asking for Thursday. Your empty night. If we fill it, you keep the bar sales.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "club",
+          "npc": "renata",
+          "seated": false,
+          "label": "Book an independent Thursday",
+          "tactic": "Meet With",
+          "outcome": "An empty Thursday earns the venue nothing. Offer a small independent night instead of asking it to drop Sterling entirely.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "One Thursday. My staff handles the door. If your crew shows up, I’ll give the artists a fair shot.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We have a date Sterling doesn’t control. He’s offering Renata a discount to cancel it. She’s keeping our booking.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then we’d better give her a good night.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "fans-find-us",
+      "title": "Help fans find us",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "empty-calendar"
+      ],
+      "edge": "Fan organizers can reach people directly when the ticketing homepage hides the independent show.",
+      "completedSummary": "Renata says the room’s nearly full. The ticket company offered to put us back—if we let Sterling book it.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Our show vanished from the ticketing homepage. The venue still has tickets, but nobody can find them.",
+          "action": 24,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "So we go where the fans are.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Meet Bea outside the club. Give her the venue’s own ticket link. No extra fees, no mystery address.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Bea. I run a fan group. Half my messages are people asking whether the show got canceled.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "street",
+          "npc": "bea",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "It’s still on. Here’s the venue’s booking page. Can your group share that?",
+          "action": 26,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "street",
+          "npc": "bea",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "street",
+          "npc": "bea",
+          "seated": false,
+          "label": "Share the direct booking link",
+          "tactic": "Publish Website",
+          "outcome": "Fan organizers can reach people directly when the ticketing homepage hides the independent show.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "People are booking through the venue now. They didn’t lose interest. They just couldn’t find us.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "street",
+          "npc": "bea",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Renata says the room’s nearly full. The ticket company offered to put us back—if we let Sterling book it.",
+          "action": 24,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "No. We found our own way in.",
+          "action": 3,
+          "eyebrows": 3,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "sponsor-seat",
+      "title": "Bring the sponsor inside",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "fans-find-us"
+      ],
+      "edge": "A sponsor can see the independent audience for herself. Give her a guest spot instead of another sales pitch.",
+      "completedSummary": "Three dates funded. Two other venues want in. Sterling’s threats are costing him business now.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling says sponsors who back us won’t get his festival slots. Priya’s getting cold feet.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What does she need to see?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The crowd she’d actually reach. Meet her at the rooftop event and bring her to our sponsor table.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Priya. I choose which shows our ticketing company backs. Sterling says yours won’t last.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "rooftop",
+          "npc": "priya",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Look at the room before you decide. These fans bought tickets without him.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "rooftop",
+          "npc": "priya",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "rooftop",
+          "npc": "priya",
+          "seated": false,
+          "label": "Introduce the sponsor to the audience",
+          "tactic": "Organize Social Event",
+          "outcome": "A sponsor can see the independent audience for herself. Give her a guest spot instead of another sales pitch.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I spoke to the fans and the crew. We’ll back three dates directly with the venue. Sterling doesn’t get a veto.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rooftop",
+          "npc": "priya",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Three dates funded. Two other venues want in. Sterling’s threats are costing him business now.",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Let’s make sure he can’t shut it down again.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "open-circuit",
+      "title": "Open the circuit",
+      "branch": "booking",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "sponsor-seat"
+      ],
+      "edge": "Venues announce together, so Sterling cannot punish one owner while the others stay quiet.",
+      "completedSummary": "The circuit is open. Lovelace can’t use Sterling to lock our artists out of these rooms anymore.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling offered Renata her old deal back if she drops the other venues. He’s trying to split them.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Get them to answer together.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Exactly. Go to the club. Help Renata launch all three independent calendars at once.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The other owners are on the call. If I go first and they back out, I’m alone.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "We launch together. Nobody has to be the only name on the page.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "club",
+          "npc": "renata",
+          "seated": false,
+          "label": "Launch the independent concert circuit",
+          "tactic": "Noncooperation Campaign",
+          "outcome": "Venues announce together, so Sterling cannot punish one owner while the others stay quiet.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "All three calendars are live. Sterling has lost these venues. Artists can book here without signing away their careers.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "club",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The circuit is open. Lovelace can’t use Sterling to lock our artists out of these rooms anymore.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "One part of his grip is gone. I’ll help the others loosen theirs.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "gabe-intro",
+      "title": "Meet the real Gabe",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "answers"
+      ],
+      "edge": "Management says Gabe is alone. Bring him an ally before asking the whole band to act.",
+      "completedSummary": "He said that? I thought I’d lost the band already. Thank you.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Gabe Marlow. After Hours. Please don’t ask about the girlfriend announcement. My manager made that up.",
+          "action": 14,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "{playerName}. Nia said you needed help. What do you want to do?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Say no. But not alone. Zayn’s rehearsing nearby. Ask if he’ll stand beside me when I talk to the band.",
+          "action": 7,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zayn. You’re the person Nia mentioned? Gabe stopped answering our group chat.",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "He’s scared you’ll let management push him out. Will you hear him out?",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false,
+          "label": "Bring Gabe an ally",
+          "tactic": "Recruit Character",
+          "outcome": "Management says Gabe is alone. Bring him an ally before asking the whole band to act.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’ll meet him. Tell him I never agreed to let a manager choose his private life.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "He said that? I thought I’d lost the band already. Thank you.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "What would help you most after today?",
+          "action": 4,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "thank-you",
+          "options": [
+            {
+              "id": "connection",
+              "label": "Stay in touch. I could use a friend.",
+              "reply": "You have my number. Next time, you can call even when nothing is wrong.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "gabe",
+                "amount": 10
+              }
+            },
+            {
+              "id": "reach",
+              "label": "Share my next song with your followers.",
+              "reply": "Send it when you’re ready. I’ll give people a reason to listen.",
+              "reward": {
+                "kind": "reach",
+                "amount": 500,
+                "uses": 1,
+                "reason": "Meet the real Gabe · artist support"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet-member",
+      "title": "Give Niall a safe way in",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "gabe-intro"
+      ],
+      "edge": "Niall can support one shared request privately before risking a public fight.",
+      "completedSummary": "Three of us now. I won’t call Niall a coward again. He’s risking something too.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Our manager warned Niall he’d lose his solo meetings if he backed me. Now he’s gone quiet.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Don’t ask him to pick a side in front of cameras.",
+          "action": 3,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Meet him at the café. Ask for one thing: no more fake dating announcements. We can start there.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Niall. I know why you’re here. I’m not brave enough to lose everything in one afternoon.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "cafe",
+          "npc": "theo",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then start with one request, privately. Nobody gets to announce a relationship for you.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "cafe",
+          "npc": "theo",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "cafe",
+          "npc": "theo",
+          "seated": false,
+          "label": "Win support for one shared request",
+          "tactic": "Meet With",
+          "outcome": "Niall can support one shared request privately before risking a public fight.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’ll back that request. Tell Gabe I’m scared, not against him.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "cafe",
+          "npc": "theo",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Three of us now. I won’t call Niall a coward again. He’s risking something too.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Keep the request simple. Let the band say it together.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "fan-voice",
+      "title": "Let fans hear the band",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "quiet-member"
+      ],
+      "edge": "A live fan Q&A gives the band its own voice instead of another manager-written statement.",
+      "completedSummary": "We did it. People listened. Our manager canceled tomorrow’s interview to punish us.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Management told fans I’m ungrateful. They’re posting lines I never said.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then let fans hear you answer for yourself.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Julian runs our fan interviews. Go book a live Q&A where the band answers—not our manager.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Julian. I host the fan podcast. I’m tired of being handed answers before I ask anything.",
+          "action": 4,
+          "eyebrows": 3,
+          "target": "player",
+          "location": "podcast",
+          "npc": "jules",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Let the band answer live. Keep questions about their work and their choices, not gossip.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "podcast",
+          "npc": "jules",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "podcast",
+          "npc": "jules",
+          "seated": false,
+          "label": "Set up the band’s live Q&A",
+          "tactic": "Organize Social Event",
+          "outcome": "A live fan Q&A gives the band its own voice instead of another manager-written statement.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "It’s booked. Fans are sending questions about the music. They want the band, not another statement.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "podcast",
+          "npc": "jules",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We did it. People listened. Our manager canceled tomorrow’s interview to punish us.",
+          "action": 24,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "But she can’t unsay what the fans already heard.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "empty-photo",
+      "title": "Leave the chairs empty",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "fan-voice"
+      ],
+      "edge": "A sponsor shoot needs all the members. An agreed absence costs management something it cannot replace with a statement.",
+      "completedSummary": "The sponsor demanded a meeting. For once, management has to answer somebody who pays them.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Now management wants a photo shoot pretending we’re all happy. Louis is still planning to go.",
+          "action": 17,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "If everyone else stays away, will he be blamed?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Ask Roxanne to speak to him before the shoot. She’s our wardrobe coordinator. He trusts her.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Roxanne. Louis thinks missing the shoot means betraying the band. Nobody told him the others agreed.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "musicvideo",
+          "npc": "roxanne",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Let him hear their decision before he chooses. Don’t leave him walking into it alone.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "musicvideo",
+          "npc": "roxanne",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "musicvideo",
+          "npc": "roxanne",
+          "seated": false,
+          "label": "Coordinate the band’s refusal",
+          "tactic": "Noncooperation Campaign",
+          "outcome": "A sponsor shoot needs all the members. An agreed absence costs management something it cannot replace with a statement.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Louis called the others. All four are staying away until management meets them. The sponsor has an empty set.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "musicvideo",
+          "npc": "roxanne",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The sponsor demanded a meeting. For once, management has to answer somebody who pays them.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Go in together. Don’t let them offer you separate deals.",
+          "action": 6,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "our-names",
+      "title": "Take back the names",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "empty-photo"
+      ],
+      "edge": "The sponsor needs the whole band for its launch. Use that deadline to win control over their own statements.",
+      "completedSummary": "We’ve got it in writing. No fake dates, no statements in our names without approval. Louis signed with us.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Felix wants us at the launch. Management says we can come back if I apologize alone.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "They’re trying to split you again.",
+          "action": 3,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Meet Felix at the hotel. Tell him all four will attend if they can speak for themselves. No solo apology.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Felix. Brand partnerships. I have a launch in two days and four empty chairs. What will get the band here?",
+          "action": 9,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "hotel",
+          "npc": "felix",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Let them approve their own public statements. All four agreed. You need all four.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "hotel",
+          "npc": "felix",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "hotel",
+          "npc": "felix",
+          "seated": false,
+          "label": "Win the sponsor’s support",
+          "tactic": "Meet With",
+          "outcome": "The sponsor needs the whole band for its launch. Use that deadline to win control over their own statements.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’ll insist on their approval before our launch uses their names. I’m not paying for another canceled shoot.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "hotel",
+          "npc": "felix",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’ve got it in writing. No fake dates, no statements in our names without approval. Louis signed with us.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Now make sure the label respects it too.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "after-hours-free",
+      "title": "After Hours, their way",
+      "branch": "identity",
+      "lead": "gabe",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "requires": [
+        "our-names"
+      ],
+      "edge": "The label needs the band’s next recording. A united pause makes their freedom a condition of continuing.",
+      "completedSummary": "We’re still a band. We just belong to ourselves now. Lovelace lost another way to control us.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The sponsor backed us, but the label says studio time still belongs to management. They want us recording tomorrow.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Will everyone hold off together?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zayn has the band in rehearsal. Help them agree: no new sessions until the label accepts the same rules.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’re all here. Niall wants a time limit. Louis wants one message, with every name on it.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Agree the pause together. Nobody gets singled out, and everybody knows what ends it.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false,
+          "label": "Organize the recording pause",
+          "tactic": "Noncooperation Campaign",
+          "outcome": "The label needs the band’s next recording. A united pause makes their freedom a condition of continuing.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The label agreed before the next session. Management can’t speak for us or choose our relationships anymore.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "rehearsal",
+          "npc": "luca",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’re still a band. We just belong to ourselves now. Lovelace lost another way to control us.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "That sounds like a band worth listening to.",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "camille-intro",
+      "title": "Camille’s warning",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "answers"
+      ],
+      "edge": "Camille knows a host who will let an artist speak without Sterling’s publicity team choosing the questions.",
+      "completedSummary": "She spoke, and people listened. Nadine—my boss—noticed I didn’t send her smear. She’s watching me now.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Camille Baptiste. I work in publicity. Sterling wants me to call Ravyn unreliable. I don’t want to do it.",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "My sister is Zaréa. She said someone was blackmailing her before her breakdown. Did your company help turn people against her?",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I remember her. I worked on her publicity, but I don’t know who sent the threats. Start with Leila’s podcast. She lets artists speak for themselves.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What do you need me to do?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Book Ravyn an interview with Leila. Give her a place to talk that Sterling can’t control.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Leila. Camille said you’d come. Tell Ravyn she can talk about her show and her music. No surprise gossip questions.",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false,
+          "label": "Book Ravyn a fair interview",
+          "tactic": "Meet With",
+          "outcome": "Camille knows a host who will let an artist speak without Sterling’s publicity team choosing the questions.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Ravyn has a slot. She chooses what she shares. I’ll ask what happened instead of reading Sterling’s version.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "She spoke, and people listened. Nadine—my boss—noticed I didn’t send her smear. She’s watching me now.",
+          "action": 23,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "What would help you most after today?",
+          "action": 4,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "thank-you",
+          "options": [
+            {
+              "id": "connection",
+              "label": "Stay in touch. I could use a friend.",
+              "reply": "You have my number. Next time, you can call even when nothing is wrong.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "camille",
+                "amount": 10
+              }
+            },
+            {
+              "id": "reach",
+              "label": "Share my next song with your followers.",
+              "reply": "Send it when you’re ready. I’ll give people a reason to listen.",
+              "reward": {
+                "kind": "reach",
+                "amount": 500,
+                "uses": 1,
+                "reason": "Camille’s warning · artist support"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-alone",
+      "title": "Find someone who understands",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "camille-intro"
+      ],
+      "edge": "An artist who survived a smear can introduce others. Ask for help without demanding their private story.",
+      "completedSummary": "Two people agreed to meet. Nadine can dismiss one upset artist. A group is harder to brush off.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Nadine took me off Ravyn’s account. She says I’m too friendly with clients. Doechii knows what this company does.",
+          "action": 17,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "You want her to tell everyone what happened to her?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Only if she wants to. Meet her at the studio. Ask whether she’ll introduce us to other artists who were targeted.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Doechii. I’ve told my story enough times for people who just wanted a headline. What are you asking for?",
+          "action": 3,
+          "eyebrows": 3,
+          "target": "player",
+          "location": "recording",
+          "npc": "amara",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Introductions. You decide what you share. We’re trying to stop this happening to the next artist.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "recording",
+          "npc": "amara",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "recording",
+          "npc": "amara",
+          "seated": false,
+          "label": "Recruit artists without pressuring them",
+          "tactic": "Recruit Character",
+          "outcome": "An artist who survived a smear can introduce others. Ask for help without demanding their private story.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’ll introduce you to two people. Let them choose whether to speak. Don’t turn their worst day into your campaign poster.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "recording",
+          "npc": "amara",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Two people agreed to meet. Nadine can dismiss one upset artist. A group is harder to brush off.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "And nobody speaks for somebody who said no.",
+          "action": 6,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "same-day",
+      "title": "Tell the stories together",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "not-alone"
+      ],
+      "edge": "Artists speaking together are harder to isolate than one person left to face the backlash alone.",
+      "completedSummary": "Clients are calling Nadine. She’s ordered the staff to attack the guests online. Some of them finally said no.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Nadine offered one artist a comeback feature if she left our group. We need to make sure nobody faces this alone.",
+          "action": 24,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What’s the plan?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zara Larsson is hosting a joint interview. Help the guests agree what they want to say and what stays private.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zara. Everybody here chose to come. One guest doesn’t want questions about their family. That stays off the list.",
+          "action": 14,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "talkshow",
+          "npc": "serena",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Agreed. We’re here to talk about the company’s actions, not dig through private lives.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "talkshow",
+          "npc": "serena",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "talkshow",
+          "npc": "serena",
+          "seated": false,
+          "label": "Help the artists speak together",
+          "tactic": "Press Conference",
+          "outcome": "Artists speaking together are harder to isolate than one person left to face the backlash alone.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The interview aired. Three artists described the same pressure. Other clients are asking their own questions now.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "talkshow",
+          "npc": "serena",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Clients are calling Nadine. She’s ordered the staff to attack the guests online. Some of them finally said no.",
+          "action": 24,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then let’s help them keep saying no.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "refuse-the-script",
+      "title": "Refuse the smear",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "same-day"
+      ],
+      "edge": "Staff can refuse together so the boss cannot quietly punish a single person for saying no.",
+      "completedSummary": "Miles kept his job. And he remembered who handled Zaréa’s account: Audrey. She left the agency.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Miles writes the agency’s posts. Nadine gave him a fresh attack on our interview guests. He wants out.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Can anyone stand with him?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Two colleagues already offered. Meet him at the office and help them deliver one refusal with all three names.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Miles. I’ve written things I wish I could take back. If I refuse alone, Nadine will replace me before lunch.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "office",
+          "npc": "miles",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Your colleagues are ready. Send it together. Tell her none of you will write this attack.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "office",
+          "npc": "miles",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "office",
+          "npc": "miles",
+          "seated": false,
+          "label": "Organize the staff’s refusal",
+          "tactic": "Noncooperation Campaign",
+          "outcome": "Staff can refuse together so the boss cannot quietly punish a single person for saying no.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We all refused. Nadine canceled the posts. She can fire one writer quietly; losing the team gets the clients’ attention.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "office",
+          "npc": "miles",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Miles kept his job. And he remembered who handled Zaréa’s account: Audrey. She left the agency.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then I want to meet her. Not another rumor—someone who was there.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "zarea-call",
+      "title": "What happened to Zaréa",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "refuse-the-script"
+      ],
+      "edge": "A former employee can speak outside the agency’s control. Let her describe only what she personally witnessed.",
+      "completedSummary": "Zaréa took Audrey’s call. She wants the threat reported, but her private recording stays private. She asked me to thank you.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Audrey agreed to meet at the hotel café. She approved some of Zaréa’s publicity. She’s ashamed of it.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Does she know who threatened my sister?",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Ask her. I won’t promise an answer she hasn’t given me.",
+          "action": 3,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Audrey. I was in the room when Lovelace ordered Nadine to threaten your sister with a private recording if she left him.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "hotel",
+          "npc": "audrey",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "She told us someone was blackmailing her. People said she was imagining it. You heard him say it?",
+          "action": 20,
+          "eyebrows": 2,
+          "target": "npc",
+          "location": "hotel",
+          "npc": "audrey",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "hotel",
+          "npc": "audrey",
+          "seated": false,
+          "label": "Ask Audrey to tell Zaréa what she witnessed",
+          "tactic": "Meet With",
+          "outcome": "A former employee can speak outside the agency’s control. Let her describe only what she personally witnessed.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Yes. I kept his message asking whether the threat worked. I’ll speak to your sister privately first. I won’t release her recording.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "hotel",
+          "npc": "audrey",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zaréa took Audrey’s call. She wants the threat reported, but her private recording stays private. She asked me to thank you.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Tell her she doesn’t owe anyone a public explanation. I just wanted someone to believe her.",
+          "action": 13,
+          "eyebrows": 2,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "no-more-clients",
+      "title": "Take away the megaphone",
+      "branch": "publicity",
+      "lead": "camille",
+      "location": "cafe",
+      "npc": "camille",
+      "seated": false,
+      "requires": [
+        "zarea-call"
+      ],
+      "edge": "Clients can take their money and audiences elsewhere together. The agency loses both its income and its reach.",
+      "completedSummary": "The agency’s owners removed Nadine. I’m leaving too. I want my next job to be helping artists, not frightening them.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Zaréa chose to report the threat. Our artist group is leaving Nadine’s agency. They asked Leila to announce their move.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What about my sister’s private life?",
+          "action": 23,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Off limits. This announcement is about the clients leaving. Go help them say where fans can hear from them now.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Every artist approved their own part. They’re taking their accounts and upcoming work elsewhere. Ready?",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Ready. Keep the focus on their choice. Nobody needs another person’s pain to sell this.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false,
+          "label": "Help the clients leave together",
+          "tactic": "Boycott",
+          "outcome": "Clients can take their money and audiences elsewhere together. The agency loses both its income and its reach.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The artists announced new contacts. Nadine’s largest clients left together, and the outlets she fed stories to are correcting their coverage.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "podcast",
+          "npc": "leila",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The agency’s owners removed Nadine. I’m leaving too. I want my next job to be helping artists, not frightening them.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then we’ve changed more than one headline.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "npc"
+        }
+      ]
+    },
+    {
+      "id": "finale",
+      "title": "No one belongs to Lovelace",
+      "branch": "finale",
+      "lead": "adrian",
+      "location": "office",
+      "npc": "adrian",
+      "seated": false,
+      "requires": [
+        "open-circuit",
+        "after-hours-free",
+        "no-more-clients"
+      ],
+      "edge": "Independent venues, a united band, and departing publicity clients can withdraw support together. Lovelace cannot replace all three.",
+      "completedSummary": "It’s done. Sterling lost the circuit. The band controls its own voice. Nadine and Lovelace are out. Zaréa says she wants to hear your next song when she’s ready.",
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Lovelace offered each group a deal if they abandoned the others. All three refused. They want one final meeting.",
+          "action": 24,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Where do I go?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The awards venue. Renata’s hosting the company’s partners. Give them our joint answer: the artists, venues, and staff won’t work under Lovelace.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The partners are here. Gabe’s band, Camille’s artists, and the venues all approved this decision. I need you to confirm it.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player",
+          "location": "awards",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "They’re staying together. Replace Lovelace, or lose the shows, the recordings, and the clients. Nobody’s taking a private deal.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc",
+          "location": "awards",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "action",
+          "location": "awards",
+          "npc": "renata",
+          "seated": false,
+          "label": "Deliver the three movements’ joint refusal",
+          "tactic": "Noncooperation Campaign",
+          "outcome": "Independent venues, a united band, and departing publicity clients can withdraw support together. Lovelace cannot replace all three.",
+          "seconds": 7,
+          "energy": 3,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The partners voted him out of company leadership. The threat against Zaréa is being investigated separately. He no longer controls these bookings, contracts, or voices.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player",
+          "location": "awards",
+          "npc": "renata",
+          "seated": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "It’s done. Sterling lost the circuit. The band controls its own voice. Nadine and Lovelace are out. Zaréa says she wants to hear your next song when she’s ready.",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "I’ll send it to her. Not to a manager. Not to the press. To my sister.",
+          "action": 13,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "And your next show? You get to choose who you work with.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "That’s the ending I wanted. Now I can make my own start.",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "npc"
+        }
+      ]
+    }
+  ]
+}

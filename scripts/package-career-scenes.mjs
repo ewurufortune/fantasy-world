@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+import {createRequire} from 'node:module';
+const root=process.cwd(),text=fs.readFileSync('src/location-assets.ts','utf8');
+const code=ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const exports={};new Function('exports','require',code)(exports,p=>path.resolve(root,'src',p));
+const definitions=[{id:'open-mic',base:'club',names:['Wall','Floor','Stage microphone']},{id:'press-room',base:'office',names:['Wall','Floor','Executive chair','Visitor chair 1','Executive desk — right']}];
+const scenes=definitions.map(d=>({id:d.id,layers:d.names.map(name=>{const a=exports.locationAssets[d.base].find(a=>a.name===name);if(!a)throw Error(name);return {...a,source:name==='Wall'?path.resolve('assets/scene/career',d.id,'wall.png'):a.source};})}));
+fs.writeFileSync('assets/scene/career/layers.json',JSON.stringify(scenes,null,2));

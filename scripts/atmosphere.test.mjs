@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {careerPresence,tickAtmosphere} from '../strategy/atmosphere.js';
+import {atmosphereScene} from '../src/strategy/atmosphere-scenes.mjs';
+import {runtime as E} from '../src/strategy/engine-runtime.js';
+import {buildUpdateScenes} from '../src/strategy/update-scenes.mjs';
+const base=()=>({annual:true,day:3,nextId:1,log:[],characters:[{id:'ivan',name:'Nova',profile:0},{id:'playerCrew0',name:'Martin',status:'available'},{id:'fan',name:'Velvet Goblin',group:'fans',status:'available'},{id:'ally',name:'Ari',group:'friends',status:'available'}],groups:[{id:'fans',audience:true}],musicCatalog:[],annualResults:[],performances:[]});
+const song={id:'song',name:'Leave the Light On',kind:'track',releasedDay:2};
+const reset=(s)=>{s.atmosphere??={seen:{},lastDay:-100,fanVisits:0};s.atmosphere.lastDay=-100;};
+test('recognition follows public profile, not releases or NPC charts',()=>{const s=base();s.musicCatalog=[song];s.music={chartHistory:{rival:{peak:1}}};assert.equal(careerPresence(s).level,0);s.characters[0].profile=40;assert.equal(careerPresence(s).level,2);});
+test('quiet advances and save restores do not repeat encounters or change resources',()=>{const s=base();s.funds=100;s.seed=5;tickAtmosphere(s);assert.equal(s.log.length,1);assert.equal(s.funds,100);assert.equal(s.seed,5);const restored=JSON.parse(JSON.stringify(s));tickAtmosphere(restored);assert.deepEqual(restored,s);s.day=4;tickAtmosphere(s);assert.equal(s.log.length,1);});
+test('show aftermath preserves real attendance, venue, merch and mood',()=>{const s=base();s.day=20;s.performances=[{id:'tour',name:'First Night',merch:'none',setlist:[],results:[{day:20,name:'The Roxy',attendance:30,capacity:500,merchUnits:0}]}];tickAtmosphere(s);const e=s.log.at(-1);assert.equal(e.atmosphere.kind,'aftermath');assert.equal(e.atmosphere.mood,'quiet');const card=atmosphereScene(s,e);assert.match(card.line,/30 people/);assert.doesNotMatch(card.line,/merch/);assert.match(card.dialogue[0].text,/The Roxy/);assert.equal(card.location,'backstage');});
+test('familiar fans persist and refer to a real release',()=>{const s=base();s.day=30;s.characters[0].profile=20;s.musicCatalog=[song];reset(s);Object.assign(s.atmosphere.seen,{'recognition:1':3,'access:out':10});tickAtmosphere(s);assert.equal(s.log.at(-1).atmosphere.kind,'fan');assert.equal(s.atmosphere.fanVisits,1);const first=s.atmosphere.fan;s.day=60;reset(s);tickAtmosphere(s);assert.equal(s.log.at(-1).atmosphere.visit,1);assert.equal(s.log.at(-1).atmosphere.speaker,first);assert.match(atmosphereScene(s,s.log.at(-1)).line,/remembered/);});
+test('memory needs a successful prior action and identifies the affected person',()=>{const s=base();s.day=25;reset(s);Object.assign(s.atmosphere.seen,{'recognition:0':3,'access:out':10});s.log.push({id:9,type:'movement',day:10,success:false,action:{tactic:'community',target:'friends'}});tickAtmosphere(s);assert.equal(s.log.length,1);s.log[0].success=true;tickAtmosphere(s);assert.equal(s.log.at(-1).atmosphere.kind,'memory');assert.equal(s.log.at(-1).atmosphere.speaker,'ally');assert.equal(s.log.at(-1).atmosphere.source,9);});
+test('milestone and rivalry scenes take priority over optional atmosphere',()=>{const s=base();s.log.push({day:3,type:'rivalry'});tickAtmosphere(s);assert.equal(s.log.length,1);assert.deepEqual(s.atmosphere.seen,{});});
+test('all eight encounter families render with context and valid replies or messages',()=>{const s=base();const variants=[['recognition',{level:0}],['recognition',{level:3}],['access',{level:0}],['access',{level:2}],['fan',{visit:0}],['fan',{visit:2}],['aftermath',{mood:'full',result:{name:'The Roxy',attendance:500,capacity:500},merch:'essentials'}],['world',{}],['private',{level:1}],['private',{level:2}],['pleasure',{level:2}],['pleasure',{level:3}],['memory',{positive:true}],['memory',{positive:false,tactic:'boycott'}]];for(const [kind,extra]of variants){const event={id:100,day:30,type:'atmosphere',title:kind,detail:'',atmosphere:{kind,speaker:'fan',record:song,...extra}};const card=atmosphereScene(s,event);assert.ok(card.social||card.dialogue?.length,kind);if(!card.social){assert.ok(card.line.length>20,kind);assert.equal(card.reactions.length,card.reactionReplies.length,kind);}assert.equal(buildUpdateScenes(s,[event],null).length,1);}});
+test('bundled engine persists atmospheric progress across import and regular advances',()=>{const s=E.createGame(91,{background:'scratch',name:'Nova'});E.advance(s,20);assert.ok(s.log.some(e=>e.type==='atmosphere'));const restored=E.importGame(JSON.stringify(s));assert.deepEqual(restored.atmosphere,s.atmosphere);E.advance(restored,7);const keys=restored.log.filter(e=>e.type==='atmosphere').map(e=>e.atmosphere.key);assert.equal(keys.length,new Set(keys).size);});
+test('other artists chart positions never make the player famous',()=>{const s=base();s.music={chartHistory:{rival:{peak:1}},albumChartHistory:{other:{peak:1}}};assert.equal(careerPresence(s).level,0);});
+test('rivalry and atmosphere cards both survive final scene normalization',()=>{const s=base();s.characters.push({id:'boss',name:'Boss'},{id:'rival',name:'Rival'});const cards=buildUpdateScenes(s,[{id:1,day:30,type:'rivalry',title:'Competition',rivalry:{broker:'boss',rival:'rival',phase:'challenge',phrase:'perform at the venue',title:'The venue'}}],null);assert.equal(cards.length,2);assert.equal(cards[0].followup,'');});
+
+test('new release cafe moments vary listener within their circle and keep saved choices',()=>{
+ const s=base();s.characters.push({id:'fan2',name:'Tee',group:'fans',status:'available'},{id:'fan3',name:'Liv',group:'fans',status:'available'});
+ s.day=30;reset(s);Object.assign(s.atmosphere,{fanVisits:3});Object.assign(s.atmosphere.seen,{'recognition:0':3,'access:out':10});
+ const casts=[],lines=[];
+ for(let i=0;i<6;i++){
+  s.day+=8;s.musicCatalog.push({...song,id:'release'+i,name:'Track '+i,releasedDay:s.day-4});tickAtmosphere(s);
+  const event=s.log.at(-1);assert.equal(event.atmosphere.kind,'world');casts.push(event.atmosphere.speaker);
+  const card=atmosphereScene(s,event);lines.push(card.line);assert.match(card.dialogue[0].text,new RegExp('Track '+i));
+  assert.deepEqual(atmosphereScene(JSON.parse(JSON.stringify(s)),JSON.parse(JSON.stringify(event))),card);
+ }
+ assert.ok(new Set(casts).size>=3);for(let i=1;i<casts.length;i++)assert.notEqual(casts[i],casts[i-1]);assert.equal(new Set(lines).size,6);
+});

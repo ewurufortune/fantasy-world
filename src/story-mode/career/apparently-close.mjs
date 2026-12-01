@@ -1,0 +1,88 @@
+import {scene} from '../quest-authoring.mjs';
+import {say,n,ask} from './scene-helpers.mjs';
+const p=(...a)=>say('player',...a),j=(...a)=>say('friend',...a),r=(...a)=>say('rival',...a);
+export const APPARENTLY_CLOSE={
+ id:'celebrity-02',revision:8,title:'Apparently, we’re close',arc:'career',thread:'celebrity',chapter:2,
+ brief:'Jordyn promises she won’t hide you at her birthday dinner. Then Normani arrives and tells everyone she made you happen.',
+ careerTime:'Jordyn’s birthday',venue:'Juniper Café · private dinner',requires:['celebrity-01','unwanted-favorite-02'],slots:[],cast:{friend:'social_jordynwoods',rival:'social_normani'},
+ repeatable:true,rewardOnce:true,coins:120,xp:55,careerReward:{celebrity:10},approaches:[],
+ blocks:[
+ scene('cafe',['friend'],[
+ n('**Jordyn** has booked the back of **Juniper Café** for her birthday. The invitation has your name on it this time, but you still remember how she hid you from **Normani** during your last lunch.'),
+ j('Before everyone gets here, I did go to **Lori’s** that night. She wanted me to apologise to **Normani** for embarrassing her on the phone.','worried'),
+ p('Did you?','worried'),
+ j('No. I said I wanted my friends back, but I wasn’t going to apologise for having lunch with you. She said we should all try again tonight.','soft'),
+ p('Is **Normani** coming?','worried'),
+ j('She hasn’t answered. She likes everyone checking the door for her. I’m not delaying my cake.','resentful'),
+ ask(j('You’re beside me in the birthday photos. I’ve already told the photographer.','happy'),'birthday-arrival',[
+ ['promise','Then don’t leave me on my own if she starts.',p('Then don’t leave me on my own if she starts. I don’t want to be invited just to find out everyone else is on her side.','worried'),j('She can be annoyed at the other end of the table. I’m not spending my birthday chasing her around.','neutral')],
+ ['hope','I want us to have one good night.',p('I want us to have one good night. I even practised saying hello without sounding like I was asking permission to be here.','shy'),j('Then come and look at my cake. I made them bring it out early because I couldn’t wait to show you.','happy')],
+ ]),
+ n('As the guests arrive, **Jordyn** introduces you by name. Two sing at **The Lantern**; another takes photos for local performers. When someone recognises you from the **video**, she keeps you in the conversation instead of turning away.'),
+ j('They’re my friend. Ask them about themselves, not somebody else’s post.','kind',6),
+ p('Thank you.','soft'),
+n('**Jordyn** pulls you into the birthday photos. When you see them, you ask for another look: you look like someone who belongs at this table. A guest asks you to save them a dance, and you say yes before checking whether anyone heard.'),
+ j('Look at you! I leave you alone for a minute and you’re already making plans.','happy'),
+ p('You invited me to enjoy myself. I’m taking it seriously.','happy'),
+ {...n('A message arrives while the birthday guests are taking pictures. Someone who heard you sing has a question about who you know.'),social:{id:'birthday-small-circle',platform:'messages',context:'A listener from The Lantern has heard you are at Jordyn’s birthday.',posts:[{name:'Mina',text:'Ellie says you’re at Jordyn’s birthday! Were you friends already?',comments:[{name:'Mina',text:'We were at your first show. Didn’t know you knew all these people!'}]}]}},
+ n('You are halfway through a story when **Normani** arrives with a large **gift bag**. She spots you beside **Jordyn**, pulls up a chair and says, “Oh, good. You’re here. I was just telling everyone how you got that show.” **Jordyn’s** smile falters.'),
+ ],{next:1}),
+ scene('cafe',['friend','rival'],[
+ n('After the birthday photos, **Normani** takes the chair across from you. **Jordyn** reaches for her present, but **Normani** is already talking about you.'),
+ r('There you are! I was telling **Winnie** how well you did at **The Lantern**. I knew you just needed somebody to give you a chance.','happy'),
+ p('Somebody?','worried'),
+ r('I told **Bodak** to put you on. She wasn’t sure, but I said we should help new people.','neutral',6),
+  {...r('You look surprised. I do say nice things about you sometimes.','happy'),camera:{shot:'close',target:'rival'}},
+ n('The photographer asks if they can get a picture of you together. **Normani** leans toward you, smiling, while you try to work out how to move away without everyone noticing.'),
+ j('Are you okay?','worried'),
+ n('You haven’t moved closer for the **photo**. The photographer is still waiting, and **Jordyn** has noticed your expression. If you correct **Normani** now, everyone at the table will hear it.'),
+ ],{choices:[
+ {id:'birthday-public',label:'Correct her where everyone can hear you.',kind:'response',next:2},
+ {id:'birthday-private',label:'Refuse the photo and confront her outside.',kind:'response',next:3},
+ ]}),
+ scene('cafe',['friend','rival'],[
+ p('My uncle introduced me to **Bodak**, and she invited me to sing. You didn’t arrange it. I’m not going to smile for a picture that makes your story look true.','angry',6),
+ r('Do you hear how ungrateful that sounds?','angry'),
+ j('Ungrateful for what? You posted a video saying they brought **Bodak** up there to embarrass her. You can’t expect a thank-you.','angry',11),
+ n('One of the singers nods. Another quietly moves their chair away from your table. You finally have someone defending you, but everyone can see how upset you are.'),
+ r('So this is why you invited me? To sit here and be shouted at?','hurt'),
+ j('I invited you to my birthday. If you need an audience for this, book your own table.','angry'),
+ n('**Normani** stands, and **Jordyn** follows her toward the door. You go with them before the conversation can continue without you.'),
+ ],{next:4}),
+ scene('cafe',['friend','rival'],[
+ p('No photo, thanks. **Normani**, can we talk outside?','angry',8),
+ r('We’re all friends here. Whatever you want to say—','happy'),
+ p('I’m trying not to do this at her birthday table. Please get up.','angry'),
+ j('I’m coming too.','worried'),
+ n('**Normani** says you are just getting some air. As you walk past the guests, you hear someone ask whether this is about **The Lantern**. Taking it outside hasn’t made it invisible.'),
+ ],{next:5}),
+ scene('street',['friend','rival'],[
+ n('Outside **Juniper Café**, you can still see the guests through the window. **Normani** turns on **Jordyn** before the door has closed.'),
+ r('You could have changed the subject. You let them embarrass me in there.','angry'),
+ j('You lied about them in front of my friends. I wasn’t going to help you do it.','angry'),
+ ],{seated:false,setup:'quest-standing',next:6}),
+ scene('street',['friend','rival'],[
+ p('You can dislike me. But you don’t get to tell people I owe you my first show.','angry',6),
+ r('I brought people to watch it. You were quite happy to sing in front of us.','angry'),
+ p('That doesn’t mean you made me.','hurt'),
+ r('**Jordyn**, are you going to stand there and let them talk to me like this?','angry'),
+ j('Yes. Because you’re trying to take credit for someone you’ve been trying to embarrass.','angry',11),
+ ],{seated:false,setup:'quest-standing',next:6}),
+ scene('street',['friend','rival'],[
+ r('Fine. But don’t act like you’ve been defending them all along, **Jordyn**. You saw the clip before I posted it.','angry'),
+ p('What clip? The one from **The Lantern**?','worried'),
+ j('She sent it to the group that night. Before our lunch.','shy'),
+ p('And you knew she was going to say I set **Bodak** up?','hurt'),
+ r('She asked whether the caption was too much. She didn’t tell me not to post it.','resentful'),
+ j('I said people would go after them. You told me not to spoil the joke.','angry'),
+ p('But you didn’t tell me any of this when we met.','hurt'),
+ j('No. I thought you’d refuse the invitation, and I wanted you here.','neutral'),
+ n('Someone opens the café door to ask about the **cake**, then stops when they see **Jordyn’s** face. She tells them she needs a minute, and the door closes again.'),
+ ask(j('I wanted you to know me before you decided I was just like her.','pleading'),'birthday-trust',[
+ ['space','I need a minute without either of you.',p('I need a minute without either of you. Please don’t follow me and make everybody watch that too.','hurt'),j('Okay. I’ll be inside if you decide to come back.','sad'),r('I suppose I should go, then.','resentful'),j('Yes, **Normani**. You should.','angry')],
+ ['answer','Would you ever have told me?',p('If she hadn’t said it, would you ever have told me?','hurt'),j('I don’t know. Every time we had a good afternoon, I decided not to ruin it. I liked having someone she hadn’t chosen for me.','hurt'),r('At least somebody’s being honest now.','resentful'),j('You need to leave. You don’t get to enjoy this.','angry',8)],
+ ]),
+ {...n(''),condition:{quest:'celebrity-02',choice:'birthday-public',yes:'The guests heard you correct Normani. Whatever gets repeated tomorrow, at least your version was said in the room.',no:'The guests heard Normani claim she got you the show, but they haven’t heard your answer. You spared Jordyn a public argument, and now you wonder whose version they’ll repeat.'}},
+ n('**Normani** leaves. Through the window, the guests pretend to look elsewhere while **Jordyn** wipes her face. She stood up for you tonight, but now you know what she kept quiet about to get you here.'),
+ ],{seated:false,setup:'quest-standing',end:true,outcome:'Jordyn stood up for you, then Normani revealed she knew about the video before it was posted. Your friendship has a harder question to answer.'}),
+ ]};

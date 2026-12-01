@@ -1,0 +1,58 @@
+{
+  "purpose": "Temporary development names, not portrayals or factual biographies of the named artists. Story events, appearances and reach values remain fictional. Restore fictional names before production.",
+  "characters": {
+    "imani": {
+      "fictionalName": "Imani Rowe",
+      "fictionalStageName": "Imani Rue",
+      "developmentName": "Ravyn Lenae"
+    },
+    "malik": {
+      "fictionalName": "Malik Hargrove",
+      "fictionalStageName": "Malik Saint",
+      "developmentName": "Brent Faiyaz"
+    },
+    "luca": {
+      "fictionalName": "Luca Serrano",
+      "fictionalStageName": "Luca Sol",
+      "developmentName": "Zayn"
+    },
+    "theo": {
+      "fictionalName": "Theodore Bennett",
+      "fictionalStageName": "Theo Bennett",
+      "developmentName": "Niall Horan"
+    },
+    "darius": {
+      "fictionalName": "Darius Coleman",
+      "fictionalStageName": "Darius Cole",
+      "developmentName": "Louis Tomlinson"
+    },
+    "serena": {
+      "fictionalName": "Serena Valdés",
+      "fictionalStageName": "Serena Vale",
+      "developmentName": "Zara Larsson"
+    },
+    "amara": {
+      "fictionalName": "Amara Livingston",
+      "fictionalStageName": "Mara Reign",
+      "developmentName": "Doechii"
+    },
+    "cassian": {
+      "fictionalName": "Cassian Brooks",
+      "fictionalStageName": "Cass Reid",
+      "developmentName": "Omar Apollo"
+    },
+    "devon": {
+      "fictionalName": "Devon Ashby",
+      "fictionalStageName": "Dev Ash",
+      "developmentName": "Anderson .Paak"
+    }
+  },
+  "chartArtists": {
+    "Luna Vale": "Taylor Swift",
+    "Saint Nova": "Beyoncé",
+    "Velvet Static": "The Weeknd",
+    "Milo Ray": "Drake",
+    "Neon June": "Billie Eilish",
+    "The Afterhours": "Dua Lipa"
+  }
+}

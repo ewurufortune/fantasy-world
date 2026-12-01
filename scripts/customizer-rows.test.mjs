@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultAppearance} from '../src/character.mjs';
+import {customizerRows,cycleCustomizer,customizerOptionText} from '../src/customizer-rows.mjs';
+const keys=(a,tab)=>customizerRows(a,tab).map(c=>c.name);
+test('clothing rows keep fabrics with the active garment and hide inactive sleeves',()=>{const a={...defaultAppearance,bodyType:1,femaleShirtStyle:4,frontSleeveStyle:0,frontFullSleeveVariant:0};let rows=keys(a,'Outfit');assert.equal(rows[rows.indexOf('femaleShirtStyle')+1],'femaleShirtVariant');assert.ok(!rows.some(x=>/SleeveVariant$/.test(x)));rows=keys({...a,frontSleeveStyle:2,frontFullSleeveVariant:4},'Outfit');assert.equal(rows[rows.indexOf('frontSleeveStyle')+1],'frontShortSleeveVariant');assert.equal(rows[rows.indexOf('frontArmStyle')+1],'frontFullSleeveVariant');});
+test('accessory detail rows follow compatible selections',()=>{for(const necklace of [0,1,2,3,4])assert.ok(!keys({...defaultAppearance,necklace},'Accessories').includes('pendant'));for(const necklace of [5,6,7]){const rows=keys({...defaultAppearance,necklace},'Accessories');assert.equal(rows[rows.indexOf('necklace')+1],'pendant');}assert.ok(!keys({...defaultAppearance,headwear:0},'Accessories').includes('headwearColor'));assert.ok(keys({...defaultAppearance,headwear:21},'Accessories').includes('headwearColor'));});
+test('arrows wrap available options, synchronize limbs and preserve undo inputs',()=>{const a={...defaultAppearance,frontSleeveStyle:0,backSleeveStyle:0};const c=customizerRows(a,'Outfit').find(x=>x.name==='frontSleeveStyle');const next=cycleCustomizer(a,c,-1);assert.equal(next.frontSleeveStyle,c.options.at(-1).value);assert.equal(next.backSleeveStyle,next.frontSleeveStyle);assert.equal(a.frontSleeveStyle,0);assert.equal(cycleCustomizer(next,customizerRows(next,'Outfit').find(x=>x.name===c.name),1).frontSleeveStyle,0);});
+test('release counters use contiguous indices despite asset gaps; development preserves names',()=>{const c=customizerRows({...defaultAppearance,headwear:2},'Accessories').find(x=>x.name==='headwear');assert.equal(customizerOptionText(c),`2 / ${c.options.length}`);assert.equal(customizerOptionText(c,true),c.options[1].label);assert.ok(keys(defaultAppearance,'Face').includes('lipColor'));assert.ok(!keys(defaultAppearance,'Accessories').includes('lipColor'));});
+import {setCustomizer,customizerOptionName,customizerSwatches} from '../src/customizer-rows.mjs';
+test('player-facing option names never show asset ids',()=>{const a={...defaultAppearance,headwear:2,necklace:5,earrings:1,bodyType:1,femaleShirtStyle:3};for(const tab of ['Face','Hair','Outfit','Accessories'])for(const c of customizerRows(a,tab))for(const o of c.options){const name=customizerOptionName(c,o.value);assert.doesNotMatch(name,/variant|_|\.png|previous|copy of|merged|^\d+$/i,`${c.name}: ${name}`);}const head=customizerRows(a,'Face').find(c=>c.name==='headStyle');assert.equal(customizerOptionName(head,head.options[1].value),'Face 1');});
+test('chips jump straight to an option with the arrows’ side effects',()=>{const a={...defaultAppearance,frontSleeveStyle:0,backSleeveStyle:0};const c=customizerRows(a,'Outfit').find(x=>x.name==='frontSleeveStyle');const next=setCustomizer(a,c,2);assert.equal(next.frontSleeveStyle,2);assert.equal(next.backSleeveStyle,2);assert.equal(setCustomizer(a,c,99),a);});
+test('colour rows have a swatch for every option',()=>{for(const [name,colours] of Object.entries(customizerSwatches)){const c=['Face','Hair','Outfit','Accessories'].flatMap(t=>customizerRows({...defaultAppearance,headwear:21,necklace:5,hairSet:1,maleHairStyle:1,frontShoe:4},t)).find(x=>x.name===name);if(c)assert.ok(colours.length>=c.options.length,name);}});
+import {FABRICS,FEMALE_TOP_FABRICS,fabricName} from '../src/fabrics.mjs';
+import fs from 'node:fs';
+const swatchMap=fs.readFileSync(new URL('../src/fabric-swatches.ts',import.meta.url),'utf8');
+const FABRIC_SWATCHES=new Proxy({},{get:(_,k)=>['webp','png'].some(e=>swatchMap.includes(`"${k}":require('../assets/ui/fabrics/${k}.${e}')`)&&fs.existsSync(new URL(`../assets/ui/fabrics/${k}.${e}`,import.meta.url)))});
+test('every fabric has a real name and a baked swatch',()=>{
+ for(const c of customizerRows({...defaultAppearance,shirtStyle:6,frontSleeveStyle:1,frontThighStyle:1,vestStyle:8},'Outfit').filter(c=>/Variant$/.test(c.name)))for(const o of c.options.filter(o=>o.value))assert.doesNotMatch(customizerOptionName(c,o.value),/fabric \d|variant|texture/i,c.name);
+ assert.equal(fabricName('shirtVariant',13),'Holographic');assert.equal(fabricName('femaleShirtVariant',14,{femaleShirtStyle:3}),'Holographic');assert.equal(fabricName('femaleShirtVariant',13,{femaleShirtStyle:12}),'Holographic');assert.equal(fabricName('frontThighPantsVariant',6),'Black leather');
+ for(let i=1;i<=FABRICS.length;i++){assert.ok(FABRIC_SWATCHES[`top-${i}`]);assert.ok(FABRIC_SWATCHES[`pants-${i}`]);}
+ for(let i=1;i<=FEMALE_TOP_FABRICS.length;i++)assert.ok(FABRIC_SWATCHES[`ftop-${i}`]);
+});
+test('a top fabric dresses its sleeves, and a trouser fabric runs waist to hem',()=>{
+ const a={...defaultAppearance,shirtStyle:6,shirtVariant:1,frontSleeveStyle:1,backSleeveStyle:1,frontThighStyle:1,backThighStyle:1};
+ const top=customizerRows(a,'Outfit').find(c=>c.name==='shirtVariant');
+ const b=setCustomizer(a,top,13);
+ for(const side of ['front','back'])for(const cut of ['Shoulder','Short','Extended'])assert.equal(b[`${side}${cut}SleeveVariant`],13);
+ const f={...defaultAppearance,bodyType:1,femaleShirtStyle:3,femaleShirtVariant:1};
+ const ftop=customizerRows(f,'Outfit').find(c=>c.name==='femaleShirtVariant');
+ assert.equal(setCustomizer(f,ftop,14).frontShoulderSleeveVariant,13,'women’s holographic matches shared holographic sleeves');
+ const legs=customizerRows(b,'Outfit','Bottom').find(c=>c.name==='frontThighPantsVariant');
+ const c=setCustomizer(b,legs,6);
+ for(const k of ['frontThighPantsVariant','backThighPantsVariant','frontShinPantsVariant','backShinPantsVariant','frontShinPants2Variant','waistClothingVariant'])assert.equal(c[k],6,k);
+ assert.ok(!customizerRows(c,'Outfit','Bottom').some(r=>['waistClothingVariant','frontShinPantsVariant'].includes(r.name)),'follower rows stay hidden');
+});
+test('tops that number fabrics differently still show, name and match the fabric they draw',()=>{
+ const tucked={...defaultAppearance,bodyType:0,shirtStyle:1,shirtVariant:2,frontSleeveStyle:1,backSleeveStyle:1};
+ const row=customizerRows(tucked,'Outfit').find(c=>c.name==='shirtVariant');
+ assert.equal(customizerOptionName(row,1),'Denim','Tucked fabric 1 draws denim');
+ assert.equal(row.options[1].value,14,'options run Charcoal to Denim');
+ const holo=setCustomizer(tucked,row,2);
+ assert.equal(holo.frontShoulderSleeveVariant,13,'Tucked value 2 is holographic, so sleeves go holographic');
+ const crew=setCustomizer(holo,customizerRows(holo,'Outfit').find(c=>c.name==='shirtStyle'),6);
+ assert.equal(crew.shirtVariant,13,'switching to Crewneck keeps holographic');
+ const newer={...defaultAppearance,bodyType:1,femaleShirtStyle:13,femaleShirtVariant:11};
+ const frow=customizerRows(newer,'Outfit').find(c=>c.name==='femaleShirtVariant');
+ assert.equal(customizerOptionName(frow,11),'Silver sequin');assert.ok(!frow.options.some(o=>o.value===15));
+ const classic={...defaultAppearance,bodyType:1,femaleShirtStyle:3,femaleShirtVariant:11};
+ assert.equal(customizerOptionName(customizerRows(classic,'Outfit').find(c=>c.name==='femaleShirtVariant'),11),'Gold sequin');
+ const moved=setCustomizer(classic,customizerRows(classic,'Outfit').find(c=>c.name==='femaleShirtStyle'),13);
+ assert.equal(moved.femaleShirtVariant,10,'gold sequin stays gold sequin on a newer top');
+});

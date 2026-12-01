@@ -1,0 +1,16 @@
+import {BEYOND_BODAK} from './career/beyond-bodak.mjs';
+import {FIRST_DATE} from './romance/first-date.mjs';
+import {NOT_HER_REPLACEMENT} from './career/not-her-replacement.mjs';
+import {STILL_LIVE} from './career/still-live.mjs';
+import {WHEN_YOUR_VOICE_GOES} from './career/when-your-voice-goes.mjs';
+import {STANDING_RIGHT_THERE} from './career/standing-right-there.mjs';
+import {APPARENTLY_CLOSE} from './career/apparently-close.mjs';
+import {WHO_TOLD_YOU} from './career/who-told-you.mjs';
+import {DONT_TAG_ME} from './career/dont-tag-me.mjs';
+import {YOUR_OWN_VOICE} from './career/your-own-voice.mjs';
+import {FIRST_NIGHT} from './career/first-night.mjs';
+import {UNWANTED_FAVORITE} from './career/unwanted-favorite.mjs';
+import {withDialogueChoices} from './dialogue-choices.mjs';
+export const CAREER_QUESTS=[UNWANTED_FAVORITE,FIRST_NIGHT,DONT_TAG_ME,YOUR_OWN_VOICE,STANDING_RIGHT_THERE,APPARENTLY_CLOSE,WHO_TOLD_YOU,NOT_HER_REPLACEMENT,STILL_LIVE,WHEN_YOUR_VOICE_GOES,...BEYOND_BODAK].map(withDialogueChoices);
+export const STORY_QUESTS=[...CAREER_QUESTS,withDialogueChoices(FIRST_DATE)];
+export const STORY_EDITION='unwanted-favorite';

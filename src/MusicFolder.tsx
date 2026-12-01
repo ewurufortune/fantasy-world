@@ -1,0 +1,4 @@
+import {View,StyleSheet} from 'react-native';
+import {LinearGradient} from './RoundedLinearGradient';
+export default function MusicFolder({small=false}:{small?:boolean}){return <View style={[s.folder,small&&{width:74,height:57}]}><View style={s.tab}/><View style={s.back}/><View style={s.paper}/><LinearGradient colors={['#9fd7ff','#529beb']} style={s.front}/></View>;}
+const s=StyleSheet.create({folder:{width:106,height:78},tab:{position:'absolute',left:3,top:2,width:'42%',height:20,borderTopLeftRadius:7,borderTopRightRadius:8,backgroundColor:'#6daeea'},back:{position:'absolute',top:12,left:3,right:3,bottom:1,borderRadius:6,backgroundColor:'#6daeea'},paper:{position:'absolute',top:17,left:10,right:10,bottom:7,borderRadius:4,backgroundColor:'#eaf5ff'},front:{position:'absolute',top:23,left:0,right:0,bottom:0,borderRadius:7,borderWidth:1,borderColor:'#90c5fa'}});

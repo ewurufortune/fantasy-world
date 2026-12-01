@@ -1,0 +1,266 @@
+// São Paulo, in Streamer Life. Brazil is one of the biggest streaming audiences in the world, and São Paulo is where it
+// lives: Counter-Strike majors in Gaules's chat, whole football matches watched with Casimiro, Kick and Twitch offices
+// on Faria Lima, Brasil Game Show every October, Carnival in February and the Grand Prix at Interlagos in November.
+// Every place here is real and on the map in scripts/city-map/sl_saopaulo.js (same ids, same names). Its rooms and street
+// fronts are rendered by scripts/blender-streamer/saopaulo_rooms.py and saopaulo_fronts.py.
+// The big names are real streamers built from the game's own rig (never drawn to look like them, never dates); the
+// managers, locals and the people you can date are made up.
+import {defineCity,move as mv,opp as op_,op} from './kit.js';
+
+const ID='sl_saopaulo';
+const move=(...a)=>mv(ID,...a);
+const opp=(...a)=>op_(ID,...a);
+
+// ---------- the places ----------
+const UNIQUE=[
+ {id:'sp-paulista',name:'Avenida Paulista',icon:'🏙️',color:'#1f6fb8',at:[1360,712],like:'club',room:'sl-sp-paulista',
+  blurb:'Three kilometres of towers along the ridge, from the FIESP building to Consolação. On Sundays it closes to cars and the whole city walks it: buskers, skaters, dancers and anyone with a camera.',
+  moves:[move('sp-paulista','sunday-walk','celebrity','Walk Paulista on a car-free Sunday and talk to everyone','walk Paulista live on a Sunday','pose',{minutes:60,restHours:10,opportunities:[op('sl-meetup',.12),op('sp-virada',.06),op('vc-date',.05)]}),
+   move('sp-paulista','busker-duet','starQuality','Join a busker on Paulista and sing whatever chat requests','sing with a Paulista busker','extra',{minutes:60,restHours:12,opportunities:[op('sl-collab',.1),op('sp-virada',.1)]}),
+   move('sp-paulista','location-drop','fame','Drop your location on Paulista and see how many fans turn up','drop your location on Paulista','entrance',{minutes:60,restHours:48,followers:25000,hype:1.6,opportunities:[op('sl-meetup',.2),op('sl-brand',.1)]}),
+   move('sp-paulista','bike-with','celebrity','Ride the red bike lane down Paulista with {with}','ride Paulista with {with}','pose',{needs:'friend',minutes:60,restHours:10,opportunities:[op('vc-hang-out',.14),op('sl-collab',.1)]})]},
+ {id:'sp-masp',name:'MASP',icon:'🖼️',color:'#d2232a',at:[1150,646],like:'events',room:'sl-sp-masp',
+  blurb:'The art museum held up in the air by two red frames over an open plaza. Under it: the Sunday antiques fair, protests, concerts and every tourist in the city.',
+  moves:[move('sp-masp','gallery-react','starQuality','Take chat round the glass-easel gallery and react to every painting','react to MASP\'s gallery live','interview',{minutes:90,restHours:24,cost:[10,20,40,80,150],opportunities:[op('sl-documentary',.08),op('sl-collab',.08)]}),
+   move('sp-masp','antiques-fair','fame','Haggle at the Sunday antiques fair under the museum','haggle at the MASP antiques fair','deal',{minutes:60,restHours:12,cost:[20,60,200,600,1500],opportunities:[op('sl-challenge',.1),op('sl-merch',.06)]}),
+   move('sp-masp','free-span','celebrity','Host a free open-air stream under the red frames','host a stream under MASP','present',{minutes:120,restHours:48,followers:10000,opportunities:[op('sl-charity',.12),op('sl-meetup',.12)]})]},
+ {id:'sp-batman',name:'Beco do Batman',icon:'🎨',color:'#7a5cff',at:[700,540],like:'events',room:'sl-sp-batman',
+  blurb:'The graffiti alley in Vila Madalena where every wall, step and door is painted, and repainted every few months.',
+  moves:[move('sp-batman','mural','starQuality','Paint a piece in the alley with Duda Grafite, live','paint in Beco do Batman live','extra',{minutes:180,restHours:48,cost:[40,150,500,1500,4000],opportunities:[op('sl-merch',.15),op('sl-collab',.08)]}),
+   move('sp-batman','thumbnail-shoot','celebrity','Shoot a month of thumbnails against the murals','shoot thumbnails in the alley','pose',{minutes:60,restHours:10,opportunities:[op('sl-brand',.1),op('vc-intro',.06)]}),
+   move('sp-batman','bar-crawl','fame','Do a Vila Madalena bar crawl with chat picking every stop','bar-crawl Vila Madalena with chat','party',{minutes:150,restHours:24,cost:[30,80,200,600,1500],opportunities:[op('vc-hang-out',.12),op('sl-house-party',.08)]})]},
+ {id:'sp-ibirapuera',name:'Parque Ibirapuera',icon:'🌳',color:'#2e8b57',at:[1090,890],like:'events',room:'sl-sp-ibirapuera',
+  blurb:'The city\'s great park: Niemeyer\'s white dome and long Marquise canopy, the lake, the obelisk, skaters under the canopy and runners on every path.',
+  moves:[move('sp-ibirapuera','marquise-skate','starQuality','Learn to skate under the Marquise and fall in front of everyone','learn to skate under the Marquise','hype',{minutes:60,restHours:10,opportunities:[op('sl-challenge',.12),op('vc-date',.05)]}),
+   move('sp-ibirapuera','lake-run','fame','Run the lake loop with chat setting the pace','run Ibirapuera with chat','extra',{minutes:60,restHours:12,opportunities:[op('sl-charity',.08),op('sl-collab',.06)]}),
+   move('sp-ibirapuera','picnic-with','celebrity','Have a picnic on the lawn with {with}, camera on','picnic in Ibirapuera with {with}','sitdown',{needs:'friend',minutes:90,restHours:10,opportunities:[op('vc-hang-out',.15)]}),
+   move('sp-ibirapuera','sunset-with','starQuality','Watch the sunset over the lake with {with}, camera off for once','watch the sunset with {with}','rest',{needs:'partner',minutes:60,restHours:24,opportunities:[op('vc-date',.12)]})]},
+ {id:'sp-mercadao',name:'Mercadão',icon:'🥪',color:'#c8762e',at:[1418,338],like:'club',room:'sl-sp-mercadao',
+  blurb:'The Mercado Municipal: a 1930s hall of stained glass and fruit stalls, famous for a mortadella sandwich stacked so high nobody finishes it.',
+  moves:[move('sp-mercadao','mortadella','fame','Try to finish the giant mortadella sandwich on stream','take on the mortadella sandwich','extra',{minutes:45,restHours:24,cost:[10,20,40,80,150],opportunities:[op('sl-challenge',.14),op('sl-brand',.08)]}),
+   move('sp-mercadao','fruit-tasting','celebrity','Let the stallholders feed you every fruit you\'ve never heard of','taste the Mercadão\'s fruit','sitdown',{minutes:60,restHours:12,cost:[10,30,80,200,500],opportunities:[op('sl-collab',.1),op('vc-hang-out',.06)]}),
+   move('sp-mercadao','pastel-crew','celebrity','Take the whole crew for pastel de bacalhau upstairs','eat pastel with the crew','party',{needs:'entourage',minutes:60,restHours:10,cost:[20,60,200,600,1500],opportunities:[op('sl-collab',.12)]})]},
+ {id:'sp-liberdade',name:'Liberdade',icon:'🏮',color:'#c8102e',at:[1330,500],like:'club',room:'sl-sp-liberdade',
+  blurb:'The Japanese quarter under its red torii and lantern posts: ramen counters, anime shops, karaoke and the Sunday street fair on the Praça da Liberdade.',
+  moves:[move('sp-liberdade','street-fair','fame','Eat your way through the Sunday street fair','eat through the Liberdade fair','extra',{minutes:90,restHours:12,cost:[15,40,100,300,800],opportunities:[op('sl-collab',.1),op('sp-anime',.08)]}),
+   move('sp-liberdade','karaoke','starQuality','Book a karaoke booth and take requests from chat','sing karaoke for chat','sing',{minutes:90,restHours:12,cost:[20,60,150,400,1000],opportunities:[op('sl-guest',.08),op('vc-hang-out',.08)]}),
+   move('sp-liberdade','card-hunt','celebrity','Hunt the card shops for a rare pull with chat','open packs in Liberdade with chat','hype',{minutes:60,restHours:24,cost:[50,200,800,3000,10000],opportunities:[op('sp-anime',.1),op('sl-early-access',.06)]})]},
+ {id:'sp-25marco',name:'Rua 25 de Março',icon:'🛍️',color:'#e2a82f',at:[1300,262],like:'club',room:'sl-sp-25marco',
+  blurb:'The bargain street off the Ladeira Porto Geral: a million things for sale, a million people buying them, and a price for everything if you can talk.',
+  moves:[move('sp-25marco','haggle','starQuality','Haggle for everything with chat setting the price','haggle on 25 de Março','deal',{minutes:60,restHours:10,opportunities:[op('sl-challenge',.12),op('sl-merch',.06)]}),
+   move('sp-25marco','ten-reais','fame','Build a whole outfit for ten reais and wear it all week','dress for ten reais','pose',{minutes:60,restHours:24,cost:[5,10,20,40,80],opportunities:[op('sl-brand',.08),op('sl-challenge',.1)]}),
+   move('sp-25marco','merch-run','fame','Find a factory on the street to print your first merch','find a merch printer on 25 de Março','deal',{minutes:90,restHours:72,cost:[100,300,1000,3000,8000],followers:5000,opportunities:[op('sl-merch',.2)]})]},
+ {id:'sp-allianz',name:'Allianz Parque',icon:'🏟️',color:'#0f7a3f',at:[590,300],like:'events',room:'sl-sp-allianz',
+  blurb:'Palmeiras\'s stadium in Pompeia, its white skin rippling round the pitch. Derby days, concerts and fight nights when the internet wants one.',
+  moves:[move('sp-allianz','derby-stream','celebrity','Stream the derby from the stands with the torcida singing behind you','stream the derby from the stands','hype',{minutes:150,restHours:24,cost:[40,120,400,1500,6000],opportunities:[op('sp-derby',.12),op('sl-celeb-guest',.08)]}),
+   move('sp-allianz','stadium-tour','fame','Take the stadium tour and try to get onto the pitch','tour Allianz Parque live','pose',{minutes:60,restHours:24,cost:[20,40,80,150,300],opportunities:[op('sl-football',.12),op('sl-brand',.06)]}),
+   move('sp-allianz','train-boxing','starQuality','Train at a boxing gym in Pompeia before fight night','train with a boxer on stream','extra',{minutes:90,restHours:12,followers:25000,opportunities:[op('sl-fight',.18)]})]},
+ {id:'sp-pacaembu',name:'Praça Charles Miller',icon:'⚽',color:'#f2c230',at:[955,392],like:'events',room:'sl-sp-pacaembu',
+  blurb:'The square in front of the old Pacaembu stadium, with the football museum under its stands. Every evening there\'s a game on the square, and anyone can get in.',
+  moves:[move('sp-pacaembu','street-match','starQuality','Get picked for a street match on the square, live','play street football on the square','hype',{minutes:60,restHours:10,opportunities:[op('sp-varzea',.12),op('sl-football',.12)]}),
+   move('sp-pacaembu','museum','fame','Take chat round the football museum and argue about Pelé','react to the football museum','interview',{minutes:90,restHours:24,cost:[10,20,40,80,150],opportunities:[op('sl-documentary',.06),op('sp-derby',.06)]}),
+   move('sp-pacaembu','freestyle','celebrity','Learn a freestyle trick from the kids on the square','learn freestyle on the square','extra',{minutes:60,restHours:12,opportunities:[op('sl-challenge',.1),op('sp-varzea',.08)]}),
+   move('sp-pacaembu','penalties-with','celebrity','Take penalties against {with} on the square','take penalties against {with}','hype',{needs:'friend',minutes:45,restHours:10,opportunities:[op('vc-hang-out',.12),op('sl-collab',.1)]})]},
+ {id:'sp-interlagos',name:'Interlagos',icon:'🏁',color:'#c8102e',at:[860,1080],like:'label',room:'sl-sp-interlagos',
+  blurb:'The Grand Prix circuit in the hills by the reservoir: the Senna S, the long climb to the line, karting all year and Formula 1 every November.',
+  moves:[move('sp-interlagos','karting','starQuality','Race karts round the Interlagos kart track against chat\'s best lap','race karts at Interlagos','hype',{minutes:60,restHours:12,cost:[40,120,300,800,2000],opportunities:[op('sl-car',.12),op('sp-gp',.06)]}),
+   move('sp-interlagos','hot-laps','fame','Ride hot laps with a racing driver and try not to scream','ride hot laps at Interlagos','hype',{minutes:60,restHours:24,cost:[200,600,2000,6000,15000],followers:10000,opportunities:[op('sl-car',.15),op('sp-gp',.08)]}),
+   move('sp-interlagos','track-day','starQuality','Take your own car on track day, live','take your car on track day','entrance',{minutes:120,restHours:72,cost:[300,900,3000,9000,20000],followers:50000,opportunities:[op('sl-car',.15),op('sl-brand',.08)]})]},
+ {id:'sp-anhembi',name:'Sambódromo do Anhembi',icon:'🥁',color:'#7a2fb8',at:[860,92],like:'events',room:'sl-sp-anhembi',
+  blurb:'São Paulo\'s parade avenue between its grandstands, by the Tietê. In February the samba schools come down it all night; the rest of the year the schools rehearse and the shows come.',
+  moves:[move('sp-anhembi','rehearsal','starQuality','Dance in a samba school\'s street rehearsal and try to keep up','dance at a samba rehearsal','dance',{minutes:120,restHours:24,opportunities:[op('sp-carnaval',.14),op('vc-hang-out',.08)]}),
+   move('sp-anhembi','bateria','fame','Play the surdo with the drum section for a whole run','drum with the bateria','hype',{minutes:90,restHours:24,opportunities:[op('sp-carnaval',.12),op('sl-collab',.06)]}),
+   move('sp-anhembi','grandstand','celebrity','Stream the parade from the grandstand until sunrise','stream the parade till sunrise','party',{minutes:240,restHours:48,cost:[30,100,400,1500,5000],followers:10000,opportunities:[op('sp-carnaval',.15),op('sl-celeb-guest',.08)]})]},
+ {id:'sp-expo',name:'Expo Center Norte',icon:'🎮',color:'#53c418',at:[1170,84],like:'events',room:'sl-sp-expo',
+  blurb:'The exhibition halls on the Marginal Tietê. Every October they hold Brasil Game Show, the biggest games fair in Latin America, and the queue starts the night before.',
+  moves:[move('sp-expo','booth-tour','fame','Run round every booth at the games fair and play the demos first','tour the games fair live','pose',{minutes:120,restHours:24,cost:[20,40,80,150,300],opportunities:[op('sp-bgs',.12),op('sl-early-access',.1)]}),
+   move('sp-expo','cosplay','celebrity','Judge the cosplay contest with chat voting','judge the cosplay contest','present',{minutes:90,restHours:24,followers:5000,opportunities:[op('sp-bgs',.1),op('sp-anime',.08)]}),
+   move('sp-expo','free-play','starQuality','Take on anyone in the free-play arena, one game each','take on the free-play arena','sitdown',{minutes:150,restHours:24,opportunities:[op('sl-showmatch',.15),op('sl-speedrun',.08),op('sl-collab',.06)]})]},
+ {id:'sp-dedge',name:'D-Edge',icon:'🪩',color:'#ff2e88',at:[800,272],like:'club',room:'sl-sp-dedge',
+  blurb:'The club in Barra Funda whose walls are a grid of coloured light. It opens at midnight and the rooftop is still going at nine in the morning.',
+  moves:[move('sp-dedge','get-in','fame','Try to get past the door at D-Edge with chat watching','try to get into D-Edge','entrance',{minutes:60,restHours:24,opportunities:[op('vc-hang-out',.12),op('vc-intro',.08)]}),
+   move('sp-dedge','rooftop-sunrise','celebrity','Stay on the rooftop till sunrise and stream the last set','stream the D-Edge sunrise set','party',{minutes:240,restHours:48,cost:[40,120,400,1200,3000],followers:5000,opportunities:[op('vc-date',.08),op('sl-house-party',.12)]}),
+   move('sp-dedge','booth','starQuality','Get the resident DJ to let you play one track','play a track in the D-Edge booth','hype',{minutes:60,restHours:72,followers:100000,hype:1.8,opportunities:[op('sl-celeb-guest',.12),op('sl-brand',.1)]})]},
+ {id:'sp-italia',name:'Terraço Itália',icon:'🍸',color:'#1f3f6a',at:[1170,380],like:'events',room:'sl-sp-italia',
+  blurb:'The restaurant on the 41st floor of the Edifício Itália in Centro. The view runs from the Copan to the end of the world; so does the bill.',
+  moves:[move('sp-italia','view','celebrity','Stream the sunset over the whole city from the 41st floor','stream the sunset from Terraço Itália','rest',{minutes:60,restHours:24,cost:[30,80,200,600,1500],opportunities:[op('vc-date',.1),op('sl-house-party',.06)]}),
+   move('sp-italia','dinner-with','starQuality','Take {with} to dinner on the 41st floor','take {with} to Terraço Itália','sitdown',{needs:'partner',minutes:120,restHours:48,cost:[100,300,1000,3000,8000],opportunities:[op('vc-date',.15)]}),
+   move('sp-italia','meet-the-money','fame','Have drinks with Carol Antunes and the Faria Lima money behind half the city\'s creators','have drinks with the money','interview',{minutes:90,restHours:72,followers:100000,opportunities:[op('sl-contract',.12),op('sl-reality',.08),op('sl-book',.06)]})]},
+ {id:'sp-studio',name:'Pinheiros Loft',icon:'🎥',color:'#9146ff',at:[560,680],like:'label',room:'sl-sp-studio',
+  blurb:'Your studio in an old brick warehouse in Pinheiros: three cameras, a couch, a ring light on the roof and a clock on the wall for subathons.',
+  moves:[move('sp-studio','studio-stream','fame','Run a full studio stream with three cameras and a guest chair','run a studio stream','present',{minutes:150,restHours:24,cost:[80,300,1200,4000,12000],opportunities:[op('sl-guest',.12),op('sl-collab',.12),op('sl-brand',.08),op('sl-rp-server',.06),op('sl-raid-train',.06)]}),
+   move('sp-studio','pt-stream','celebrity','Stream entirely in Portuguese, however bad yours is','stream in Portuguese','sitdown',{minutes:120,restHours:24,opportunities:[op('sl-collab',.14),op('sl-creator-group',.08)]}),
+   move('sp-studio','subathon','fame','Start a subathon: every new sub adds time to the clock','start a subathon in Pinheiros','hype',{minutes:480,restHours:168,followers:100000,hype:2.2,opportunities:[op('sl-celeb-guest',.25),op('sl-brand',.2),op('sl-frontpage',.12),op('sl-contract',.1)]}),
+   move('sp-studio','collab-room','celebrity','Bring {with} to the loft for a collab','collab with {with} at the loft','party',{needs:'friend',minutes:120,restHours:12,opportunities:[op('sl-collab',.18)]})]},
+ {id:'sp-farialima',name:'Faria Lima',icon:'🏢',color:'#2a6fb0',at:[740,830],like:'events',room:'sl-sp-farialima',
+  blurb:'The glass towers of the money district: the banks, the agencies, the platforms\' Brazil offices and every brand that wants a creator.',
+  moves:[move('sp-farialima','agency','fame','Vlog your first meeting with a São Paulo agency','vlog an agency meeting','interview',{minutes:60,restHours:24,followers:5000,opportunities:[op('sl-brand',.18),op('sl-adread',.06),op('sl-contract',.06),op('sl-book',.04)]}),
+   move('sp-farialima','pitch','starQuality','Pitch your own show to a platform\'s Brazil office','pitch your own show','deal',{minutes:90,restHours:72,followers:50000,opportunities:[op('sl-contract',.15),op('sl-platform-offer',.1),op('sl-talkshow',.1),op('sl-documentary',.08)]}),
+   move('sp-farialima','lunch-run','celebrity','Stand outside the towers at lunch and interview the bankers','interview Faria Lima at lunch','interview',{minutes:60,restHours:12,opportunities:[op('sl-podcast',.12),op('sl-brand',.06)]})]},
+ {id:'sp-estadao',name:'Estadão',icon:'🌙',color:'#ffcc29',at:[1060,500],like:'club',room:'sl-sp-estadao',
+  blurb:'The 24-hour sandwich bar under the Viaduto Nove de Julho. The pernil sandwich is the same at four in the morning as at noon, and at four in the morning every streamer in the city is here.',
+  moves:[move('sp-estadao','pernil','fame','Rate the famous pernil sandwich at 4 AM','rate the pernil at 4 AM','sitdown',{minutes:45,restHours:10,cost:[8,15,30,60,120],opportunities:[op('sl-brand',.08),op('sl-podcast',.08)]}),
+   move('sp-estadao','4am-talk','celebrity','Sit at the counter at 4 AM and talk to chat about life','talk to chat at 4 AM','sitdown',{minutes:60,restHours:10,opportunities:[op('sl-podcast',.1),op('sl-book',.04),op('vc-hang-out',.08)]}),
+   move('sp-estadao','crew-meal','celebrity','Late-night food with the whole crew on camera','eat at Estadão with the crew','party',{needs:'entourage',minutes:60,restHours:10,cost:[20,60,200,600,1500],opportunities:[op('sl-collab',.12)]})]},
+ {id:'sp-gru',name:'Guarulhos Airport',icon:'✈️',color:'#8a9aa8',at:[1840,74],like:'events',room:'sl-sp-gru',
+  blurb:'GRU, the biggest airport in South America, out past the Tietê. Fans wait at arrivals for anyone they\'ve heard is landing.',
+  moves:[move('sp-gru','arrivals','fame','Stream the arrivals hall and see who recognises you','stream at arrivals','entrance',{minutes:60,restHours:24,followers:50000,opportunities:[op('sl-meetup',.12),op('sl-trip',.12)]}),
+   move('sp-gru','plane-spot','starQuality','Plane-spot from the viewing deck and guess where every jet is going','plane-spot at Guarulhos','rest',{minutes:60,restHours:24,opportunities:[op('sl-trip',.12)]})]},
+];
+
+// ---------- São Paulo's own opportunities ----------
+const OPPORTUNITIES=[
+ opp('sp-bgs','sp-expo','fame',{blurb:'Brasil Game Show wants you there in October.',caller:'the Brasil Game Show organiser',kit:'present',minutes:240,
+  names:['Walk the Brasil Game Show floor with a creator badge','A signing session at Ubisoft’s booth','Host a panel on the main stage','Headline the creator stage on the busiest day','Open Brasil Game Show on the main stage'],
+  cash:[0,1200,9000,45000,150000],leadsTo:[{id:'sl-early-access',chance:.2},{id:'sl-showmatch',chance:.15}],did:()=>'The queue for your booth wraps round the hall, and half of it is in cosplay.'}),
+ opp('sp-carnaval','sp-anhembi','celebrity',{blurb:'A samba school wants you in its parade.',caller:'the samba school\'s president',kit:'dance',minutes:240,
+  names:['Dance in Vai-Vai’s community wing','Parade in costume with Mocidade Alegre','Ride a float down the Anhembi','Lead a wing of Gaviões da Fiel','Ride the top float of the championship parade'],
+  cash:[0,0,5000,30000,120000],leadsTo:[{id:'sl-talkshow',chance:.15},{id:'sl-celeb-guest',chance:.12}],did:()=>'The drums kick in, the float rolls into the avenue and the grandstands come to their feet.'}),
+ opp('sp-gp','sp-interlagos','fame',{blurb:'There\'s a pass with your name on it for the Grand Prix.',caller:'a team\'s media manager',kit:'entrance',minutes:240,
+  names:['A grandstand seat at the Grand Prix, camera on','A paddock pass for qualifying day','Walk the grid before the race','Film the McLaren garage through the race','Ride the drivers’ parade lap with Gabriel Bortoleto'],
+  cash:[0,0,4000,25000,90000],leadsTo:[{id:'sl-car',chance:.2},{id:'sl-brand',chance:.12}],did:()=>'Twenty engines fire at once on the grid. Chat can\'t hear you, and nobody minds.'}),
+ opp('sp-derby','sp-allianz','celebrity',{blurb:'There\'s a derby coming, and they want you there.',caller:'the club\'s media officer',kit:'hype',minutes:180,
+  names:['Watch the derby with Casimiro\'s crowd on a big screen','A seat with the torcida for the derby','Pitchside for the derby, camera on','Walk out the mascots before the derby','Present the man of the match award at the derby'],
+  cash:[0,500,4000,22000,80000],leadsTo:[{id:'sl-football',chance:.2},{id:'sl-celeb-guest',chance:.1}],did:()=>'Forty thousand people sing the anthem, and you feel it through the seat.'}),
+ opp('sp-varzea','sp-pacaembu','starQuality',{blurb:'A várzea team needs one more for the final.',caller:'the team captain',kit:'hype',minutes:150,
+  names:['Fill in for Juninho Várzea’s team on a Sunday morning','Start for Juninho Várzea’s team in the Copa Kaiser','Play the várzea final in the Zona Leste','Captain a creator team against Juninho Várzea’s champions','A charity match with ex-pros at the Pacaembu'],
+  cash:[0,200,2000,15000,60000],leadsTo:[{id:'sl-football',chance:.2},{id:'sl-charity',chance:.12}],did:()=>'The ball pings off the dirt, the whole neighbourhood is on the fence, and you score with your shin.'}),
+ opp('sp-virada','sp-paulista','fame',{blurb:'The Virada Cultural wants a stream from you.',caller:'the Virada Cultural\'s producer',kit:'party',minutes:240,
+  names:['Stream a stage at the Virada Cultural all night','Host a street stage on Paulista for the Virada','Interview the headliners backstage at the Virada','Host the Virada\'s main stage stream','Open the Virada Cultural on Paulista'],
+  cash:[0,600,5000,28000,100000],leadsTo:[{id:'sl-talkshow',chance:.12},{id:'sl-charity',chance:.1}],did:()=>'It\'s six in the morning, the avenue is still full and the next band is just coming on.'}),
+ opp('sp-anime','sp-liberdade','starQuality',{blurb:'An anime convention wants a host.',caller:'the convention\'s producer',kit:'present',minutes:180,
+  names:['Judge a cosplay contest in Liberdade','Host a Liberdade anime night','Host the stage at Anime Friends','Interview Wendel Bezerra, the voice of Goku, live','Host the anime stage at CCXP'],
+  cash:[0,400,3000,18000,70000],leadsTo:[{id:'sp-bgs',chance:.12},{id:'sl-collab',chance:.1}],did:()=>'The room cheers for every costume, and the best one gets a standing ovation.'}),
+ opp('sp-sbt','sp-farialima','celebrity',{blurb:'A Sunday TV show wants you on.',caller:'the show\'s guest booker',kit:'interview',minutes:180,
+  names:['A segment on SBT’s Primeiro Impacto','A guest spot on Domingo Legal','A game on the Domingão com Huck couch','A whole Domingo Legal built round you','Host Domingo Legal for one week'],
+  cash:[0,800,6000,35000,120000],leadsTo:[{id:'sl-talkshow',chance:.15},{id:'sl-brand',chance:.1}],did:()=>'The studio audience screams on cue. Your mum calls during the ad break.'}),
+];
+
+// ---------- the people ----------
+// Row: [key, name, grade, sex (m/f), skin (0 light, 1 dark), platform, who they are, offers]
+const PEOPLE={
+ streamers:{name:'The big streamers',rows:[
+  ['gaules','Gaules','S','m',0,'twitch','Brazil\'s biggest Counter-Strike streamer. Bald, bearded, never off; his chat calls itself the tribe',['sl-showmatch','sl-collab','sp-bgs']],
+  ['casimiro','Casimiro','S','m',1,'youtube','Watches whole football matches live with half of Brazil and reacts to everything in between',['sp-derby','sl-guest','sl-podcast']],
+  ['alanzoka','alanzoka','A','m',0,'twitch','Plays every horror game the week it comes out. Calm voice, huge chat',['sl-collab','sl-guest']],
+  ['cellbit','Cellbit','A','m',0,'twitch','Runs mystery roleplay campaigns the whole country follows',['sl-rp-server','sl-collab']],
+  ['felipe-neto','Felipe Neto','A','m',0,'youtube','One of the biggest YouTubers in the world, with a studio and an opinion on everything',['sl-podcast','sp-sbt']],
+  ['lari-tavares','Lari Tavares','C','f',0,'twitch','Just Chatting from her flat in Vila Madalena, in Portuguese and English',['sl-collab','vc-hang-out']],
+  ['thiago-brasa','Thiago Brasa','D','m',1,'twitch','Streams from the back of his cousin\'s bakery in Mooca. Forty viewers and growing',['sl-collab','vc-intro']],
+ ]},
+ irl:{name:'IRL and the street crew',rows:[
+  ['bia-mota','Bia Mota','C','f',1,'twitch','Walks Paulista with a backpack rig every Sunday when it closes to cars',['sl-meetup','sp-virada']],
+  ['rafa-kenji','Rafa Kenji','C','m',0,'youtube','Eats his way through Liberdade every weekend and rates it all out of ten',['sl-collab','sp-anime']],
+  ['juninho-moto','Juninho Moto','D','m',1,'','A motoboy who films his deliveries across the whole city',['sl-challenge','sl-trip']],
+ ]},
+ gamers:{name:'Gamers and esports',rows:[
+  ['nobru','Nobru','A','m',1,'youtube','Mobile shooter world champion who runs his own team now',['sl-showmatch','sp-varzea']],
+  ['marina-sato','Marina Sato','C','f',0,'','Hosts the main stage at Brasil Game Show and every esports final in town',['sp-bgs','sl-showmatch']],
+  ['caio-pixel','Caio Pixel','D','m',1,'twitch','Runs LAN nights at a game shop in Santa Ifigênia',['sl-speedrun','sl-collab']],
+ ]},
+ creators:{name:'Creators and influencers',rows:[
+  ['duda-grafite','Duda Grafite','C','f',1,'','Paints the walls of Beco do Batman, live',['sl-merch','vc-intro']],
+  ['leo-nascimento','Léo Nascimento','B','m',1,'youtube','Sneaker drops and fashion hauls from Rua Oscar Freire',['sl-merch','sl-brand']],
+  ['camila-rocha','Camila Rocha','B','f',0,'','Lifestyle creator. Rooftop brunches, gallery openings, always at the right party',['sl-house-party','vc-date','vc-hang-out']],
+  ['gabi-luz','Gabi Luz','C','f',0,'youtube','Films the city from her bike and knows every hidden bar in Pinheiros',['vc-date','sl-collab']],
+ ]},
+ athletes:{name:'Athletes and players',rows:[
+  ['juninho-varzea','Juninho Várzea','C','m',1,'','Captains the best várzea team in the Zona Leste',['sp-varzea','sl-football']],
+  ['paulinha-lima','Paulinha Lima','B','f',1,'','Plays for a São Paulo club and does freestyle tricks for millions',['sl-football','sl-challenge']],
+  ['diego-kart','Diego Kart','C','m',0,'','Karting coach at Interlagos who has taught half the grid',['sl-car','sp-gp']],
+ ]},
+ industry:{name:'Managers, agents and brands',rows:[
+  ['carol-antunes','Carol Antunes','A','f',0,'','Talent manager on Faria Lima. Built three of Brazil\'s biggest channels',['sl-contract','sp-sbt','vc-intro']],
+  ['fernanda-reis','Fernanda Reis','B','f',1,'','Brand partnerships at a big Brazilian bank',['sl-brand','sl-adread']],
+  ['gustavo-lemos','Gustavo Lemos','C','m',0,'','Books guests for the Sunday TV shows',['sp-sbt','sl-talkshow']],
+  ['patricia-moura','Patrícia Moura','B','f',1,'','Runs the media for a top samba school',['sp-carnaval','sl-charity']],
+ ]},
+ locals:{name:'Locals',rows:[
+  ['dona-cida','Dona Cida','C','f',1,'','Has run the Estadão counter at night for twenty years. Remembers every order',['vc-hang-out','sl-podcast']],
+  ['seu-antonio','Seu Antônio','C','m',0,'','Sells pastel de bacalhau at the Mercadão and wants to be on every stream',['sl-challenge','vc-hang-out']],
+  ['katia-samba','Kátia Samba','C','f',1,'','A passista at a samba school; she\'ll teach anyone who tries',['sp-carnaval','vc-date']],
+  ['wellington','Wellington','D','m',1,'','Sells everything on Rua 25 de Março and haggles like a professional',['sl-challenge','sl-merch']],
+ ]},
+};
+const HANGOUTS={
+ streamers:['sp-studio','sp-expo','sp-dedge','sp-allianz','sp-italia','sp-estadao','sp-paulista'],
+ irl:['sp-paulista','sp-liberdade','sp-25marco','sp-mercadao','sp-estadao','sp-gru','sp-ibirapuera'],
+ gamers:['sp-expo','sp-studio','sp-liberdade','sp-estadao'],
+ creators:['sp-batman','sp-dedge','sp-italia','sp-masp','sp-ibirapuera','sp-paulista'],
+ athletes:['sp-pacaembu','sp-allianz','sp-interlagos','sp-ibirapuera'],
+ industry:['sp-farialima','sp-italia','sp-masp','sp-anhembi'],
+ locals:['sp-estadao','sp-mercadao','sp-25marco','sp-anhembi','sp-pacaembu'],
+};
+
+// What São Paulo wears, as a filter on the outfit generator's rolls: women in full tops (cowl, surplice, square neck,
+// sweetheart), no crop tops; nobody in a work or police vest or a costume hat (a cap, a backward cap or a beanie is
+// fine). And no mismatched sleeves: the tucked, untucked and turtleneck shirts number their fabrics in the reverse
+// order from the sleeves, so a man in one of those only passes with bare arms; short shoulder sleeves on fabric 1 or 13
+// don't match either. No sports visors (glasses 2), and grey hair only for the two who've earned it.
+const HATS=new Set([0,21,23,25]);
+const dress=l=>HATS.has(l.headwear||0)&&!(l.vestStyle>=1&&l.vestStyle<=3)&&l.glasses!==2&&!(l.frontSleeveStyle===1&&[1,13].includes(l.shirtVariant))&&
+ (l.bodyType===1?[10,12,13,15].includes(l.femaleShirtStyle):!([1,2,3].includes(l.shirtStyle)&&l.frontSleeveStyle>0));
+// Hand-dressed: Dona Cida and Seu Antônio are the generator's first roll for each with grey hair that passes `dress`;
+// Gaules is bald with a full beard, which the generator never rolls: its roll 2 for him, with the hair taken off.
+// Later rolls for four whose first passing roll had sleeves in another fabric.
+const LOOKS={'caio-pixel':18,casimiro:8,'duda-grafite':11,'marina-sato':18,
+ 'dona-cida':{"femaleHairStyle":5,"sideFringe":0,"backChestPocket":0,"backExtendedSleeveVariant":7,"backFullSleeveVariant":0,"backHipPocket":0,"backShinPants2Variant":14,"backShinPantsVariant":14,"backShinStyle":0,"backShoe":4,"backShortSleeveVariant":7,"backShoulderSleeveVariant":7,"backSleeveStyle":1,"backThighPantsVariant":14,"backThighShortsVariant":14,"backThighStyle":2,"bodyType":1,"collar":0,"eyebrows":1,"eyes":1,"femaleShirtStyle":10,"femaleShirtVariant":7,"frontChestPocket":0,"frontExtendedSleeveVariant":7,"frontHipPocket":0,"frontShinPants2Variant":14,"frontShinPantsVariant":14,"frontShinStyle":0,"frontShortSleeveVariant":7,"frontShoulderSleeveVariant":7,"frontThighShortsVariant":14,"headStyle":7,"lips":10,"mouth":10,"nose":1,"shirtFastener":0,"skinTone":1,"waistClothingVariant":14,"earrings":1,"frontFullSleeveVariant":0,"frontShoe":4,"frontSleeveStyle":1,"frontThighPantsVariant":14,"frontThighStyle":2,"hairSet":2,"headwear":0,"maleHairStyle":0,"necklace":0,"shirtStyle":0,"shirtVariant":7,"glasses":0,"hairColor":3,"vestStyle":0,"outerwearVariant":7,"lipColor":5,"shoeColor":4,"wristAccessory":1,"musicMode":0,"bootShinLength":0,"talkMode":0,"pendant":0,"headwearColor":0,"jewelryColor":0},
+ 'seu-antonio':{"femaleHairStyle":0,"sideFringe":0,"backChestPocket":0,"backExtendedSleeveVariant":5,"backFullSleeveVariant":0,"backHipPocket":0,"backShinPants2Variant":5,"backShinPantsVariant":5,"backShinStyle":2,"backShoe":4,"backShortSleeveVariant":5,"backShoulderSleeveVariant":5,"backSleeveStyle":3,"backThighPantsVariant":5,"backThighShortsVariant":5,"backThighStyle":1,"bodyType":0,"collar":0,"eyebrows":1,"eyes":1,"femaleShirtStyle":0,"femaleShirtVariant":5,"frontChestPocket":0,"frontExtendedSleeveVariant":5,"frontHipPocket":0,"frontShinPants2Variant":5,"frontShinPantsVariant":5,"frontShinStyle":2,"frontShortSleeveVariant":5,"frontShoulderSleeveVariant":5,"frontThighShortsVariant":5,"headStyle":8,"lips":8,"mouth":8,"nose":1,"shirtFastener":0,"skinTone":0,"waistClothingVariant":5,"earrings":3,"frontFullSleeveVariant":0,"frontShoe":4,"frontSleeveStyle":3,"frontThighPantsVariant":5,"frontThighStyle":1,"hairSet":1,"headwear":0,"maleHairStyle":7,"necklace":0,"shirtStyle":8,"shirtVariant":5,"glasses":0,"hairColor":3,"vestStyle":0,"outerwearVariant":5,"lipColor":0,"shoeColor":1,"wristAccessory":2,"musicMode":0,"bootShinLength":0,"talkMode":0,"pendant":0,"headwearColor":0,"jewelryColor":0},
+ gaules:{"femaleHairStyle":0,"sideFringe":0,"backChestPocket":0,"backExtendedSleeveVariant":4,"backFullSleeveVariant":0,"backHipPocket":0,"backShinPants2Variant":4,"backShinPantsVariant":4,"backShinStyle":1,"backShoe":3,"backShortSleeveVariant":4,"backShoulderSleeveVariant":4,"backSleeveStyle":3,"backThighPantsVariant":4,"backThighShortsVariant":4,"backThighStyle":1,"bodyType":0,"collar":0,"eyebrows":1,"eyes":1,"femaleShirtStyle":0,"femaleShirtVariant":4,"frontChestPocket":0,"frontExtendedSleeveVariant":4,"frontHipPocket":0,"frontShinPants2Variant":4,"frontShinPantsVariant":4,"frontShinStyle":1,"frontShortSleeveVariant":4,"frontShoulderSleeveVariant":4,"frontThighShortsVariant":4,"headStyle":11,"lips":15,"mouth":15,"nose":2,"shirtFastener":0,"skinTone":0,"waistClothingVariant":4,"earrings":0,"frontFullSleeveVariant":0,"frontShoe":3,"frontSleeveStyle":3,"frontThighPantsVariant":4,"frontThighStyle":1,"hairSet":0,"headwear":0,"maleHairStyle":0,"necklace":3,"shirtStyle":6,"shirtVariant":4,"glasses":0,"hairColor":1,"vestStyle":0,"outerwearVariant":4,"lipColor":1,"shoeColor":4,"wristAccessory":1,"musicMode":0,"bootShinLength":0,"talkMode":0,"pendant":0,"headwearColor":0,"jewelryColor":0}};
+
+export default defineCity({
+ id:ID,name:'São Paulo',region:'Brazil',
+ places:{home:{name:'Home',blurb:'Where you\'re staying in São Paulo, up in Jardins by the park.'}},
+ unique:UNIQUE,
+ opportunities:OPPORTUNITIES,
+ hosts:{
+  'sl-collab':'sp-studio','sl-guest':'sp-studio','sl-celeb-guest':'sp-studio','sl-raid-train':'sp-studio','sl-creator-group':'sp-studio','sl-rp-server':'sp-studio',
+  'sl-podcast':'sp-farialima','sl-brand':'sp-farialima','sl-contract':'sp-farialima','sl-talkshow':'sp-farialima','sl-adread':'sp-farialima','sl-frontpage':'sp-farialima','sl-platform-offer':'sp-farialima','sl-book':'sp-farialima',
+  'sl-meetup':'sp-paulista','sl-charity':'sp-masp','sl-documentary':'sp-masp','sl-fight':'sp-allianz','sl-football':'sp-pacaembu','sl-trip':'sp-gru',
+  'sl-showmatch':'sp-expo','sl-early-access':'sp-expo','sl-speedrun':'sp-expo','sl-merch':'sp-batman','sl-car':'sp-interlagos',
+  'sl-house-party':'sp-italia','sl-reality':'sp-italia','sl-challenge':'sp-25marco',
+  'vc-hang-out':'sp-dedge','vc-date':'sp-italia','vc-intro':'sp-dedge',
+  default:'sp-studio',
+ },
+ renames:{
+  'vc-hang-out':{blurb:'One of your people wants a night out.',names:['{who} wants a pernil sandwich at Estadão','{who} wants you at São Cristóvão bar in Vila Madalena','{who} has two tickets to Corinthians vs. Palmeiras','{who} wants you at their table at D-Edge','{who} wants you on the Terraço Itália for sunset']},
+  'vc-date':{blurb:'A date, if you want one.',names:['{who} wants pastel at the Mercadão','{who} wants a walk round Ibirapuera','{who} wants to go dancing at D-Edge','{who} wants dinner on the Terraço Itália','{who} wants a weekend in Ilhabela, cameras off']},
+  'vc-intro':{blurb:'An introduction worth making.',names:['{who} wants you to meet {who2} at Estadão','{who} wants you to meet {who2} at D-Edge','{who} wants you to meet {who2} over dinner at Fasano in Jardins','{who} wants you to meet {who2} on the Terraço Itália','{who} wants you to meet {who2} at the Grand Prix']},
+  'sl-meetup':{blurb:'Fans want a meetup.',names:['Meet twenty fans at Estadão','A meet and greet at Shopping Eldorado','A pop-up on Avenida Paulista','A sold-out fan event at the Expo Center Norte','A meetup so big they close Paulista for it']},
+  'sl-fight':{blurb:'A promoter wants you in the ring.',names:['A sparring stream at a Pompeia gym with Paulinha Lima','An undercard bout on a Fight Music Show card','The co-main event against Nobru','The main event at Allianz Parque','A pay-per-view against Popó Freitas']},
+  'sl-football':{blurb:'There\'s a match with your name on it.',names:['A pickup game on the Praça Charles Miller','A streamer street match in Vila Madalena','A creator team against ex-Corinthians pros','Captain the creator side at Casimiro’s charity match at the Pacaembu','Walk out at Neo Química Arena with Corinthians']},
+  'sl-showmatch':{blurb:'There\'s a tournament spot open.',names:['A LAN night at Caio Pixel’s shop in Santa Ifigênia','A Free Fire creator showmatch online with Nobru','A CBLOL creator showmatch with a prize pool','Captain a team at the Brasil Game Show showmatch','The creator showmatch before the Free Fire World Series final']},
+  'sl-speedrun':{blurb:'A speedrun marathon wants a runner.',names:['A speedrun night at Caio Pixel’s shop in Santa Ifigênia','An online Mario Kart 8 speedrun race','A charity run at Awesome Games Done Quick','The headline slot at Summer Games Done Quick','Race the Super Mario 64 world record holder live']},
+  'sl-car':{blurb:'A car is in it for you.',names:['Wrap your old VW Gol in your logo','Porsche Center São Paulo lends you a 911 for a week','Build a track car with Diego Kart at Interlagos','Lamborghini gives you a Urus for content','A one-of-one McLaren built around your channel']},
+  'sl-house-party':{blurb:'There\'s a party, and you\'re on the list.',names:['A small party in Lari Tavares’s flat in Pinheiros','A pool party at a Morumbi creator house','A rooftop party at Skye Bar with half the city’s streamers','A party on the Terraço Itália','The Brasil Game Show afterparty everyone streams from']},
+  'sl-challenge':{blurb:'A dare, live on stream.',names:['Finish the Mercadão\'s mortadella sandwich','Race a motoboy across Centro on foot','Sell a hundred things on 25 de Março','Spend 24 hours on a bench on Paulista','Run from Interlagos to Paulista with the city watching']},
+  'sl-trip':{blurb:'An IRL trip is on the table.',names:['A road trip down to the beach at Santos','A weekend IRL in Rio','A week of IRL streams from Salvador to Florianópolis','An IRL tour from Buenos Aires to Lima','A world tour on a chartered jet from Guarulhos with a camera crew']},
+ 'sl-collab':{names:['Duo stream with {caller|Thiago Brasa} after a raid','Co-stream Resident Evil Requiem with {caller|alanzoka}','Join {caller|Cellbit}’s four-person mystery roleplay','Headline a collab with {caller|Felipe Neto}','Co-stream a CS2 Major with {caller|Gaules}']},
+ 'sl-guest':{names:['Guest on {caller|Lari Tavares}’s late-night stream','Guest on {caller|Bia Mota}’s Paulista IRL stream','Guest on a Morumbi creator-house stream with {caller|Léo Nascimento}','Sit on the couch while {caller|Casimiro} watches the Brasileirão','Be the surprise guest on {caller|Gaules}’s Major final stream']},
+ 'sl-podcast':{names:['Thiago Brasa’s two-mic podcast in his cousin’s Mooca garage','Ticaracaticast','Inteligência Ltda.','Mano a Mano on Spotify','Podpah in front of a studio audience']},
+ 'sl-brand':{names:['Habib’s sponsors one stream','Secretlab sends a chair and a cheque','Guaraná Antarctica sponsors a month of streams','Itaú builds a campaign around you','Havaianas makes you the face of a campaign']},
+ 'sl-celeb-guest':{names:['Rodrigo Alves from Jovem Pan pulls up','Camila Rocha wants a segment','Neymar wants to play FC with you','Anitta wants to promote her new album on your stream','Ronaldinho wants your couch']},
+ 'sl-talkshow':{names:['A segment on SBT’s Primeiro Impacto','A guest spot on The Noite with Danilo Gentili','A seat on the Altas Horas couch','A prime-time interview on Fantástico','Host Domingão com Huck for one night']},
+ 'sl-merch':{names:['Sell fifty catchphrase shirts with Wellington on 25 de Março','A hoodie drop with Léo Nascimento','A Centauro merch line that sells out in an hour','A collection with Osklen','Your own clothing brand on Rua Oscar Freire']},
+ 'sl-charity':{names:['A charity stream for Ampara Animal','A 12-hour fundraiser for GRAACC','A charity marathon with alanzoka, Cellbit and Lari Tavares','A record-breaking night on SBT’s Teleton','Host a global telethon for UNICEF']},
+ 'sl-raid-train':{names:['A raid train with Thiago Brasa and Caio Pixel','Lari Tavares’s Friday raid train','A Paulista raid train of IRL streamers ending on Bia Mota','alanzoka’s raid train of top-50 streamers','The biggest raid train Twitch Brazil has seen, ending on Gaules']},
+ 'sl-creator-group':{names:['Thiago Brasa’s group chat of Zona Leste streamers asks you in','Bia Mota’s IRL crew wants a new member','Cellbit’s Ordem Paranormal cast wants you for a season','LOUD wants you as a creator','Gaules’s Tribo wants you in the group']},
+ 'sl-documentary':{names:['A USP film student’s short about you','A short web documentary for VICE','A feature for Netflix','A docuseries for Prime Video','The HBO documentary everyone talks about this year']},
+ 'sl-reality':{names:['A Morumbi creator-house reality series on YouTube','An episode of MTV’s Ex on the Beach','A season of Netflix’s Too Hot to Handle','A lead role on Big Brother Brasil','Your own reality series on Netflix']},
+ 'sl-adread':{names:['iFood wants a shout-out','Shopee wants a weekend of streams','RAID: Shadow Legends wants a month of streams','Temu wants you as its face','Shopee wants you exclusive for the biggest ad deal in streaming']},
+},
+ people:PEOPLE,
+ looks:LOOKS,
+ dress,
+ hair:[1,2,4],
+ hangouts:HANGOUTS,
+ hours:{vicecity:8,sl_losangeles:12,sl_london:12,sl_lagos:9,sl_tokyo:24,sl_sydney:17},
+ hotel:{name:'Hotel Unique',icon:'🏨',rooms:[
+  {name:'Classic room',blurb:'A round porthole window and a bed by the park',rate:200},
+  {name:'Park view room',blurb:'A sloped wall of glass over Ibirapuera',rate:520},
+  {name:'Unique suite',blurb:'Two rooms in the curve of the building, the park on one side and the skyline on the other',rate:1600},
+  {name:'Rooftop suite',blurb:'A terrace next to the red rooftop pool and the whole city below',rate:5200},
+  {name:'The whole top floor',blurb:'Every suite up top, the pool to yourself and a car downstairs',rate:16000}]},
+ rent:.55,
+ swaps:[[/\bMiami\b/g,'São Paulo']],
+});

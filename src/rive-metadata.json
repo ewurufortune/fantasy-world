@@ -1,0 +1,448 @@
+{
+  "artboard": "Main",
+  "stateMachines": [
+    "State Machine 1"
+  ],
+  "properties": [
+    {
+      "name": "sideFringe",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backHandPose",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontHandPose",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "phoneStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "headwearColor",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "jewelryColor",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "pendant",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "postureMode",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "talkMode",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "bootShinLength",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "musicMode",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "lipColor",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "shoeColor",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "wristAccessory",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "outerwearVariant",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "hairColor",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "vestStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "glasses",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "femaleHairStyle",
+      "type": "number",
+      "value": 14
+    },
+    {
+      "name": "backChestPocket",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backExtendedSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backFullSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backHipPocket",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backShinPants2Variant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backShinPantsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backShinStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backShoe",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backShortSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backShoulderSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backSleeveStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "backThighPantsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backThighShortsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "backThighStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "bodyType",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "collar",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "eyebrows",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "eyes",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "femaleShirtStyle",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "femaleShirtVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontChestPocket",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontExtendedSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontHipPocket",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontShinPants2Variant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontShinPantsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontShinStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontShortSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontShoulderSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontThighShortsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "headStyle",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "lips",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "mouth",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "nose",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "shirtFastener",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "skinTone",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "waistClothingVariant",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "playStoryAction",
+      "type": "trigger"
+    },
+    {
+      "name": "storyAction",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "earrings",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontFullSleeveVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontShoe",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontSleeveStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "frontThighPantsVariant",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "frontThighStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "hairSet",
+      "type": "number",
+      "value": 2
+    },
+    {
+      "name": "headwear",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "maleHairStyle",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "necklace",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "shirtStyle",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "shirtVariant",
+      "type": "number",
+      "value": 1
+    }
+  ],
+  "animations": [
+    "on a phone call",
+    "Posture - Seated Lower Body",
+    "Dance - Twerk",
+    "Voice - Talking",
+    "Music - Keyboard Playing",
+    "Dance - Groove",
+    "Dance - Step Touch",
+    "Dance - Hip Sway",
+    "Dance - Arm Wave",
+    "Dance - Two Step",
+    "Music - Handheld Singing",
+    "Music - Stand Singing",
+    "Music - DJ Mixing",
+    "Music - Drumming",
+    "Music - Electric Guitar",
+    "Music - Acoustic Guitar",
+    "Story - Nod Yes",
+    "Ambient - Blink",
+    "Story - Reset",
+    "Story - Large Shrug",
+    "Story - Angry Accusation",
+    "Story - Sitting Down",
+    "Story - Sad Posture",
+    "Story - Listening Idle",
+    "Story - Applause",
+    "Story - Small Shrug",
+    "Story - Greeting Wave",
+    "Story - Flirty Pose",
+    "Story - Whisper Lean",
+    "Story - Point toward Object",
+    "Story - Suspicious Look Around",
+    "Story - Holding Object",
+    "Story - Pleading",
+    "Story - Checking Phone",
+    "Story - Showing Object",
+    "Story - Standing Up",
+    "Story - Wipe Tears",
+    "Story - Facepalm",
+    "Story - Embarrassed Shy",
+    "Story - Point at Person",
+    "Story - Dismissive Wave",
+    "Story - Nervous Fidget",
+    "Story - Laugh Chuckle",
+    "Hair 6",
+    "Hair 5",
+    "Hair 4",
+    "Hair 3",
+    "Hair 2",
+    "Hair 7",
+    "Hair 1",
+    "disarmed",
+    "armed revolver",
+    "aim revolver",
+    "shooting revolver",
+    "running",
+    "walking",
+    "shocking news",
+    "strongman",
+    "dont wanna see",
+    "feminine stance",
+    "what did i do",
+    "compare",
+    "well",
+    "Praise Me",
+    "Look At Me",
+    "Talk 2",
+    "Body Hit",
+    "Head Hit",
+    "Overhand",
+    "Jab",
+    "Idle",
+    "Both hands on hips",
+    "Talking",
+    "One hand on hip",
+    "Thinking",
+    "arms out",
+    "Arms Folded",
+    "Story - One hand on hip",
+    "Story - Hands on hips",
+    "Story - Arms folded",
+    "Story - Thinking",
+    "Story - Arms out",
+    "Story - Look at me",
+    "Story - Praise me",
+    "Story - Stage bow",
+    "Story - Selfie hold",
+    "Story - Toast",
+    "Story - Fashion poses",
+    "Story - Jab",
+    "Story - Overhand",
+    "Story - Head hit",
+    "Story - Body hit",
+    "Story - Aim revolver",
+    "Story - Shoot revolver"
+  ]
+}

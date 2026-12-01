@@ -1,0 +1,230 @@
+[
+ {
+  "file": "amb-club.mp3",
+  "sources": [
+   {
+    "title": "Festival concert people crowd",
+    "author": "stephan (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Festival_concert_people_crowd.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Festival_concert_people_crowd.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "PARTIAL FIT: outdoor festival/party crowd walla (61 s), not an indoor nightclub. No CC0/PD real nightclub recording found. Suggest low-passing and mixing with club-music-bed.ogg for the muffled-club effect. Licence line on source page: '{{PD-author|stephan}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   },
+   {
+    "title": "After Party",
+    "author": "Loyalty Freak Music",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_03_-_After_Party.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Loyalty_Freak_Music_-_03_-_After_Party.ogg",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Optional music bed for the club slot (177 s electronic track, not a field recording). Low-pass it to sound like music through a wall. Licence line on source page: '{{cc0}}' (Commons; from Free Music Archive, tagged electronic/techno)."
+   }
+  ]
+ },
+ {
+  "file": "amb-crowd.mp3",
+  "sources": [
+   {
+    "title": "Festival concert people crowd",
+    "author": "stephan (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Festival_concert_people_crowd.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Festival_concert_people_crowd.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "PARTIAL FIT: outdoor festival/party crowd walla (61 s), not an indoor nightclub. No CC0/PD real nightclub recording found. Suggest low-passing and mixing with club-music-bed.ogg for the muffled-club effect. Licence line on source page: '{{PD-author|stephan}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "amb-crowd-chatter.mp3",
+  "sources": [
+   {
+    "title": "1 minute at the alexa mall in berlin",
+    "author": "thore (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:1_minute_at_the_alexa_mall_in_berlin.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/1_minute_at_the_alexa_mall_in_berlin.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "60 s indoor mall crowd murmur/talking; some escalator/footsteps. Licence line on source page: '{{PD-author|thore}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "amb-cafe.mp3",
+  "sources": [
+   {
+    "title": "Restaurant ambience",
+    "author": "stephan (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Restaurant_ambience.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "76 s restaurant chatter, cutlery. (File:Cafe_ambiance.ogg is CC0 but 20 MB, so skipped.) Licence line on source page: '{{PD-author|stephan}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "amb-city.mp3",
+  "sources": [
+   {
+    "title": "Sunday in the city street noise 1",
+    "author": "cori (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise1.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Sunday_in_the_city_street_noise1.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "4.5 min mono street/traffic outside a window in an English seaside town (some gulls/pigeons, distant fairground). Licence line on source page: '{{PD-author|cori}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "amb-night.mp3",
+  "sources": [
+   {
+    "title": "Crickets Ambient Noise - loopable",
+    "author": "wolfgang (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/crickets-ambient-noise-loopable",
+    "download_url": "https://opengameart.org/sites/default/files/crickets_1.mp3",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Loopable crickets. Licence line on source page: 'License(s): CC0'."
+   }
+  ]
+ },
+ {
+  "file": "amb-wind.mp3",
+  "sources": [
+   {
+    "title": "windy ambient noise",
+    "author": "some-weirdo (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/windy-ambient-noise",
+    "download_url": "https://opengameart.org/sites/default/files/windy_ambiance_0.ogg",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Author says 'Windy with some atonal notes', raw, best played quietly; may need EQ. Licence line on source page: 'License(s): CC0'."
+   }
+  ]
+ },
+ {
+  "file": "amb-gym.mp3",
+  "sources": [
+   {
+    "title": "1 minute at the alexa mall in berlin",
+    "author": "thore (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:1_minute_at_the_alexa_mall_in_berlin.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/1_minute_at_the_alexa_mall_in_berlin.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "60 s indoor mall crowd murmur/talking; some escalator/footsteps. Licence line on source page: '{{PD-author|thore}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   },
+   {
+    "title": "Impact Sounds (impactMetal_heavy_000/001/002.ogg)",
+    "author": "Kenney (kenney.nl)",
+    "source_page_url": "https://kenney.nl/assets/impact-sounds",
+    "download_url": "https://kenney.nl/assets/impact-sounds (signed link via https://kenney.nl/download-link/6173736574732f696d706163742d736f756e6473)",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Heavy metal impact one-shots used as weight clanks; no CC0 gym ambience loop found. Licence line on source page: 'License: Creative Commons CC0'. Pack License.txt: 'License: (Creative Commons Zero, CC0) ... free to use in personal, educational and commercial projects.'"
+   }
+  ]
+ },
+ {
+  "file": "amb-waves.mp3",
+  "sources": [
+   {
+    "title": "Gull 1",
+    "author": "avphillips (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gull_1.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Gull_1.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "Bonus: 18 s herring gull calls, Long Island. Licence line on source page: '{{PD-author|avphillips}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "sfx-cheer.mp3",
+  "sources": [
+   {
+    "title": "Hurray",
+    "author": "starlite (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Hurray.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Hurray.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "3.6 s small-group cheer. Alt: File:Ohhh_ahhh.ogg (PD, 4.5 s). Licence line on source page: '{{PD-author|starlite}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "sfx-applause.mp3",
+  "sources": [
+   {
+    "title": "Applause in concert hall (freesound 277021, applause-2)",
+    "author": "Sandermotions",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:277021_sandermotions_applause-2.wav",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/277021_sandermotions_applause-2.wav",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "6.3 s concert-hall applause, De Doelen Rotterdam. Licence line on source page: '{{cc-zero}}' (Commons)."
+   }
+  ]
+ },
+ {
+  "file": "sfx-punch.mp3",
+  "sources": [
+   {
+    "title": "Impact Sounds (impactPunch_heavy_000/001.ogg)",
+    "author": "Kenney (kenney.nl)",
+    "source_page_url": "https://kenney.nl/assets/impact-sounds",
+    "download_url": "https://kenney.nl/assets/impact-sounds (signed link via https://kenney.nl/download-link/6173736574732f696d706163742d736f756e6473)",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Licence line on source page: 'License: Creative Commons CC0'. Pack License.txt: 'License: (Creative Commons Zero, CC0)'."
+   }
+  ]
+ },
+ {
+  "file": "sfx-clank.mp3",
+  "sources": [
+   {
+    "title": "Impact Sounds (impactMetal_heavy_000/001/002.ogg)",
+    "author": "Kenney (kenney.nl)",
+    "source_page_url": "https://kenney.nl/assets/impact-sounds",
+    "download_url": "https://kenney.nl/assets/impact-sounds (signed link via https://kenney.nl/download-link/6173736574732f696d706163742d736f756e6473)",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Heavy metal impact one-shots used as weight clanks; no CC0 gym ambience loop found. Licence line on source page: 'License: Creative Commons CC0'. Pack License.txt: 'License: (Creative Commons Zero, CC0) ... free to use in personal, educational and commercial projects.'"
+   }
+  ]
+ },
+ {
+  "file": "sfx-splash.mp3",
+  "sources": [
+   {
+    "title": "Bathtub water splashes",
+    "author": "gradha (PDSounds.org)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bathtub_water_splashes.ogg",
+    "licence": "Public domain (Commons {{PD-author}})",
+    "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "notes": "48 s of individual splashes in a bathtub; trim one out as the one-shot. Licence line on source page: '{{PD-author|gradha}}' — the author released this work into the public domain (originally from PDSounds.org)."
+   }
+  ]
+ },
+ {
+  "file": "sfx-camera.mp3",
+  "sources": [
+   {
+    "title": "Auslösegeräusch SLR Serienaufnahme mit AF Schärfepriorität (DSLR burst shutter)",
+    "author": "Smial",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "8.5 s DSLR burst with AF motor between frames, good for a paparazzi burst. No flash-charge whine. Licence line on source page: '{{self|Cc-zero}}' (Commons, uploader's own work)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {runtime as E} from '../src/strategy/engine-runtime.js';
+import {boostOn,crewPeople,premiumActive,recruitmentWork,STRATEGY_BOOSTS} from '../strategy/premium.js';
+import {connectionIncome} from '../strategy/connection-income.js';
+// The old Strategy Mode Premium perks are optional boosts chosen at the start of a new game.
+const ALL=STRATEGY_BOOSTS.map(b=>b.id);
+const boosted=(seed,boosts=ALL)=>E.createGame(seed,{boosts});
+test('new games start with only the boosts the player picked, and unknown ids are dropped',()=>{
+ assert.deepEqual(E.createGame(12).boosts,[]);
+ assert.deepEqual(E.createGame(12,{boosts:['crew','nope','odds']}).boosts,['crew','odds']);
+ const s=E.createGame(12,{membership:{expiresAt:Date.now()+86400000}});assert.equal(E.metrics(s).people,E.metrics(E.createGame(12)).people,'Premium alone no longer adds perks to a new game');
+});
+test('crew boost is a flat +25 people, preserves base groups, and survives a reload',()=>{const base=E.metrics(E.createGame(12)).people,s=boosted(12,['crew']),groups=JSON.stringify(s.groups);assert.equal(E.metrics(s).people,base+25);assert.equal(crewPeople(s),base+25);assert.equal(JSON.stringify(s.groups),groups);const copy=E.importGame(JSON.stringify(s));assert.equal(E.metrics(copy).people,base+25);});
+test('saves made before boosts keep the old rule: perks while Premium is active',()=>{const s={membership:{expiresAt:Date.now()+86400000}};assert.equal(boostOn(s,'crew'),true);s.membership.expiresAt=Date.now()-1;assert.equal(boostOn(s,'crew'),false);assert.equal(boostOn({boosts:['crew'],membership:null},'crew'),true);assert.equal(boostOn({boosts:[],membership:{expiresAt:Date.now()+86400000}},'crew'),false);});
+test('membership never works without a finite future expiration',()=>{for(const membership of [null,{}, {expiresAt:Infinity},{expiresAt:0}])assert.equal(premiumActive({membership}),false);assert.equal(premiumActive({membership:{expiresAt:20}},19),true);assert.equal(premiumActive({membership:{expiresAt:20}},20),false);});
+test('recruitment boost rounds up without introducing zero-day work',()=>{const s={boosts:['recruit']};assert.equal(recruitmentWork(s,8),6);assert.equal(recruitmentWork(s,3),3);assert.equal(recruitmentWork(s,1),1);s.boosts=[];assert.equal(recruitmentWork(s,8),8);});
+test('forecast includes additive success bonus and shorter recruitment work, not travel or waits',()=>{const plain=E.createGame(12),s=boosted(12,['odds','recruit']);const pick=g=>{const c=g.characters.find(c=>c.side==='movement'),target=g.characters.find(c=>c.side!=='movement');return {tactic:'recruit',coordinator:c.id,target:target.id,startAfter:10,extraPreparation:4};};const before=E.forecast(plain,pick(plain)),after=E.forecast(s,pick(s));assert.equal(after.unpenalizedChanceScore,before.unpenalizedChanceScore+10);assert.ok(after.chance<=96);assert.equal(after.scheduled,before.scheduled);assert.equal(after.travel,before.travel);assert.equal(after.prepare,Math.max(1,Math.ceil(before.prepare*.75)));assert.equal(after.execute,Math.max(1,Math.ceil(before.execute*.75)));assert.equal(after.days,Math.max(after.scheduled,after.persuasion)+after.prepare+after.travel+after.execute);assert.equal(after.factors.filter(([label])=>label==='Boost').length,1);});
+test('income boost adds $14K to weekly connection income, shared across receipts',()=>{const s=boosted(418,['income']),plain=E.createGame(418);E.advance(s,7);E.advance(plain,7);const report=s.weeklySummaries.at(-1),base=plain.weeklySummaries.at(-1);assert.equal(report.income,base.income+14);assert.equal(report.incomeSources.reduce((n,r)=>n+r.amount,0),report.income);assert.equal(report.incomeSources.reduce((n,r)=>n+(r.premium||0),0),14);assert.equal(s.funds-plain.funds,14);});
+test('income boost uses a single receipt when no connections pay',()=>{const s=boosted(418,['income']);for(const g of s.groups)g.income=0;const rows=connectionIncome(s,14);assert.equal(rows.length,1);assert.equal(rows[0].amount,14);assert.deepEqual(connectionIncome(s),[]);});

@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+test('parallel entertainment scenario uses its own names, objectives and saves and can be won',()=>{const script=`import {createGame,advance,importGame} from './engine.js';import {play} from './play-scenario.mjs';import {SCENARIO} from './data.js';const s=createGame();s.groups.find(g=>g.id==='public').movement.legitimacy=80;advance(s,1);const gated=!s.objectives.inquiry;let rejected=false;try{importGame({...createGame(),scenario:'grbac'})}catch{rejected=true;}const done=play();console.log(JSON.stringify({id:SCENARIO.id,gated,rejected,status:done.status,objectives:done.objectives,forbidden:done.log.some(e=>/Slobodan|Gavrilovic|WBRK|Police intimidate|is detained/.test(e.title+' '+e.detail))}));`;const result=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script],{cwd:new URL('..',import.meta.url),env:{...process.env,CIVIC_SCENARIO:'lovelace'},encoding:'utf8'}));assert.equal(result.id,'lovelace');assert.equal(result.gated,true);assert.equal(result.rejected,true);assert.equal(result.status,'victory');assert.equal(Object.keys(result.objectives).length,7);assert.equal(result.forbidden,false);});
+test('House of Lovelace requires continuous backing and preserves holds across saves',()=>{
+ const script=`import {createGame,advance,importGame} from './engine.js';import {OBJECTIVES} from './data.js';
+ const s=createGame();s.day=365;for(const o of OBJECTIVES){if(o.id!=='future')s.objectives[o.id]=1;}
+ for(const g of s.groups){g.side=g.id==='public'?'neutral':'movement';g.movement.legitimacy=100;g.regime={ideology:0,legitimacy:0,financial:0};g.fear=0;g.enthusiasm=100;}
+ for(const c of s.characters)c.side='movement';advance(s,1);const pending=!s.objectives.future;const restored=importGame(JSON.stringify(s));const same=restored.holds.future===s.holds.future;
+ s.groups.find(g=>g.id==='factory').movement={ideology:0,legitimacy:0,financial:0};advance(s,1);const reset=s.holds.future===undefined;
+ let legacyRejected=false;try{importGame({...createGame(),revision:undefined})}catch{legacyRejected=true;}
+ console.log(JSON.stringify({pending,same,reset,legacyRejected}));`;
+ const r=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script],{cwd:new URL('..',import.meta.url),env:{...process.env,CIVIC_SCENARIO:'lovelace'},encoding:'utf8'}));assert.deepEqual(r,{pending:true,same:true,reset:true,legacyRejected:true});
+});

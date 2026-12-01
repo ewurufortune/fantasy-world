@@ -1,0 +1,92 @@
+import {scene} from '../quest-authoring.mjs';
+import {say,n,ask} from './scene-helpers.mjs';
+const p=(...a)=>say('player',...a),b=(...a)=>say('singer',...a),m=(...a)=>say('mentor',...a);
+export const YOUR_OWN_VOICE={
+ id:'star-quality-01',title:'Don’t laugh',arc:'career',thread:'craft',chapter:1,
+ brief:'Bodak offers to hear you sing in private. Then your uncle plays a recording you never wanted anybody to hear.',
+ careerTime:'Later that week',venue:'Bodak’s rehearsal room',requires:['unwanted-favorite-02','celebrity-01'],slots:[],cast:{singer:'story-bodak'},
+ repeatable:true,rewardOnce:true,coins:120,xp:50,careerReward:{craft:15},approaches:[],
+ blocks:[
+ scene('rehearsal',['mentor','singer'],[
+ n('A few days after **The Lantern**, you arrive at **Bodak’s rehearsal room** with **Martin**. Her framed tour posters cover one wall. She catches you looking at the biggest one and tells you she sold out that night twice.'),
+ {...b(''),condition:{quest:'unwanted-favorite-02',choice:'lantern-help',yes:'You rescued my verse, so today you get the room to yourself. Usually people have to send me flowers first.',no:'You stole half my song and somehow got yourself a private lesson. Don’t waste it.'},emotion:'soft',action:2},
+ p('Have you said anything about **Normani’s video**?','worried'),
+ b('Not yet. Every time I open it, some stranger tells me what I should have done with my own song. We’ll deal with it.','resentful'),
+ p('I’m in it too. Please don’t forget that.','hurt'),
+ b('Your uncle says you sing around the house like you’re headlining **Madison Square Garden**. Go on, then. Show me what he keeps calling about.','happy'),
+ p('That’s going to be difficult with both of you looking at me.','shy'),
+ m('You used to make us look at you. You’d stop singing if anyone started talking.','happy'),
+n('**Bodak** shows you a photo of herself backstage at **Madison Square Garden**, wedged between two stars you recognise. She points past them to the man carrying three handbags and asks whether you recognise your uncle.'),
+ m('I was carrying her awards too. She always crops those out.','happy'),
+ p('I’m sending that to Mum. She thinks you spend all day answering emails.','happy'),
+ ask(b('This is the best seat I’ve had all week. What are you going to do with it?','happy'),'voice-start',[
+ ['nervous','Promise you won’t laugh if it’s bad.',p('Promise you won’t laugh if it’s bad. I’ve imagined singing for you too many times to be normal about it.','worried'),b('I’ll tell you if I don’t like it. But I’m not inviting people into my room to laugh at them. Start.','neutral',6)],
+ ['bold','Stay there. I want you to hear me properly.',p('Stay there. I want you to hear me properly, not just remember what went wrong at **The Lantern**.','neutral',6),b('All right. I’m listening.','kind')],
+ ]),
+ {...n('You sing a few lines of **“Come Back for Me.”** Without meaning to, you copy the little laugh **Bodak** puts between the words on her recording.'),performers:{player:1}},
+ b('Wait. Why did you laugh there?','worried'),
+ p('Because you do. I’ve listened to it so many times.','shy'),
+ b('I was flirting with the man holding the camera. There isn’t one here. Who are you singing to?','happy'),
+ m('I have something you should hear. Their mum sent it when I said you were meeting today.','happy',24),
+ n('Before you can ask what he means, **Martin** plays a **recording** of you singing at a family party when you were younger. Someone laughs loudly halfway through it.'),
+ {...p('Turn that off.','angry',8),camera:{shot:'close',target:'player'}},
+ m('Wait until the end. You were so good—','kind'),
+ p('I said turn it off!','angry',11),
+ ],{next:1}),
+ scene('rehearsal',['mentor','singer'],[
+ n('**Martin** stops the **recording**. **Bodak** has stepped away from him, and the room is suddenly quiet.'),
+ p('They kept sending that around at school. Every time I tried to sing, somebody would do the laugh. Mum knows I hate it.','hurt'),
+ m('I didn’t know they did that. She sent it because she was proud of you. So am I.','worried'),
+ p('Then why didn’t you ask me? You’ve brought me here and made me feel like that kid again.','angry',6),
+ b('**Martin**, they said stop. Put the **phone** away before I put it outside.','angry',8),
+ m('I’m sorry. I thought it would help you hear what I hear.','sad'),
+ b('We can stop. Or he can leave and you can stay with me. It’s your room for the next hour.','soft'),
+ ],{choices:[
+ {id:'voice-stay',label:'Ask Martin to stay and listen without interrupting.',kind:'response',next:2},
+ {id:'voice-leave',label:'Tell Martin to leave. Sing with Bodak alone.',kind:'response',next:3},
+ ]}),
+ scene('rehearsal',['mentor','singer'],[
+ p('You can stay. But put your **phone** in your bag and let me finish, even if you don’t like it.','hurt'),
+ m('I can do that.','soft'),
+ n('**Martin** puts the **phone** away. You start again, but at the place where the laughter used to come, your voice stops.'),
+ p('I can still hear it. I hate that I can still hear it.','sad'),
+ b('Look at me. I know the next line. I’ll come in with you if you want.','kind',2),
+ {...n('You start the line again in your own voice. It shakes, and **Martin** starts to speak, but he catches himself. This time you reach the end without imitating **Bodak**.'),performers:{player:1}},
+ m('I didn’t know you still had so much of that song in you.','soft'),
+ p('Thank you for waiting.','relieved',2),
+ ],{next:4}),
+ scene('rehearsal',['mentor','singer'],[
+ p('I need you to leave. I’m still angry, and I can’t do this while I’m watching your face.','hurt'),
+ m('All right. I’ll bring the car round. I still want to hear the song when you’re ready to play it for me.','neutral'),
+ n('**Martin** picks up his bag and leaves. You wait until the door closes before looking at **Bodak**.'),
+ ],{next:5}),
+ scene('rehearsal',['singer'],[
+ n('When **Martin** goes to bring the car around, **Bodak** stays with you. She hasn’t asked you to repeat the song or fixed every shaky note.'),
+ b('There! That last bit would have made me put my drink down. Do that when people are talking at the back.','happy'),
+ ],{next:6}),
+ scene('rehearsal',['singer'],[
+ p('Please don’t tell me I’m being dramatic.','worried'),
+ b('I wasn’t going to. You asked him to stop and he kept going.','soft'),
+ n('You try the song again, but your voice stops where you remember the laughter. You cover your face, furious that it still gets to you.'),
+ p('I thought I’d grown out of this.','hurt'),
+ b('Let me sing it with you once. Then I’m stopping, and I want to hear you carry on.','kind',2),
+ {...n('On the next try, you keep your eyes on **Bodak**. Your voice shakes, but you finish the line without copying her laugh. She waits until you have finished the whole verse.'),performers:{player:1}},
+ b('There you are. I could hear you that time.','kind'),
+ ],{next:6}),
+ scene('rehearsal',['singer'],[
+ ask(b('Would you sing it that way in front of people? Not tonight. When you’re ready.','kind'),'voice-after',[
+ ['want','I want to. I’m still scared, though.',p('I want to. I’m still scared, though. Getting through it here isn’t the same as having people watching.','worried'),b('Good. You’ll have something to do with all that nervous energy. I used to pace until someone shoved a microphone at me.','happy')],
+ ['private','Can this just be ours for now?',p('Can this just be ours for now? I don’t want every private moment turned into something people can watch.','pleading'),b('Fine, but I’m making you sing it again before you go. I didn’t clear my afternoon for one verse.','happy')],
+ ]),
+ p('Did you actually like it, or are you being nice because of my uncle?','shy'),
+ b('Ask your uncle when I last did anything just to be nice to him. You were good. Now let me enjoy being right about you.','happy'),
+ n('**Martin** knocks. When **Bodak** opens the door, he is holding his **phone**. “Your mum’s been calling,” he says. You ask what he told her, but he comes inside without answering.'),
+ ],{next:7}),
+ scene('rehearsal',['mentor','singer'],[
+ m('Your mum called. She wanted to know if you liked the surprise. I told her what happened.','worried'),
+ p('What did she say?','worried'),
+ m('She says you never told her it was that bad. She wants you to call her.','sad'),
+ p('I did tell her. I begged her to delete it.','hurt'),
+ n('Your own **phone** begins to ring. For years you let your family call it a funny story, but you have just told two people how much it hurt. Now your mum is waiting for you to answer.'),
+ ],{end:true,outcome:'You finished the verse in your own voice and set a boundary with Martin. Now your mum wants to talk about the recording.'}),
+ ]};

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {dialogueEmphasis} from '../src/dialogue-emphasis.mjs';
+import {RECRUIT_HELP} from '../src/help-copy.mjs';import {t} from '../src/localization/index.mjs';
+test('names and explicit keywords are bold without breaking text or partial words',()=>{const text='Lucian Grange told Felicity about **the audition**. Caseying is not Casey.';const parts=dialogueEmphasis(text);assert.equal(parts.map(x=>x.text).join(''),text.replaceAll('**',''));assert.deepEqual(parts.filter(x=>x.bold).map(x=>x.text),['Lucian Grange','Felicity','the audition','Casey']);});
+test('new help has translations with emphasis and literal icon markers preserved',()=>{for(const l of ['pt-BR','fr'])for(const [title,body]of RECRUIT_HELP){assert.notEqual(t(title,l),title);const translated=t(body,l);assert.notEqual(translated,body);assert.ok(translated.includes('**'));for(const token of ['[cash]','[people]'])if(body.includes(token))assert.ok(translated.includes(token));}});

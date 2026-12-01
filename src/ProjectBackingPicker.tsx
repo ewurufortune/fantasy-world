@@ -1,0 +1,22 @@
+import BrandBackingPicker from './BrandBackingPicker';
+import MusicBackingPicker from './MusicBackingPicker';
+import TextInput from './LocalizedTextInput';
+import {formatFunds} from './strategy/currency.mjs';
+import {useState} from 'react';
+import {View,Pressable,StyleSheet} from 'react-native';
+import Text from './CampaignText';
+import {runtime} from './strategy/engine-runtime';
+const E:any=runtime;
+export function OfferInfo({name,description}:{name:string;description:string}){
+ const [open,setOpen]=useState(false);
+ if(!description)return null;
+ return <View style={{gap:6}}><Pressable accessibilityRole="button" accessibilityLabel={`About ${name}`} accessibilityState={{expanded:open}} onPress={e=>{e.stopPropagation();setOpen(!open);}} style={s.info}><Text style={s.infoText}>i</Text></Pressable>{open?<Text style={s.description}>{description}</Text>:null}</View>;
+}
+function OtherBackingPicker({game,kind,productType,value,onChange}:{game:any;kind:string;productType?:string;value:any;onChange:(v:any)=>void}){
+ const [search,setSearch]=useState(''),[locked,setLocked]=useState(false),[effect,setEffect]=useState('all');
+ const options=E.backingOptions(game,kind,productType).filter((o:any)=>(locked||game.groups.some((g:any)=>g.id===o.group&&g.side==='movement'))&&(effect==='all'||effect===o.effect)&&(o.groupName+' '+o.name+' '+o.description).toLowerCase().includes(search.toLowerCase()));
+ return <View style={{gap:10}}><Text style={s.heading}>Group backing</Text><Text style={s.muted}>Optional · Choose one offer</Text><Pressable accessibilityRole="radio" accessibilityState={{checked:!value}} onPress={()=>onChange(null)} style={[s.card,!value&&s.selected]}><Text style={s.body}>No backing</Text></Pressable><View style={s.row}>{['all','sales','reviews'].map(x=><Pressable key={x} accessibilityRole="button" accessibilityState={{selected:effect===x}} onPress={()=>setEffect(x)} style={[s.chip,effect===x&&s.selected]}><Text style={s.body}>{x==='all'?'All':x==='sales'?'Sales':'Reviews'}</Text></Pressable>)}</View><TextInput accessibilityLabel="Find backing group" placeholder="Find a group or offer…" value={search} onChangeText={setSearch} style={s.input}/><Pressable accessibilityRole="button" onPress={()=>setLocked(!locked)}><Text style={s.link}>{locked?'Your circle only':'Show groups to unlock'}</Text></Pressable>{!options.length?<Text style={s.muted}>No matching offers for this project. Try showing groups to unlock.</Text>:null}{options.map((o:any)=>{const checked=value?.group===o.group&&value?.effect===o.effect;return <View key={o.group+o.effect} style={[s.card,checked&&s.selected]}><Pressable accessibilityRole="radio" accessibilityLabel={`${o.name} — ${o.groupName}`} accessibilityState={{checked,disabled:!!o.reason}} disabled={!!o.reason} onPress={()=>onChange({group:o.group,effect:o.effect})} style={{gap:5,opacity:o.reason?.65:1}}><Text style={s.title}>{o.name}</Text><Text style={s.muted}>{o.groupName}</Text><Text style={s.body}>{E.backingBenefit(o,kind)}</Text><Text style={s.muted}>{formatFunds(o.cost)} · {o.people} crew · {o.cooldown}d cooldown</Text>{o.reason?<Text style={s.muted}>{o.reason}</Text>:null}</Pressable><OfferInfo name={o.name} description={o.description}/></View>;})}</View>;
+}
+const s=StyleSheet.create({heading:{color:'#553663',fontWeight:'800',fontSize:18},title:{color:'#553663',fontWeight:'800',fontSize:14},body:{color:'#65516e',fontSize:13,lineHeight:18},muted:{color:'#8a7295',fontSize:12,lineHeight:17},card:{padding:12,borderRadius:14,borderWidth:1,borderColor:'#d5bddf',backgroundColor:'#fff8ff',gap:6},selected:{borderColor:'#a57446',backgroundColor:'#fff2d7'},row:{flexDirection:'row',gap:8},chip:{paddingHorizontal:12,paddingVertical:8,borderWidth:1,borderColor:'#d5bddf',borderRadius:14},input:{padding:12,borderWidth:1,borderColor:'#d5bddf',borderRadius:12,color:'#553663'},link:{color:'#86549b',fontSize:12},info:{width:28,height:28,borderRadius:14,borderWidth:1,borderColor:'#b799c5',alignItems:'center',justifyContent:'center',alignSelf:'flex-end'},infoText:{color:'#86549b',fontWeight:'800'},description:{color:'#65516e',fontSize:12,lineHeight:18}});
+
+export default function ProjectBackingPicker(props:{game:any;kind:string;productType?:string;value:any;onChange:(v:any)=>void}){return props.kind==='music'?<MusicBackingPicker game={props.game} value={props.value} onChange={props.onChange}/>:props.kind==='brand'?<BrandBackingPicker game={props.game} productType={props.productType} value={props.value} onChange={props.onChange}/>:<OtherBackingPicker {...props}/>;}

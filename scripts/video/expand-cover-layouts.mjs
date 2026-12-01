@@ -1,0 +1,70 @@
+import fs from 'node:fs';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {extraCoverLayouts} from '../../src/cover-layouts-extra.mjs';
+process.chdir(new URL('../..',import.meta.url).pathname);
+const out='assets/ui/music-covers/catalog',palettes=[['#f0e7d4','#1a3931'],['#b8ccd9','#282d55'],['#932e38','#ffd6b4'],['#242126','#e8bd71'],['#c7c039','#253d30'],['#efd4dc','#8c304a'],['#557ab3','#ffded0'],['#bd6543','#efe0bc']];
+const photos=await Promise.all(Array.from({length:6},(_,i)=>loadImage(`scripts/video/cover-sources/${i}.jpg`)));
+const portraits=await Promise.all(Array.from({length:8},(_,i)=>loadImage(`${out}/${String(i*12).padStart(2,'0')}.jpg`)));
+const sheet=createCanvas(1600,1120),sc=sheet.getContext('2d');
+for(let v=0;v<8;v++)for(let f=0;f<40;f++){
+ const c=createCanvas(384,384),g=c.getContext('2d'),[paper,ink]=palettes[v],accent=palettes[(v+3)%8][0],im=portraits[v];
+ const rect=(x,y,w,h,col=ink)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
+ const line=(x,y,x2,y2,col=ink,width=2)=>{g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();};
+ const circle=(x,y,r,col=ink)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();};
+ const text=(s,x,y,size=20,font='sans-serif',col=ink)=>{g.fillStyle=col;g.font=`bold ${size}px ${font}`;g.fillText(s,x,y);};
+ const portrait=(x=0,y=0,w=384,h=330)=>g.drawImage(im,0,0,384,320,x,y,w,h);
+ const photo=(n,x=0,y=0,w=384,h=330)=>{const im=photos[n],zoom=1+v*.035,sw=im.width/zoom,sh=im.height/zoom;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);};
+ const clip=(path,draw)=>{g.save();g.beginPath();path();g.clip();draw();g.restore();};
+ const polygon=points=>{g.moveTo(...points[0]);points.slice(1).forEach(p=>g.lineTo(...p));g.closePath();};
+ const frame=(x,y,w,h,angle=0,n=-1)=>{g.save();g.translate(x+w/2,y+h/2);g.rotate(angle);rect(-w/2-8,-h/2-8,w+16,h+35,'#f8f1e5');n<0?portrait(-w/2,-h/2,w,h):photo(n,-w/2,-h/2,w,h);g.restore();};
+ rect(0,0,384,384,paper);
+ switch(f){
+ case 0: photo(0);clip(()=>polygon([[0,0],[350,0],[0,330]]),()=>portrait());line(350,0,0,330,paper,10);break;
+ case 1: for(let n=0;n<4;n++){const x=n%2*192,y=Math.floor(n/2)*164;g.drawImage(im,n%2*192,Math.floor(n/2)*160,192,160,x+(n%2?6:0),y,180,152);}break;
+ case 2: for(let n=0;n<9;n++){const x=n%3*128,y=Math.floor(n/3)*110;g.save();g.globalAlpha=.55+(n%3)*.2;portrait(x+3,y+3,122,104);g.restore();}break;
+ case 3: photo(3);clip(()=>polygon([[35,8],[322,23],[300,80],[330,150],[300,225],[321,310],[35,328],[52,260],[25,190],[49,110]]),()=>portrait(25,5,310,330));break;
+ case 4: rect(0,0,384,334,ink);frame(33,35,198,237,-.13,2);frame(147,57,195,238,.13);break;
+ case 5: photo(0);frame(15,30,155,165,-.09);frame(180,112,170,160,.09,1);rect(160,30,210,35,paper);text('PRIVATE VIEW',166,53,16);rect(10,260,183,43,accent);text('AFTER DARK',20,288,20);break;
+ case 6: rect(0,0,384,334,'#171717');portrait(35,32,314,260);for(let n=0;n<10;n++){rect(8,n*32+7,14,20,paper);rect(362,n*32+7,14,20,paper);}break;
+ case 7: for(let n=0;n<3;n++){g.drawImage(photos[(v+n)%6],0,n*100,768,230,14,n*110+8,356,99);}break;
+ case 8: clip(()=>g.ellipse(192,164,124,153,0,0,Math.PI*2),()=>portrait(50,0,284,340));g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.ellipse(192,164,135,160,0,0,Math.PI*2);g.stroke();break;
+ case 9: clip(()=>{g.roundRect(62,12,260,340,[130,130,0,0]);},()=>{photo(0,62,12,260,340);portrait(92,89,215,255);});break;
+ case 10: rect(0,0,384,334,ink);clip(()=>g.arc(192,167,116,0,Math.PI*2),()=>portrait(46,18,292,306));circle(337,36,6,paper);break;
+ case 11: clip(()=>polygon([[192,5],[368,164],[192,324],[16,164]]),()=>portrait(10,0,364,340));break;
+ case 12: rect(50,16,284,300,ink);for(let y=16;y<320;y+=23){circle(50,y,6,paper);circle(334,y,6,paper);}for(let x=50;x<340;x+=23){circle(x,16,6,paper);circle(x,316,6,paper);}portrait(68,35,248,242);text('FIRST CLASS',85,300,16,'serif',paper);break;
+ case 13: rect(27,20,330,290,'#faf7f0');rect(48,38,288,230,ink);portrait(62,47,260,209);line(124,290,260,290,ink,1);break;
+ case 14: rect(23,67,338,219,ink);rect(41,81,302,165,paper);photo(1,48,88,288,78);circle(115,204,29,ink);circle(268,204,29,ink);line(115,204,268,204,ink,15);circle(115,204,13,paper);circle(268,204,13,paper);text('A',48,230,24);break;
+ case 15: portrait(18,18,324,304);rect(0,0,18,334,ink);line(350,0,350,334,'#ffffffaa',7);rect(354,0,30,334,'#b8c5cc88');circle(371,166,6,ink);break;
+ case 16: photo(3);circle(250,84,56,'#ecc596');rect(0,244,384,90,ink);for(let n=0;n<7;n++)line(200-n*8,260+n*9,302+n*8,260+n*9,accent,3);break;
+ case 17: photo(0);for(const x of [0,126,252,378])rect(x,0,8,334,ink);rect(0,165,384,9,ink);break;
+ case 18: frame(20,24,344,254,-.025,3);text('WISH YOU WERE HERE',43,310,17,'serif');break;
+ case 19: for(let n=0;n<3;n++)clip(()=>g.rect(12+n*124,16,112,300),()=>photo(4,-80+n*140,16,340,300));break;
+ case 20: photo(2);frame(155,85,164,184,.15);rect(145,91,77,20,'#e5c994aa');break;
+ case 21: photo(5);clip(()=>g.ellipse(192,167,103,145,0,0,Math.PI*2),()=>portrait(82,36,224,281));break;
+ case 22: photo(0,0,0,384,165);g.save();g.translate(0,330);g.scale(1,-1);g.globalAlpha=.6;photo(0,0,0,384,165);g.restore();for(let n=0;n<10;n++)line(0,170+n*15,384,170+n*15,paper+'44',2);break;
+ case 23: photo(3,0,0,240,210);photo(0,246,0,138,210);photo(2,0,216,138,114);photo(4,144,216,240,114);break;
+ case 24: for(let y=0;y<7;y++)for(let x=0;x<8;x++)if((x+y)%2===0)rect(x*48,y*48,48,48,ink);circle(192,167,105,paper);clip(()=>g.arc(192,167,92,0,Math.PI*2),()=>portrait(95,52,194,226));break;
+ case 25: for(let n=0;n<12;n++){rect(n*14,n*12,384-n*28,334-n*24,n%2?paper:ink);}break;
+ case 26: for(let n=0;n<20;n++){g.fillStyle=n%2?ink:accent;g.beginPath();g.moveTo(192,172);g.arc(192,172,500,n*Math.PI/10,(n+1)*Math.PI/10);g.fill();}circle(192,172,65,paper);break;
+ case 27: rect(0,0,248,174,ink);rect(257,0,127,250,accent);rect(0,183,118,151,accent);rect(127,183,121,151,ink);circle(310,292,40,ink);break;
+ case 28: for(let y=10;y<330;y+=12)for(let x=10;x<380;x+=12){const d=Math.hypot(x-192,y-164);if(d<151)circle(x,y,Math.max(1,6-d/34),ink);}break;
+ case 29: for(let n=0;n<7;n++){g.save();g.translate(192,167);g.rotate(n*.11);rect(-135+n*10,-135+n*10,270-n*20,270-n*20,n%2?paper:ink);g.restore();}break;
+ case 30: rect(0,0,384,334,ink);for(let n=0;n<7;n++){g.strokeStyle=paper;g.lineWidth=2;g.beginPath();g.ellipse(192,166,150,30+n*13,n*.29,0,Math.PI*2);g.stroke();}circle(294,92,15,accent);break;
+ case 31: for(let n=0;n<7;n++){g.strokeStyle=n%2?ink:accent;g.lineWidth=19;g.beginPath();for(let k=0;k<10;k++)g.lineTo(-20+k*48,n*48+(k%2?35:0));g.stroke();}break;
+ case 32: text(['A','S','R','M','X','B','K','W'][v],-8,316,355,'serif');photo(3,230,174,125,133);break;
+ case 33: portrait(88,0,296,334);g.save();g.translate(59,312);g.rotate(-Math.PI/2);text('STEREO',0,0,52,'sans-serif');g.restore();break;
+ case 34: text('SIDE / A',16,39,27,'serif');portrait(16,56,210,253);for(let y=59;y<310;y+=13){line(244,y,364-(y%3)*18,y,ink,2);}break;
+ case 35: photo(0);g.save();g.globalCompositeOperation='destination-in';text('A',-10,331,430,'serif','#fff');g.restore();g.globalCompositeOperation='destination-over';rect(0,0,384,384,paper);g.globalCompositeOperation='source-over';break;
+ case 36: rect(0,0,384,334,ink);for(let n=0;n<6;n++){g.save();g.translate(45+n%3*125,48+Math.floor(n/3)*150);g.rotate((n%2?.12:-.09));rect(-20,-20,107,124,n%2?accent:paper);text('STEREO'[n],-10,83,90,n%2?'serif':'monospace',ink);g.restore();}break;
+ case 37: photo(2);rect(20,14,344,307,paper+'ee');for(let n=0;n<8;n++){text(String(n+1).padStart(2,'0'),35,49+n*34,15,'monospace');line(78,44+n*34,300-(n%3)*37,44+n*34,ink,4);}break;
+ case 38: rect(18,48,348,230,ink);photo(5,28,58,226,210);for(let y=55;y<280;y+=15)line(264,y,264,y+7,paper,2);g.save();g.translate(307,253);g.rotate(-Math.PI/2);text('ADMIT ONE',0,0,21,'monospace',paper);g.restore();circle(18,162,16,paper);circle(366,162,16,paper);break;
+ case 39: for(let y=23;y<330;y+=23)line(0,y,384,y,'#889eb377');line(55,0,55,334,'#c1707077',2);frame(116,45,170,205,.1);for(let y=28;y<330;y+=46)circle(22,y,7,ink);break;
+ }
+ // Reserve a quiet title area; real release names are drawn by the app.
+ rect(0,334,384,50,paper);
+ fs.writeFileSync(`${out}/${160+v*40+f}.jpg`,c.toBuffer('image/jpeg',87));
+ if(v===f%8){const x=f%8*200,y=Math.floor(f/8)*224;sc.drawImage(c,x,y,200,200);sc.fillStyle='#171722';sc.fillRect(x,y+200,200,24);sc.fillStyle='#fff';sc.font='11px sans-serif';sc.fillText(`${21+f}. ${extraCoverLayouts[f]}`,x+5,y+216);}
+}
+fs.writeFileSync('outputs/cover-art/forty-new-layouts.jpg',sheet.toBuffer('image/jpeg',90));
+fs.writeFileSync('src/music-cover-assets.ts','// Generated cover library: 60 compositions, 8 variants each.\nexport const catalogCovers=[\n'+Array.from({length:480},(_,i)=>`require('../assets/ui/music-covers/catalog/${String(i).padStart(2,'0')}.jpg')`).join(',\n')+'\n];\n');
+console.log('Added 40 layouts / 320 covers. Total: 60 layouts / 480 covers.');

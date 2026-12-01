@@ -1,0 +1,30 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "loading-popstar",
+      "prompt": "Use case: stylized-concept. Asset: portrait mobile music-career game loading background, 9:16 composition. Glossy Y2K popstar glamour in lavender, violet, electric pink and turquoise. A big beautiful chrome-edged gold five-point star integrated with an iridescent platinum record and glossy pink musical notes in the upper middle, vibrant concert spotlights behind it, atmospheric purple stage with subtle sparkling highlights. Sophisticated illustrated celebrity simulation game aesthetic, dimensional enamel surfaces, bold highlights. Central hero emblem occupies upper 45 percent, lower 45 percent dark rich plum with understated glimmers and plenty of clear space for overlay title and loading bar. No text, no letters, no logos, no people. Full bleed background, no transparency.",
+      "source": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-a10aaec9-b335-48bb-8a40-f3da2e6a9edf.png"
+    },
+    {
+      "name": "gender-woman",
+      "prompt": "Use case: stylized-concept. Single glossy thick female Venus symbol: circular ring with cross attached below, ♀, centered on genuinely transparent alpha background. Bold hot-pink enamel face, deep violet outline and polished chrome bevel, strong white highlight top left, Y2K popstar mobile game icon. Clean unmistakable geometry, chunky broad stroke readable at 32px. Symbol occupies 80 percent of square, no button disc, no text, no people, no background, no checkerboard.",
+      "source": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-1bc345a3-927e-40a6-92a3-6e0cbbbc3ff0.png"
+    },
+    {
+      "name": "gender-man",
+      "prompt": "Use case: stylized-concept. Single glossy thick male Mars symbol: circular ring with arrow pointing diagonally upper right, ♂, centered on genuinely transparent alpha background. Bold turquoise enamel face, deep violet outline and polished chrome bevel, strong white highlight top left, Y2K popstar mobile game icon. Clean unmistakable geometry, chunky broad stroke readable at 32px. Symbol occupies 80 percent of square, no button disc, no text, no people, no background, no checkerboard.",
+      "source": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-bbe74098-b1a9-472d-a62b-b23bf16dd9b5.png"
+    },
+    {
+      "name": "gender-nonbinary",
+      "prompt": "Use case: stylized-concept. Single glossy thick nonbinary gender symbol: circular ring with vertical stem upward ending in a three-pronged asterisk, centered on genuinely transparent alpha background. Bold lavender enamel face, deep violet outline and polished chrome bevel, strong white highlight top left, Y2K popstar mobile game icon. Clean simple geometry, chunky broad stroke readable at 32px. Symbol occupies 80 percent of square, no button disc, no text, no people, no background, no checkerboard.",
+      "source": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-7dee7bbd-5aaf-4ace-a83f-3234a77a2d96.png"
+    },
+    {
+      "name": "loading-background",
+      "prompt": "Edit this loading-screen artwork: remove the entire large central foreground emblem (the bold gold star, the record mounted on it, the floating large musical notes and their orbit ribbons). Keep only the beautiful existing purple/pink/cyan concert-stage background, lights, scaffoldings, crowd, stage platform, glossy floor, and subtle background sparkles. Seamlessly reconstruct the background behind the removed emblem. Preserve portrait composition, palette and lighting, dark plum lower half for loading UI. No new focal emblem, no text, no logos.",
+      "source": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-0343cd35-1356-4516-a5bd-59cc2443d6c2.png"
+    }
+  ]
+}

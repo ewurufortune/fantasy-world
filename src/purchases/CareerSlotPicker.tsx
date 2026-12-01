@@ -1,0 +1,21 @@
+import {useEffect,useState} from 'react';
+import {ActivityIndicator,Alert,Pressable,ScrollView,StyleSheet,View} from 'react-native';
+import Text from '../CampaignText';
+import {t} from '../localization/index.mjs';
+import {careerSlots,openCareerSlot} from './career-slots';
+import {readMembership} from './membership';
+import {refreshMembership} from './revenuecat';
+// Each slot card is its own action: continue or start. Replacing a saved career is the only secondary action.
+export default function CareerSlotPicker({onNew,onLoad,onClose}:{onNew:(n:number)=>void;onLoad:()=>void;onPremium:()=>void;onClose:()=>void}){
+ const [slots,setSlots]=useState<Awaited<ReturnType<typeof careerSlots>>>([]),[premium,setPremium]=useState(false),[busy,setBusy]=useState(true),[error,setError]=useState('');
+ useEffect(()=>{let live=true;(async()=>{await refreshMembership();const [s,p]=await Promise.all([careerSlots(),readMembership()]);if(live){setSlots(s);setPremium(!!p);}})().catch(e=>{if(live)setError(e.message);}).finally(()=>{if(live)setBusy(false);});return()=>{live=false;};},[]);
+ async function open(n:number){setBusy(true);try{await openCareerSlot(n);onLoad();}catch(e:any){setError(e.message);}finally{setBusy(false);}}
+ function replace(slot:{index:number;name:string}){Alert.alert(t('Replace this career?'),slot.name,[{text:t('Cancel'),style:'cancel'},{text:t('Replace'),style:'destructive',onPress:()=>onNew(slot.index)}]);}
+ return <View style={s.sheet}>{busy&&!slots.length?<ActivityIndicator color="#af86c1"/>:null}<ScrollView contentContainerStyle={{gap:10}}>{slots.map(slot=>{const locked=slot.index>0&&!premium,press=()=>slot.occupied?void open(slot.index):onNew(slot.index);
+  return <Pressable key={slot.index} accessibilityRole="button" accessibilityLabel={`${t(`Slot ${slot.index+1}`)}${slot.occupied?`: ${slot.name}`:''}`} accessibilityState={{disabled:busy||locked}} disabled={busy||locked} onPress={press} style={({pressed})=>[s.card,slot.current&&s.current,!slot.occupied&&s.empty,locked&&s.locked,{opacity:pressed?.7:busy?.6:1}]}>
+   <View style={[s.badge,slot.occupied&&!locked&&s.badgeFilled]}><Text translate={false} style={[s.badgeText,slot.occupied&&!locked&&{color:'#fff'}]}>{String(slot.index+1)}</Text></View>
+   <View style={{flex:1,gap:2}}><Text style={s.meta}>{`Slot ${slot.index+1}`}</Text>{slot.occupied?<><Text translate={false} numberOfLines={1} style={s.name}>{slot.name}</Text><Text style={s.meta}>{`${slot.current?'Current · ':''}Day ${slot.day}`}</Text></>:locked?<Text style={[s.name,{fontWeight:'600',color:'#a58fb0'}]}>Locked</Text>:<Text style={[s.name,{color:'#72547e'}]}>Start new career</Text>}</View>
+      {locked?null:slot.occupied?<Pressable accessibilityRole="button" disabled={busy} hitSlop={10} onPress={()=>replace(slot)} style={({pressed})=>[s.replace,{opacity:pressed?.5:1}]}><Text style={s.replaceText}>New career</Text></Pressable>:<Text translate={false} style={s.chevron}>›</Text>}
+  </Pressable>;})}</ScrollView>{error?<Text accessibilityRole="alert" style={{color:'#923d32'}}>{error}</Text>:null}<Pressable accessibilityRole="button" disabled={busy} onPress={onClose} style={({pressed})=>[s.close,{opacity:pressed?.5:1}]}><Text style={s.closeText}>Cancel</Text></Pressable></View>;
+}
+const s=StyleSheet.create({sheet:{backgroundColor:'#f9ecff',borderRadius:24,padding:16,gap:6,maxHeight:'90%',width:'100%',maxWidth:520,alignSelf:'center'},card:{flexDirection:'row',alignItems:'center',gap:14,padding:14,borderRadius:18,backgroundColor:'#fff8ff',borderWidth:1,borderColor:'#e2cfea'},current:{borderWidth:2,borderColor:'#af86c1'},empty:{borderStyle:'dashed',borderColor:'#c9aed6',backgroundColor:'#fbf3ff'},locked:{borderColor:'#d6c7dd',backgroundColor:'#f6eef9'},badge:{width:42,height:42,borderRadius:21,alignItems:'center',justifyContent:'center',backgroundColor:'#efe0f6'},badgeFilled:{backgroundColor:'#8f5fa6'},badgeText:{fontSize:18,fontWeight:'800',color:'#8f5fa6'},name:{fontSize:17,fontWeight:'800',color:'#543261'},meta:{fontSize:14,color:'#72547e'},chevron:{fontSize:26,color:'#af86c1',paddingHorizontal:4},replace:{paddingVertical:6,paddingHorizontal:10,borderRadius:12,backgroundColor:'#f3e5f9'},replaceText:{fontSize:13,fontWeight:'700',color:'#8f5fa6'},close:{alignSelf:'center',paddingVertical:10,paddingHorizontal:24},closeText:{fontSize:16,fontWeight:'700',color:'#72547e'}});

@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {milestoneProfile,syncPublicProfile} from '../strategy/public-profile.js';
+import {completeExtra} from '../strategy/tactics-extra.js';
+import {careerPresence} from '../strategy/atmosphere.js';
+import {celebrityRank} from '../src/reach.mjs';
+import {runtime as E} from '../src/strategy/engine-runtime.js';
+const goals=['breakthrough','established','acclaimed','icon','legacy'].map((tier,i)=>({id:String(i),tier}));
+const win=(id,year=1)=>({id,year,awarded:true});
+test('prestige, repeats, missed awards, duplicates and category limits',()=>{assert.equal(milestoneProfile([win('0')],goals),4);assert.equal(milestoneProfile([win('0'),win('0',2)],goals),6);assert.equal(milestoneProfile([win('4')],goals),20);assert.equal(milestoneProfile([win('0'),win('0'),{id:'4',awarded:false}],goals),4);const easy=Array.from({length:100},(_,i)=>({id:`easy${i}`,tier:'breakthrough'}));assert.equal(milestoneProfile(easy.map(x=>win(x.id)),easy),19);});
+test('new and old campaigns calculate from earned history, idempotently',()=>{const s=E.createGame(4,{background:'scratch',name:'Nova'});assert.equal(E.character(s,'ivan').profile,0);const goal=E.OBJECTIVES.find(o=>o.tier==='icon');s.annualResults.push(win(goal.id));s.characters.find(c=>c.id==='ivan').profile=99;const loaded=E.importGame(JSON.stringify(s));assert.equal(E.character(loaded,'ivan').profile,15);assert.equal(E.character(E.importGame(JSON.stringify(loaded)),'ivan').profile,15);});
+test('campaign extra tactics and hiding retain profile while changing their own stats',()=>{const s=E.createGame();const c=E.character(s,'ivan'),g=s.groups.find(g=>!g.audience),target=s.characters.find(x=>x.id!==c.id);c.profile=40;for(const tactic of ['meet','concert','harass','hide']){completeExtra(s,{tactic},c,g,target);assert.equal(c.profile,40,tactic);}assert.equal(c.status,'hiding');});
+test('atmosphere and dialogue star use the same profile rather than independent achievements',()=>{for(const [profile,rank,level]of [[0,'E',0],[20,'D',1],[40,'C',2],[60,'B',2],[75,'A',3],[90,'S',3]]){const s={characters:[{id:'ivan',profile}],musicCatalog:[],annualResults:[]};assert.equal(celebrityRank(s.characters[0]),rank);assert.equal(careerPresence(s).level,level);}});
+test('legacy campaign overrides clear but nonannual story/civic state remains untouched',()=>{const s={annual:true,characters:[{id:'ivan',profile:99,reach:1e9,celebrityTier:'S'}],annualResults:[]};syncPublicProfile(s,goals);assert.equal(celebrityRank(s.characters[0]),'E');s.annual=false;s.characters[0].profile=50;syncPublicProfile(s,goals);assert.equal(s.characters[0].profile,50);});

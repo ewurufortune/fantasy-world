@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {establishmentAllegiance} from '../src/strategy/allegiance-scenes.mjs';
+const s={groups:[{id:'circle',name:'Social circle'}],characters:[{id:'a',name:'Alex',group:'circle',side:'regime'},{id:'b',name:'Bea',group:'circle',side:'movement'},{id:'boss',name:'Lucian Grainge',side:'regime'}],alliances:{regime:{leader:'boss'}}};
+const e={id:3,type:'alliance',title:'Social circle changes sides',detail:'neutral → regime.'};
+test('names actual circle members and leader without changing personal loyalties',()=>{const before=JSON.stringify(s),r=establishmentAllegiance(s,e);assert.match(r.details,/Alex, Bea/);assert.match(r.details,/Lucian Grainge/);assert.match(r.details,/doesn’t mean everyone/);assert.equal(JSON.stringify(s),before);assert.deepEqual(r,establishmentAllegiance(s,e));});
+test('varies delivery and leaves other allegiance outcomes untouched',()=>{assert.equal(new Set(Array.from({length:16},(_,id)=>establishmentAllegiance(s,{...e,id}).line)).size,4);assert.equal(establishmentAllegiance(s,{...e,detail:'regime → movement.'}),null);});

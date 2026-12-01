@@ -1,0 +1,26 @@
+import {Image,Pressable,StyleSheet,View} from 'react-native';
+import {LinearGradient} from './RoundedLinearGradient';
+import Text from './CampaignText';
+import {GlossyIcon} from './GlossyIcon';
+import {storyLevel} from './story-mode/engine.mjs';
+function NavIcon({label,kind,onPress}:{label:string;kind:'team'|'groups';onPress:()=>void}){
+ return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({pressed})=>[{opacity:pressed?.7:1}]}><LinearGradient colors={['#fff','#eadfff','#80629e','#dbc3f3']} locations={[0,.45,.5,1]} style={s.navIcon}>{kind==='team'?<GlossyIcon name="people" size={24}/>:<View style={s.people}>{[0,1,2].map(i=><View key={i} style={[s.person,{left:i*8,top:i===1?0:4,zIndex:i===1?2:1}]}><View style={s.head}/><View style={s.shoulders}/></View>)}</View>}</LinearGradient></Pressable>;
+}
+function Currency({kind,value}:{kind:'cash'|'gem';value:number}){
+ const amount=Math.max(0,Math.floor(value||0));
+ return <View accessible accessibilityLabel={`${kind==='cash'?'Cash':'Gems'}: ${amount.toLocaleString('en-US')}`} style={s.counter}>
+  <LinearGradient colors={['#fff','#eee3f6','#ac91c2','#e9dcf4']} locations={[0,.43,.52,1]} style={s.counterRim}><View style={s.counterFace}><Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.65} style={s.amount}>{amount.toLocaleString('en-US')}</Text></View></LinearGradient>
+  <Image accessible={false} source={kind==='cash'?require('../assets/vice/icons/story-cash.webp'):require('../assets/vice/icons/story-gem.webp')} style={s.currencyIcon} resizeMode="contain"/>
+ </View>;
+}
+export default function StoryHeader({game,page,onBack,onTeam,onGroups}:{game:any;page:string;onBack:()=>void;onTeam:()=>void;onGroups:()=>void}){
+ const xp=Math.max(0,game?.xp||0),level=storyLevel(xp),progress=xp-(level-1)*150;
+ return <View style={s.root}><View style={s.top}><Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onBack} style={({pressed})=>({opacity:pressed?.7:1})}><LinearGradient colors={['#fff','#eadfff','#80629e','#dbc3f3']} locations={[0,.45,.5,1]} style={s.back}><Text style={s.backArrow}>‹</Text></LinearGradient></Pressable>
+ {game&&<><View accessible accessibilityRole="progressbar" accessibilityLabel={`Level ${level}`} accessibilityValue={{min:0,max:150,now:progress,text:`${progress} of 150 XP toward level ${level+1}`}} style={s.levelRow}>
+  <View style={s.star}><Text style={s.starOutline}>★</Text><Text style={s.starFill}>★</Text><Text numberOfLines={1} adjustsFontSizeToFit style={s.levelNumber}>{level}</Text></View>
+  <View style={s.track}><LinearGradient colors={['#faf0ff','#ba8bdf','#8650b6','#c798e9']} locations={[0,.4,.52,1]} style={[s.fill,{width:`${progress/150*100}%`}]}/><View pointerEvents="none" style={s.trackShine}/><Text style={s.xp}>XP</Text></View>
+ </View><Currency kind="cash" value={game.coins}/><Currency kind="gem" value={game.gems??0}/></>}
+ {game?.teamSpecialty&&page!=='map'&&<View style={s.nav}><NavIcon kind="team" label="My team" onPress={onTeam}/><NavIcon kind="groups" label="All groups" onPress={onGroups}/></View>}</View></View>;
+
+}
+const s=StyleSheet.create({back:{width:40,height:40,borderRadius:20,borderWidth:1.3,borderColor:'#59456b',alignItems:'center',justifyContent:'center'},backArrow:{fontSize:35,lineHeight:36,marginTop:-3,color:'#513866',fontWeight:'700'},root:{paddingHorizontal:10,paddingTop:10,paddingBottom:8},top:{flexDirection:'row',alignItems:'center',gap:4},nav:{flexDirection:'row',gap:3},navIcon:{width:32,height:32,borderRadius:16,borderWidth:1.3,borderColor:'#59456b',alignItems:'center',justifyContent:'center'},people:{width:30,height:27},person:{position:'absolute',width:14,alignItems:'center'},head:{width:8,height:8,borderRadius:4,backgroundColor:'#735096',borderWidth:.7,borderColor:'#fff'},shoulders:{width:14,height:12,borderTopLeftRadius:7,borderTopRightRadius:7,backgroundColor:'#735096',borderWidth:.7,borderColor:'#fff',marginTop:1},counter:{flex:1,minWidth:52,height:38,justifyContent:'center'},counterRim:{marginLeft:6,borderRadius:18,padding:1,borderWidth:1,borderColor:'#8a739b'},counterFace:{height:27,borderRadius:15,backgroundColor:'#50365e',paddingLeft:16,paddingRight:3,justifyContent:'center'},amount:{color:'#fff',fontSize:11,fontWeight:'900',textAlign:'right',fontVariant:['tabular-nums']},currencyIcon:{position:'absolute',left:-3,width:29,height:32},levelRow:{flex:1.15,minWidth:62,flexDirection:'row',alignItems:'center'},star:{width:31,height:38,alignItems:'center',justifyContent:'center',zIndex:1},starOutline:{position:'absolute',fontSize:39,lineHeight:43,color:'#775193'},starFill:{position:'absolute',fontSize:33,lineHeight:38,color:'#ead8f7',textShadowColor:'#fff',textShadowRadius:1,textShadowOffset:{width:0,height:-1}},levelNumber:{fontSize:12,width:21,textAlign:'center',fontWeight:'900',color:'#684481',marginTop:2},xp:{position:'absolute',alignSelf:'center',top:3,fontSize:8,lineHeight:10,color:'#fff7ff',fontWeight:'800'},track:{flex:1,marginLeft:-5,height:19,borderRadius:10,borderWidth:1,borderColor:'#9c83af',backgroundColor:'#80698c',overflow:'hidden'},fill:{height:'100%',borderRadius:6},trackShine:{position:'absolute',top:1,left:2,right:2,height:4,borderRadius:3,backgroundColor:'#ffffff25'}});

@@ -1,0 +1,106 @@
+{
+  "expo": {
+    "name": "Going Live",
+    "slug": "streamer-life",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/branding/going-live-icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101113",
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Going Live uses your photos only when you choose one, for example as a profile or post picture.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/branding/going-live-splash.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#101113",
+          "dark": {
+            "image": "./assets/branding/going-live-splash.png",
+            "backgroundColor": "#101113"
+          }
+        }
+      ],
+      "./plugins/with-optional-hardware-features"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fortuneewuru.streamerlife",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "0A2A.1",
+              "3B52.1",
+              "C617.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryDiskSpace",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "E174.1",
+              "85F4.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "35F9.1"
+            ]
+          }
+        ]
+      },
+      "requireFullScreen": true
+    },
+    "android": {
+      "package": "com.fortuneewuru.streamerlife",
+      "icon": "./assets/branding/going-live-icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/going-live-adaptive-foreground.png",
+        "backgroundImage": "./assets/branding/going-live-adaptive-background.png",
+        "monochromeImage": "./assets/branding/going-live-adaptive-monochrome.png",
+        "backgroundColor": "#121315"
+      },
+      "blockedPermissions": [
+        "com.google.android.gms.permission.AD_ID"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/branding/going-live-favicon.png"
+    },
+    "owner": "fortuneewuru",
+    "scheme": "streamerlife",
+    "extra": {
+      "eas": {
+        "projectId": "32f8ad07-8dee-4f86-982f-72fc91e28f63"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/32f8ad07-8dee-4f86-982f-72fc91e28f63"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "recruit",
+    "characters": [
+      "circle_dara",
+      "circle_spotify_1"
+    ],
+    "action": 2,
+    "cue": "plus",
+    "layout": "pair"
+  },
+  {
+    "id": "socialEvent",
+    "characters": [
+      "circle_factory_3",
+      "circle_gaming_0"
+    ],
+    "action": 10,
+    "cue": "tickets",
+    "layout": "pair"
+  },
+  {
+    "id": "changeLeader",
+    "characters": [
+      "circle_alumni_2",
+      "circle_gaming_3"
+    ],
+    "action": 26,
+    "cue": "crown",
+    "layout": "pair"
+  },
+  {
+    "id": "community",
+    "characters": [
+      "circle_spotify_1",
+      "circle_fashion_2"
+    ],
+    "action": 7,
+    "cue": "heart",
+    "layout": "pair"
+  },
+  {
+    "id": "petition",
+    "characters": [
+      "circle_gaming_0"
+    ],
+    "action": 26,
+    "cue": "petition",
+    "layout": "single"
+  },
+  {
+    "id": "press",
+    "characters": [
+      "circle_gaming_3"
+    ],
+    "action": 7,
+    "cue": "mic",
+    "layout": "single"
+  },
+  {
+    "id": "protest",
+    "characters": [
+      "circle_fashion_2",
+      "circle_socialites_3"
+    ],
+    "action": 11,
+    "cue": "stand",
+    "layout": "pair"
+  },
+  {
+    "id": "charity",
+    "characters": [
+      "circle_models_1",
+      "circle_rock_2"
+    ],
+    "action": 21,
+    "cue": "donation",
+    "layout": "pair"
+  },
+  {
+    "id": "concert",
+    "characters": [
+      "circle_socialites_0"
+    ],
+    "action": 31,
+    "cue": "notes",
+    "layout": "performance"
+  },
+  {
+    "id": "dramatize",
+    "characters": [
+      "circle_socialites_3",
+      "circle_latin_0"
+    ],
+    "action": 5,
+    "cue": "drama",
+    "layout": "pair"
+  },
+  {
+    "id": "symbol",
+    "characters": [
+      "circle_rock_2"
+    ],
+    "action": 26,
+    "cue": "ribbon",
+    "layout": "single"
+  },
+  {
+    "id": "wear",
+    "characters": [
+      "circle_country_1"
+    ],
+    "action": 26,
+    "cue": "shirt",
+    "layout": "single"
+  },
+  {
+    "id": "funeral",
+    "characters": [
+      "circle_latin_0",
+      "circle_kpop_1"
+    ],
+    "action": 12,
+    "cue": "candle",
+    "layout": "pair"
+  },
+  {
+    "id": "fundraise",
+    "characters": [
+      "circle_latin_3",
+      "circle_edm_0"
+    ],
+    "action": 7,
+    "cue": "cash",
+    "layout": "pair"
+  },
+  {
+    "id": "boycott",
+    "characters": [
+      "circle_afrobeats_2",
+      "circle_edm_3"
+    ],
+    "action": 8,
+    "cue": "stop",
+    "layout": "pair"
+  },
+  {
+    "id": "strike",
+    "characters": [
+      "circle_kpop_1",
+      "circle_apple_2"
+    ],
+    "action": 11,
+    "cue": "pause",
+    "layout": "pair"
+  },
+  {
+    "id": "noncooperation",
+    "characters": [
+      "circle_edm_0",
+      "circle_producers_1"
+    ],
+    "action": 8,
+    "cue": "broken",
+    "layout": "pair"
+  },
+  {
+    "id": "harass",
+    "characters": [
+      "circle_edm_3",
+      "circle_mayor"
+    ],
+    "action": 37,
+    "cue": "alert",
+    "layout": "pair"
+  },
+  {
+    "id": "picket",
+    "characters": [
+      "circle_apple_2"
+    ],
+    "action": 11,
+    "cue": "placard",
+    "layout": "single"
+  },
+  {
+    "id": "hunger",
+    "characters": [
+      "circle_producers_1"
+    ],
+    "action": 12,
+    "cue": "plate",
+    "layout": "single"
+  },
+  {
+    "id": "train",
+    "characters": [
+      "circle_mayor"
+    ],
+    "action": 31,
+    "cue": "up",
+    "layout": "performance"
+  },
+  {
+    "id": "rest",
+    "characters": [
+      "circle_luka"
+    ],
+    "action": 1,
+    "cue": "moon",
+    "layout": "seated"
+  },
+  {
+    "id": "hide",
+    "characters": [
+      "circle_nightlife_2"
+    ],
+    "action": 23,
+    "cue": "eye",
+    "layout": "single"
+  },
+  {
+    "id": "leave",
+    "characters": [
+      "circle_artWorld_1"
+    ],
+    "action": 15,
+    "cue": "exit",
+    "layout": "single"
+  },
+  {
+    "id": "travel",
+    "characters": [
+      "circle_beauty_0"
+    ],
+    "action": 15,
+    "cue": "plane",
+    "layout": "single"
+  }
+]

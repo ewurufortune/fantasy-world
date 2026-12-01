@@ -1,0 +1,50 @@
+{
+  "tool": "Built-in image_gen",
+  "icons": [
+    {
+      "name": "home",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-220f7405-8d8b-40f1-967c-cc1c1b6f7e7e.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A bold turquoise enamel house, a simple solid house shape with a roof and doorway. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "artist",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-4059703d-c21c-4e75-bef6-38033a7f1442.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A bold lavender and pearl-white bust silhouette of a performer, head and shoulders, tiny gold star accent. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "music",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-48ad95c3-0480-4130-a615-10da11a2043d.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A bold hot pink and violet joined pair of musical eighth notes. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "catalog",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-e439670d-92d9-41e1-b0eb-824c90ba067a.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. Two overlapping music album sleeves with a shiny gold compact disc peeking out. Very simple chunky forms. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "phone",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-47b8a8e8-d79b-49b0-ba92-843c01d45403.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A bold turquoise and violet upright smartphone, dark glossy screen with three large colorful app tiles. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "reach",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-48f1283b-3441-4241-a3c5-f6a89407af3b.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. Three chunky gold and purple fan silhouettes together, audience / fan reach symbol. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "cash",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-531cf4fe-4c50-432a-8aad-e51162c9fc49.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A chunky shiny gold stack of coins, embossed dollar symbol on front coin. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "mental",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-4dd4da0d-24f5-44c9-af96-5d93eafac963.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A chunky pink heart with a small white shine and lavender outline, mental wellbeing symbol. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    },
+    {
+      "name": "energy",
+      "path": "/Users/mac/.codex/generated_images/01a07a64-c9c3-7c12-a17d-2d901f149ecf/exec-c38b6f8c-7f10-4ae9-a90e-d31f24deb2ca.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual mobile popstar game UI icon. A thick bright cyan lightning bolt with blue enamel bevel and white specular highlights. One single icon, centered, straight-on readable silhouette, occupies 80 percent of square canvas. Y2K celebrity life simulation glossy toy-like enamel, thick dark purple contour, polished chrome edge, strong white top-left specular gleam, rich saturated color, subtle beveled depth. Designed to read clearly at 32 pixels. No text labels, no typography except an indicated currency symbol, no circular button background, no extra decorative objects. Genuinely transparent background with alpha, no checkerboard, no cast shadow outside the icon. Square image."
+    }
+  ]
+}

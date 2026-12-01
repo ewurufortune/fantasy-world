@@ -1,0 +1,1190 @@
+{
+  "title": "Empty House",
+  "version": 2,
+  "missions": [
+    {
+      "id": "answers",
+      "title": "Confront Dante",
+      "location": "office",
+      "npc": "adrian",
+      "seated": true,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Zaréa told me she was being blackmailed. You introduced her to Lovelace. What happened?",
+          "action": 11,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You’ve been away for years. I wish this wasn’t what brought you back. I don’t know who threatened Zaréa—Lovelace’s team cut me off after she signed.",
+          "action": 1,
+          "eyebrows": 1,
+          "choiceId": "dante-first-answers",
+          "options": [
+            {
+              "id": "confront",
+              "label": "You got her into this. Don’t dodge me.",
+              "reply": "I introduced her. I didn’t know anyone was threatening her. If you think I’d have agreed to that, you don’t know me."
+            },
+            {
+              "id": "answers",
+              "label": "Then tell me who might know.",
+              "reply": "Lovelace’s team. But they stopped taking my calls after she signed. Getting a straight answer from them won’t be easy."
+            }
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "So you helped her get in, then left her to deal with it?",
+          "action": 11,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I tried calling. Nobody would tell me anything. You think I’m proud of that?",
+          "action": 4,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then help me find out. You still know people.",
+          "action": 7,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Let me manage you. Your songs could get us into the rooms Zaréa’s team stopped inviting me to.",
+          "action": 22,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "My sister gets hurt and you come out of it with a new client?",
+          "action": 11,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Yes, I want another successful artist. I also want answers. You don’t have to trust me yet.",
+          "action": 4,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Hold on. Ravyn Lenae’s calling. She’s supposed to be playing Sterling Voss’s showcase tonight.",
+          "action": 37,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "He dropped her. She refused his management deal, so he gave her slot away. Her fans have already bought tickets.",
+          "action": 6,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "And she just has to accept that?",
+          "action": 4,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "No. Get the other acts to walk out with her. Sterling can replace one singer. He can’t replace half his lineup before doors open.",
+          "action": 7,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "You want me to start a fight with a promoter on my first night in town?",
+          "action": 4,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I want his venue owners to see how much money his bullying costs them. Meet Ravyn Lenae at the club. Don’t sign anything Sterling offers you.",
+          "action": 22,
+          "eyebrows": 1
+        }
+      ],
+      "intro": "Your sister, Zaréa, was admitted to a psychiatric hospital after a breakdown online. Before that, she told you someone was blackmailing her. After years away, you’ve returned to Los Angeles to find out who—and why. Your first stop is her former manager, Dante."
+    },
+    {
+      "id": "the-offer",
+      "title": "Find Ravyn Lenae at the club",
+      "location": "club",
+      "npc": "imani",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Dante sent you? Good. Tell him security won’t even let me get my equipment.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "He wants the other performers to walk out with you.",
+          "action": 1,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Walk out? She hasn’t been allowed in. There’s a difference.",
+          "action": 8,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You confirmed my set. I paid my band. Then you canceled because I wouldn’t sign with you!",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Wait. You’re Zaréa’s sibling. Dante’s been hiding you. Do you sing too?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player",
+          "choiceId": "sterling-first-impression",
+          "options": [
+            {
+              "id": "ambition",
+              "label": "I sing. Remember my name, not just hers.",
+              "reply": "That’s more like it. I have a room full of people who could learn your name tonight."
+            },
+            {
+              "id": "loyalty",
+              "label": "I’m here about Ravyn. Stay on topic.",
+              "reply": "Fine. Let’s talk about the slot she no longer has. It needs a performer."
+            }
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "What exactly are you offering?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Ravyn Lenae’s slot is available. Her audience is already coming. Give me a good set and we can talk about your future.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Seriously? Dante sent you to take my place?",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "No. I’m not taking her slot.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Your sister was difficult too. Look how that worked out.",
+          "action": 8,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Keep her out of your mouth.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Don’t. Security’s watching. Come backstage with me—we’re getting the others.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        }
+      ],
+      "guest": "victor"
+    },
+    {
+      "id": "gabe-walkout",
+      "title": "Get Gabe to join the walkout",
+      "location": "backstage",
+      "npc": "gabe",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Gabe, Sterling canceled me over his management deal. Dante wants the rest of us to pull out.",
+          "action": 6,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I can’t. My manager already threatened to suspend me from After Hours over that fake dating announcement.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Wait—you’re Gabe Marlow. From After Hours! I used to hear your band everywhere. Your manager announced a fake girlfriend?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Yeah. Apparently being in After Hours means management gets to pick who I date. I said no. Now they’re threatening my place in the band.",
+          "action": 17,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "You told me we should stand up to these people. Did you mean everyone except you?",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Easy for you to say. You’ve already lost tonight’s show.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "And I’m still paying my band. Don’t tell me this is easy.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Sterling needs your name on the poster. If you stay, his show goes ahead and nothing changes.",
+          "action": 6,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You’ve been here five minutes and you’re already telling me what to risk?",
+          "action": 6,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then tell me I’m wrong.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "action",
+          "label": "Get Gabe to pull out",
+          "tactic": "Recruit Character",
+          "outcome": "Gabe leaving puts the headline act at risk. One more performer will leave Sterling short of a lineup.",
+          "seconds": 7,
+          "energy": 4,
+          "action": 6,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Fine. I’m out. But if my manager drops me, you’re helping me figure out what comes next.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Deal.",
+          "action": 1,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You’d better be more than a pretty face with a speech. So what do you want out of tonight?",
+          "action": 19,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "gabe-first-impression",
+          "options": [
+            {
+              "id": "connection",
+              "label": "Your number would be a good start.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "gabe",
+                "amount": 10
+              },
+              "reply": "Confident. I like that. Give me your phone—before Ravyn tells us to get back to work."
+            },
+            {
+              "id": "song",
+              "label": "A song with my name on it. Got anything unfinished?",
+              "reward": {
+                "kind": "song",
+                "id": "gabe-no-permission",
+                "title": "No Permission"
+              },
+              "reply": "I wrote “No Permission” after that dating announcement. Never recorded it. Take it—let’s see what you do with it."
+            }
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Flirt later. Anderson .Paak’s still here. We need him too.",
+          "action": 8,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ],
+      "guest": "imani"
+    },
+    {
+      "id": "second-act",
+      "title": "Recruit Anderson .Paak and his band",
+      "location": "backstage",
+      "npc": "devon",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Hey—Anderson? Sorry to interrupt. Ravyn said I might find you back here.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You found me. You with the venue, or are you looking for somebody?",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Neither, exactly. I’m an artist. I came here with Dante, and somehow my first night has turned into a walkout.",
+          "action": 1,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "That’s a pretty rough welcome. I’m Anderson. What should I call you?",
+          "action": 7,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "{playerName}. And, yeah, I know who you are. I just didn’t think this was how we’d meet.",
+          "action": 19,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Well, nice to meet you without a contract between us. What happened with Ravyn? I’ve been back here getting the band ready.",
+          "action": 7,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Sterling canceled her set after she turned down his management deal. Now he won’t pay her. Dante wants the other acts to pull out with her.",
+          "action": 6,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "And he sent you to ask us? You just got here.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Ravyn asked me to help. I’m still figuring out who everybody is, but I saw what this is doing to her. Gabe agreed to leave. We wanted to talk to you before the doors open.",
+          "action": 6,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I heard Gabe pulled out. Good for him. But I’ve got a whole band here, and they still need to get paid.",
+          "action": 7,
+          "eyebrows": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Sterling already refused to pay Ravyn Lenae. What makes you think your money is safe?",
+          "action": 6,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Nothing. That’s why I want cash before we play.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Call his booker. Ask if your payment is ready.",
+          "action": 4,
+          "eyebrows": 1
+        },
+        {
+          "kind": "action",
+          "label": "Check payment with the band",
+          "tactic": "Recruit Character",
+          "outcome": "If Anderson .Paak’s band joins Gabe and Ravyn Lenae, Sterling loses three acts before the doors open.",
+          "seconds": 7,
+          "energy": 4,
+          "action": 24,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Yasmin says payment depends on us agreeing to extra shows. That wasn’t the deal.",
+          "action": 11,
+          "eyebrows": 3
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "So don’t play tonight.",
+          "action": 8,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’re out. But tell Dante we need another gig. We can’t pay rent with a protest.",
+          "action": 6,
+          "eyebrows": 3,
+          "target": "player"
+        }
+      ]
+    },
+    {
+      "id": "replacement",
+      "title": "Move the audience",
+      "location": "rehearsal",
+      "npc": "imani",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Sterling told my fans I quit. He canceled my set, and now they’re blaming me!",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Hey. Omar Apollo. I was rehearsing here when Ravyn arrived. You’re helping her?",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "{playerName}. We got the other acts to walk out. Now we need somewhere to play.",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Dante booked this room. Check that he paid the band before we invite anyone. I can’t ask them to work for free.",
+          "action": 7,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Confirm the room and band payment",
+          "tactic": "Meet With",
+          "outcome": "Call Elliot at the rehearsal desk. Confirm that the room is booked and Dante has paid the band.",
+          "action": 24,
+          "seconds": 8,
+          "energy": 4,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Elliot confirmed both. We have a room, and the band gets paid.",
+          "action": 24,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Finally. Something I don’t have to fight for twice.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Sterling says you quit? Show fans his cancellation message. Then tell them where you’re playing. I’ll share it.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Use my message. Cover the phone numbers. Let them see who really canceled.",
+          "action": 26,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Post the proof and invite the fans",
+          "tactic": "Boycott",
+          "outcome": "With Ravyn’s permission, post Sterling’s cancellation message and the new address. Give fans a reason to leave his queue and come here.",
+          "action": 24,
+          "seconds": 8,
+          "energy": 4,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Shared! People are leaving his queue. They’re asking how to get here.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "One of them wrote, “We knew you wouldn’t leave us.” I thought they all hated me.",
+          "action": 13,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You helped save my show. How can I thank you?",
+          "action": 4,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "replacement-credit",
+          "options": [
+            {
+              "id": "connection",
+              "label": "Right now? Making sure you’re okay.",
+              "reply": "I’m still upset. But I’m not facing it alone now. Thank you.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "imani",
+                "amount": 8
+              }
+            },
+            {
+              "id": "reach",
+              "label": "Tag me on the setup clip. I want people to know I helped.",
+              "reply": "Fair. You did the work. I’ll tag your account on the setup clip, with a link to your next release.",
+              "reward": {
+                "kind": "reach",
+                "amount": 350,
+                "uses": 1,
+                "reason": "Ravyn’s replacement-show setup credit"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "I have to get back to rehearsal. Good luck, {playerName}. I’ll keep the post up.",
+          "action": 15,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Someone from Sterling’s publicity team just arrived. Find Dante. I’ll get the band ready.",
+          "action": 23,
+          "eyebrows": 1,
+          "target": "player"
+        }
+      ],
+      "guest": "cassian"
+    },
+    {
+      "id": "camille-pressure",
+      "title": "Stop Sterling’s lie",
+      "location": "rehearsal",
+      "npc": "camille",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’m Camille. I work for the company that handles Sterling’s publicity. He wants you to delete Ravyn’s post.",
+          "action": 14,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Why? It proves he canceled her show.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Exactly. Delete it, and my boss will help promote tonight’s show. Keep it up, and she’ll tell the press Ravyn can’t be trusted.",
+          "action": 22,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Dante Bellamy. I’m helping these artists. You’re offering publicity in exchange for hiding what Sterling did?",
+          "action": 6,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I’m delivering the offer. I didn’t invent it.",
+          "action": 20,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Then take this back: no. We’re keeping the proof.",
+          "action": 3,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Send the booking messages to the venue owner. Sterling needs that venue. Let his boss see why the fans left.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Send the proof to the venue owner",
+          "tactic": "Craft Message",
+          "outcome": "Put Ravyn’s booking and cancellation messages together. Get her approval, then send them to the owner of Sterling’s venue.",
+          "action": 24,
+          "seconds": 8,
+          "energy": 4,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "The owner replied. He wants Sterling to explain himself.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "My boss will still send her story to the press. Send them your proof first. Ask them to hear Ravyn’s side.",
+          "action": 23,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "You’re helping us now?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "I don’t want my name on another lie. Send it before I change my mind.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Get Ravyn’s side to the press",
+          "tactic": "Publish Website",
+          "outcome": "Publish Ravyn’s approved messages and send the link to the music desk. Give reporters proof before Sterling’s version reaches them.",
+          "action": 24,
+          "seconds": 8,
+          "energy": 4,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The editor replied. They’re asking Sterling questions instead of just repeating his story.",
+          "action": 24,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Did your company do this to Zaréa? She’s my sister.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Your sister? I worked on her publicity. I can’t talk here. But I’ll contact you.",
+          "action": 20,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "You stood up for Ravyn. What do you want me to do for you?",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player",
+          "choiceId": "camille-private-warning",
+          "options": [
+            {
+              "id": "connection",
+              "label": "You warned me anyway. I won’t forget that.",
+              "reward": {
+                "kind": "relationship",
+                "characterId": "camille",
+                "amount": 10
+              },
+              "reply": "Then I’ll call you when we can talk privately. Be careful tonight."
+            },
+            {
+              "id": "reach",
+              "label": "Then put my performance in the headline.",
+              "reward": {
+                "kind": "reach",
+                "amount": 600,
+                "uses": 1,
+                "reason": "Camille’s performance mention"
+              },
+              "reply": "I can get your set mentioned in a music roundup. One mention—not a promise to protect you."
+            },
+            {
+              "id": "song",
+              "label": "“Your Side of the Story.” That’s my next song.",
+              "reward": {
+                "kind": "song",
+                "id": "camille-your-side",
+                "title": "Your Side of the Story"
+              },
+              "reply": "Write it while you’re still angry. Just leave my name out of it."
+            }
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Sterling tried to get this room shut down. The owner said no. Go help Ravyn—we still have a show.",
+          "action": 7,
+          "eyebrows": 3,
+          "target": "player"
+        }
+      ],
+      "guest": "adrian"
+    },
+    {
+      "id": "the-show",
+      "title": "Give them a reason to stay",
+      "location": "rehearsal",
+      "npc": "imani",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The crowd’s here, but my band needs a few minutes. Will you sing an opening song?",
+          "action": 7,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Me? In front of all those people?",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Hey, {playerName}. Told you we’d come. My band can back you up.",
+          "action": 14,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Thanks, Anderson. Just introduce me by my name. Not as Zaréa’s sibling.",
+          "action": 18,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Your name, your song. Your choice. Want to do it?",
+          "action": 2,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Yes. Before I talk myself out of it.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Check your mic. Ask Elliot to record the set here too. If the livestream cuts out, you’ll still have your first show.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Check the mic and backup recording",
+          "tactic": "Organize Concert",
+          "outcome": "Soundcheck with the band and ask Elliot to record locally. Confirm your stage name before the introduction.",
+          "action": 25,
+          "seconds": 8,
+          "energy": 4,
+          "musicMode": 0
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Mic works. Recorder’s running. My hands are still shaking.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Look at me for the first line. I’ll be right here.",
+          "action": 21,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "action",
+          "label": "Perform your opening song",
+          "tactic": "Organize Concert",
+          "outcome": "Keep the crowd here while Ravyn’s band gets ready. Show them the artists can put on a great night without Sterling.",
+          "action": 1,
+          "seconds": 15,
+          "energy": 4,
+          "musicMode": 1
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "They sang the last line back! Did you hear that?",
+          "action": 16,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "I nearly forgot it. They helped me finish!",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "The stream cut out, but Elliot got the whole song. Including that crowd.",
+          "action": 26,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Approve the clip before we post it. This is your moment.",
+          "action": 2,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Want me to share your performance, or help you book another show?",
+          "action": 7,
+          "eyebrows": 1,
+          "choiceId": "first-show-opportunity",
+          "options": [
+            {
+              "id": "reach",
+              "label": "Share the clip. Make sure you tag me.",
+              "reward": {
+                "kind": "reach",
+                "amount": 1000,
+                "uses": 1,
+                "reason": "Ravyn shares your first set"
+              },
+              "reply": "Done. Your name’s right there. I’m getting you a booking pass too—tonight shouldn’t be your last show."
+            },
+            {
+              "id": "booking",
+              "label": "Get me on another stage. I want that again.",
+              "reward": {
+                "kind": "booking",
+                "venueId": "first-stage",
+                "reason": "Ravyn · extra opening slot"
+              },
+              "reply": "I’ll get you two opening slots instead of one. Pick your songs, show up ready, and don’t make me chase you."
+            }
+          ]
+        }
+      ],
+      "guest": "devon"
+    },
+    {
+      "id": "fallout",
+      "title": "Face the consequences",
+      "location": "backstage",
+      "npc": "adrian",
+      "seated": false,
+      "beats": [
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "The owner of Sterling’s club called. He wants to know why his bar was empty while this room was packed.",
+          "action": 10,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Tell him to ask Sterling.",
+          "action": 1,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "My manager called too. I’m suspended from the band’s next appearance. No meeting. Just a text.",
+          "action": 9,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Gabe, I’m sorry.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "I chose to walk. Don’t make me regret it by feeling sorry for me.",
+          "action": 12,
+          "eyebrows": 2,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "We’ll find you another stage. I’ve already sent tonight’s video to three label contacts.",
+          "action": 7,
+          "eyebrows": 1,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Whose video?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Yours. You wanted access. That performance gets you a meeting.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Ask me before you use my music. I’m not Zaréa’s replacement.",
+          "action": 11,
+          "eyebrows": 3,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Then make your own name. But understand this: Sterling’s telling venue owners not to book any of us.",
+          "action": 1,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guest",
+          "text": "Great. One good night and everyone wants to punish us.",
+          "action": 17,
+          "eyebrows": 3,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "My phone’s buzzing. It’s Camille.",
+          "action": 24,
+          "eyebrows": 1,
+          "target": "npc"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "“My boss handled Zaréa’s publicity that night. Meet me tomorrow. Don’t bring Dante.”",
+          "action": 24,
+          "label": "Camille · text message",
+          "eyebrows": 1,
+          "target": "guest"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "npc",
+          "text": "Who is it?",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "player"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "player",
+          "text": "Someone who saw the show.",
+          "action": 4,
+          "eyebrows": 1,
+          "target": "npc"
+        }
+      ],
+      "guest": "gabe"
+    }
+  ]
+}

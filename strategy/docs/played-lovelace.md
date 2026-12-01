@@ -1,0 +1,631 @@
+# The House of Lovelace — campaign report
+
+Played in Civic, a browser reconstruction of AFMP mechanics; not the original executable. Seed 418.
+
+## Outcome
+
+Day 268 / 730. Outcome: victory. Objectives: 7/7. There were 215 resolved movement actions, including 53 setbacks, and 58 government events. The movement committed 4688 funds to actions.
+
+## Balance of power
+
+| Measure | Starting | Final |
+|---|---:|---:|
+| Public movement support | 50% | 100% |
+| Regime political base | 114 | 0 |
+| People in movement groups | 85 | 360 |
+| Weekly movement income | 28 | 188 |
+| Weighted unemployment | 14.9% | 6.3% |
+| Inflation | 4.0% | 2.9% |
+| Communications | 30 | 80 |
+
+## Political turning points
+
+- Day 52: **Stagehands Guild changes sides** — neutral → movement. Movement support 62; regime support 49; enthusiasm 41, fear 40.
+- Day 52: **Survive the blacklist** — Raven: Their labor keeps Lovelace’s arenas and film sets running.
+- Day 74: **Universalish Music & Pictures changes sides** — regime → movement. Movement support 90; regime support 78; enthusiasm 83, fear 21.
+- Day 89: **Split the inner circle** — Camille: His own staff know which deals hold the empire together.
+- Day 100: **M-TeeVee & Snitchify changes sides** — regime → movement. Movement support 89; regime support 76; enthusiasm 99, fear 6.
+- Day 100: **Break the public silence** — Anderson: The Scammy Awards need the performers more than the performers need one trophy.
+- Day 116: **Goldman Stacks Partners changes sides** — regime → movement. Movement support 83; regime support 76; enthusiasm 100, fear 11.
+- Day 116: **Cut the money pipeline** — Raven: Sponsors pay for audiences and reliable shows; coordinated refusals threaten both.
+- Day 137: **Live Notion & Ticketmonster changes sides** — regime → movement. Movement support 92; regime support 83; enthusiasm 98, fear 0.
+- Day 151: **Strip his protection** — Camille: Separate institutions can refuse his orders together. A lone defector is easy to punish.
+- Day 226: **House of Lovelace changes sides** — regime → movement. Movement support 90; regime support 88; enthusiasm 80, fear 25.
+- Day 226: **Remove Lovelace** — Anderson: His board will abandon him when keeping him costs more than losing him.
+- Day 268: **Stop the replacement takeover** — Raven: Shared control keeps another Lovelace from buying the same throne.
+
+## Movement coordinators
+
+| Coordinator | Resolved | Successful | Final status |
+|---|---:|---:|---|
+| Raven | 28 | 18 | busy |
+| The Player | 26 | 19 | available |
+| Billie Eyelash | 24 | 20 | busy |
+| Mika Stream | 31 | 28 | busy |
+| Anderson Park | 29 | 19 | busy |
+| Camille | 29 | 24 | busy |
+| Damon Cross | 23 | 15 | busy |
+| Celia Voss | 16 | 12 | busy |
+| Miles Sterling | 9 | 7 | busy |
+
+## What the run demonstrates
+
+Public support and institutional control are distinct: at the endpoint public movement support is 100%, while the regime still holds 0 base points. The campaign used actual action rolls, resource reservations and weekly opponent responses; no victory state was inserted. District unemployment averages can hide local hardship, so the event log records each disruptive action as well as the city total.
+
+## Source and method
+
+Scenario: The House of Lovelace. A fictional satirical scenario inspired by AFMP systems. Parody artists and companies are invented characters, not accounts of real people or events. Concepts: AFMP Players’ Guide (PDF pp. 12–18, 102–118) and Resistopedia (support p. 58; resources pp. 79–80; tactics pp. 122–176). All numeric values, supporting cast, success formulas and opponent logic are reconstructed. The reference playthrough uses the adaptive policy in play-scenario.mjs, calling only queueAction and advance; your exported reports reflect your own decisions.
+
+## Complete chronological log
+
+- Day 0 — **Your campaign begins**: Raven: Your tour is canceled. Your album is locked. Lovelace thinks you will come crawling back. First, get the Stagehands Guild behind us and protect our communications. Their crews run every major show in this city. That is our edge. Camille can reach his insiders. Anderson can reach the stars. Choose who to send and where to apply pressure.
+- Day 0 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 76% estimated chance.
+- Day 0 — **The Player: Upgrade Communications**: Stan Union • 11 days • 32 funds • 100% estimated chance.
+- Day 0 — **Mika Stream: Craft Message**: The Audience • 6 days • 11 funds • 100% estimated chance.
+- Day 0 — **Anderson Park: Community Work**: Universalish Music & Pictures • 10 days • 19 funds • 67% estimated chance.
+- Day 0 — **Camille: Fraternize**: Stagehands Guild • 10 days • 15 funds • 76% estimated chance.
+- Day 6 — **Success: Craft Message**: Mika Stream → The Audience. Message preparation is now 1/3. (Roll 39; needed below 100.)
+- Day 6 — **Mika Stream: Craft Message**: The Audience • 5 days • 11 funds • 100% estimated chance.
+- Day 7 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 66 funds. (Roll 19; needed below 76.)
+- Day 7 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 7 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 76% estimated chance.
+- Day 10 — **Success: Community Work**: Anderson Park → Universalish Music & Pictures. Practical help reduces fear and builds trust. (Roll 14; needed below 67.)
+- Day 10 — **Setback: Fraternize**: Camille → Stagehands Guild. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 96; needed below 76.)
+- Day 10 — **Anderson Park: Community Work**: Stagehands Guild • 10 days • 19 funds • 71% estimated chance.
+- Day 10 — **Camille: Fraternize**: Stagehands Guild • 9 days • 15 funds • 76% estimated chance.
+- Day 11 — **Completed: Detain**: Damon Cross: Raven is restricted until day 26; unfinished work is interrupted.
+- Day 11 — **Success: Upgrade Communications**: The Player → Stan Union. Communications security reaches 4/10. (Roll 59; needed below 100.)
+- Day 11 — **Success: Craft Message**: Mika Stream → The Audience. Message preparation is now 2/3. (Roll 15; needed below 100.)
+- Day 11 — **The Player: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 69% estimated chance.
+- Day 11 — **Mika Stream: Upgrade Communications**: Stan Union • 11 days • 32 funds • 100% estimated chance.
+- Day 13 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 14 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 14 — **Opponent plan: Election preparation (scenario event)**: Lovelace; completes day 42. 70 funds and 25 people committed.
+- Day 18 — **Completed: Detain**: Damon Cross: Anderson Park is restricted until day 33; unfinished work is interrupted.
+- Day 19 — **Setback: Fraternize**: Camille → Stagehands Guild. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 94; needed below 76.)
+- Day 19 — **Setback: Fundraise**: The Player → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 74; needed below 69.)
+- Day 19 — **The Player: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 69% estimated chance.
+- Day 19 — **Camille: Craft Message**: The Audience • 6 days • 11 funds • 100% estimated chance.
+- Day 21 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 22 — **Success: Upgrade Communications**: Mika Stream → Stan Union. Communications security reaches 5/10. (Roll 44; needed below 100.)
+- Day 22 — **Mika Stream: Upgrade Communications**: Stan Union • 10 days • 32 funds • 100% estimated chance.
+- Day 25 — **Completed: Detain**: Damon Cross: The Player is restricted until day 40; unfinished work is interrupted.
+- Day 25 — **Setback: Release Prisoner**: Celia Voss: The operation fails after spending its assigned resources.
+- Day 25 — **Success: Craft Message**: Camille → The Audience. Message preparation is now 3/3. (Roll 19; needed below 100.)
+- Day 25 — **Camille: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 73% estimated chance.
+- Day 26 — **Raven returns**: The temporary booking block ends; the organizer is available again.
+- Day 26 — **Raven: Community Work**: Stagehands Guild • 10 days • 19 funds • 80% estimated chance.
+- Day 28 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 32 — **Setback: Detain**: Damon Cross: The operation fails after spending its assigned resources.
+- Day 32 — **Success: Upgrade Communications**: Mika Stream → Stan Union. Communications security reaches 6/10. (Roll 52; needed below 100.)
+- Day 32 — **Mika Stream: Upgrade Communications**: Stan Union • 10 days • 32 funds • 100% estimated chance.
+- Day 33 — **Anderson Park returns**: The temporary booking block ends; the organizer is available again.
+- Day 33 — **Setback: Fundraise**: Camille → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 80; needed below 73.)
+- Day 33 — **Anderson Park: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 89% estimated chance.
+- Day 33 — **Camille: Fraternize**: Stagehands Guild • 10 days • 15 funds • 75% estimated chance.
+- Day 35 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 36 — **Setback: Community Work**: Raven → Stagehands Guild. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 94; needed below 80.)
+- Day 36 — **Raven: Community Work**: Stagehands Guild • 9 days • 19 funds • 80% estimated chance.
+- Day 39 — **Completed: Detain**: Damon Cross: Raven is restricted until day 54; unfinished work is interrupted.
+- Day 40 — **Completed: Infiltrate**: Celia Voss: The regime acquires movement intelligence for 42 days.
+- Day 40 — **The Player returns**: The temporary booking block ends; the organizer is available again.
+- Day 40 — **The Player: Community Work**: Stagehands Guild • 10 days • 19 funds • 76% estimated chance.
+- Day 41 — **Success: Fundraise**: Anderson Park → Open Stage Coalition. Supporters contribute 58 funds. (Roll 79; needed below 89.)
+- Day 41 — **Anderson Park: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 89% estimated chance.
+- Day 42 — **Election irregularities**: Reported vote differs from estimated support by 8 points.
+- Day 42 — **Industry council election**: regime wins. Official movement share 37.1%; turnout 56%. District results are recorded.
+- Day 42 — **Completed: Election preparation (scenario event)**: Lovelace: District turnout and support determine the election; restrictive election policy permits fraud.
+- Day 42 — **Setback: Regime Assembly**: Miles Sterling: The operation fails after spending its assigned resources.
+- Day 42 — **Success: Upgrade Communications**: Mika Stream → Stan Union. Communications security reaches 7/10. (Roll 52; needed below 100.)
+- Day 42 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 42 — **Mika Stream: Upgrade Communications**: Stan Union • 10 days • 32 funds • 100% estimated chance.
+- Day 43 — **Success: Fraternize**: Camille → Stagehands Guild. Group dialogue builds trust and narrows policy disagreement. (Roll 56; needed below 75.)
+- Day 43 — **Camille: Fraternize**: Stagehands Guild • 9 days • 15 funds • 77% estimated chance.
+- Day 48 — **Setback: Fundraise**: Anderson Park → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 89.)
+- Day 48 — **Anderson Park: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 89% estimated chance.
+- Day 49 — **Completed: Regime Assembly**: Lovelace: The regime mobilizes its own supporters.
+- Day 49 — **Completed: Raid Building**: Damon Cross: A raid confiscates movement funds and intimidates members.
+- Day 49 — **Weekly resources**: Allied groups contribute 28 funds.
+- Day 50 — **Setback: Community Work**: The Player → Stagehands Guild. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 86; needed below 76.)
+- Day 50 — **The Player: Community Work**: Stagehands Guild • 9 days • 19 funds • 77% estimated chance.
+- Day 52 — **Success: Upgrade Communications**: Mika Stream → Stan Union. Communications security reaches 8/10. (Roll 45; needed below 100.)
+- Day 52 — **Success: Fraternize**: Camille → Stagehands Guild. Group dialogue builds trust and narrows policy disagreement. (Roll 74; needed below 77.)
+- Day 52 — **Stagehands Guild changes sides**: neutral → movement. Movement support 62; regime support 49; enthusiasm 41, fear 40.
+- Day 52 — **Survive the blacklist**: Raven: Their labor keeps Lovelace’s arenas and film sets running.
+- Day 52 — **Billie Eyelash joins the campaign**: The crews provide a way to work outside the blacklist. Billie is available to coordinate.
+- Day 52 — **Split the inner circle**: Camille: Recruit two empire or undecided insiders and win trust inside Universalish. Edge: His own staff know which deals hold the empire together. Requirements: 40 audience support; Universalish Music & Pictures aligned with the movement; 2 recruited insiders.
+- Day 52 — **Billie Eyelash: Recruit Character**: Live Notion & Ticketmonster • 8 days • 19 funds • 60% estimated chance.
+- Day 52 — **Mika Stream: Fraternize**: Universalish Music & Pictures • 10 days • 15 funds • 65% estimated chance.
+- Day 52 — **Camille: Community Work**: Universalish Music & Pictures • 10 days • 19 funds • 73% estimated chance.
+- Day 54 — **Raven returns**: The temporary booking block ends; the organizer is available again.
+- Day 55 — **Success: Fundraise**: Anderson Park → Open Stage Coalition. Supporters contribute 50 funds. (Roll 15; needed below 89.)
+- Day 55 — **Raven: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 74% estimated chance.
+- Day 55 — **Anderson Park: Community Work**: Universalish Music & Pictures • 10 days • 19 funds • 69% estimated chance.
+- Day 56 — **Completed: Regime Assembly**: Lovelace: The regime mobilizes its own supporters.
+- Day 56 — **Completed: Raid Building**: Damon Cross: A raid confiscates movement funds and intimidates members.
+- Day 56 — **Weekly resources**: Allied groups contribute 68 funds.
+- Day 59 — **Success: Community Work**: The Player → Stagehands Guild. Practical help reduces fear and builds trust. (Roll 42; needed below 77.)
+- Day 59 — **The Player: Community Work**: Universalish Music & Pictures • 10 days • 19 funds • 75% estimated chance.
+- Day 60 — **Success: Recruit Character**: Billie Eyelash → Live Notion & Ticketmonster. Damon Cross is more sympathetic but still has stronger ties elsewhere. Examine their support and policy preferences. (Roll 51; needed below 60.)
+- Day 60 — **Billie Eyelash: Recruit Character**: Live Notion & Ticketmonster • 7 days • 19 funds • 61% estimated chance.
+- Day 62 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 62 — **Success: Fraternize**: Mika Stream → Universalish Music & Pictures. Group dialogue builds trust and narrows policy disagreement. (Roll 32; needed below 65.)
+- Day 62 — **Setback: Community Work**: Camille → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 95; needed below 73.)
+- Day 62 — **Mika Stream: Fraternize**: Universalish Music & Pictures • 9 days • 15 funds • 67% estimated chance.
+- Day 62 — **Camille: Community Work**: Universalish Music & Pictures • 9 days • 19 funds • 74% estimated chance.
+- Day 63 — **Completed: Raid Building**: Damon Cross: A raid confiscates movement funds and intimidates members.
+- Day 63 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 42 funds. (Roll 6; needed below 74.)
+- Day 63 — **Weekly resources**: Allied groups contribute 68 funds.
+- Day 63 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 74% estimated chance.
+- Day 65 — **Setback: Community Work**: Anderson Park → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 76; needed below 69.)
+- Day 65 — **Anderson Park: Community Work**: Universalish Music & Pictures • 9 days • 19 funds • 70% estimated chance.
+- Day 67 — **Completed: Detain**: Damon Cross: Billie Eyelash avoids the operation through security precautions.
+- Day 67 — **Success: Recruit Character**: Billie Eyelash → Live Notion & Ticketmonster. Damon Cross joins personally. Their institution keeps its own allegiance. (Roll 30; needed below 61.)
+- Day 67 — **Billie Eyelash: Recruit Character**: Universalish Music & Pictures • 8 days • 19 funds • 64% estimated chance.
+- Day 67 — **Damon Cross: Community Work**: Universalish Music & Pictures • 10 days • 19 funds • 77% estimated chance.
+- Day 69 — **Setback: Community Work**: The Player → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 92; needed below 75.)
+- Day 69 — **The Player: Community Work**: Universalish Music & Pictures • 9 days • 19 funds • 76% estimated chance.
+- Day 70 — **Completed: Regime Assembly**: Lovelace: The regime mobilizes its own supporters.
+- Day 70 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 34 funds. (Roll 47; needed below 74.)
+- Day 70 — **Weekly resources**: Allied groups contribute 68 funds.
+- Day 70 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 71 — **Success: Fraternize**: Mika Stream → Universalish Music & Pictures. Group dialogue builds trust and narrows policy disagreement. (Roll 36; needed below 67.)
+- Day 71 — **Success: Community Work**: Camille → Universalish Music & Pictures. Practical help reduces fear and builds trust. (Roll 63; needed below 74.)
+- Day 71 — **Mika Stream: Fraternize**: Universalish Music & Pictures • 9 days • 15 funds • 70% estimated chance.
+- Day 71 — **Camille: Community Work**: Universalish Music & Pictures • 9 days • 19 funds • 77% estimated chance.
+- Day 74 — **Success: Community Work**: Anderson Park → Universalish Music & Pictures. Practical help reduces fear and builds trust. (Roll 17; needed below 70.)
+- Day 74 — **Universalish Music & Pictures changes sides**: regime → movement. Movement support 90; regime support 78; enthusiasm 83, fear 21.
+- Day 74 — **Anderson Park: Community Work**: The Audience • 10 days • 19 funds • 71% estimated chance.
+- Day 75 — **Setback: Recruit Character**: Billie Eyelash → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 90; needed below 64.)
+- Day 75 — **Billie Eyelash: Recruit Character**: Universalish Music & Pictures • 7 days • 19 funds • 71% estimated chance.
+- Day 77 — **Setback: Community Work**: Damon Cross → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 97; needed below 77.)
+- Day 77 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 26 funds. (Roll 27; needed below 75.)
+- Day 77 — **Weekly resources**: Allied groups contribute 86 funds.
+- Day 77 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 77 — **Damon Cross: Community Work**: The Audience • 10 days • 19 funds • 77% estimated chance.
+- Day 78 — **Success: Community Work**: The Player → Universalish Music & Pictures. Practical help reduces fear and builds trust. (Roll 74; needed below 76.)
+- Day 78 — **The Player: Community Work**: The Audience • 10 days • 19 funds • 76% estimated chance.
+- Day 80 — **Setback: Fraternize**: Mika Stream → Universalish Music & Pictures. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 90; needed below 70.)
+- Day 80 — **Success: Community Work**: Camille → Universalish Music & Pictures. Practical help reduces fear and builds trust. (Roll 42; needed below 77.)
+- Day 80 — **Mika Stream: Community Work**: The Audience • 10 days • 19 funds • 83% estimated chance.
+- Day 80 — **Camille: Community Work**: The Audience • 10 days • 19 funds • 74% estimated chance.
+- Day 82 — **Completed: Infiltrate**: Lovelace: The regime acquires movement intelligence for 42 days.
+- Day 82 — **Success: Recruit Character**: Billie Eyelash → Universalish Music & Pictures. Celia Voss is more sympathetic but still has stronger ties elsewhere. Examine their support and policy preferences. (Roll 35; needed below 71.)
+- Day 82 — **Billie Eyelash: Recruit Character**: Universalish Music & Pictures • 7 days • 19 funds • 76% estimated chance.
+- Day 83 — **Completed: Publish Newspaper**: Miles Sterling: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 84 — **Success: Community Work**: Anderson Park → The Audience. Practical help reduces fear and builds trust. (Roll 14; needed below 71.)
+- Day 84 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 24 funds. (Roll 19; needed below 75.)
+- Day 84 — **Weekly resources**: Allied groups contribute 86 funds.
+- Day 84 — **Celia Voss pulls on Universalish Music & Pictures**: The group is movement, but its leader supports regime. Leader pressure raises regime legitimacy by 6. A defection does not automatically change its leader.
+- Day 84 — **Damon Cross pulls on Live Notion & Ticketmonster**: The group is regime, but its leader supports movement. Leader pressure raises movement legitimacy by 6. A defection does not automatically change its leader.
+- Day 84 — **Raven: Community Work**: The Audience • 10 days • 19 funds • 82% estimated chance.
+- Day 84 — **Anderson Park: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 88% estimated chance.
+- Day 87 — **Success: Community Work**: Damon Cross → The Audience. Practical help reduces fear and builds trust. (Roll 69; needed below 77.)
+- Day 87 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 79% estimated chance.
+- Day 88 — **Setback: Community Work**: The Player → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 76.)
+- Day 88 — **The Player: Community Work**: The Audience • 9 days • 19 funds • 78% estimated chance.
+- Day 89 — **Success: Recruit Character**: Billie Eyelash → Universalish Music & Pictures. Celia Voss joins personally. Their institution keeps its own allegiance. (Roll 7; needed below 76.)
+- Day 89 — **Split the inner circle**: Camille: His own staff know which deals hold the empire together.
+- Day 89 — **Break the public silence**: Anderson: Make stars and broadcasters stop covering for Lovelace. Edge: The Scammy Awards need the performers more than the performers need one trophy. Requirements: 60 audience support; M-TeeVee & Snitchify aligned with the movement; 2 recruited insiders.
+- Day 89 — **Billie Eyelash: Fraternize**: M-TeeVee & Snitchify • 10 days • 15 funds • 67% estimated chance.
+- Day 90 — **Canceled: Publish Newspaper**: The assigned coordinator is no longer available to the regime.
+- Day 90 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 48; needed below 83.)
+- Day 90 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 19; needed below 74.)
+- Day 90 — **Mika Stream: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 81% estimated chance.
+- Day 90 — **Camille: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 72% estimated chance.
+- Day 90 — **Celia Voss: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 72% estimated chance.
+- Day 91 — **Weekly resources**: Allied groups contribute 86 funds.
+- Day 92 — **Setback: Fundraise**: Anderson Park → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 97; needed below 88.)
+- Day 92 — **Anderson Park: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 87% estimated chance.
+- Day 94 — **Success: Community Work**: Raven → The Audience. Practical help reduces fear and builds trust. (Roll 36; needed below 82.)
+- Day 94 — **Raven: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 79% estimated chance.
+- Day 96 — **Completed: Infiltrate**: Lovelace: The regime acquires movement intelligence for 42 days.
+- Day 96 — **Completed: Intimidate**: Miles Sterling: Threats increase fear; civic duty reduces their effect.
+- Day 96 — **Setback: Community Work**: Damon Cross → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 93; needed below 79.)
+- Day 96 — **Damon Cross: Community Work**: Stagehands Guild • 10 days • 19 funds • 80% estimated chance.
+- Day 97 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 41; needed below 78.)
+- Day 97 — **The Player: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 73% estimated chance.
+- Day 98 — **Weekly resources**: Allied groups contribute 86 funds.
+- Day 99 — **Completed: Train-Regime**: Opal Winfree: Regime personnel improve their repression training.
+- Day 99 — **Success: Fraternize**: Billie Eyelash → M-TeeVee & Snitchify. Group dialogue builds trust and narrows policy disagreement. (Roll 13; needed below 67.)
+- Day 99 — **Success: Fundraise**: Anderson Park → Open Stage Coalition. Supporters contribute 24 funds. (Roll 45; needed below 87.)
+- Day 99 — **Billie Eyelash: Fraternize**: M-TeeVee & Snitchify • 9 days • 15 funds • 69% estimated chance.
+- Day 99 — **Anderson Park: Community Work**: M-TeeVee & Snitchify • 10 days • 19 funds • 71% estimated chance.
+- Day 100 — **Success: Community Work**: Mika Stream → M-TeeVee & Snitchify. Practical help reduces fear and builds trust. (Roll 25; needed below 81.)
+- Day 100 — **Success: Community Work**: Camille → M-TeeVee & Snitchify. Practical help reduces fear and builds trust. (Roll 7; needed below 72.)
+- Day 100 — **Success: Community Work**: Celia Voss → M-TeeVee & Snitchify. Practical help reduces fear and builds trust. (Roll 22; needed below 72.)
+- Day 100 — **M-TeeVee & Snitchify changes sides**: regime → movement. Movement support 89; regime support 76; enthusiasm 99, fear 6.
+- Day 100 — **Break the public silence**: Anderson: The Scammy Awards need the performers more than the performers need one trophy.
+- Day 100 — **Cut the money pipeline**: Raven: Make Goldman Stacks stop financing the empire. Edge: Sponsors pay for audiences and reliable shows; coordinated refusals threaten both. Requirements: 65 audience support; Goldman Stacks Partners aligned with the movement; 2 recruited insiders.
+- Day 100 — **Mika Stream: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 72% estimated chance.
+- Day 100 — **Camille: Fraternize**: Goldman Stacks Partners • 10 days • 15 funds • 74% estimated chance.
+- Day 100 — **Celia Voss: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 70% estimated chance.
+- Day 104 — **Setback: Community Work**: Raven → M-TeeVee & Snitchify. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 86; needed below 79.)
+- Day 104 — **Raven: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 78% estimated chance.
+- Day 105 — **Setback: Regime Assembly**: Miles Sterling: The operation fails after spending its assigned resources.
+- Day 105 — **Weekly resources**: Allied groups contribute 104 funds.
+- Day 106 — **Completed: Train-Regime**: Lovelace: Regime personnel improve their repression training.
+- Day 106 — **Success: Community Work**: Damon Cross → Stagehands Guild. Practical help reduces fear and builds trust. (Roll 41; needed below 80.)
+- Day 106 — **Damon Cross: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 74% estimated chance.
+- Day 107 — **Setback: Community Work**: The Player → M-TeeVee & Snitchify. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 88; needed below 73.)
+- Day 107 — **The Player: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 72% estimated chance.
+- Day 108 — **Success: Fraternize**: Billie Eyelash → M-TeeVee & Snitchify. Group dialogue builds trust and narrows policy disagreement. (Roll 16; needed below 69.)
+- Day 108 — **Success: Fundraise**: Mika Stream → Open Stage Coalition. Supporters contribute 24 funds. (Roll 52; needed below 72.)
+- Day 108 — **Billie Eyelash: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 74% estimated chance.
+- Day 108 — **Mika Stream: Community Work**: Goldman Stacks Partners • 10 days • 19 funds • 81% estimated chance.
+- Day 109 — **Setback: Community Work**: Anderson Park → M-TeeVee & Snitchify. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 87; needed below 71.)
+- Day 109 — **Anderson Park: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 88% estimated chance.
+- Day 110 — **Success: Fraternize**: Camille → Goldman Stacks Partners. Group dialogue builds trust and narrows policy disagreement. (Roll 8; needed below 74.)
+- Day 110 — **Success: Community Work**: Celia Voss → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 47; needed below 70.)
+- Day 110 — **Camille: Fraternize**: Goldman Stacks Partners • 9 days • 15 funds • 79% estimated chance.
+- Day 110 — **Celia Voss: Community Work**: Goldman Stacks Partners • 9 days • 19 funds • 75% estimated chance.
+- Day 111 — **Completed: Publish Newspaper**: Miles Sterling: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 112 — **M-TeeVee & Snitchify replaces its leader**: Anderson Park replaces Opal Winfree. Policy disagreement and weak leadership overcame the incumbent’s hold.
+- Day 112 — **Weekly resources**: Allied groups contribute 104 funds.
+- Day 112 — **Damon Cross pulls on Live Notion & Ticketmonster**: The group is regime, but its leader supports movement. Leader pressure raises movement legitimacy by 6. A defection does not automatically change its leader.
+- Day 114 — **Success: Community Work**: Raven → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 5; needed below 78.)
+- Day 114 — **Raven: Community Work**: Goldman Stacks Partners • 9 days • 19 funds • 85% estimated chance.
+- Day 116 — **Success: Community Work**: Damon Cross → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 50; needed below 74.)
+- Day 116 — **Goldman Stacks Partners changes sides**: regime → movement. Movement support 83; regime support 76; enthusiasm 100, fear 11.
+- Day 116 — **Cut the money pipeline**: Raven: Sponsors pay for audiences and reliable shows; coordinated refusals threaten both.
+- Day 116 — **Strip his protection**: Camille: Turn the touring gatekeepers and the studio machine against him. Edge: Separate institutions can refuse his orders together. A lone defector is easy to punish. Requirements: 70 audience support; Live Notion & Ticketmonster, Universalish Music & Pictures aligned with the movement; 3 recruited insiders.
+- Day 116 — **Damon Cross: Recruit Character**: Goldman Stacks Partners • 7 days • 19 funds • 61% estimated chance.
+- Day 117 — **Completed: Intimidate**: Miles Sterling: Threats increase fear; civic duty reduces their effect.
+- Day 117 — **Success: Community Work**: The Player → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 23; needed below 72.)
+- Day 117 — **Setback: Fundraise**: Anderson Park → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 88.)
+- Day 117 — **The Player: Fraternize**: Live Notion & Ticketmonster • 10 days • 15 funds • 61% estimated chance.
+- Day 117 — **Anderson Park: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 69% estimated chance.
+- Day 118 — **Setback: Community Work**: Billie Eyelash → Goldman Stacks Partners. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 77; needed below 74.)
+- Day 118 — **Setback: Community Work**: Mika Stream → Goldman Stacks Partners. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 92; needed below 81.)
+- Day 118 — **Billie Eyelash: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 82% estimated chance.
+- Day 118 — **Mika Stream: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 82% estimated chance.
+- Day 119 — **Success: Fraternize**: Camille → Goldman Stacks Partners. Group dialogue builds trust and narrows policy disagreement. (Roll 2; needed below 79.)
+- Day 119 — **Success: Community Work**: Celia Voss → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 12; needed below 75.)
+- Day 119 — **Weekly resources**: Allied groups contribute 140 funds.
+- Day 119 — **Camille: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 73% estimated chance.
+- Day 119 — **Celia Voss: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 72% estimated chance.
+- Day 123 — **Success: Community Work**: Raven → Goldman Stacks Partners. Practical help reduces fear and builds trust. (Roll 75; needed below 85.)
+- Day 123 — **Setback: Recruit Character**: Damon Cross → Goldman Stacks Partners. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 71; needed below 61.)
+- Day 123 — **Raven: Recruit Character**: Goldman Stacks Partners • 7 days • 19 funds • 70% estimated chance.
+- Day 123 — **Damon Cross: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 75% estimated chance.
+- Day 124 — **Completed: Infiltrate**: Lovelace: The regime acquires movement intelligence for 42 days.
+- Day 126 — **Setback: Regime Assembly**: Opal Winfree: The operation fails after spending its assigned resources.
+- Day 126 — **Success: Fundraise**: Billie Eyelash → Open Stage Coalition. Supporters contribute 24 funds. (Roll 50; needed below 82.)
+- Day 126 — **Weekly resources**: Allied groups contribute 140 funds.
+- Day 126 — **Billie Eyelash: Community Work**: Live Notion & Ticketmonster • 10 days • 19 funds • 74% estimated chance.
+- Day 127 — **Setback: Fraternize**: The Player → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 61; needed below 61.)
+- Day 127 — **Success: Community Work**: Anderson Park → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 0; needed below 69.)
+- Day 127 — **The Player: Fraternize**: Live Notion & Ticketmonster • 9 days • 15 funds • 64% estimated chance.
+- Day 127 — **Anderson Park: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 71% estimated chance.
+- Day 128 — **Setback: Community Work**: Mika Stream → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 84; needed below 82.)
+- Day 128 — **Mika Stream: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 84% estimated chance.
+- Day 129 — **Success: Community Work**: Camille → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 28; needed below 73.)
+- Day 129 — **Setback: Community Work**: Celia Voss → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 79; needed below 72.)
+- Day 129 — **Camille: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 78% estimated chance.
+- Day 129 — **Celia Voss: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 77% estimated chance.
+- Day 130 — **Setback: Recruit Character**: Raven → Goldman Stacks Partners. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 72; needed below 70.)
+- Day 130 — **Raven: Recruit Character**: Goldman Stacks Partners • 7 days • 19 funds • 70% estimated chance.
+- Day 132 — **Setback: Publish Newspaper**: Lovelace: The operation fails after spending its assigned resources.
+- Day 133 — **Setback: Community Work**: Damon Cross → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 89; needed below 75.)
+- Day 133 — **Weekly resources**: Allied groups contribute 140 funds.
+- Day 133 — **Damon Cross: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 80% estimated chance.
+- Day 136 — **Success: Community Work**: Billie Eyelash → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 57; needed below 74.)
+- Day 136 — **Success: Fraternize**: The Player → Live Notion & Ticketmonster. Group dialogue builds trust and narrows policy disagreement. (Roll 48; needed below 64.)
+- Day 136 — **Setback: Community Work**: Anderson Park → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 83; needed below 71.)
+- Day 136 — **The Player: Fraternize**: Live Notion & Ticketmonster • 9 days • 15 funds • 70% estimated chance.
+- Day 136 — **Billie Eyelash: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 84% estimated chance.
+- Day 136 — **Anderson Park: Community Work**: Live Notion & Ticketmonster • 9 days • 19 funds • 77% estimated chance.
+- Day 137 — **Success: Community Work**: Mika Stream → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 61; needed below 84.)
+- Day 137 — **Setback: Recruit Character**: Raven → Goldman Stacks Partners. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 75; needed below 70.)
+- Day 137 — **Live Notion & Ticketmonster changes sides**: regime → movement. Movement support 92; regime support 83; enthusiasm 98, fear 0.
+- Day 137 — **Raven: Recruit Character**: Goldman Stacks Partners • 7 days • 19 funds • 69% estimated chance.
+- Day 137 — **Mika Stream: Community Work**: The Audience • 10 days • 19 funds • 94% estimated chance.
+- Day 138 — **Success: Community Work**: Camille → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 45; needed below 78.)
+- Day 138 — **Setback: Community Work**: Celia Voss → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 87; needed below 77.)
+- Day 138 — **Camille: Community Work**: The Audience • 10 days • 19 funds • 85% estimated chance.
+- Day 138 — **Celia Voss: Community Work**: The Audience • 10 days • 19 funds • 83% estimated chance.
+- Day 140 — **Setback: Regime Assembly**: Lovelace: The operation fails after spending its assigned resources.
+- Day 140 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 140 — **Miles Sterling pulls on Goldman Stacks Partners**: The group is movement, but its leader supports regime. Leader pressure raises regime legitimacy by 6. A defection does not automatically change its leader.
+- Day 142 — **Setback: Community Work**: Damon Cross → Live Notion & Ticketmonster. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 99; needed below 80.)
+- Day 142 — **Damon Cross: Community Work**: The Audience • 10 days • 19 funds • 86% estimated chance.
+- Day 144 — **Success: Recruit Character**: Raven → Goldman Stacks Partners. Miles Sterling is more sympathetic but still has stronger ties elsewhere. Examine their support and policy preferences. (Roll 9; needed below 69.)
+- Day 144 — **Raven: Recruit Character**: Goldman Stacks Partners • 7 days • 19 funds • 69% estimated chance.
+- Day 145 — **Success: Fraternize**: The Player → Live Notion & Ticketmonster. Group dialogue builds trust and narrows policy disagreement. (Roll 4; needed below 70.)
+- Day 145 — **Success: Community Work**: Billie Eyelash → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 76; needed below 84.)
+- Day 145 — **Success: Community Work**: Anderson Park → Live Notion & Ticketmonster. Practical help reduces fear and builds trust. (Roll 26; needed below 77.)
+- Day 145 — **The Player: Community Work**: The Audience • 10 days • 19 funds • 86% estimated chance.
+- Day 145 — **Billie Eyelash: Community Work**: The Audience • 10 days • 19 funds • 87% estimated chance.
+- Day 145 — **Anderson Park: Community Work**: The Audience • 10 days • 19 funds • 80% estimated chance.
+- Day 146 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 147 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 55; needed below 94.)
+- Day 147 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 147 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 95% estimated chance.
+- Day 148 — **Completed: Train-Regime**: Miles Sterling: Regime personnel improve their repression training.
+- Day 148 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 7; needed below 85.)
+- Day 148 — **Success: Community Work**: Celia Voss → The Audience. Practical help reduces fear and builds trust. (Roll 73; needed below 83.)
+- Day 148 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 87% estimated chance.
+- Day 148 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 84% estimated chance.
+- Day 151 — **Success: Recruit Character**: Raven → Goldman Stacks Partners. Miles Sterling joins personally. Their institution keeps its own allegiance. (Roll 57; needed below 69.)
+- Day 151 — **Strip his protection**: Camille: Separate institutions can refuse his orders together. A lone defector is easy to punish.
+- Day 151 — **Remove Lovelace**: Anderson: Force the holding company to remove its chairman. Empire base must fall below 30. Edge: His board will abandon him when keeping him costs more than losing him. Requirements: 75 audience support; House of Lovelace aligned with the movement; 3 recruited insiders.
+- Day 151 — **Raven: Fraternize**: House of Lovelace • 10 days • 15 funds • 68% estimated chance.
+- Day 151 — **Miles Sterling: Press Conference**: The Audience • 8 days • 36 funds • 72% estimated chance.
+- Day 152 — **Success: Community Work**: Damon Cross → The Audience. Practical help reduces fear and builds trust. (Roll 34; needed below 86.)
+- Day 152 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 74% estimated chance.
+- Day 153 — **Setback: Publish Newspaper**: Lovelace: The operation fails after spending its assigned resources.
+- Day 154 — **Completed: Regime Assembly**: Opal Winfree: The regime mobilizes its own supporters.
+- Day 154 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 155 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 25; needed below 86.)
+- Day 155 — **Success: Community Work**: Billie Eyelash → The Audience. Practical help reduces fear and builds trust. (Roll 21; needed below 87.)
+- Day 155 — **Success: Community Work**: Anderson Park → The Audience. Practical help reduces fear and builds trust. (Roll 31; needed below 80.)
+- Day 155 — **The Player: Press Conference**: The Audience • 7 days • 36 funds • 71% estimated chance.
+- Day 155 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 155 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 156 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 38; needed below 95.)
+- Day 156 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 90% estimated chance.
+- Day 157 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 71; needed below 87.)
+- Day 157 — **Success: Community Work**: Celia Voss → The Audience. Practical help reduces fear and builds trust. (Roll 37; needed below 84.)
+- Day 157 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 157 — **Celia Voss: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 159 — **Success: Press Conference**: Miles Sterling → The Audience. A credible public appeal increases pressure. (Roll 39; needed below 72.)
+- Day 159 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 5; needed below 74.)
+- Day 159 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 89% estimated chance.
+- Day 159 — **Miles Sterling: Press Conference**: The Audience • 7 days • 36 funds • 88% estimated chance.
+- Day 161 — **Success: Fraternize**: Raven → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 16; needed below 68.)
+- Day 161 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 161 — **Raven: Fraternize**: House of Lovelace • 9 days • 15 funds • 70% estimated chance.
+- Day 162 — **Setback: Train-Regime**: Opal Winfree: The operation fails after spending its assigned resources.
+- Day 162 — **Success: Press Conference**: The Player → The Audience. A credible public appeal increases pressure. (Roll 54; needed below 71.)
+- Day 162 — **Setback: Press Conference**: Billie Eyelash → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 91; needed below 86.)
+- Day 162 — **Setback: Press Conference**: Anderson Park → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 83.)
+- Day 162 — **The Player: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 162 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 162 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 163 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 80; needed below 90.)
+- Day 163 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 91% estimated chance.
+- Day 164 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 26; needed below 96.)
+- Day 164 — **Success: Press Conference**: Celia Voss → The Audience. A credible public appeal increases pressure. (Roll 14; needed below 96.)
+- Day 164 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 164 — **Celia Voss: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 74% estimated chance.
+- Day 166 — **Completed: Infiltrate**: Lovelace: The regime acquires movement intelligence for 42 days.
+- Day 166 — **Completed: Intimidate**: Drayke: Threats increase fear; civic duty reduces their effect.
+- Day 166 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 59; needed below 89.)
+- Day 166 — **Success: Press Conference**: Miles Sterling → The Audience. A credible public appeal increases pressure. (Roll 24; needed below 88.)
+- Day 166 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 90% estimated chance.
+- Day 166 — **Miles Sterling: Press Conference**: The Audience • 7 days • 36 funds • 87% estimated chance.
+- Day 168 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 169 — **Success: Press Conference**: The Player → The Audience. A credible public appeal increases pressure. (Roll 74; needed below 86.)
+- Day 169 — **Success: Press Conference**: Billie Eyelash → The Audience. A credible public appeal increases pressure. (Roll 14; needed below 96.)
+- Day 169 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 86; needed below 96.)
+- Day 169 — **The Player: Press Conference**: The Audience • 7 days • 36 funds • 87% estimated chance.
+- Day 169 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 169 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 170 — **Success: Fraternize**: Raven → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 62; needed below 70.)
+- Day 170 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 20; needed below 91.)
+- Day 170 — **Raven: Fraternize**: House of Lovelace • 9 days • 15 funds • 71% estimated chance.
+- Day 170 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 91% estimated chance.
+- Day 171 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 91; needed below 96.)
+- Day 171 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 172 — **Success: Fundraise**: Celia Voss → Open Stage Coalition. Supporters contribute 24 funds. (Roll 61; needed below 74.)
+- Day 172 — **Celia Voss: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 74% estimated chance.
+- Day 173 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 68; needed below 90.)
+- Day 173 — **Setback: Press Conference**: Miles Sterling → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 91; needed below 87.)
+- Day 173 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 90% estimated chance.
+- Day 174 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 175 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 175 — **Miles Sterling: Press Conference**: The Audience • 7 days • 36 funds • 71% estimated chance.
+- Day 176 — **Completed: Train-Regime**: Opal Winfree: Regime personnel improve their repression training.
+- Day 176 — **Success: Press Conference**: The Player → The Audience. A credible public appeal increases pressure. (Roll 27; needed below 87.)
+- Day 176 — **Success: Press Conference**: Billie Eyelash → The Audience. A credible public appeal increases pressure. (Roll 5; needed below 96.)
+- Day 176 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 22; needed below 96.)
+- Day 176 — **The Player: Press Conference**: The Audience • 7 days • 36 funds • 72% estimated chance.
+- Day 176 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 176 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 177 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 36; needed below 91.)
+- Day 177 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 76% estimated chance.
+- Day 178 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 86; needed below 96.)
+- Day 179 — **Success: Fraternize**: Raven → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 37; needed below 71.)
+- Day 179 — **Setback: Fundraise**: Celia Voss → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 81; needed below 74.)
+- Day 179 — **Raven: Fundraise**: Open Stage Coalition • 8 days • 0 funds • 76% estimated chance.
+- Day 180 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 22; needed below 90.)
+- Day 181 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 182 — **Setback: Press Conference**: Miles Sterling → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 94; needed below 71.)
+- Day 182 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 182 — **Camille: Fraternize**: House of Lovelace • 10 days • 15 funds • 80% estimated chance.
+- Day 182 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 74% estimated chance.
+- Day 182 — **Celia Voss: Press Conference**: The Audience • 8 days • 36 funds • 83% estimated chance.
+- Day 182 — **Miles Sterling: Press Conference**: The Audience • 7 days • 36 funds • 71% estimated chance.
+- Day 183 — **Success: Press Conference**: The Player → The Audience. A credible public appeal increases pressure. (Roll 38; needed below 72.)
+- Day 183 — **Setback: Press Conference**: Billie Eyelash → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 99; needed below 86.)
+- Day 183 — **Setback: Press Conference**: Anderson Park → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 96; needed below 83.)
+- Day 183 — **The Player: Press Conference**: The Audience • 7 days • 36 funds • 73% estimated chance.
+- Day 184 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 36; needed below 76.)
+- Day 187 — **Completed: Infiltrate**: Drayke: The regime acquires movement intelligence for 42 days.
+- Day 187 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 87; needed below 76.)
+- Day 187 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 189 — **Completed: Regime Assembly**: Lovelace: The regime mobilizes its own supporters.
+- Day 189 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 62; needed below 74.)
+- Day 189 — **Success: Press Conference**: Miles Sterling → The Audience. A credible public appeal increases pressure. (Roll 61; needed below 71.)
+- Day 189 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 189 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 189 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 76% estimated chance.
+- Day 189 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 189 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 75% estimated chance.
+- Day 190 — **Success: Press Conference**: Celia Voss → The Audience. A credible public appeal increases pressure. (Roll 38; needed below 83.)
+- Day 190 — **Success: Press Conference**: The Player → The Audience. A credible public appeal increases pressure. (Roll 5; needed below 73.)
+- Day 192 — **Success: Fraternize**: Camille → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 13; needed below 80.)
+- Day 192 — **The Player: Fraternize**: House of Lovelace • 10 days • 15 funds • 68% estimated chance.
+- Day 194 — **Completed: Intimidate**: Opal Winfree: Threats increase fear; civic duty reduces their effect.
+- Day 194 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 94; needed below 75.)
+- Day 194 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 195 — **Completed: Publish Newspaper**: Lovelace: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 196 — **Success: Press Conference**: Billie Eyelash → The Audience. A credible public appeal increases pressure. (Roll 42; needed below 86.)
+- Day 196 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 36; needed below 76.)
+- Day 196 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 49; needed below 83.)
+- Day 196 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 68; needed below 75.)
+- Day 196 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 196 — **Billie Eyelash: Community Work**: Stagehands Guild • 10 days • 19 funds • 83% estimated chance.
+- Day 196 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 76% estimated chance.
+- Day 196 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 196 — **Camille: Press Conference**: The Audience • 8 days • 36 funds • 86% estimated chance.
+- Day 201 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 94; needed below 75.)
+- Day 201 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 202 — **Success: Fraternize**: The Player → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 60; needed below 68.)
+- Day 202 — **The Player: Fraternize**: House of Lovelace • 9 days • 15 funds • 69% estimated chance.
+- Day 203 — **Setback: Regime Assembly**: Lovelace: The operation fails after spending its assigned resources.
+- Day 203 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 52; needed below 76.)
+- Day 203 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 77; needed below 83.)
+- Day 203 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 203 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 77% estimated chance.
+- Day 203 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 203 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 75% estimated chance.
+- Day 203 — **Celia Voss: Press Conference**: The Audience • 7 days • 36 funds • 85% estimated chance.
+- Day 204 — **Setback: Train-Regime**: Opal Winfree: The operation fails after spending its assigned resources.
+- Day 204 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 25; needed below 86.)
+- Day 206 — **Success: Community Work**: Billie Eyelash → Stagehands Guild. Practical help reduces fear and builds trust. (Roll 0; needed below 83.)
+- Day 208 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 99; needed below 75.)
+- Day 208 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 209 — **Setback: Publish Newspaper**: Lovelace: The operation fails after spending its assigned resources.
+- Day 210 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 28; needed below 77.)
+- Day 210 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 30; needed below 83.)
+- Day 210 — **Setback: Press Conference**: Damon Cross → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 76; needed below 75.)
+- Day 210 — **Success: Press Conference**: Celia Voss → The Audience. A credible public appeal increases pressure. (Roll 44; needed below 85.)
+- Day 210 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 210 — **Billie Eyelash: Press Conference**: The Audience • 8 days • 36 funds • 96% estimated chance.
+- Day 210 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 92% estimated chance.
+- Day 210 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 210 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 96% estimated chance.
+- Day 210 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 90% estimated chance.
+- Day 211 — **Setback: Fraternize**: The Player → House of Lovelace. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 95; needed below 69.)
+- Day 215 — **Completed: Infiltrate**: Drayke: The regime acquires movement intelligence for 42 days.
+- Day 215 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 84; needed below 75.)
+- Day 215 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 216 — **Completed: Publish Newspaper**: Opal Winfree: Coverage restores legitimacy; restrictive expression policy also enables temporary censorship.
+- Day 217 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 13; needed below 92.)
+- Day 217 — **Setback: Press Conference**: Anderson Park → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 96.)
+- Day 217 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 93; needed below 96.)
+- Day 217 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 70; needed below 90.)
+- Day 217 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 217 — **The Player: Fraternize**: House of Lovelace • 9 days • 15 funds • 69% estimated chance.
+- Day 217 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 78% estimated chance.
+- Day 217 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 217 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 217 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 76% estimated chance.
+- Day 218 — **Completed: Train-Regime**: Lovelace: Regime personnel improve their repression training.
+- Day 218 — **Success: Press Conference**: Billie Eyelash → The Audience. A credible public appeal increases pressure. (Roll 19; needed below 96.)
+- Day 222 — **Completed: Intimidate**: Drayke: Threats increase fear; civic duty reduces their effect.
+- Day 222 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 24 funds. (Roll 30; needed below 75.)
+- Day 222 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 75% estimated chance.
+- Day 224 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 33; needed below 78.)
+- Day 224 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 28; needed below 83.)
+- Day 224 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 19; needed below 86.)
+- Day 224 — **Success: Press Conference**: Damon Cross → The Audience. A credible public appeal increases pressure. (Roll 26; needed below 76.)
+- Day 224 — **Weekly resources**: Allied groups contribute 158 funds.
+- Day 224 — **Billie Eyelash: Press Conference**: The Audience • 7 days • 36 funds • 87% estimated chance.
+- Day 224 — **Mika Stream: Press Conference**: The Audience • 7 days • 36 funds • 77% estimated chance.
+- Day 224 — **Anderson Park: Press Conference**: The Audience • 7 days • 36 funds • 83% estimated chance.
+- Day 224 — **Camille: Press Conference**: The Audience • 7 days • 36 funds • 86% estimated chance.
+- Day 224 — **Damon Cross: Press Conference**: The Audience • 7 days • 36 funds • 76% estimated chance.
+- Day 226 — **Success: Fraternize**: The Player → House of Lovelace. Group dialogue builds trust and narrows policy disagreement. (Roll 42; needed below 69.)
+- Day 226 — **House of Lovelace changes sides**: regime → movement. Movement support 90; regime support 88; enthusiasm 80, fear 25.
+- Day 226 — **Remove Lovelace**: Anderson: His board will abandon him when keeping him costs more than losing him.
+- Day 226 — **The board removes Lovelace**: His allies want a replacement they can control. Keep the coalition together.
+- Day 226 — **Stop the replacement takeover**: Raven: Keep the workers, board and financiers with the movement for 42 consecutive days. Empire base must stay below 30. Edge: Shared control keeps another Lovelace from buying the same throne. Requirements: 75 audience support; House of Lovelace, Stagehands Guild, Goldman Stacks Partners aligned with the movement; 3 recruited insiders.
+- Day 229 — **Setback: Infiltrate**: Opal Winfree: The operation fails after spending its assigned resources.
+- Day 229 — **Canceled: Intimidate**: The assigned coordinator is no longer available to the regime.
+- Day 229 — **Setback: Fundraise**: Raven → Open Stage Coalition. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 99; needed below 75.)
+- Day 229 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 74% estimated chance.
+- Day 231 — **Success: Press Conference**: Billie Eyelash → The Audience. A credible public appeal increases pressure. (Roll 0; needed below 87.)
+- Day 231 — **Success: Press Conference**: Mika Stream → The Audience. A credible public appeal increases pressure. (Roll 41; needed below 77.)
+- Day 231 — **Success: Press Conference**: Anderson Park → The Audience. A credible public appeal increases pressure. (Roll 46; needed below 83.)
+- Day 231 — **Success: Press Conference**: Camille → The Audience. A credible public appeal increases pressure. (Roll 65; needed below 86.)
+- Day 231 — **Setback: Press Conference**: Damon Cross → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 89; needed below 76.)
+- Day 231 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 231 — **The Player: Community Work**: The Audience • 10 days • 19 funds • 89% estimated chance.
+- Day 231 — **Billie Eyelash: Community Work**: The Audience • 9 days • 19 funds • 88% estimated chance.
+- Day 231 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 96% estimated chance.
+- Day 231 — **Anderson Park: Community Work**: The Audience • 9 days • 19 funds • 83% estimated chance.
+- Day 231 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 87% estimated chance.
+- Day 231 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 90% estimated chance.
+- Day 231 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 85% estimated chance.
+- Day 231 — **Miles Sterling: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 232 — **Completed: Train-Regime**: Drayke: Regime personnel improve their repression training.
+- Day 236 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 24 funds. (Roll 19; needed below 74.)
+- Day 236 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 74% estimated chance.
+- Day 238 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 240 — **Success: Community Work**: Billie Eyelash → The Audience. Practical help reduces fear and builds trust. (Roll 50; needed below 88.)
+- Day 240 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 21; needed below 96.)
+- Day 240 — **Success: Community Work**: Anderson Park → The Audience. Practical help reduces fear and builds trust. (Roll 64; needed below 83.)
+- Day 240 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 40; needed below 87.)
+- Day 240 — **Success: Community Work**: Damon Cross → The Audience. Practical help reduces fear and builds trust. (Roll 76; needed below 90.)
+- Day 240 — **Success: Community Work**: Celia Voss → The Audience. Practical help reduces fear and builds trust. (Roll 33; needed below 85.)
+- Day 240 — **Success: Community Work**: Miles Sterling → The Audience. Practical help reduces fear and builds trust. (Roll 25; needed below 91.)
+- Day 240 — **Billie Eyelash: Community Work**: The Audience • 9 days • 19 funds • 88% estimated chance.
+- Day 240 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 96% estimated chance.
+- Day 240 — **Anderson Park: Community Work**: The Audience • 9 days • 19 funds • 83% estimated chance.
+- Day 240 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 86% estimated chance.
+- Day 240 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 89% estimated chance.
+- Day 240 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 86% estimated chance.
+- Day 240 — **Miles Sterling: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 241 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 35; needed below 89.)
+- Day 241 — **The Player: Community Work**: The Audience • 9 days • 19 funds • 89% estimated chance.
+- Day 243 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 24 funds. (Roll 62; needed below 74.)
+- Day 243 — **Raven: Fundraise**: Open Stage Coalition • 7 days • 0 funds • 74% estimated chance.
+- Day 245 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 249 — **Success: Community Work**: Billie Eyelash → The Audience. Practical help reduces fear and builds trust. (Roll 79; needed below 88.)
+- Day 249 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 15; needed below 96.)
+- Day 249 — **Success: Community Work**: Anderson Park → The Audience. Practical help reduces fear and builds trust. (Roll 61; needed below 83.)
+- Day 249 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 36; needed below 86.)
+- Day 249 — **Success: Community Work**: Damon Cross → The Audience. Practical help reduces fear and builds trust. (Roll 13; needed below 89.)
+- Day 249 — **Success: Community Work**: Celia Voss → The Audience. Practical help reduces fear and builds trust. (Roll 66; needed below 86.)
+- Day 249 — **Success: Community Work**: Miles Sterling → The Audience. Practical help reduces fear and builds trust. (Roll 7; needed below 91.)
+- Day 249 — **Billie Eyelash: Community Work**: The Audience • 9 days • 19 funds • 88% estimated chance.
+- Day 249 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 96% estimated chance.
+- Day 249 — **Anderson Park: Community Work**: The Audience • 9 days • 19 funds • 83% estimated chance.
+- Day 249 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 86% estimated chance.
+- Day 249 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 90% estimated chance.
+- Day 249 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 85% estimated chance.
+- Day 249 — **Miles Sterling: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 250 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 88; needed below 89.)
+- Day 250 — **Success: Fundraise**: Raven → Open Stage Coalition. Supporters contribute 24 funds. (Roll 20; needed below 74.)
+- Day 250 — **Raven: Community Work**: The Audience • 10 days • 19 funds • 91% estimated chance.
+- Day 250 — **The Player: Community Work**: The Audience • 9 days • 19 funds • 89% estimated chance.
+- Day 252 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 258 — **Success: Community Work**: Billie Eyelash → The Audience. Practical help reduces fear and builds trust. (Roll 28; needed below 88.)
+- Day 258 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 11; needed below 96.)
+- Day 258 — **Success: Community Work**: Anderson Park → The Audience. Practical help reduces fear and builds trust. (Roll 79; needed below 83.)
+- Day 258 — **Setback: Community Work**: Camille → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 88; needed below 86.)
+- Day 258 — **Success: Community Work**: Damon Cross → The Audience. Practical help reduces fear and builds trust. (Roll 75; needed below 90.)
+- Day 258 — **Setback: Community Work**: Celia Voss → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 97; needed below 85.)
+- Day 258 — **Success: Community Work**: Miles Sterling → The Audience. Practical help reduces fear and builds trust. (Roll 48; needed below 91.)
+- Day 258 — **Billie Eyelash: Community Work**: The Audience • 9 days • 19 funds • 88% estimated chance.
+- Day 258 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 96% estimated chance.
+- Day 258 — **Anderson Park: Community Work**: The Audience • 9 days • 19 funds • 83% estimated chance.
+- Day 258 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 86% estimated chance.
+- Day 258 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 90% estimated chance.
+- Day 258 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 85% estimated chance.
+- Day 258 — **Miles Sterling: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 259 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 24; needed below 89.)
+- Day 259 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 259 — **The Player: Community Work**: The Audience • 9 days • 19 funds • 89% estimated chance.
+- Day 260 — **Success: Community Work**: Raven → The Audience. Practical help reduces fear and builds trust. (Roll 4; needed below 91.)
+- Day 260 — **Raven: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 266 — **Weekly resources**: Allied groups contribute 188 funds.
+- Day 267 — **Success: Community Work**: Billie Eyelash → The Audience. Practical help reduces fear and builds trust. (Roll 57; needed below 88.)
+- Day 267 — **Success: Community Work**: Mika Stream → The Audience. Practical help reduces fear and builds trust. (Roll 39; needed below 96.)
+- Day 267 — **Setback: Community Work**: Anderson Park → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 98; needed below 83.)
+- Day 267 — **Success: Community Work**: Camille → The Audience. Practical help reduces fear and builds trust. (Roll 47; needed below 86.)
+- Day 267 — **Setback: Community Work**: Damon Cross → The Audience. The action fails to win its target. Funds and time were spent; organizers need a better match of skills, support and preparation. (Roll 90; needed below 90.)
+- Day 267 — **Success: Community Work**: Celia Voss → The Audience. Practical help reduces fear and builds trust. (Roll 70; needed below 85.)
+- Day 267 — **Success: Community Work**: Miles Sterling → The Audience. Practical help reduces fear and builds trust. (Roll 23; needed below 91.)
+- Day 267 — **Billie Eyelash: Community Work**: The Audience • 9 days • 19 funds • 88% estimated chance.
+- Day 267 — **Mika Stream: Community Work**: The Audience • 9 days • 19 funds • 96% estimated chance.
+- Day 267 — **Anderson Park: Community Work**: The Audience • 9 days • 19 funds • 83% estimated chance.
+- Day 267 — **Camille: Community Work**: The Audience • 9 days • 19 funds • 86% estimated chance.
+- Day 267 — **Damon Cross: Community Work**: The Audience • 9 days • 19 funds • 90% estimated chance.
+- Day 267 — **Celia Voss: Community Work**: The Audience • 9 days • 19 funds • 85% estimated chance.
+- Day 267 — **Miles Sterling: Community Work**: The Audience • 9 days • 19 funds • 91% estimated chance.
+- Day 268 — **Success: Community Work**: The Player → The Audience. Practical help reduces fear and builds trust. (Roll 3; needed below 89.)
+- Day 268 — **Stop the replacement takeover**: Raven: Shared control keeps another Lovelace from buying the same throne.
+- Day 268 — **Lovelace is out. The coalition has kept his allies from taking back control.**: All scenario conditions have been met.

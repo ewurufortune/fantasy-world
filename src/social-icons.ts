@@ -1,0 +1,17 @@
+export const socialIcons={
+ heart:require('../assets/ui/social/icons/heart.png'),
+ comment:require('../assets/ui/social/icons/comment.png'),
+ repost:require('../assets/ui/social/icons/repost.png'),
+ send:require('../assets/ui/social/icons/send.png'),
+ bookmark:require('../assets/ui/social/icons/bookmark.png'),
+ back:require('../assets/ui/social/icons/back.png'),
+ close:require('../assets/ui/social/icons/close.png'),
+ more:require('../assets/ui/social/icons/more.png'),
+ home:require('../assets/ui/social/icons/home.png'),
+ search:require('../assets/ui/social/icons/search.png'),
+ plus:require('../assets/ui/social/icons/plus.png'),
+ play:require('../assets/ui/social/icons/play.png'),
+ bell:require('../assets/ui/social/icons/bell.png'),
+ user:require('../assets/ui/social/icons/user.png'),
+ share:require('../assets/ui/social/icons/share.png'),
+};

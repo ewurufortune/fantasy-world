@@ -1,0 +1,54 @@
+name: iOS Simulator dev build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/ios-simulator-build
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[0-9]*.app | sort -V | tail -1)"
+          xcodebuild -version
+
+      - run: npm ci
+
+      - name: Prebuild iOS project
+        run: npx expo prebuild -p ios --clean --no-install
+
+      - name: Install pods
+        working-directory: ios
+        run: pod install
+
+      - name: Build for simulator (arm64 + x86_64)
+        working-directory: ios
+        run: |
+          WORKSPACE=$(ls -d *.xcworkspace | head -1)
+          SCHEME="${WORKSPACE%.xcworkspace}"
+          set -o pipefail
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || { grep -E "error:|warning: .*deprecated" build.log | grep error: | head -60; tail -40 build.log; exit 1; }
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$GITHUB_WORKSPACE/simulator-app.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: simulator-app.zip
+          retention-days: 14

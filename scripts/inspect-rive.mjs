@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+import Rive from '@rive-app/canvas-advanced';
+globalThis.document={createElement:()=>({getContext:()=>null})};globalThis.requestAnimationFrame=()=>0;
+const r=await Rive({wasmBinary:fs.readFileSync(new URL('../node_modules/@rive-app/canvas-advanced/rive.wasm',import.meta.url))});
+const loader=new r.CustomFileAssetLoader({loadContents:()=>true});const f=await r.load(fs.readFileSync('assets/character/episodes.riv'),loader,false);const a=f.defaultArtboard();const vm=f.defaultArtboardViewModel(a);const v=vm.defaultInstance();const properties=vm.getProperties();const out={artboard:a.name,stateMachines:Array.from({length:a.stateMachineCount()},(_,i)=>a.stateMachineByIndex(i).name),properties:properties.map(p=>({...p,value:p.type==='number'?v.number(p.name)?.value:undefined})),animations:Array.from({length:a.animationCount()},(_,i)=>a.animationByIndex(i).name)};fs.writeFileSync('src/rive-metadata.json',JSON.stringify(out,null,2));console.log(`Inspected ${properties.length} Data properties`);
