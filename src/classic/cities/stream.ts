@@ -20,9 +20,10 @@ import {SAOPAULO_UI} from './sl_saopaulo';
 import {SYDNEY_UI} from './sl_sydney';
 import {LONDON_UI} from './sl_london';
 import {SL_LAGOS_UI} from './sl_lagos';
+import * as REALMS_ART from './vicecity-art';
 
 type Box=[number,number,number,number];
-export type StreamCityUI={art:CityArt;card:any;fronts?:Record<string,{img:any;sign:Box|null;sky:string}>;
+export type StreamCityUI={art:CityArt;card:any;fronts?:Record<string,{img:any;sign:Box|null;sky:string;water?:boolean}>;
  rooms?:Record<string,SceneAsset[]>;layouts?:Record<string,LocationLayout>;
  people?:{FACES:Record<string,number>;POSES:Record<string,{hip:number;hips:number}>}};
 
@@ -39,13 +40,17 @@ export const STREAM_UI:Record<string,StreamCityUI>={
 /** Street-front pictures by front key (`<city>/<place>`), read by places/entrance.tsx. */
 export const STREAM_FRONT_ART:Record<string,any>={};
 export const STREAM_CARDS:Record<string,{card:any}>={};
-for(const [id,ui] of Object.entries(STREAM_UI)){
- STREAM_CARDS[id]={card:ui.card};
- for(const [place,f] of Object.entries(ui.fronts||{})){FRONTS[`${id}/${place}`]={sign:f.sign,sky:f.sky};STREAM_FRONT_ART[`${id}/${place}`]=f.img;}
+/** Hands a city's fronts, rooms, layouts and people to the shared tables. */
+function register(id:string,ui:Partial<StreamCityUI>){
+ for(const [place,f] of Object.entries(ui.fronts||{})){FRONTS[`${id}/${place}`]={sign:f.sign,sky:f.sky,...(f.water?{water:true}:{})};STREAM_FRONT_ART[`${id}/${place}`]=f.img;}
  for(const [room,layers] of Object.entries(ui.rooms||{})){
-  if(!room.startsWith('sl-'))throw new Error(`${id}: room ids start with sl- (${room})`);
+  if(!room.startsWith('sl-')&&!room.startsWith('fw-'))throw new Error(`${id}: room ids start with sl- or fw- (${room})`);
   (locationAssets as any)[room]=layers;
  }
  for(const [room,layout] of Object.entries(ui.layouts||{}))(locationLayouts as any)[room]=layout;
  if(ui.people){Object.assign(CELEBRITY_FACES,ui.people.FACES);for(const [key,p] of Object.entries(ui.people.POSES))NPC_POSES[`${id}_${key}`]=p;}
 }
+for(const [id,ui] of Object.entries(STREAM_UI)){STREAM_CARDS[id]={card:ui.card};register(id,ui);}
+// Fantasy World's Realms (internal id vicecity) isn't a stream city, but its rendered rooms (fw-<place>) and the fronts of
+// all twenty places join the same way (scripts/blender-fantasy-world/emit.py writes vicecity-art.ts).
+register('vicecity',{fronts:REALMS_ART.FRONTS,rooms:REALMS_ART.ROOMS,layouts:REALMS_ART.LAYOUTS});
