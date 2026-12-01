@@ -429,13 +429,13 @@ def hero_festival():
     plane('Sea', (400, 300), (0, 150, -2), mat_water('d-sea', '#2a4a7a'))
     hills('Cliffs', 60, -80, -10, -2, 14, mat_textured('cl', '#5a4a44', '#3e3430', 2, 0.9), n=2, seed=2, depth=20)
     scale = mat_plain('dragon', '#2a3a2a', rough=0.35, coat=0.3); wingm = mat_plain('dwing', '#4a2a2a', rough=0.6)
-    dx, dy, dz = 3, 34, 3.6
+    dx, dy, dz = 4, 46, 3.4
     sphere('Dragon body', 1.6, (dx, dy, dz), scale, scale=(2.2, 0.8, 0.8), segs=24)
     rod('Dragon neck', (dx - 2.8, dy, dz + 0.3), (dx - 5, dy, dz + 2.0), 0.5, scale, r2=0.35)
     sphere('Dragon head', 0.7, (dx - 5.4, dy, dz + 2.2), scale, scale=(1.6, 0.7, 0.7), segs=16)
     rod('Dragon tail', (dx + 3, dy, dz), (dx + 9, dy, dz - 1.5), 0.45, scale, r2=0.05)
     for sy in (-1, 1):
-        mesh('Dragon wing', [(dx - 1.2, dy + sy * 0.6, dz + 0.4), (dx + 1.6, dy + sy * 0.6, dz + 0.4), (dx + 6, dy + sy * 3, dz + 6), (dx - 2, dy + sy * 3, dz + 7.5)], [(0, 1, 2, 3)], wingm)
+        mesh('Dragon wing', [(dx - 1.2, dy + sy * 0.6, dz + 0.4), (dx + 1.6, dy + sy * 0.6, dz + 0.4), (dx + 6.5, dy + sy * 3, dz + 3.2), (dx - 2.5, dy + sy * 3, dz + 4.2)], [(0, 1, 2, 3)], wingm)
     for k in range(3):
         mesh(f'Gull {k}', [(-8 + k * 3, 20, 5 + k), (-7.5 + k * 3, 20, 5.3 + k), (-7 + k * 3, 20, 5 + k)], [(0, 1, 2)], mat_plain('gull', '#1a1a20'))
     save(bpy.context.scene, os.path.join(ROOT, 'assets/vice/live-festival.webp'))
@@ -498,10 +498,9 @@ def hero_deals():
         d.polygon([(0, 0), (W_ / 2, H_ * 0.55), (W_, 0)], fill='#e0cca0', outline='#b8a070')
         d.line((0, H_, W_ / 2, H_ * 0.55), fill='#c8b080', width=3); d.line((W_, H_, W_ / 2, H_ * 0.55), fill='#c8b080', width=3)
     p = P.tex('letter', 700, 460, letter)
-    l = plane('Letter', (1.4, 0.92), (0, 2.5, 1.0), mat_image('letter', p, rough=0.85), rot=(0, 0, 4))
-    uv = l.data.uv_layers.new()
-    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
-        uv.data[i].uv = c
+    l = box('Letter', (1.4, 0.92, 0.01), (0, 2.5, 1.0), mat_textured('letter-paper', '#efe2bc', '#d8c69a', 8, 0.85, bump=0.05), rot=(0, 0, 4))
+    for sx in (-1, 1):
+        rod('Fold', (0, 2.04, 1.012), (sx * 0.7, 2.96, 1.012), 0.004, mat_plain('fold', '#b8a070', rough=0.9))
     wax = mat_plain('wax', '#9a1420', rough=0.3, coat=0.8)
     cyl('Seal', 0.18, 0.04, (0, 2.42, 1.0), wax, verts=32, bev=0.015)
     gold = mat_plain('crown-g', '#F2B23A', rough=0.2, metal=1.0)

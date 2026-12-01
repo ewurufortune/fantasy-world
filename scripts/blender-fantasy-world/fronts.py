@@ -116,11 +116,16 @@ def name(text, x_art, y_art, size, mat, y=-0.4, extrude=0.05, board=None, pad=(0
 
 
 def gilt():
-    return mat_plain('gilt', '#E8B84A', rough=0.25, metal=1.0, coat=0.5)
+    """Painted gilt lettering: bright gold that glows a little, so the name reads from across the street at any hour."""
+    m = mat_plain('gilt', '#F0C050', rough=0.35, metal=0.35, coat=0.5)
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Emission Color'].default_value = col(hexrgb('#FFC860'))
+    b.inputs['Emission Strength'].default_value = 1.6
+    return m
 
 
 def dark_board():
-    return mat_wood('board', '#3a2414', '#1e120a')
+    return mat_wood('board', '#2a180c', '#140a04')
 
 
 def gate(x, w, h, wood=None, arch=True, glow=None, frame=None):
@@ -189,8 +194,8 @@ def f_winterfell(rng):
     for x in (-9.5, -4.0, 9.5):
         box('Snow cap', (1.6, 1.3, 0.25), (x, 0.4, 8.5), snow('wf-snow'))
     gate(DOOR_X, 2.8, 3.6, frame=gs)
-    for x in (-4.6, 0.4):
-        banner('WF banner', x, -0.2, 7.4, 1.4, 3.6, '#5a5e66', '#d8d6d0', 'mountain', '#9a9a9a')
+    for x in (-5.0, 6.3):
+        banner('WF banner', x, -0.2, 7.4, 1.0, 3.2, '#5a5e66', '#d8d6d0', 'mountain', '#9a9a9a')
     name('WINTERFELL', 600, 220, 1.1, gilt(), board=mat_plain('wf-plaque', '#3e3c3a', rough=0.7))
     torches((DOOR_X - 2.2, DOOR_X + 2.2))
     figure('WF guard', -7.0, -1.0, 1.8)
@@ -219,8 +224,8 @@ def f_kingslanding(rng):
     castle_wall(red, 9)
     tower(-8.5, 2.8, 13, red, mat_plain('kl-roof', '#7a2e22', rough=0.6)); tower(10, 2.4, 11, red, mat_plain('kl-roof', '#7a2e22', rough=0.6))
     gate(DOOR_X, 3.0, 3.8, frame=stone('kl-frame', '#c87a62', '#a8624e'))
-    for x in (-3.2, 1.0):
-        banner('KL banner', x, -0.2, 8.0, 1.4, 3.6, '#8a1418', GOLD, 'sun')
+    for x in (6.75,):
+        banner('KL banner', x, -0.2, 8.0, 1.0, 3.6, '#8a1418', GOLD, 'sun')
     name("KING'S LANDING", 560, 215, 1.0, gilt(), board=dark_board())
     figure('KL gold cloak', -6.0, -1.2, 1.85, mat_plain('kl-gold', '#8a6420', rough=0.7))
     return look
@@ -236,7 +241,7 @@ def f_minastirith(rng):
     gate(DOOR_X, 3.2, 4.4, frame=white)
     for k in range(6):
         cyl('Pilaster', 0.3, 9, (-12 + k * 3.0, -0.2, 0), white, verts=16)
-    name('MINAS TIRITH', 560, 210, 1.05, mat_plain('mt-gilt', '#C8A040', rough=0.3, metal=1.0))
+    name('MINAS TIRITH', 560, 210, 1.05, gilt())
     figure('MT guard 1', DOOR_X - 2.4, -0.8, 1.9, mat_plain('mt-black', '#1a1a20', rough=0.5)); figure('MT guard 2', DOOR_X + 2.4, -0.8, 1.9, mat_plain('mt-black', '#1a1a20', rough=0.5))
     return look
 
@@ -346,7 +351,7 @@ def f_hogwarts(rng):
     ground(flags('hw-f', '#6e6660', '#58524c', '#2a2622', 1.0))
     castle_wall(gs, 9, merlon=False)
     roof = mat_plain('hw-roof', '#2a3046', rough=0.5)
-    tower(-9, 2.6, 14, gs, roof); tower(9.5, 2.2, 16, gs, roof); tower(-2, 1.6, 18, gs, roof)
+    tower(-9.5, 2.6, 14, gs, roof); tower(9.5, 2.2, 16, gs, roof); tower(-5.6, 1.4, 18, gs, roof, y=3.0)
     windows((-11, -6.5, -3, 1, 6.5), (2.2, 5.6), 0.8, 1.6, lit('hw-win', '#ffc070', 2.2))
     gate(DOOR_X, 3.0, 4.2, glow='#FFC070', frame=gs)
     name('HOGWARTS', 560, 225, 1.05, gilt())
@@ -366,7 +371,7 @@ def f_novigrad(rng):
     gate(DOOR_X, 3.0, 3.8, frame=st)
     for k in range(4):
         box('House beyond', (4, 4, 6), (-6 + k * 4.2, 6, 6), plaster(f'nv-h{k}', '#e2d4b4', '#c8b490'))
-    for x in (-3.4, 0.6):
+    for x in (-5.3,):
         banner('NV banner', x, -0.2, 7.2, 1.3, 3.2, '#2a4a7a', '#e8e0c8', 'key')
     name('NOVIGRAD', 560, 220, 1.05, gilt(), board=dark_board())
     figure('NV guard', -6.5, -1.0, 1.8)
@@ -398,8 +403,8 @@ def f_cairparavel(rng):
     roof = mat_plain('cp-roof', '#b08a2a', rough=0.35, metal=0.6)
     tower(-9, 2.4, 13, white, roof); tower(9, 2.4, 13, white, roof); tower(-3, 1.8, 15, white, roof)
     gate(DOOR_X, 3.0, 4.0, frame=white)
-    for x in (-5.0, 0.8):
-        banner('CP banner', x, -0.2, 7.6, 1.3, 3.4, '#8a1e1e', GOLD, 'sun')
+    for x in (-5.2,):
+        banner('CP banner', x, -0.2, 7.6, 1.2, 3.4, '#8a1e1e', GOLD, 'sun')
     name('CAIR PARAVEL', 560, 215, 1.0, gilt())
     return look
 
@@ -437,7 +442,7 @@ def f_mountdoom(rng):
     mesh('Lava', [(-11, -1.5, 0.02), (-10.3, -1.5, 0.02), (-8.6, -9, 0.02), (-9.6, -9, 0.02)], [(0, 1, 2, 3)], lava)
     for k in range(10):
         rock('MD boulder', rng.uniform(-12, 12), rng.uniform(-6, -1.5), rng.uniform(0.3, 0.9), rockm)
-    name('MOUNT DOOM', 560, 240, 1.0, mat_plain('md-carve', '#c8582a', rough=0.5), board=mat_plain('md-slab', '#1a1412', rough=0.9))
+    name('MOUNT DOOM', 560, 240, 1.0, gilt(), board=mat_plain('md-slab', '#1a1412', rough=0.9))
     return look
 
 
@@ -485,7 +490,7 @@ def f_court(rng):
     tower(-9, 2.8, 14, red, mat_plain('sc-roof', '#6a2a22', rough=0.6))
     windows((-4, 0, 4), (5.0,), 0.9, 1.8, lit('sc-win', '#ffc070', 1.4))
     gate(DOOR_X, 2.6, 3.6, frame=stone('sc-fr', '#c87a62', '#a8624e'))
-    banner('SC banner', -1, -0.2, 8.2, 1.3, 3.0, '#7a1418', GOLD, 'sun')
+    banner('SC banner', -6.0, -0.2, 8.2, 1.2, 3.0, '#7a1418', GOLD, 'sun')
     name('THE SMALL COUNCIL CHAMBER', 600, 175, 0.62, gilt(), board=dark_board(), pad=(0.35, 0.2))
     figure('SC guard', DOOR_X - 2.2, -0.8, 1.85)
     return look
@@ -502,7 +507,7 @@ def f_police(rng):
         box('Merlon', (0.8, 1.0, 0.8), (x + 0.4, 0.2, 8), st); x += 1.5
     windows((-9, -5, -1, 4.0, 8.5), (4.6,), 0.7, 1.2, lit('gc-win', '#ffb060', 1.2))
     gate(DOOR_X, 2.6, 3.4, frame=st)
-    for x in (-7, -3):
+    for x in (-6.4, -8.6):
         banner('GC banner', x, -0.2, 7.2, 1.2, 3.2, '#c8962a', '#3a1a10', 'tower', '#3a1a10')
     name("THE GOLD CLOAKS' BARRACKS", 600, 175, 0.6, gilt(), board=dark_board(), pad=(0.35, 0.2))
     figure('GC 1', DOOR_X - 2.2, -0.8, 1.85, mat_plain('gc-gold', '#8a6420', rough=0.7)); figure('GC 2', DOOR_X + 2.2, -0.8, 1.85, mat_plain('gc-gold', '#8a6420', rough=0.7))
@@ -542,8 +547,8 @@ def render(front, preview):
     rng = random.Random(sum(map(ord, front)) * 31)
     look = FRONTS[front](rng)
     s = bpy.context.scene
-    s.cycles.samples = 16 if preview else 24
-    s.render.resolution_percentage = 40 if preview else 67
+    s.cycles.samples = 16 if preview else (40 if '--full' in P.ARGS else 24)
+    s.render.resolution_percentage = 40 if preview else (100 if '--full' in P.ARGS else 67)
     png = os.path.join(P.OUT, f'front-{front}.png')
     s.render.filepath = png
     bpy.ops.render.render(write_still=True)
