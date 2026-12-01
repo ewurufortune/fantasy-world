@@ -152,7 +152,7 @@ export const VICE_POST_TYPES=[
   why:'That horse in your portrait. Want to ride it in our procession?',opportunities:[{id:'sl-car',chance:0.1},{id:'sl-brand',chance:0.06}],cats:['flex']},
  {id:'ig.vc-boat',app:'instagram',name:'Room tour',icon:'desktop-outline',stat:'celebrity',blurb:'Your room at The Prancing Pony: the maps, the candles, the sword on the wall.',caption:'my corner of the Pony 🕯️',
   why:'Your room was handsome. Our sweets would look grand on that table.',opportunities:[{id:'sl-brand',chance:0.1},{id:'sl-collab',chance:0.06}],cats:['vlog','flex']},
- {id:'ig.vc-night',app:'instagram',name:'Night at The Chameleon',icon:'wine-outline',stat:'celebrity',blurb:'Priscilla on stage, your company at the front table, every angle.',caption:'last night at The Chameleon 🍷',
+ {id:'ig.vc-night',app:'instagram',name:'Night at The Chameleon',icon:'wine-outline',stat:'celebrity',blurb:'Priscilla and her lute in the lamplight, your company at the front table, every angle.',caption:'last night at The Chameleon 🍷',
   why:'You were the best thing at The Chameleon last night. Come to our feast.',opportunities:[{id:'vc-hang-out',chance:0.12},{id:'sl-house-party',chance:0.08}],cats:['glam','vlog']},
  {id:'ig.vc-money',app:'instagram',name:'Milestone proclamation',icon:'trophy-outline',stat:'fame',blurb:'A herald’s thank-you with your bannermen counted on it.',caption:'to every one of you who rides with me 🛡️',
   why:'Congratulations on the milestone. Dandelion wants to put it in a ballad.',opportunities:[{id:'sl-podcast',chance:0.08},{id:'sl-brand',chance:0.06}],cats:['flex']},
