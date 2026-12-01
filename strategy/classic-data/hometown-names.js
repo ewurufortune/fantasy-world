@@ -3,57 +3,60 @@
 // never share a name. None of these overlap the handout strangers' names (handouts.js), so a stranger asking for money
 // can't be mistaken for someone from home. Tests check both rules.
 
-// [0] men, [1] women.
+// [0] men, [1] women. Made-up names that fit the realms; no franchise character's name.
 export const HOME_FIRST=[
  [
-  'Aaron','Abdul','Adebayo','Ahmed','Alonzo','Alvin','Ambrose','Amos','Anselm','Antoine','Archie','Armando','Arturo','Augustin','Barrett',
-  'Bartholomew','Benny','Bernard','Bertram','Boyd','Brennan','Bruno','Byron','Cedric','Chester','Clarence','Clayton','Cliff','Clyde','Colby',
-  'Cornelius','Curtis','Cyrus','Dale','Dalton','Damien','Darius','Dashawn','Dempsey','Desmond','Dewayne','Dexter','Dominic','Donnell','Dorian',
-  'Duane','Dwight','Earl','Edgar','Efrain','Elijah','Elmer','Emeka','Emmett','Enzo','Ernesto','Errol','Eugene','Everett','Ezekiel',
-  'Fabian','Felipe','Floyd','Forrest','Francis','Frankie','Garrett','Gideon','Gilbert','Gordon','Grady','Gus','Hakeem','Harlan','Harold',
-  'Hector','Herman','Horace','Ignacio','Irving','Isaiah','Ismael','Jabari','Jace','Jarrell','Jasper','Jerome','Jethro','Joaquin','Julius',
-  'Kareem','Keegan','Kendrick','Kenji','Kofi','Lamar','Lance','Laszlo','Lavell','Leland','Leonard','Lionel','Lloyd','Lonnie','Lowell',
-  'Lucius','Mack','Malcolm','Mario','Marvin','Maurice','Maxwell','Mel','Micah','Milo','Mitchell','Montrell','Moses','Murray','Nestor',
-  'Nico','Norman','Obadiah','Odell','Omari','Orlando','Oscar','Otis','Pablo','Percy','Quentin','Rafael','Raheem','Ramon','Randall',
-  'Reggie','Reuben','Rhett','Roland','Roman','Roscoe','Rudy','Rufus','Russell','Santino','Saul','Sergio','Silas','Solomon','Stanley',
-  'Sterling','Tavon','Terrell','Thaddeus','Theo','Tobias','Tremaine','Tyrell','Ulysses','Vernon','Virgil','Wade','Walter','Warren','Wendell',
-  'Wesley','Wilbur','Winston','Xavier','Yusuf','Zachariah','Zeke',
+  'Abelard','Adalbert','Aelfric','Agilbert','Alaric','Aldric','Alwin','Ambrus','Anselm','Anwick','Archibald','Ardal','Arlen','Arnolf','Arvel',
+  'Aubrey','Audric','Aurel','Baldric','Barnaby','Bartram','Bastian','Bede','Benedek','Berengar','Bertolf','Bertram','Blaise','Bramwell','Brannoc',
+  'Brennick','Brice','Baldwin','Cadoc','Caedmon','Calder','Caradoc','Cassian','Castor','Cedran','Cenric','Cerdic','Clement','Colm','Conrad',
+  'Corwin','Crispin','Cuthbert','Cyprian','Dacian','Dagobert','Darrow','Dashiel','Davin','Denholm','Dermot','Destan','Drustan','Dunstan','Eadric',
+  'Eamon','Egbert','Elias','Emeric','Emrys','Endric','Ennis','Erland','Esmond','Evander','Ewan','Faramond','Fergus','Finnian','Fintan',
+  'Florian','Fulke','Gareth','Garrick','Gavran','Gerolt','Gervase','Gilchrist','Giles','Godwin','Gorlan','Griffin','Gunnar','Gwyn','Hadrian',
+  'Halden','Hamish','Hamlin','Harbin','Harlow','Hartwell','Herrick','Hewald','Hollis','Hugo','Idris','Ingram','Isidore','Ivo','Jago',
+  'Jarvis','Jolyon','Joscelin','Kael','Kendric','Kenelm','Kester','Kilian','Lachlan','Laurent','Leander','Lennox','Leofric','Linus','Lorcan',
+  'Lucan','Lucian','Madoc','Magnus','Malachy','Malvern','Marek','Matthias','Merrick','Morcant','Mordecai','Morrow','Niall','Nolan','Norris',
+  'Odran','Oisin','Ormond','Orrin','Osgood','Osric','Oswin','Padraig','Piers','Quillon','Radulf','Rafe','Ragnall','Ranulf','Raoul',
+  'Reinhold','Rennick','Rhodri','Roderick','Rolf','Rory','Rowan','Rupert','Sander','Sedric','Seward','Sigurd','Simeon','Soren','Stellan',
+  'Talfryn','Tancred','Tarquin','Teague','Theobald','Tiernan','Tobin','Torvald','Tristan','Tybalt','Ulric','Valen','Varick','Vaughan','Wace',
+  'Waldo','Warrick','Wendel','Wilfred','Winfrith','Wolcott','Wolfram','Wulfric','Wystan','Yorick','Ywain','Zebedee',
  ],
  [
-  'Abigail','Adaeze','Adele','Agnes','Aisha','Alberta','Alma','Althea','Amara','Amelia','Annette','Antonia','Arlene','Astrid','Aurelia',
-  'Bernadette','Beryl','Bettina','Beverly','Blanca','Bonnie','Candace','Carmen','Cassandra','Celeste','Charmaine','Cheryl','Cleo','Constance','Corinne',
-  'Dahlia','Daisy','Deborah','Delphine','Denise','Dolores','Dominique','Doreen','Dorothy','Ebony','Edith','Eleanor','Elodie','Eloise','Esperanza',
-  'Estelle','Eunice','Evangeline','Faith','Felicia','Fiona','Florence','Francine','Gabriela','Georgia','Geraldine','Gloria','Greta','Gwendolyn','Harriet',
-  'Hazel','Hortense','Imani','Ingrid','Irene','Iris','Ivy','Jacqueline','Janelle','Jeanette','Josephine','Juanita','Judith','Juliet','June',
-  'Kendra','LaToya','Latrice','Lavinia','Leona','Letitia','Lillian','Loretta','Lorraine','Lucinda','Lydia','Mabel','Madeline','Magnolia','Marguerite',
-  'Marisol','Marlene','Matilda','Maxine','Mercedes','Mildred','Minnie','Miriam','Nadine','Naomi','Nell','Noreen','Octavia','Odessa','Olive',
-  'Opal','Ophelia','Paloma','Patrice','Pearl','Penelope','Petra','Philippa','Precious','Priscilla','Quiana','Ramona','Regina','Renee','Rhonda',
-  'Roberta','Rochelle','Rosalind','Roxanne','Ruby','Sabrina','Selma','Serafina','Shanice','Sheila','Simone','Sonia','Stella','Sunita','Sylvia',
-  'Tabitha','Tamsin','Theodora','Valencia','Velma','Veronica','Viola','Vivian','Wanda','Wilhelmina','Winifred','Yolanda','Yvette','Zelda','Zora',
+  'Adela','Aelith','Agatha','Albreda','Aldith','Alienor','Alys','Amabel','Amice','Annora','Anstice','Ardith','Ariadne','Aveline','Avice',
+  'Basilia','Beatrix','Benedicta','Berengaria','Bethan','Blanchefleur','Branwen','Briallen','Brisen','Cailin','Catrin','Cecily','Ceridwen','Christabel','Clemence',
+  'Clotilde','Columba','Coralie','Cressida','Dagny','Delwyn','Demelza','Dervla','Dulcie','Edda','Edeline','Eira','Elfrida','Ellyn','Elowen',
+  'Elspeth','Emmeline','Emony','Enid','Ermengarde','Esclarmonde','Estrild','Esyllt','Ethelind','Eudora','Eulalie','Evadne','Eveleen','Fenella','Ffion',
+  'Flora','Freya','Gillian','Gisela','Gráinne','Grisel','Gunhild','Gwenllian','Gwendolen','Hawise','Heledd','Helewise','Hilda','Honora','Idonea',
+  'Ilse','Imelda','Isaura','Isemay','Isolde','Jehanne','Jessamy','Jocosa','Juliana','Katell','Leofwyn','Lettice','Liesel','Linnea','Linnet',
+  'Lowri','Mabyn','Maelis','Mahault','Malkin','Margery','Maud','Meredith','Mirabel','Nerys','Nesta','Niamh','Odette','Orla','Osyth',
+  'Petronella','Rhiannon','Rohesia','Rosamund','Sabine','Saoirse','Seren','Sidonie','Sybilla','Tegan','Thomasina','Tiphaine','Ursula','Wenna','Ysmay',
+  'Ysolde','Yseult','Zinnia','Aldreda','Amphelisia','Brangwen','Cerys','Dameta','Ebba','Eluned','Ermentrude','Euphemia','Gwladys','Hildegard','Ingeborg',
+  'Iseult','Jacquetta','Juetta','Kenwyn','Lisabet','Mabilia','Melangell','Morgause','Nonna','Oriel','Pernel','Ragna','Richenda','Roswitha','Sanchia',
+  'Solveig','Swanhild','Tangwystl','Theda','Wilmett','Wynflaed','Yolande','Aenor','Clarimond','Dorcas','Eglantine','Gwenith','Brigantia','Melisa',
  ],
 ];
 
+// Family names: made-up houses, villages and trades.
 export const HOME_LAST=[
- 'Abernethy','Achebe','Adeyemi','Albright','Alvarado','Ambrose','Ashford','Atwood','Baptiste','Barksdale','Beaumont','Bellweather','Blackwood','Boateng','Bracken',
- 'Brannigan','Brightwater','Bustamante','Calloway','Carmichael','Castellanos','Chambers','Chen','Cisneros','Coleridge','Cortez','Crenshaw','Culpepper','Dalrymple','Danforth',
- 'Delacroix','Desrosiers','Dominguez','Dorsey','Drummond','Duchamp','Eastwood','Ellington','Esposito','Etheridge','Everhart','Fairweather','Farrow','Fenwick','Figueroa',
- 'Finch','Fitzgerald','Fontaine','Galloway','Garnett','Gentry','Goldberg','Granger','Grimaldi','Guerrero','Haddad','Halloran','Hargrove','Hawthorne','Hendricks',
- 'Hinojosa','Holiday','Ibarra','Iwu','Jaramillo','Jefferson','Kaminski','Kavanagh','Kincaid','Kingsley','Lachance','Langford','Larkin','Leblanc','Lindqvist',
- 'Lockhart','Lombardi','Macintyre','Maldonado','Marchetti','Mbeki','McAllister','Mercado','Merriweather','Montague','Moreau','Nakamura','Navarro','Nightingale','Nwosu',
- 'Oduya','Oyelaran','Pacheco','Palmer','Pemberton','Pettigrew','Quintero','Rafferty','Ramsey','Ravenscroft','Redmond','Rosario','Rutherford','Salazar','Santiago',
- 'Seabrook','Shackleford','Silverman','Singleton','Soto','Stanhope','Sterling','Sutherland','Talbot','Tavares','Thibodeaux','Thornbury','Underwood','Valdez','Vance',
- 'Villanueva','Wainwright','Washington','Whitfield','Wilder','Winslow','Woodard','Yarborough','Yeboah','Zamora','Zimmerman',
+ 'Ambergrave','Ashcombe','Ashdown','Barrowmere','Bellamy','Blackthorn','Brackenridge','Bramblecote','Burrowes','Candlewick','Caskwell','Cinderford','Coldbrook','Crowther','Dalesworth',
+  'Deepwell','Dimmock','Dunmore','Eastgate','Elderberry','Elmsworth','Emberly','Fairbairn','Faircloth','Fallowfield','Fennimore','Fernsby','Foxhollow','Galewood','Gildersleeve',
+  'Goldcrest','Greenhalgh','Greymantle','Hallowmere','Harrowgate','Hartley','Hawkridge','Hearthstone','Heathersage','Hobday','Hollins','Inglethorpe','Ironside','Jessop','Kestrel',
+  'Kettleby','Kingsmere','Lanyon','Larkspur','Lindley','Lockwood','Loxley','Marchbank','Marlowe','Meadowcroft','Merrow','Millbrook','Mossgrove','Netherby','Nettlefold',
+  'Northwold','Norwood','Oldcastle','Ormsby','Pelham','Pennywhistle','Penrose','Quarrington','Quickfoot','Ratcliffe','Redfern','Rowntree','Rushford','Saltmarsh','Sandford',
+  'Scarrow','Sedgwick','Shepherdson','Silverbrook','Sorrell','Stagg','Stonebridge','Strongbow','Swiftwater','Talgarth','Tallowby','Thackeray','Thistlewood','Thornfield','Tillingham',
+  'Treharne','Tunstall','Upcott','Vane','Wainscott','Wakefield','Warbeck','Wetherby','Whitethorn','Whitlock','Wickham','Willowby','Windermere','Winterbourne','Woodhouse',
+  'Wrenfield','Yardley','Yarrow','Yewdale','Ashgrove','Brightmoor','Copperkettle','Dunwold','Fallowmere','Hazeldene','Highcombe','Ivybridge','Kettlewell','Mapleton','Oakhurst',
+  'Rainford','Stillwater','Tamworth',
 ];
 
-// Street names for the friends who stayed on the block.
+// Village nicknames for the friends who stayed in the Shire (the Hobbit who left the Shire backstory).
 export const BLOCK_NICKS=[
- 'Smoke','Peanut','Boogie','Tank','Lil Tee','Junebug','Biscuit','Scooter','Nephew','Bam','Shooter','Pooh','Cash','Ghost','Ducky',
- 'Pumpkin','Man-Man','Lil Ray','Fats','Bones','Spider','Cuz','Tiny','Big Mike','Rico','Whistle','Stack','Chino','Bandit','Trey Deuce',
- 'Sleepy','Mookie','Lil Bit','Champ','Dough','Blue','Ace','Nine','Snoop','Truck',
+ 'Tater','Nibs','Tuck','Button','Muffin','Sprout','Toadstool','Mossy','Puddle','Badger','Dumpling','Copper','Hazelnut','Bumble','Nutmeg',
+  'Sorrel','Thatch','Pickle','Clover','Teasel','Crumpet','Thimble','Burdock','Wick','Acorn','Bramble','Pudding','Fennel','Gooseberry','Turnip',
+  'Mushroom','Haystack','Conker','Bluebell','Tinker','Pebble','Beetle','Sparrow','Ladle','Parsnip',
 ];
-// Online names for the people you met on the internet.
+// Road names: what people call each other on the Wall, on the road and in the witchers' keep.
 export const ONLINE_HANDLES=[
- 'lilvapor','kxngrio','808ghost','yungsaturn','saucegod99','vinylvamp','lofilena','glitchbby','neonbrooks','prodbyflux','moonrocklou','skrrtmonk',
- 'bassheadbex','teddyfm','crunchwrap.wav','sadboysunny','cloudfrog','juicebox_jay','velvetmic','pixelpapi','dripcoast','honeyhaze','zinebaby','ramenrapper',
- 'bluemoth','staticsue','oddkidkai','gloomgirl','snackwave','mintytunes','lowkeyleo','fizzpop','echochamber','rainydaze','tapedeck_t','soggycereal',
+ 'Crowfoot','Ashwhistle','Greywing','Old Lantern','Saltbeard','Thornhand','Nightjar','Frostmane','Emberjack','Ironquill','Rook','Halfpenny',
+  'Ten Toes','Mudlark','Lampwick','Coldsnap','Owlet','Driftwood','Tinderbox','Moth','Sootface','Hollowbones','Whitecap','Kettle',
+  'Quickknife','Bitterleaf','Snowshoe','Grimsby','Longshanks','Cinder','Hookjaw','Blackwell','Wyrmscale','Patches','Tallowcandle','Lanky Wat',
 ];

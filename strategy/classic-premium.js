@@ -7,8 +7,9 @@
 // stays playable, so nobody loses a save.
 // Going Live: Miami (internal id 'vicecity') and Los Angeles are free. Tokyo, Sao Paulo, Sydney, London and Lagos
 // (stream-cities/) need Premium to fly to, the same way Popstar's cities abroad do.
-export const FREE_STREAM_CITIES=['sl_losangeles'];
-export const PREMIUM_STREAM_CITIES=['sl_tokyo','sl_saopaulo','sl_sydney','sl_london','sl_lagos'];
+// Fantasy World has one map (The Realms); Going Live's other cities aren't registered (stream-cities/index.js).
+export const FREE_STREAM_CITIES=[];
+export const PREMIUM_STREAM_CITIES=[];
 export const FREE_CITIES=['vicecity','poppywood','newyork',...FREE_STREAM_CITIES];
 export const PREMIUM_CITIES=['atlanta','london','paris','rio','seoul','tokyo','lagos',...PREMIUM_STREAM_CITIES];
 export const FREE_CLASSIC_SLOTS=1;

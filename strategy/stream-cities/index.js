@@ -16,11 +16,7 @@ import sl_sydney from './sl_sydney.js';
 import LONDON from './sl_london.js';
 import lagos from './sl_lagos.js';
 
-export const STREAM_CITIES=[
- sl_tokyo,
- LOSANGELES,
- SAOPAULO,
- sl_sydney,
- LONDON,
- lagos,
-];
+// Fantasy World has one map, The Realms (classic-cities.js VICECITY). Going Live's other cities stay in the repo but
+// are not registered, so nothing from them reaches a career.
+void [sl_tokyo,LOSANGELES,SAOPAULO,sl_sydney,LONDON,lagos];
+export const STREAM_CITIES=[];

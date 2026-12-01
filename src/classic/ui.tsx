@@ -15,7 +15,8 @@ import {weekLabel} from '../../strategy/classic-dates.js';
 export const C:any=Classic;
 export const clone=(value:any)=>JSON.parse(JSON.stringify(value));
 export const num=(n:number)=>Math.round(n||0).toLocaleString('en-US');
-export const usd=(n:number)=>`${n<0?'-':''}$${num(Math.abs(n))}`;
+// Fantasy World counts money in gold (the name `usd` is the template's).
+export const usd=(n:number)=>`${n<0?'-':''}${num(Math.abs(n))} gold`;
 export const short=(n:number)=>{const a=Math.abs(n||0);return a>=1e9?`${(n/1e9).toFixed(1)}B`:a>=1e6?`${(n/1e6).toFixed(1)}M`:a>=1e3?`${(n/1e3).toFixed(1)}K`:num(n);};
 export const dateLabel=(iso:string)=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 export const idle={id:0,sequence:0};

@@ -375,7 +375,11 @@ const LOCAL_LEADS=['Did you see this? 👀','Caught on stream:','Spotted 📍','
 const X_LEADS=['🚨','this clip is everywhere rn','did you see this??','I can’t stop watching this.','the internet is not ready for this clip.'];
 /** How far into the stream a clip was cut: 0:14:08 to 3:59:59. */
 const vodTime=(r:()=>number)=>{const t=Math.floor(840+r()*13560),h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60;return `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;};
+const FANTASY_PLAIN=true;
 export function streamSpec(result:any,game?:any):(Partial<FramePlan>&{kind:FrameKind})|null{
+ // Fantasy World: deeds play plainly (you, the place, and how it went). The streamer frames below (live chat, clips,
+ // posts) don't belong in the Realms; fantasy frames (a herald's scroll, a bard's song) would plug in here.
+ if(FANTASY_PLAIN)return null;
  if(result?.kind!=='move'||!result.stream)return null;
  const m:any=moveOf(result.id);
  const w=wordsFor(result.id,result.kit||m?.kit||'');

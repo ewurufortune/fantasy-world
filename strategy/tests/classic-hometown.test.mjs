@@ -58,7 +58,7 @@ test('different saves draw different people',()=>{
 
 test('the famous parent texts as Mom or Dad with their real name, and the absent-parent stranger never writes',()=>{
  const s=game('famous-parent');const c=Msg.homeContact(s,'parent'),p=s.paths.parent;
- assert.equal(c.name,/father/.test(p.role)?'Dad':'Mom');
+ assert.equal(c.name,/father/.test(p.role)?'Father':'Mother');
  assert.match(c.tag,new RegExp(p.name));
  const absent=SCENES.find(x=>x.id==='parent');
  assert.equal(absent.need(s),false);assert.equal(absent.need(game('small-town')),true);

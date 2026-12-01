@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {t,setLanguage,getLanguage,subscribeLanguage} from '../src/localization/index.mjs';
 import {reviewed} from '../src/localization/overrides.mjs';
+import {OFFERED_LANGUAGES} from '../src/localization/index.mjs';
+const OFFERED=OFFERED_LANGUAGES.map(l=>l.id);
 import {runtime as E} from '../src/strategy/engine-runtime.js';
 import {createStory,startQuest,storyLine,playerPronouns,STORY_QUESTS} from '../src/story-mode/engine.mjs';
 import {defaultAppearance} from '../src/character.mjs';
 const tokens=s=>(s.match(/\{\w+\}/g)||[]).sort();
-for(const language of ['pt-BR','fr']){
+for(const language of OFFERED.filter(id=>id!=='en')){
  test(`${language}: all extracted strings preserve substitution tokens`,()=>{
   const source=JSON.parse(readFileSync(new URL('../src/localization/source.json',import.meta.url),'utf8'));
   const raw=JSON.parse(readFileSync(new URL(`../src/localization/${language}.json`,import.meta.url),'utf8'));
@@ -33,7 +35,13 @@ for(const language of ['pt-BR','fr']){
  });
 }
 test('language switching notifies subscribers and invalid language falls back safely',()=>{
- setLanguage('en');let calls=0;const stop=subscribeLanguage(()=>calls++);setLanguage('fr');setLanguage('fr');assert.equal(calls,1);stop();setLanguage('pt-BR');assert.equal(calls,1);setLanguage('invalid');assert.equal(getLanguage(),'en');assert.equal(t('Unknown\n  player title'),'Unknown\n  player title');
+ // Switch only between offered languages. With English the only one offered (Fantasy World launches in English),
+ // a language that isn't offered must neither switch nor notify.
+ const other=OFFERED.find(id=>id!=='en');
+ setLanguage('en');let calls=0;const stop=subscribeLanguage(()=>calls++);
+ if(other){setLanguage(other);setLanguage(other);assert.equal(calls,1);assert.equal(getLanguage(),other);stop();setLanguage('en');assert.equal(calls,1);}
+ else{setLanguage('fr');setLanguage('pt-BR');assert.equal(calls,0);assert.equal(getLanguage(),'en');stop();}
+ setLanguage('invalid');assert.equal(getLanguage(),'en');assert.equal(t('Unknown\n  player title'),'Unknown\n  player title');
 });
 test('reviewed menus, numbered chapters and compound labels remain complete',()=>{
  assert.equal(t('Album','pt-BR'),'Álbum');
@@ -50,7 +58,7 @@ test('reviewed menus, numbered chapters and compound labels remain complete',()=
  assert.equal(t('Supporters contribute 12 funds.','fr'),'Les soutiens contribuent à hauteur de 12 fonds.');
 });
 test('translated story emphasis stays balanced',()=>{
- for(const locale of ['pt-BR','fr']){
+ for(const locale of OFFERED.filter(id=>id!=='en')){
   const walk=v=>{if(!v||typeof v!=='object')return;for(const[k,x]of Object.entries(v)){if(['text','yes','no'].includes(k)&&typeof x==='string')assert.equal((t(x,locale).match(/\*\*/g)||[]).length,(x.match(/\*\*/g)||[]).length,x);else if(typeof x==='object')walk(x);}};STORY_QUESTS.forEach(walk);
  }
 });

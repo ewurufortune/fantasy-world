@@ -1,139 +1,135 @@
-// Miami's people: the streamers, creators, gamers, athletes and industry people who fill Streamer Life's city.
-// The big names are real streamers and creators (Fortune's call, 2026-11-26: real people, places and events). Their
-// characters are built from the game's own rig, not drawn to look like them, and they never come up as dates: the
-// romance opportunities (vc-date) only go to the made-up people. Managers, agents and locals are made up.
-// They take the place of Essential Popstar 2's entertainment-industry celebrities in Miami. A few of that roster's
-// stars stay around as celebrity guests (KEEP_POP in classic-vice.js, plus the rappers).
-// Each person can be in the room at the places their crowd hangs out (VICE_VENUES), walks up with the opportunities in
+// The Realms' people: the heroes, wizards, witchers, lords and kings of the big fantasy worlds, plus the innkeepers,
+// smiths and guards who fill Fantasy World's map (docs/world.md). The famous names are the franchises' own characters
+// (Fortune's call, 2026-12-01). They are built from the game's own rig with the outfit generator, never drawn to look
+// like an actor, and they never come up as dates: the romance opportunities (vc-date) only go to the made-up locals.
+// Every franchise character is a grown adult here (the Wizarding World is set after the war).
+// Each person can be in the room at the places their crowd gathers (VICE_VENUES), walks up with the opportunities in
 // `offers`, and is one of the people who call with those opportunities (classic-data/vice-city.js reads `offers`).
-// Streamers also have a platform, which puts them on that platform's rankings (classic-stream.js).
+// Heroes also have a realm, which puts them on that realm's Hall of Heroes (classic-stream.js). Internal realm ids:
+// 'twitch' = Westeros, 'youtube' = Middle-earth, 'kick' = The Continent ('' = on no board).
 //
-// Row: [key, name, grade, sex (m/f), skin (0 light, 1 dark), platform ('twitch' | 'youtube' | 'kick' | ''), who they are, offers]
-// The Kick crowd is last on purpose: everyone above keeps the borrowed look they had before it was added.
+// Row: [key, name, grade, sex (m/f), skin (0 light, 1 dark), realm, who they are, offers]
 const CROWDS={
- streamers:{name:'The big streamers',rows:[
-  ['kai-cenat','Kai Cenat','S','m',1,'twitch','Holds the Twitch subathon record. Streams from his couch for a month at a time and the whole internet tunes in',['sl-collab','sl-guest','sl-house-party']],
-  ['ishowspeed','IShowSpeed','S','m',1,'youtube','Pure chaos on a camera. Barks, backflips in airports and sprints everywhere on his IRL tours',['sl-collab','sl-trip','sl-football']],
-  ['mrbeast','MrBeast','S','m',0,'youtube','Challenge videos with a hundred million views each, and giveaways bigger than most TV shows',['sl-challenge','sl-charity','sl-collab']],
-  ['pokimane','Pokimane','A','f',0,'twitch','Just Chatting veteran with a chat that never sleeps',['sl-collab','sl-charity','sl-guest']],
-  ['shroud','Shroud','A','m',0,'twitch','Former pro with the cleanest aim on the internet. Plays every new shooter first',['sl-showmatch','sl-collab']],
-  ['xqc','xQc','A','m',0,'kick','Reacts to everything, talks faster than chat can read and never logs off. Signed with Kick and took his chat with him',['sl-guest','sl-podcast']],
-  ['cleetus-mcfarland','Cleetus McFarland','B','m',0,'youtube','Florida car YouTuber. Burnouts, drag races and his own racetrack',['sl-car','sl-collab']],
-  ['valkyrae','Valkyrae','B','f',0,'youtube','YouTube’s biggest gaming streamer and a talk-show regular',['sl-podcast','sl-guest','vc-intro']],
-  ['duke-dennis','Duke Dennis','B','m',1,'twitch','AMP member. Started with basketball game videos, now one of the funniest streamers alive',['sl-house-party','sl-collab','vc-hang-out']],
-  ['qtcinderella','QTCinderella','B','f',0,'twitch','Bakes on stream and created the Streamer Awards',['sl-challenge','sl-charity']],
-  ['chrismd','ChrisMD','B','m',0,'youtube','Football challenges and a charity-match regular',['sl-football','sl-challenge']],
-  ['ludwig','Ludwig','B','m',0,'youtube','Former subathon record holder. Runs chess boxing, speedrun races and every odd event you can think of',['sl-showmatch','sl-guest']],
-  ['caseoh','CaseOh','B','m',0,'twitch','Horror games, rage and the best reactions on the internet',['sl-collab','sl-guest']],
-  ['emiru','Emiru','C','f',0,'twitch','Cosplay, cozy games and art streams. Raids everyone she likes',['sl-guest','vc-hang-out']],
-  ['penguinz0','penguinz0','C','m',0,'youtube','Commentary in a perfect monotone. Says what everyone is thinking',['sl-podcast','sl-guest']],
-  ['noah-blake','Noah Blake','D','m',0,'twitch','Fifty viewers on a good night. Thinks this is his year',['sl-collab','vc-hang-out']],
-  ['priya-dev','Priya Dev','D','f',0,'youtube','Day-in-the-life vlogs, one upload a week',['sl-collab','vc-intro']],
+ westeros:{name:'Westeros',rows:[
+  ['daenerys','Daenerys Targaryen','S','f',0,'twitch','Mother of Dragons, Breaker of Chains. Drogon sleeps on the cliffs above Dragonstone and she still wants the Iron Throne',['sl-car','sl-contract','sl-celeb-guest']],
+  ['jon-snow','Jon Snow','A','m',0,'twitch','Once Lord Commander of the Night’s Watch, now back at Winterfell. Knows nothing, says less, fights better than anyone in the North',['sl-collab','sl-fight','sl-creator-group']],
+  ['tyrion','Tyrion Lannister','A','m',0,'twitch','Hand of the King. Drinks, knows things, and books every feast in King’s Landing worth going to',['sl-talkshow','sl-guest','vc-intro']],
+  ['cersei','Cersei Lannister','A','f',0,'twitch','Queen in the Red Keep. Remembers every slight and pays every debt',['sl-contract','sl-frontpage']],
+  ['jaime','Jaime Lannister','B','m',0,'twitch','Kingslayer with a golden hand. Still the best tourney rider in the capital',['sl-showmatch','sl-fight']],
+  ['arya','Arya Stark','B','f',0,'twitch','No one. Trained in Braavos, back in the North, and faster with Needle than you are with anything',['sl-challenge','sl-speedrun','sl-fight']],
+  ['sansa','Sansa Stark','B','f',0,'twitch','Lady of Winterfell. Runs the North’s feasts, its ledgers and its people',['sl-guest','sl-charity','sl-merch']],
+  ['brienne','Brienne of Tarth','B','f',0,'twitch','The first woman knighted in the Seven Kingdoms. Trains anyone willing to get knocked down',['sl-fight','sl-showmatch']],
+  ['bronn','Bronn of the Blackwater','B','m',0,'twitch','Sellsword turned lord. Will teach you a dirty trick for a fair price',['sl-fight','sl-adread','vc-hang-out']],
+  ['tormund','Tormund Giantsbane','B','m',0,'twitch','Wildling chief beyond the Wall. Loud, kind, and always at the Castle Black mess table',['sl-house-party','sl-challenge','vc-hang-out']],
+  ['davos','Davos Seaworth','C','m',0,'twitch','The Onion Knight. Smuggler turned Hand, carves little wooden stags for children',['sl-trip','sl-charity']],
+  ['samwell','Samwell Tarly','C','m',0,'twitch','Maester of the Citadel in Oldtown. Writes everything down',['sl-book','sl-documentary']],
+  ['varys','Varys','C','m',0,'','The Spider. Has a little bird in every hall from Winterfell to Dorne',['sl-frontpage','vc-intro']],
+  ['missandei','Missandei of Naath','C','f',1,'twitch','Daenerys’s adviser. Speaks nineteen languages and translates for the Unsullied',['sl-guest','sl-talkshow']],
+  ['grey-worm','Grey Worm','C','m',1,'twitch','Commander of the Unsullied. Drills his spearmen at dawn on the King’s Landing walls',['sl-fight','sl-showmatch']],
+  ['podrick','Podrick Payne','D','m',0,'twitch','Brienne’s squire. Sings surprisingly well at feasts',['sl-collab','vc-hang-out']],
+  ['hot-pie','Hot Pie','D','m',0,'','Baker at the Inn at the Crossroads. Makes a direwolf loaf for anyone who asks',['sl-adread','sl-meetup']],
  ]},
- irl:{name:'IRL and the chaos crew',rows:[
-  ['fanum','Fanum','B','m',1,'twitch','AMP member and IRL eater. Gets kicked out of somewhere every week',['sl-challenge','sl-meetup']],
-  ['ryan-trahan','Ryan Trahan','C','m',0,'youtube','Penny challenges and walking across the country for charity',['sl-challenge','sl-charity']],
-  ['tiny-tee','Tiny Tee','C','f',1,'twitch','Hands out free stuff to strangers in Bayfront Park and films the reactions',['sl-meetup','sl-charity']],
-  ['clip-king','Clip King','D','m',0,'','Cuts every stream in the city into ten-second clips. Knows everyone',['sl-guest','vc-intro']],
-  ['moe-cam','Moe the Cameraman','D','m',1,'','Holds the camera for whoever pays. Has seen everything',['sl-trip','vc-hang-out']],
-  ['dash-delgado','Dash Delgado','C','m',0,'twitch','Bikes the MacArthur Causeway at 3 AM for an audience',['sl-challenge','sl-collab']],
-  ['gigi-park','Gigi Park','D','f',0,'youtube','Asks strangers awkward questions on Lincoln Road',['sl-collab','vc-date']],
+ middleearth:{name:'Middle-earth',rows:[
+  ['gandalf','Gandalf','S','m',0,'youtube','Gandalf the White. Turns up exactly when he means to, with fireworks for Bilbo’s party in his cart',['sl-celeb-guest','sl-early-access','sl-trip']],
+  ['aragorn','Aragorn','S','m',0,'youtube','King Elessar of Gondor and Arnor. Still sits in the corner of The Prancing Pony with his hood up when he can',['sl-contract','sl-collab','sl-creator-group']],
+  ['legolas','Legolas','A','m',0,'youtube','Prince of the Woodland Realm. Counts his kills against Gimli and wins',['sl-showmatch','sl-challenge']],
+  ['gimli','Gimli','A','m',0,'youtube','Son of Glóin, Lord of the Glittering Caves. Will out-drink and out-talk anyone at the Green Dragon',['sl-challenge','sl-house-party']],
+  ['galadriel','Galadriel','A','f',0,'','Lady of Lothlórien. Gives gifts that turn out to matter',['sl-celeb-guest','sl-early-access']],
+  ['frodo','Frodo Baggins','B','m',0,'youtube','The Ring-bearer. Writes the Red Book at Bag End and doesn’t talk about the Mountain',['sl-book','sl-guest']],
+  ['samwise','Samwise Gamgee','B','m',0,'youtube','Mayor of the Shire and the best gardener in it. Cooks for everybody',['sl-charity','sl-meetup','vc-hang-out']],
+  ['elrond','Elrond','B','m',0,'','Lord of Rivendell. Healer, host, and chair of every council worth sitting on',['sl-talkshow','sl-documentary']],
+  ['arwen','Arwen Undómiel','B','f',0,'youtube','Queen of Gondor, Elrond’s daughter, the best rider in Rivendell',['sl-car','sl-guest']],
+  ['eowyn','Éowyn','B','f',0,'youtube','Shieldmaiden of Rohan, Lady of Ithilien. Slew the Witch-king on the Pelennor Fields',['sl-fight','sl-car']],
+  ['faramir','Faramir','C','m',0,'youtube','Prince of Ithilien. Captain of Gondor’s rangers, reader of old books',['sl-book','sl-collab']],
+  ['boromir','Boromir','B','m',0,'youtube','Captain of the White Tower. Blows the Horn of Gondor at every tourney',['sl-fight','sl-showmatch']],
+  ['merry','Merry Brandybuck','C','m',0,'youtube','Master of Buckland. Knight of the Riddermark and a good friend at the bar',['sl-house-party','sl-collab']],
+  ['pippin','Pippin Took','C','m',0,'youtube','Thain of the Shire, Guard of the Citadel. Can’t keep quiet about anything',['sl-challenge','vc-hang-out']],
+  ['bilbo','Bilbo Baggins','C','m',0,'','There and back again. Throws the biggest birthday party the Shire has ever seen',['sl-book','sl-house-party']],
+  ['butterbur','Barliman Butterbur','D','m',0,'','Landlord of The Prancing Pony in Bree. Forgets everything except your tab',['sl-meetup','vc-intro']],
  ]},
- gamers:{name:'Gamers and esports',rows:[
-  ['tfue','Tfue','A','m',0,'twitch','Florida’s Fortnite champion. Only streams to win',['sl-showmatch','sl-guest']],
-  ['aphmau','Aphmau','B','f',0,'youtube','Builds whole worlds in a block game and tells stories in them',['sl-collab','sl-showmatch']],
-  ['coach-ozzy','Coach Ozzy','C','m',1,'','Runs the Friday brackets at Bird Bowl and scouts streamers for tournaments',['sl-showmatch','vc-intro']],
-  ['jynxzi','Jynxzi','C','m',0,'twitch','Tactical-shooter screamer with the loudest chat on Twitch',['sl-collab','sl-showmatch']],
-  ['nova-reyes','Nova Reyes','C','f',0,'youtube','Game reviews with no sponsors and no mercy',['sl-podcast','sl-guest']],
+ wizarding:{name:'The Wizarding World',rows:[
+  ['harry','Harry Potter','S','m',0,'','Head of the Auror Office. The Boy Who Lived, grown up and tired of being stared at in Hogsmeade',['sl-celeb-guest','sl-fight','sl-collab']],
+  ['hermione','Hermione Granger','A','f',0,'','Minister for Magic. Has read every book in the Hogwarts library and wants you to read one too',['sl-book','sl-talkshow','sl-charity']],
+  ['ron','Ron Weasley','B','m',0,'','Runs Weasleys’ Wizard Wheezes in Hogsmeade with George. Chess genius, Chudley Cannons fan',['sl-adread','sl-showmatch','vc-hang-out']],
+  ['ginny','Ginny Potter','B','f',0,'','Former Holyhead Harpies Chaser, now the Daily Prophet’s Quidditch writer',['sl-football','sl-frontpage']],
+  ['neville','Neville Longbottom','B','m',0,'','Herbology professor at Hogwarts. Pulled the Sword of Gryffindor from the Sorting Hat',['sl-charity','sl-guest']],
+  ['luna','Luna Lovegood','B','f',0,'','Edits The Quibbler. Believes in Crumple-Horned Snorkacks and in you',['sl-podcast','sl-documentary','vc-intro']],
+  ['mcgonagall','Minerva McGonagall','A','f',0,'','Headmistress of Hogwarts. Fair, strict, secretly loves Quidditch',['sl-talkshow','sl-football']],
+  ['hagrid','Rubeus Hagrid','B','m',0,'','Keeper of Keys and Grounds at Hogwarts. Will introduce you to a creature he probably shouldn’t have',['sl-car','sl-challenge']],
+  ['george','George Weasley','C','m',0,'','The other half of Weasleys’ Wizard Wheezes. Every new product gets tested on somebody',['sl-early-access','sl-merch']],
+  ['rosmerta','Madam Rosmerta','C','f',0,'','Landlady of The Three Broomsticks in Hogsmeade. Hears everything first',['sl-meetup','vc-intro']],
+  ['kingsley','Kingsley Shacklebolt','B','m',1,'','Former Minister for Magic. Deep voice, calm hands, still duels like an Auror',['sl-fight','sl-contract']],
+  ['angelina','Angelina Johnson','C','f',1,'','Captain of the Wimbourne Wasps’ reserve side. Fastest Chaser in the league',['sl-football','sl-challenge']],
+  ['lee-jordan','Lee Jordan','C','m',1,'','The voice of Quidditch commentary on the wireless',['sl-podcast','sl-frontpage']],
  ]},
- creators:{name:'Creators and influencers',rows:[
-  ['alix-earle','Alix Earle','A','f',0,'','Miami lifestyle creator with get-ready-with-me videos and a podcast',['sl-merch','sl-podcast']],
-  ['jay-styles','Jay Styles','B','m',1,'youtube','Fashion hauls and sneaker drops',['sl-merch','sl-brand']],
-  ['coco-lux','Coco Lux','B','f',1,'','Model and influencer. Always at the right party',['sl-house-party','vc-date','vc-hang-out']],
-  ['keith-lee','Keith Lee','B','m',1,'','Food reviewer. Has eaten at every ventanita from Versailles to Bird Road',['sl-collab','vc-hang-out']],
-  ['ari-moon','Ari Moon','C','f',0,'twitch','Design District mural artist who paints live',['sl-collab','vc-intro']],
+ continent:{name:'The Continent',rows:[
+  ['geralt','Geralt of Rivia','S','m',0,'kick','The White Wolf. A witcher from Kaer Morhen who takes contracts nobody else will, and grunts about it',['sl-fight','sl-collab','sl-creator-group']],
+  ['yennefer','Yennefer of Vengerberg','A','f',0,'kick','Sorceress. Smells of lilac and gooseberries, and does not suffer fools',['sl-early-access','sl-contract']],
+  ['ciri','Ciri','A','f',0,'kick','Lady of Space and Time, trained at Kaer Morhen. Rides Kelpie through Novigrad faster than the guards can shout',['sl-speedrun','sl-challenge','sl-fight']],
+  ['dandelion','Dandelion','B','m',0,'kick','Bard, poet, owner of The Chameleon. Will turn your deeds into a song whether you like it or not',['sl-podcast','sl-house-party','sl-raid-train']],
+  ['priscilla','Priscilla','B','f',0,'kick','The Lark. Sings The Wolven Storm at The Chameleon and the whole room goes quiet',['sl-podcast','sl-celeb-guest']],
+  ['triss','Triss Merigold','B','f',0,'kick','Sorceress hiding mages out of Novigrad under the Church of the Eternal Fire’s nose',['sl-early-access','sl-guest']],
+  ['vesemir','Vesemir','B','m',0,'kick','The oldest witcher at Kaer Morhen. Teaches the Gauntlet and cooks a terrible stew',['sl-fight','sl-showmatch']],
+  ['zoltan','Zoltan Chivay','C','m',0,'kick','Dwarf, axe, a parrot that swears. Plays Gwent at The Chameleon for the fun of it',['sl-showmatch','vc-hang-out']],
+  ['lambert','Lambert','C','m',0,'kick','Witcher with a sharp tongue. Hates everyone, shows up anyway',['sl-challenge','sl-collab']],
+  ['eskel','Eskel','C','m',0,'kick','Witcher with a scarred face and the kindest manners at Kaer Morhen',['sl-collab','sl-trip']],
+  ['sigismund','Sigismund Dijkstra','B','m',0,'','Former Redanian spymaster. Owns half of Novigrad’s bathhouses and all of its secrets',['sl-contract','vc-intro']],
  ]},
- athletes:{name:'Athletes and fighters',rows:[
-  ['jake-paul','Jake Paul','A','m',0,'','YouTuber turned boxer who fights creators and old champions',['sl-fight','sl-talkshow']],
-  ['raf-montes','Rafa Montes','A','m',0,'','Ex-pro striker. Plays charity matches and loves a viral goal',['sl-football','sl-celeb-guest']],
-  ['noah-lyles','Noah Lyles','B','m',1,'','Olympic sprinter. Races streamers who think they’re fast',['sl-challenge','sl-celeb-guest']],
-  ['ksi','KSI','A','m',1,'youtube','Sidemen founder and Misfits Boxing co-owner. Books the creator fight cards',['sl-fight','sl-brand']],
- ]},
- industry:{name:'Managers, agents and brands',rows:[
-  ['vera-quinn','Vera Quinn','A','f',0,'','Talent manager. Built three of the city’s biggest streamers',['sl-contract','sl-talkshow','vc-intro']],
-  ['milo-hart','Milo Hart','B','m',0,'','Brand partnerships at a big energy-drink company',['sl-brand','sl-merch']],
-  ['dana-cross','Dana Cross','B','f',1,'','Platform partnerships. Signs exclusive contracts',['sl-contract','sl-brand']],
-  ['otis-reed','Otis Reed','C','m',1,'','Books guests for every podcast and talk show in town',['sl-podcast','sl-talkshow']],
-  ['ellie-fox','Ellie Fox','C','f',0,'','Runs the city’s fan meetups and mall tours',['sl-meetup','sl-charity']],
-  ['sam-ortega','Sam Ortega','D','m',0,'','Junior agent who will sign anyone with a webcam',['sl-brand','sl-collab']],
+ narnia:{name:'Narnia',rows:[
+  ['peter','Peter Pevensie','A','m',0,'','High King Peter the Magnificent of Cair Paravel',['sl-contract','sl-fight']],
+  ['susan','Susan Pevensie','B','f',0,'','Queen Susan the Gentle. Best archer in Narnia',['sl-showmatch','sl-charity']],
+  ['edmund','Edmund Pevensie','B','m',0,'','King Edmund the Just. Learned the hard way and judges fairly',['sl-talkshow','sl-guest']],
+  ['lucy','Lucy Pevensie','B','f',0,'','Queen Lucy the Valiant. First through the wardrobe, first to believe',['sl-charity','sl-meetup']],
+  ['caspian','Caspian','A','m',0,'','King Caspian the Tenth. Sails the Dawn Treader to the edge of the world',['sl-trip','sl-car']],
+  ['tumnus','Mr. Tumnus','C','m',0,'','The faun under the lamp-post in the Lantern Waste. Tea, sardines on toast, and a flute',['sl-guest','vc-hang-out']],
+  ['trumpkin','Trumpkin','D','m',0,'','Red dwarf, the king’s messenger. Doesn’t believe in lions until he has to',['sl-trip','sl-challenge']],
+  ['aravis','Aravis Tarkheena','C','f',1,'','Calormene noblewoman who rode north to Narnia and never looked back',['sl-car','sl-speedrun']],
  ]},
  locals:{name:'Locals',rows:[
-  ['night-cashier','Rudy Ferrer (Bird Bowl)','C','m',0,'','Works the late counter at Bird Bowl. Has banned three streamers and loves the attention',['sl-challenge','vc-hang-out']],
-  ['cafecito-lady','Yoli (Versailles Ventanita)','C','f',0,'','Runs the coffee window at Versailles. Your chat adores her',['sl-meetup','vc-hang-out']],
-  ['officer-diaz','Officer Diaz','C','m',0,'','Bayfront Park beat cop. Has had enough of cameras',['sl-charity']],
-  ['shop-owner','Hector Vidal (Speed Shop)','D','m',1,'','Runs a speed shop by the Homestead track. Builds the cars, never goes on camera',['sl-car','vc-hang-out']],
- ]},
- kick:{name:'Kick streamers',rows:[
-  ['adin-ross','Adin Ross','A','m',0,'kick','Kick’s biggest signing. A celebrity on his couch every other week and a chat that never calms down',['sl-guest','sl-podcast','sl-collab']],
-  ['trainwreckstv','Trainwreckstv','B','m',0,'kick','Helped start Kick. Talk streams that run from midnight until the sun comes up over the bay',['sl-podcast','sl-guest']],
-  ['hikaru','Hikaru','B','m',0,'kick','Chess grandmaster. Speedruns blitz on Kick and roasts every move, his own included',['sl-showmatch','sl-guest']],
-  ['lexi-vega','Lexi Vega','D','f',0,'kick','Streams IRL from Ocean Drive on Kick. Three hundred viewers and a mod for every one of them',['sl-collab','vc-hang-out']],
+  ['wren','Wren (Barmaid at The Prancing Pony)','C','f',0,'','Pours the ale in Bree and knows every traveller by their boots',['vc-date','vc-hang-out','sl-meetup']],
+  ['hal','Hal (Smith on the Street of Steel)','C','m',0,'','Forges blades for half the knights in King’s Landing. Burns easy, laughs easier',['vc-date','sl-merch']],
+  ['maera','Maera (Flower seller in Hierarch Square)','C','f',1,'','Sells roses from Toussaint by the Novigrad fountain',['vc-date','vc-intro']],
+  ['corin','Corin (Gate guard of Minas Tirith)','C','m',0,'','Guards the Great Gate on the first circle. Lets you in if you make him laugh',['vc-date','vc-hang-out']],
+  ['isolde','Isolde (Stable master in Hogsmeade)','C','f',0,'','Keeps the Thestrals fed and the carriages running to the castle',['vc-date','sl-car']],
+  ['tobin','Tobin (Ferryman on Blackwater Bay)','D','m',1,'','Rows anyone across the bay for a copper and a story',['vc-date','sl-trip']],
+  ['elsbeth','Elsbeth (Cook at the Castle Black mess)','D','f',0,'','Feeds the Night’s Watch. Her stew is the warmest thing north of Winterfell',['vc-date','vc-hang-out']],
+  ['oren','Oren (Gold Cloak sergeant)','D','m',0,'','City Watch sergeant at the Mud Gate. Seen it all, fined most of it',['sl-charity']],
  ]},
 };
 
 import {KEEP_POP} from '../classic-vice.js';
 import {lookForNpc} from '../../src/classic/vice/npc-looks.mjs';
 import {generateRandomCharacter} from '../../src/random-character.mjs';
-/** Ids of Popstar celebrities still around in Vice City: every rapper, plus a few pop stars. */
-export function keepIds(celebs){return new Set([...celebs.filter(c=>(c.roles||[]).includes('rapper')).map(c=>c.id),...KEEP_POP]);}
+/** Ids of Popstar celebrities still around in the Realms: none (KEEP_POP is empty). */
+export function keepIds(){return new Set(KEEP_POP);}
 
-// Where each crowd hangs out. A place's crowd is everyone whose crowd lists it.
+// Where each crowd gathers. A place's crowd is everyone whose crowd lists it.
 const HANGOUTS={
- streamers:['club','events','grovehouse','gym','knightcenter','bayfront','edgewater','worldcenter','loandepot'],
- irl:['metromover','bayfront','versailles','vizcaya','crandon','jungleisland','umiami','venetianpool','frost'],
- gamers:['birdbowl','edgewater','knightcenter','versailles','frost','umiami'],
- creators:['designdistrict','club','events','crandon','yacht','grovehouse','speedway'],
- athletes:['gym','crandon','speedway'],
- industry:['worldcenter','knightcenter','events','club','court'],
- locals:['metromover','versailles','police','court','jungleisland','venetianpool','mia'],
- kick:['club','grovehouse','edgewater','knightcenter','yacht'],
- stars:['club','events','crandon','grovehouse','bayfront','yacht','gym'],
+ westeros:['winterfell','castleblack','kingslanding','events','court','police','club'],
+ middleearth:['minastirith','rivendell','hobbiton','bree','home','mountdoom','yacht'],
+ wizarding:['hogwarts','hogsmeade','bree','events'],
+ continent:['novigrad','kaermorhen','club','events'],
+ narnia:['cairparavel','lanternwaste','yacht','events'],
+ locals:['bree','home','kingslanding','novigrad','minastirith','hogsmeade','castleblack','police','court','club'],
 };
 export const VICE_CROWDS=Object.fromEntries(Object.entries(CROWDS).map(([id,c])=>[id,c.name]));
 
-// A look for each new person, borrowed from a Popstar celebrity who isn't around in Vice City (same build and skin),
-// with a different shirt, colours and hair so two people never look alike.
 const hash=t=>{let h=2166136261;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h;};
-const isFemale=l=>l.bodyType===1||l.femaleHairStyle!=null;
-function lookFor(key,sex,skin,donors,used){
- const pool=donors.filter(c=>(isFemale(c.look)?'f':'m')===sex&&(c.look.skinTone??0)===skin);
- const h=hash(key);let i=h%pool.length;
- for(let n=0;n<pool.length&&used.has(pool[i].id);n++)i=(i+1)%pool.length;
- used.add(pool[i].id);
- const look={...pool[i].look};
- const v=(h>>>8)%10;
- // Colour variants run 0-9; 10 means none (bare arms, no pants layer), so those stay as they are.
- for(const k of Object.keys(look))if(/Variant$/.test(k)&&look[k]<10)look[k]=(look[k]+v)%10;
- return look;
-}
 
-/** Vice City's people as celebrities: {id, name, grade, roles, offers, look, vice, crowd, parody, blurb}.
- * Anyone with a hand-dressed look in src/classic/vice/npc-looks.mjs wears it (so their face, their pose cut-outs in the
- * operation scenes and their body in the city all match); everyone else borrows one. lookFor still runs for everyone,
- * so the borrowed looks don't shuffle when a hand-dressed look is added. The row's skin column wins over the look's. */
+/** The Realms' people as celebrities: {id, name, grade, roles, offers, look, vice, crowd, platform, blurb}.
+ * Anyone with a hand-dressed look in src/classic/vice/npc-looks.mjs wears it; everyone else gets a look from Popstar's
+ * outfit generator (everydayLook below), seeded by the person so it never changes. The row's skin column wins. */
 export function vicePeople(celebs){
- const keep=keepIds(celebs),donors=celebs.filter(c=>!keep.has(c.id)),used=new Set();
  return Object.entries(CROWDS).flatMap(([crowd,c])=>c.rows.map(([key,name,grade,sex,skin,platform,blurb,offers])=>{
-  const borrowed=lookFor(key,sex,skin,donors,used),own=lookForNpc(name)||lookForNpc(key);
-  return {id:`vc_${key}`,name,grade,roles:['vice',crowd],offers,look:own?{...own,skinTone:skin}:borrowed,vice:true,crowd,platform,blurb};
+  const own=lookForNpc(name)||lookForNpc(key);
+  return {id:`vc_${key}`,name,grade,roles:['vice',crowd],offers,look:own?{...own,skinTone:skin}:everydayLook(`fw:${key}`,sex,skin),vice:true,crowd,platform,blurb};
  }));
 }
 
 /** Who can be in the room at each Vice City place: the crowds that hang out there, plus the stars who stayed. */
 export function viceVenues(people,celebs){
- const keep=[...keepIds(celebs)],out={};
+ const out={};
  for(const p of people)for(const pl of HANGOUTS[p.crowd]||[])(out[pl]||(out[pl]=[])).push(p.id);
- for(const pl of HANGOUTS.stars)(out[pl]||(out[pl]=[])).push(...keep);
  return out;
 }
 

@@ -145,7 +145,8 @@ test('saying yes and never showing up gets you in trouble',()=>{
  const o=S.allOffers(s).find(x=>!x.story);assert.ok(o,'an offer comes in');
  S.book(s,o.key);clear(s);
  const before=Object.values(s.star.drama.counts).reduce((a,b)=>a+b,0),n=s.star.drama.notices.length;
- week(s);week(s);
+ // Play on until the night has come and gone (offers can be dated a couple of weeks out).
+ for(let i=0;i<8&&(i<2||s.week<=o.expires);i++)week(s);
  assert.ok(!S.allOffers(s).some(x=>x.key===o.key));
  assert.ok(s.star.drama.notices.length>n||Object.values(s.star.drama.counts).reduce((a,b)=>a+b,0)>before,'the no-show has consequences');
 });
@@ -267,7 +268,7 @@ test('court mail: a reminder the week your case is in session, once, and word th
  assert.equal(m.length,1);assert.equal(m[0].subject,'Your court date is this week');
  assert.match(m[0].from,/Courthouse Clerk/);
  assert.match(m[0].body,/The promoter v\. you/);assert.match(m[0].body,/because you missed their party/);
- assert.match(m[0].body,/settle for \$/);
+ assert.match(m[0].body,/settle for [\d,]+ gold/);
  D.arrive(s,'court');assert.equal(courtMail(s).length,1,'no second reminder');
  // Skip it: the judgment lands and the mail says so.
  const cash=s.player.money;week(s);

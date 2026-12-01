@@ -113,3 +113,9 @@ export const VICE_OFFER_FRAMES:Record<string,ViceSpec|null>={
  'vc-car-collector':{kind:'igPost',beats:[{action:26}],caption:'new toy',comments:['WHAT','the colour!!','take me for a ride','cash or credit 👀'],cast:cast('contact',[14],{alt:'Frank Lopes'}),crowd:[sil('film-0',-.86,7.6),sil('stand-2',.86,8.2,true)]},
  'vc-magazine-cover':{kind:'magazine',beats:[{action:48}],title:'OCEAN',sub:'The new face of the city',lines:['who is {name}?','the city\'s favourite mystery','where the money comes from (we asked)','pastel season']},
 };
+
+// Fantasy World: none of Vice City's frames (club stories, security cams, burner texts) belong in the Realms, and a
+// few of their ids (vc.club.dance-with, vc.court.steps) are reused by the Realms' own deeds. Clear them so those deeds
+// play plainly.
+for(const k of Object.keys(VICE_MOVE_FRAMES))delete VICE_MOVE_FRAMES[k];
+for(const k of Object.keys(VICE_OFFER_FRAMES))delete VICE_OFFER_FRAMES[k];

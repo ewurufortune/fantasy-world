@@ -210,8 +210,8 @@ test('partners find out about each other sooner or later, and it hurts',()=>{
 });
 
 test('an engagement is news: anyone else you are seeing finds out and confronts you',()=>{
- // A seed where neither partner walks out during the three weeks before the proposal.
- const s=game(2),[a,b]=twoD();dateThem(s,a);befriend(s,b);S.addPartner(s,b.id);
+ // A seed where neither partner walks out during the three weeks before the proposal (re-picked after the reskin moved the random stream).
+ const s=game(1),[a,b]=twoD();dateThem(s,a);befriend(s,b);S.addPartner(s,b.id);
  week(s);week(s);week(s);L.nudgeHeart(s,b.id,100);
  L.ensureLove(s);s.star.love.drama=[];s.star.love.knows={};
  const before=L.heartOf(s,a.id);

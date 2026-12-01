@@ -1,7 +1,8 @@
-// Streamer Life's answer to a release: the Big Stream. You plan one (a format, a guest, a sponsor), spend the weeks
-// before it building hype with your normal streams, and on the night it goes live at Next Week. The weekly report
-// shows the peak and where it landed on the week's Most-Watched Streams chart, the way a release shows its chart debut.
-// It goes on the year's record like any stream, so a big night counts toward the Streamer Awards.
+// Fantasy World's answer to a release: the Great Quest (Going Live's Big Stream; internal names kept). You plan one (a
+// kind of quest, a companion, a patron), spend the weeks before it spreading the rumour with your normal deeds, and it
+// sets out at Next Week. The weekly report shows the crowd and where it landed on the week's Bards' Board, the way a
+// release shows its chart debut. It goes on the year's record like any deed, so a great quest counts toward the Tourney
+// of the Hand.
 //
 // State lives on s.stream: `big` (the one you've planned) and `bigHistory` (every one you've done).
 // classic-stream.js record() adds the hype as you stream; this file plans, cancels and runs the night.
@@ -10,35 +11,35 @@ import {mail} from './classic-career.js';
 import {ensureStream,totalFollowers,fmt,rollStream,scaleStream,record,followerTier,roster,npcFollowers,streamUnit as unit,
  BIG_HYPE_MAX} from './classic-stream.js';
 
-/** The kinds of Big Stream. `at` is the follower count that opens one, `prep` the weeks to build it up, `power` how big
- * a night it is, `cost` what it costs to put on. */
+/** The kinds of Great Quest. `at` is the bannermen count that opens one, `prep` the weeks to spread the rumour,
+ * `power` how big a quest it is, `cost` what it costs to set out. */
 export const BIG_FORMATS=[
- {id:'premiere',name:'Video premiere',at:0,prep:1,power:1.8,cost:200,
-  blurb:'Cut a proper video, premiere it live and watch it with chat.'},
- {id:'irl24',name:'24-hour IRL marathon',at:1000,prep:2,power:2.3,cost:1000,
-  blurb:'A full day and night across Miami with a camera crew, no breaks.'},
- {id:'charity',name:'Charity marathon',at:5000,prep:2,power:2.1,cost:500,charity:true,
-  blurb:'Twelve hours for a good cause. Every tip goes to charity, and it clears your name if chat is angry with you.'},
- {id:'subathon',name:'Subathon',at:25000,prep:2,power:2.9,cost:5000,
-  blurb:'Every new sub adds time to the clock. It runs as long as chat keeps it going.'},
- {id:'fightcard',name:'Your own fight card',at:100000,prep:3,power:3.3,cost:50000,
-  blurb:'You book the arena, the fighters and the main event. The whole internet tunes in.'},
- {id:'festival',name:'Your own streaming festival',at:1000000,prep:3,power:4,cost:250000,
-  blurb:'Two stages at the Arsht Center, every big streamer in the city and you hosting it live.'},
+ {id:'premiere',name:'A tourney run',at:0,prep:1,power:1.8,cost:200,
+  blurb:'Ride every event in the lists at the Tourney Grounds outside King’s Landing in one day: the quintain, the joust and the melee.'},
+ {id:'irl24',name:'A journey along the East Road',at:1000,prep:2,power:2.3,cost:1000,
+  blurb:'Bree to Rivendell in one go: Weathertop, the Last Bridge and the Ford of Bruinen, with no stops at any inn.'},
+ {id:'charity',name:'A relief ride',at:5000,prep:2,power:2.1,cost:500,charity:true,
+  blurb:'Carts of grain to Flea Bottom and herbs to the Houses of Healing in Minas Tirith. Every coin of tribute goes to the cause, and it clears your name if anyone is angry with you.'},
+ {id:'subathon',name:'A night-long vigil on the Wall',at:25000,prep:2,power:2.9,cost:5000,
+  blurb:'Hold the gate at Castle Black from dusk till dawn. Every new bannerman who rides in keeps the torches lit a little longer.'},
+ {id:'fightcard',name:'A monster contract',at:100000,prep:3,power:3.3,cost:50000,
+  blurb:'Take down the griffin of White Orchard on a contract from the Novigrad notice board, with Geralt’s blessing. The whole Continent waits for the news.'},
+ {id:'festival',name:'A dragon hunt',at:1000000,prep:3,power:4,cost:250000,
+  blurb:'Ride after a wild dragon over the Narrow Sea and drive it back to the Dragonmont. Nobody so much as scratches Drogon.'},
 ];
 const FORMATS=new Map(BIG_FORMATS.map(f=>[f.id,f]));
-/** Who sponsors the night. `pay` scales with your followers; `cut` takes a little off the crowd for the ad reads;
- * `heat` stirs up trouble afterwards. */
+/** The patron house behind the quest. `pay` scales with your bannermen; `cut` takes a little off the crowd for the
+ * praise you have to sing; `heat` stirs up trouble afterwards. */
 export const BIG_SPONSORS=[
- {id:'none',name:'No sponsor',pay:0,cut:0,heat:0,blurb:'Nobody to thank but chat.'},
- {id:'drink',name:'G Fuel',pay:1,cut:.05,heat:0,blurb:'The energy drink. Pays well. Two ad reads an hour.'},
- {id:'chair',name:'Secretlab',pay:.7,cut:.02,heat:0,blurb:'The gaming chair you sit in. Pays less, barely noticed.'},
- {id:'adread',name:'RAID: Shadow Legends',pay:3,cut:.05,heat:2,blurb:'The mobile game ad everyone skips. Pays the most by far. Chat won’t like it.'},
+ {id:'none',name:'No patron',pay:0,cut:0,heat:0,blurb:'Nobody to thank but your own bannermen.'},
+ {id:'drink',name:'Honeydukes',pay:1,cut:.05,heat:0,blurb:'The Hogsmeade sweetshop. Pays well. You hand out Chocolate Frogs at every stop.'},
+ {id:'chair',name:'Weasleys’ Wizard Wheezes',pay:.7,cut:.02,heat:0,blurb:'Ron and George’s joke shop. Pays less, and nobody minds a few Puking Pastilles in your saddlebags.'},
+ {id:'adread',name:'Bronn’s Highgarden wine',pay:3,cut:.05,heat:2,blurb:'Bronn wants a toast to his new vintage every hour. Pays the most by far. Everyone groans.'},
 ];
 const SPONSORS=new Map(BIG_SPONSORS.map(x=>[x.id,x]));
 export const sponsorPay=(s,id)=>Math.round((SPONSORS.get(id)?.pay||0)*150*Math.pow(totalFollowers(s)/1000+1,.75));
 
-/** The guests you could book: the city's streamers nearest above you, a few you can reach and one long shot. */
+/** The companions you could ask: the heroes nearest above you, a few you can reach and one long shot. */
 export function guestOptions(s){
  const total=totalFollowers(s),w=s.week;
  const people=roster().filter(p=>!p.handle).map(p=>({id:p.id,name:p.name,platform:p.platform,grade:p.grade,followers:npcFollowers(p,w)})).sort((a,b)=>a.followers-b.followers);
@@ -48,53 +49,53 @@ export function guestOptions(s){
 }
 const guestFee=f=>Math.round(Math.max(100,f*.002)/50)*50;
 
-/** What you can plan right now, for the Live tab. */
+/** What you can plan right now, for the Deeds tab. */
 export function bigView(s){
  const st=ensureStream(s),total=totalFollowers(s),big=st.big;
  return {
   planned:big?{...big,weeksLeft:Math.max(0,big.week-s.week),max:BIG_HYPE_MAX}:null,
-  formats:BIG_FORMATS.map(f=>({...f,locked:total<f.at?`Opens at ${fmt(f.at)} followers.`:''})),
+  formats:BIG_FORMATS.map(f=>({...f,locked:total<f.at?`Opens at ${fmt(f.at)} bannermen.`:''})),
   sponsors:BIG_SPONSORS.map(x=>({...x,amount:sponsorPay(s,x.id)})),
   guests:guestOptions(s),
   history:(st.bigHistory||[]).slice(-5).reverse(),
  };
 }
 
-/** Books a Big Stream. `guest` is a streamer's id from guestOptions (or none), `sponsor` a BIG_SPONSORS id.
- * Pays the cost and the guest's fee now; the sponsor pays now too. Returns a line for the Live tab. */
+/** Plans a Great Quest. `guest` is a hero's id from guestOptions (or none), `sponsor` a BIG_SPONSORS id.
+ * Pays the cost and the companion's fee now; the patron pays now too. Returns a line for the Deeds tab. */
 export function planBigStream(s,{format,guest=null,sponsor='none'}){
  I.active(s);const st=ensureStream(s);
- if(st.big)I.fail(`You already have your ${st.big.name.toLowerCase()} booked.`);
- const f=FORMATS.get(format)||I.fail('Pick what kind of Big Stream.');
- if(totalFollowers(s)<f.at)I.fail(`That opens at ${fmt(f.at)} followers.`);
- const sp=SPONSORS.get(sponsor)||I.fail('Pick a sponsor, or none.');
- const g=guest?guestOptions(s).find(x=>x.id===guest)||I.fail('That guest isn’t available.'):null;
- if(g&&!g.reach)I.fail(`${g.name}’s team says you’re not big enough yet.`);
+ if(st.big)I.fail(`You already have ${st.big.name.toLowerCase()} planned.`);
+ const f=FORMATS.get(format)||I.fail('Pick what kind of quest.');
+ if(totalFollowers(s)<f.at)I.fail(`That opens at ${fmt(f.at)} bannermen.`);
+ const sp=SPONSORS.get(sponsor)||I.fail('Pick a patron, or none.');
+ const g=guest?guestOptions(s).find(x=>x.id===guest)||I.fail('That companion can’t ride with you.'):null;
+ if(g&&!g.reach)I.fail(`${g.name} sends word that you’re not known well enough yet.`);
  const cost=f.cost+(g?g.fee:0),pay=sponsorPay(s,sp.id);
  if(s.player.money+pay<cost)I.fail(`You need ${I.money(cost-pay)} more.`);
  s.player.money+=pay-cost;
  st.big={format:f.id,name:f.name,week:s.week+f.prep,planned:s.week,hype:0,cost,
   guest:g?{id:g.id,name:g.name,followers:g.followers}:null,sponsor:sp.id,sponsorName:sp.name,sponsorPay:pay};
  const when=f.prep===1?'at the end of this week':`in ${f.prep} weeks`;
- return `Your ${f.name.toLowerCase()}${g?` with ${g.name}`:''} goes live ${when}. Everything you stream before then builds the hype.`;
+ return `Your quest, ${f.name.toLowerCase()}${g?`, with ${g.name} at your side`:''}, sets out ${when}. Every deed you do before then spreads the rumour.`;
 }
-/** Calls it off. The cost is gone, and a sponsor wants its money back. */
+/** Calls it off. The cost is gone, and a patron wants its gold back. */
 export function cancelBigStream(s){
  I.active(s);const st=ensureStream(s),big=st.big||I.fail('Nothing is booked.');
  s.player.money-=big.sponsorPay||0;st.big=null;
- return `You called off your ${big.name.toLowerCase()}.${big.sponsorPay?` ${big.sponsorName} took back ${I.money(big.sponsorPay)}.`:''}`;
+ return `You called off ${big.name.toLowerCase()}.${big.sponsorPay?` ${big.sponsorName} took back ${I.money(big.sponsorPay)}.`:''}`;
 }
 
-// ---- the week's Most-Watched Streams ----
-const NPC_WHAT=['Just Chatting','Ranked until sunrise','IRL across Miami','A subathon, day {d}','A reaction marathon','A charity stream','A collab with the house','A speedrun attempt','A cooking stream gone wrong','A watch party','A boxing watch-along','A late-night podcast'];
-/** The ten most-watched streams of a week in the city, and where you'd be on it. Worked out from the week, so it's the
- * same every time it's asked. Your entry is your biggest stream that week. */
-/** Last week's biggest streams in the city, or only one platform's (the Twitch, YouTube and Kick apps). */
+// ---- the week's Bards' Board ----
+const NPC_WHAT=['Tales by the fire at The Prancing Pony','Sparring in the Winterfell yard till sunrise','A ride across the Pelennor Fields','A vigil on the Wall, night {d}','A duel in Hierarch Square','Bread for the Flea Bottom orphans','A hunt with the Bree Rangers','A race round the walls of Novigrad','A feast at the Green Dragon gone wrong','A night at The Chameleon','A bout in the Bits','Songs at The Three Broomsticks'];
+/** The ten most-sung deeds of a week across the Realms, and where you'd be on it. Worked out from the week, so it's the
+ * same every time it's asked. Your entry is your biggest deed that week. */
+/** Last week's most-sung deeds, or only one realm's (Westeros, Middle-earth or the Continent). */
 export function watchChart(s,week=s.week,platform=null){
  const st=ensureStream(s);
  const rows=roster().filter(p=>!platform||p.platform===platform).map(p=>{
   const f=npcFollowers(p,week),u=unit(`${p.id}:${week}:watch`);
-  // Most weeks a channel does a normal stream; now and then it does something huge.
+  // Most weeks a hero does an ordinary deed; now and then something huge.
   const spike=unit(`${p.id}:${week}:spike`)<.06?3+u*4:1;
   return {id:p.id,name:p.name,platform:p.platform,viewers:Math.round(f*(.006+u*.012)*spike),what:NPC_WHAT[Math.floor(unit(`${p.id}:${week}:what`)*NPC_WHAT.length)].replace('{d}',String(2+Math.floor(u*20))),you:false};
  });
@@ -107,14 +108,14 @@ export function watchChart(s,week=s.week,platform=null){
 
 // ---- the night ----
 const NIGHT_LINES={
- premiere:'Chat counted down the last ten seconds together, and the comments never stopped.',
- irl24:'Twenty-four hours, six neighbourhoods and one very tired camera operator.',
- charity:'The donation bar kept filling. Chat cried. You cried.',
- subathon:'The clock kept climbing. Every time it nearly ran out, chat saved it.',
- fightcard:'Walkouts, knockouts and a main event nobody will forget.',
- festival:'Two stages, every big name in the city, and you on the mic all night.',
+ premiere:'The stands counted down your last pass together, and nobody sat down again until the laurels were handed out.',
+ irl24:'Weathertop at dusk, the Last Bridge at midnight and the Ford of Bruinen at dawn, with Elrond waiting at the gate.',
+ charity:'The carts kept rolling in. Flea Bottom cheered. The healers in Minas Tirith wept. So did you.',
+ subathon:'The torches kept burning. Every time one nearly went out, another rider came up the lift to light it.',
+ fightcard:'Three nights tracking it through the Velen fields, one long fight at the ruined tower, and a griffin feather to bring back to Novigrad.',
+ festival:'Over the Narrow Sea and back, the wild dragon turned for the Dragonmont, and every realm saw the sky light up.',
 };
-/** At Next Week: if your Big Stream's night has come, it goes live. Puts the result on `result.bigStream`. */
+/** At Next Week: if your Great Quest's day has come, it sets out. Puts the result on `result.bigStream`. */
 export function bigStreamWeek(s,result){
  const st=ensureStream(s),big=st.big;
  if(!big||s.week<big.week)return null;
@@ -132,8 +133,8 @@ export function bigStreamWeek(s,result){
   sponsor:sp.id==='none'?null:sp.name,platform:rec.platformName,line:NIGHT_LINES[f.id]||'',heat:!!sp.heat};
  (st.bigHistory=st.bigHistory||[]).push(night);
  st.big=null;
- const rankLine=rank&&rank<=10?`It was the #${rank} most-watched stream in the city this week.`:`It didn’t crack the week’s top ten.`;
- mail(s,'Going Live',`${f.name}: ${fmt(rec.viewers)} watching`,`${night.line} Peak ${rec.viewers.toLocaleString('en-US')} watching, +${rec.followers.toLocaleString('en-US')} followers and +${rec.clips.toLocaleString('en-US')} from clips. ${rankLine}${raised?` You raised ${I.money(raised)}.`:''}${sp.heat?` The ${sp.name} sponsorship has chat angry with you.`:''}`);
+ const rankLine=rank&&rank<=10?`It was number ${rank} on the Bards’ Board this week.`:`It didn’t make the top ten on the Bards’ Board.`;
+ mail(s,'The Bards’ Board',`${f.name}: ${fmt(rec.viewers)} watching`,`${night.line} ${rec.viewers.toLocaleString('en-US')} onlookers at the height of it, ${rec.followers.toLocaleString('en-US')} new bannermen and ${rec.clips.toLocaleString('en-US')} more from the tales. ${rankLine}${raised?` You raised ${I.money(raised)}.`:''}${sp.heat?` All those toasts to ${sp.name} have your bannermen grumbling.`:''}`);
  if(result){result.bigStream=night;}
  return night;
 }

@@ -49,6 +49,8 @@ const pick=<T,>(list:T[],r:()=>number)=>list[Math.floor(r()*list.length)%list.le
 /** The frame an off-camera action plays in, or null to play plainly. `rng` is for tests. */
 export function offcamSpec(result:any,rng:()=>number=Math.random):any{
  if(result?.kind!=='move'||!result.offcam)return null;
+ // Fantasy World: quiet hours play plainly (no phone texts or stories in the Realms).
+ if(!pinned)return null;
  if(pinned==='plain'||(!pinned&&rng()>=OFFCAM_FRAMED))return null;
  const kind=(result.offcam.kind||'rest') as Kind;
  const story=pinned?pinned==='close':CLOSE_KINDS.has(kind)&&(last==='texts'||rng()<.5);

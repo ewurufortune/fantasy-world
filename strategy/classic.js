@@ -89,7 +89,7 @@ export const roll=s=>rng(s);
 export const weeksLeft=(s,p)=>Math.max(0,(p?.readyWeek||0)-s.week);
 function ready(s,p,what){const w=weeksLeft(s,p);if(w)fail(`“${p.name}” is still ${p.type==='Video Shoots'?'being shot':'in the studio'}. ${what} in ${w} week${w>1?'s':''}.`);}
 const last=a=>a&&a.length?Number(a[a.length-1])||0:0;
-const money=n=>`$${Math.round(n).toLocaleString('en-US')}`;
+const money=n=>`${Math.round(n).toLocaleString('en-US')} gold`;
 
 // ---- setup ----
 function blankPackage(s,type,name){

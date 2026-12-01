@@ -10,28 +10,27 @@ import {Avatar} from '../ep1/kit';
 import type {P} from '../ui';
 import {F} from './theme';
 
-// Streamer Life's platform apps (Apps tab): Twitch, YouTube and Kick, each in its own look. Each one is your channel
-// on that platform: followers, subs and what a sub pays you there, whether it's the one you stream on (you move only by
-// taking the other one's offer), then that platform's top 50, last week's biggest streams on it, your partner deal and brand jobs, and the
-// city's events. These used to be tiles and a Rankings button on the Live tab (Fortune, 2026-11-30: "move a bunch of
-// these like rankings ... to that").
+// Fantasy World's realm apps (Apps tab): the Hall of Heroes of Westeros, Middle-earth and the Continent, each in its
+// realm's colours. Each one is your standing in that realm: bannermen, tithes and what a bannerman tithes you there,
+// whether it's the banner you ride under (you change only by taking the other realm's offer), then that realm's top 50,
+// last week's greatest deeds in it, your oath and patron work, and the great events. (Internal ids twitch/youtube/kick.)
 const SR:any=Stream,BG:any=Big;
 const fmt=(n:number)=>SR.fmt(n);
-const usd=(n:number)=>`$${Number(Math.round(n)).toLocaleString('en-US')}`;
+const usd=(n:number)=>`${Number(Math.round(n)).toLocaleString('en-US')} gold`;
 type Id='twitch'|'youtube'|'kick';
 type Tab='rankings'|'top'|'partners'|'events';
 
 /** Each platform's own colours: the page, cards, text and its accent. */
 const LOOK:Record<Id,{bg:string;card:string;line:string;text:string;soft:string;accent:string;onAccent:string;icon:any;tagline:string}>={
- twitch:{bg:'#0E0E10',card:'#18181B',line:'#2F2F35',text:'#EFEFF1',soft:'#ADADB8',accent:'#9146FF',onAccent:'#FFFFFF',icon:require('../../../assets/apps/twitch.webp'),tagline:'Creator Dashboard'},
- youtube:{bg:'#FFFFFF',card:'#F2F2F2',line:'#E5E5E5',text:'#0F0F0F',soft:'#606060',accent:'#FF0000',onAccent:'#FFFFFF',icon:require('../../../assets/apps/youtube.png'),tagline:'YouTube Studio'},
- kick:{bg:'#0B0E0F',card:'#191B1F',line:'#24272C',text:'#FFFFFF',soft:'#9AA0A6',accent:'#53FC18',onAccent:'#0B0E0F',icon:require('../../../assets/apps/kick.webp'),tagline:'Creator Dashboard'},
+ twitch:{bg:'#1A1414',card:'#261D1C',line:'#3A2C2A',text:'#F3E9DC',soft:'#BBA99A',accent:'#C0392B',onAccent:'#FFFFFF',icon:require('../../../assets/apps/twitch.webp'),tagline:'Hall of Heroes · Westeros'},
+ youtube:{bg:'#F4EEDC',card:'#FBF7EA',line:'#E2D8BE',text:'#22301E',soft:'#5E6B55',accent:'#3A6B35',onAccent:'#FFFFFF',icon:require('../../../assets/apps/youtube.png'),tagline:'Hall of Heroes · Middle-earth'},
+ kick:{bg:'#10141C',card:'#1A2030',line:'#273049',text:'#EEF1F8',soft:'#9BA6BE',accent:'#5B7FD0',onAccent:'#FFFFFF',icon:require('../../../assets/apps/kick.webp'),tagline:'Hall of Heroes · The Continent'},
 };
-/** What each platform says about itself on your channel page. */
+/** What each realm says about itself on your page. */
 const PITCH:Record<Id,string>={
- twitch:'The home of live streaming. The biggest crowd for going live, and Twitch keeps half of every sub.',
- youtube:'Where your clips land. Every Twitch and Kick stream you do gets clipped here, and YouTube keeps 30% of a membership.',
- kick:'Kick keeps only 5% of a sub, so each one pays you almost double what Twitch does. Its crowd is smaller, and Kick pays big signing bonuses to pull streamers over from Twitch.',
+ twitch:'The biggest crowds in the Realms. The Iron Throne takes half of every tithe your bannermen pay.',
+ youtube:'Where the bards carry your tale. Every deed in Westeros or the Continent is sung here too, and the kings of Gondor and Arnor take 30%.',
+ kick:'Novigrad takes only 5% of a tithe, so each bannerman pays you almost double what Westeros does. Its crowds are smaller, and the Continent pays big gold to pull heroes away from Westeros.',
 };
 
 export function PlatformApp({game,id}:P&{id:Id}){
@@ -42,19 +41,19 @@ export function PlatformApp({game,id}:P&{id:Id}){
  const contract=SR.activeContract(game);
  const subs=main?st.subs:Math.round(followers*.02),subPay=Math.round(subs*plat.subPay*(contract&&contract.platform===id?contract.subMult:1));
  const unit=plat.unit;
- // You stream on one platform at a time. You move only by taking the other one's offer, which plays as a weekly scene
+ // You ride under one banner at a time. You move only by taking the other realm's offer, which plays as a weekly scene
  // (classic-stream.js SWITCH_TIERS), so there's no switch button here.
  const mainName=SR.PLATFORMS[st.platform].name;
- const status=main?(contract&&contract.platform===id&&contract.exclusive?`You stream here exclusively: ${contract.until-game.week+1} weeks left on your deal.`:'You stream here exclusively.')
-  :id==='youtube'?`Clips of your ${mainName} streams land here.`
-  :followers?`You stream on ${mainName} now. ${fmt(followers)} followers stayed behind here.`
-  :`You stream on ${mainName}. If ${plat.name} wants you, they’ll make you an offer.`;
+ const status=main?(contract&&contract.platform===id&&contract.exclusive?`You’re sworn to this realm: ${contract.until-game.week+1} weeks left on your oath.`:'You ride under this banner.')
+  :id==='youtube'?`The bards carry your ${mainName} deeds here.`
+  :followers?`You ride for ${mainName} now. ${fmt(followers)} bannermen stayed behind here.`
+  :`You ride for ${mainName}. If ${plat.name} wants you, they’ll make you an offer.`;
  const t=(c:any)=>({color:c});
  return <ScrollView style={{flex:1,backgroundColor:L.bg}} contentContainerStyle={a.page} showsVerticalScrollIndicator={false}>
   <View style={a.brand}>
    <Image source={L.icon} style={a.brandIcon}/>
    <View style={{flex:1}}><Text style={[a.brandName,t(L.text)]}>{plat.name}</Text><Text style={[a.brandTag,t(L.soft)]}>{L.tagline}</Text></View>
-   {main?<View style={[a.livePill,{backgroundColor:banned?'#555':'#EB0400'}]}><Text style={a.livePillText}>{banned?'SUSPENDED':'● YOU GO LIVE HERE'}</Text></View>:null}
+   {main?<View style={[a.livePill,{backgroundColor:banned?'#555':'#EB0400'}]}><Text style={a.livePillText}>{banned?'BANISHED':'⚑ YOUR BANNER'}</Text></View>:null}
   </View>
 
   <View style={[a.channel,{backgroundColor:L.card,borderColor:main?L.accent:L.line}]}>
@@ -62,16 +61,16 @@ export function PlatformApp({game,id}:P&{id:Id}){
     <Avatar name={game.player?.name||'You'} size={56}/>
     <View style={{flex:1,minWidth:0}}>
      <Text style={[a.chName,t(L.text)]} numberOfLines={1}>{game.player?.name||'You'}</Text>
-     <Text style={[a.chSub,t(L.soft)]}>{`#${you.rank} in Miami on ${plat.name}`}</Text>
+     <Text style={[a.chSub,t(L.soft)]}>{`#${you.rank} in ${plat.name}`}</Text>
     </View>
    </View>
    <View style={a.statRow}>
     <Stat L={L} value={fmt(followers)} label={unit}/>
-    <Stat L={L} value={fmt(subs)} label={id==='youtube'?'members':'subs'}/>
-    <Stat L={L} value={usd(subPay)} label="subs pay / wk"/>
+    <Stat L={L} value={fmt(subs)} label="sworn"/>
+    <Stat L={L} value={usd(subPay)} label="tithes / wk"/>
    </View>
    <Text style={[a.pitch,t(L.soft)]}>{PITCH[id]}</Text>
-   {banned?<Text style={[a.pitch,{color:'#FF6B6B'}]}>{`${plat.name} suspended you until next week. Your streams go out on ${SR.PLATFORMS[SR.backupOf(game)].name} until then.`}</Text>:null}
+   {banned?<Text style={[a.pitch,{color:'#FF6B6B'}]}>{`${plat.name} has banished you until next week. Your deeds are sung in ${SR.PLATFORMS[SR.backupOf(game)].name} until then.`}</Text>:null}
    <View style={[a.status,{borderColor:main?L.accent:L.line}]}>
     <Ionicons name={main?'radio':id==='youtube'?'film':'lock-closed'} size={16} color={main?L.accent:L.soft}/>
     <Text style={[a.statusText,t(main?L.text:L.soft)]}>{status}</Text>
@@ -79,7 +78,7 @@ export function PlatformApp({game,id}:P&{id:Id}){
   </View>
 
   <View style={[a.tabs,{borderColor:L.line}]}>
-   {([['rankings','Top 50'],['top','Top streams'],['partners','Partners'],['events','Events']] as [Tab,string][]).map(([k,label])=>
+   {([['rankings','Top 50'],['top','Great deeds'],['partners','Oaths'],['events','Events']] as [Tab,string][]).map(([k,label])=>
     <Pressable key={k} accessibilityRole="tab" accessibilityState={{selected:tab===k}} onPress={()=>{tapHaptic();setTab(k);}} style={[a.tab,tab===k&&{borderBottomColor:L.accent}]}>
      <Text style={[a.tabText,t(tab===k?L.text:L.soft)]}>{label}</Text>
     </Pressable>)}
@@ -107,7 +106,7 @@ function Rankings({L,game,board,unit}:{L:Look;game:any;board:any;unit:string}){
   <Text style={[a.num,{color:L.soft}]}>{fmt(r.followers)}</Text>
  </View>;};
  return <View>
-  <Text style={[a.note,{color:L.soft}]}>{`Miami’s top ${SR.RANK_SIZE} by ${unit}. Updated every Next Week.${you.rank>SR.RANK_SIZE?` You need ${fmt(Math.max(0,board.cutoff-you.followers))} more to make it.`:''}`}</Text>
+  <Text style={[a.note,{color:L.soft}]}>{`${board.name}’s top ${SR.RANK_SIZE} heroes by ${unit}. Updated every Next Week.${you.rank>SR.RANK_SIZE?` You need ${fmt(Math.max(0,board.cutoff-you.followers))} more to make it.`:''}`}</Text>
   {board.rows.map(row)}
   {you.rank>SR.RANK_SIZE?row(you):null}
  </View>;
@@ -118,10 +117,10 @@ function TopStreams({L,game,id}:{L:Look;game:any;id:Id}){
   <Text style={[a.rank,{color:L.text}]}>{r.rank}</Text>
   <Avatar name={r.you?game.player?.name||r.name:r.name} celebId={r.you?null:r.id} size={40}/>
   <View style={{flex:1,minWidth:0}}><Text style={[a.name,{color:L.text,flex:0}]} numberOfLines={1}>{r.you?'You':r.name}</Text><Text style={[a.what,{color:L.soft}]} numberOfLines={1}>{r.what}</Text></View>
-  <View style={{alignItems:'flex-end'}}><Text style={[a.num,{color:L.text}]}>{fmt(r.viewers)}</Text><Text style={[a.what,{color:L.soft}]}>watching</Text></View>
+  <View style={{alignItems:'flex-end'}}><Text style={[a.num,{color:L.text}]}>{fmt(r.viewers)}</Text><Text style={[a.what,{color:L.soft}]}>onlookers</Text></View>
  </View>;
  return <View>
-  <Text style={[a.note,{color:L.soft}]}>Last week’s biggest single streams in Miami on this platform, by peak viewers.</Text>
+  <Text style={[a.note,{color:L.soft}]}>Last week’s greatest single deeds in this realm, by onlookers.</Text>
   {c.top.map(row)}
   {c.you&&c.you.rank>10?row(c.you):null}
  </View>;
@@ -136,11 +135,11 @@ function Partners({L,game,id}:{L:Look;game:any;id:Id}){
   {progress!=null?<View style={[a.bar,{backgroundColor:L.line}]}><View style={{height:4,borderRadius:2,width:`${Math.round(progress*100)}%`,backgroundColor:L.accent}}/></View>:null}
  </View>;
  return <View style={{gap:10}}>
-  {mine?card(`${SR.PLATFORMS[id].name} ${contract.exclusive?'exclusive':'partner'}`,`${contract.until-week+1} wk left`,`Subs pay ${Math.round((contract.subMult-1)*100)}% more${contract.exclusive?'. You can’t stream anywhere else until it ends.':'.'}`)
-   :<Text style={[a.note,{color:L.soft}]}>{contract?`Your partner deal is with ${SR.PLATFORMS[contract.platform].name}.`:`No ${SR.PLATFORMS[id].name} deal yet. Dana Cross signs them: she turns up at the World Center and the Knight Center once you’re worth signing.`}</Text>}
-  {duties.length?<Text style={[a.section,{color:L.soft}]}>BRAND JOBS</Text>:null}
-  {duties.map((d:any)=>card(d.brand,`${d.done}/${d.need}`,`${cap(SR.DUTY_NAMES[d.cat])} streams · ${usd(d.bonus)} when done · ${d.until-week+1} wk left`,d.done/d.need))}
-  {group?<>{<Text style={[a.section,{color:L.soft}]}>CREATOR GROUP</Text>}{card(cap(group.name),`${group.until-week+1} wk`,'+10% followers on every stream')}</>:null}
+  {mine?card(`Sworn to ${SR.PLATFORMS[id].name}`,`${contract.until-week+1} wk left`,`Tithes pay ${Math.round((contract.subMult-1)*100)}% more${contract.exclusive?'. You can’t ride under another banner until it ends.':'.'}`)
+   :<Text style={[a.note,{color:L.soft}]}>{contract?`Your oath is to ${SR.PLATFORMS[contract.platform].name}.`:`No oath to ${SR.PLATFORMS[id].name} yet. Its envoys find you once you’re worth swearing.`}</Text>}
+  {duties.length?<Text style={[a.section,{color:L.soft}]}>PATRON WORK</Text>:null}
+  {duties.map((d:any)=>card(d.brand,`${d.done}/${d.need}`,`${cap(SR.DUTY_NAMES[d.cat])} deeds · ${usd(d.bonus)} when done · ${d.until-week+1} wk left`,d.done/d.need))}
+  {group?<>{<Text style={[a.section,{color:L.soft}]}>COMPANY</Text>}{card(cap(group.name),`${group.until-week+1} wk`,'+10% bannermen on every deed')}</>:null}
  </View>;
 }
 function Events({L,game}:{L:Look;game:any}){

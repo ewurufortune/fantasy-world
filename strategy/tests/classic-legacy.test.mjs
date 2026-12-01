@@ -122,7 +122,7 @@ test('a stake offer nobody answers is sold for you',()=>{
  assert.equal(s.player.money,m+40000);
  assert.equal(s.legacy.investments.length,0);
  const n=cardsFor(s,'stake').find(x=>x.scene==='stake-auto');
- assert.match(words(noticeCard(s,n)),/so I sold your stake for \$40,000/);
+ assert.match(words(noticeCard(s,n)),/so I sold your stake for 40,000 gold/);
  // And through the real week, a second time.
  const g=game(12);g.legacy={investments:[{id:'x2',key:2,name:c.name,what:c.what,buyer:c.buyer,win:c.win,sour:c.sour,bust:c.bust,paid:25000,week:0,due:0,asking:true,offer:40000}]};
  Legacy.ensureLegacy(g);Stories.storyKit.ask(g,'stake','stake-offer',{stake:'x2',name:c.name,paid:25000,weeks:9,buyer:c.buyer,win:c.win,offer:40000});

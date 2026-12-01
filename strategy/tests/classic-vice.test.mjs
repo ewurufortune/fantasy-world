@@ -4,21 +4,25 @@ import * as C from '../classic.js';
 import * as S from '../classic-star.js';
 import {VICE_OPPORTUNITIES} from '../classic-data/vice-city.js';
 import {POPSTAR_PLACES} from '../classic-vice.js';
+import {CITIES} from '../classic-cities.js';
 
 // Vice City is its own game: none of Essential Popstar's places, actions or opportunities reach a Vice City career.
 const game=(seed=4)=>{const s=C.createClassicGame({name:'Nova',seed,startDate:'2026-01-05T12:00:00Z'});s.player.money=1e7;S.ensureStar(s);return s;};
 const VICE_IDS=new Set(VICE_OPPORTUNITIES.map(o=>o.id));
+// The Realms' own places (Winterfell, Rivendell, Hogwarts, Novigrad...): their deeds are named `<place>.<deed>`.
+const REALM_PLACES=CITIES.find(c=>c.id==='vicecity').unique.map(p=>p.id);
 
-test('Miami has no label, arena, studio, film lot or airport, and its places are all on the map',()=>{
+test('the Realms have no label, arena, studio, film lot or airport, and their places are all on the map',()=>{
  const s=game(),ids=S.placesHere(s).map(p=>p.id);
  for(const id of POPSTAR_PLACES)assert.ok(!ids.includes(id),`${id} is off the map`);
- for(const id of ['bayfront','edgewater','grovehouse','speedway','metromover','versailles','club','crandon'])assert.ok(ids.includes(id),`${id} is open from day one`);
+ assert.equal(REALM_PLACES.length,14);
+ for(const id of [...REALM_PLACES,'club'])assert.ok(ids.includes(id),`${id} is open from day one`);
  for(const p of S.placesHere(s))for(const m of S.placeMoves(s,p.id))assert.ok(!m.locked||!/Opens when/.test(m.locked),`${m.id} is not locked by standing`);
 });
 
-test('only Vice City actions show, and no Popstar career actions',()=>{
- const s=game();
- for(const p of S.placesHere(s))for(const m of S.placeMoves(s,p.id))assert.ok(m.id.startsWith('vc.')||/^(bayfront|worldcenter|designdistrict|edgewater|grovehouse|birdbowl|speedway|jungleisland|frost|vizcaya|venetianpool|umiami|loandepot|gym|crandon|metromover|versailles|knightcenter|mia)\./.test(m.id),`${m.id} is Vice City's`);
+test('only the Realms’ deeds show, and no Popstar career actions',()=>{
+ const s=game(),realm=new RegExp(`^(${REALM_PLACES.join('|')})\\.`);
+ for(const p of S.placesHere(s))for(const m of S.placeMoves(s,p.id))assert.ok(m.id.startsWith('vc.')||realm.test(m.id),`${m.id} is the Realms'`);
  assert.equal(S.careerActions(s).length,0);
 });
 

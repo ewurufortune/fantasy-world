@@ -24,7 +24,7 @@ test('flying changes the city, keeps every place, and reads city names',()=>{
   assert.equal(S.cityOf(s).id,c.id);
   for(const p of S.PLACES)assert.equal(S.place(p.id).name,placeIn(c.id,p).name);
  }
- const t=game();S.ensureStar(t);assert.equal(S.place('police').name,'Miami PD');
+ const t=game();S.ensureStar(t);assert.equal(S.place('police').name,'The Gold Cloaks’ Barracks');
 });
 
 test('every city has places of its own, with working actions and opportunities',()=>{
@@ -51,7 +51,7 @@ test('every city has places of its own, with working actions and opportunities',
 
 test("a city's own places show only on its map, and their actions only work there",()=>{
  const s=game();S.ensureStar(s);
- assert.ok(S.placesHere(s).some(p=>p.id==='bayfront'),'Miami has Bayfront Park');
+ assert.ok(S.placesHere(s).some(p=>p.id==='winterfell'),'the Realms have Winterfell');
  S.flyTo(s,'poppywood');S.ensureStar(s);
  const here=()=>S.placesHere(s).map(p=>p.id);
  assert.ok(here().includes('pier'));assert.ok(!here().includes('westend'));
@@ -83,7 +83,7 @@ test('Universal Records is in every city; each city has its own club, studio and
   assert.equal(new Set(names).size,POPSTAR_CITIES.length,`every city's ${id} has its own name: ${names}`);
   for(const n of names)assert.doesNotMatch(n,/Velour|Starlight|Skylark/);
  }
- for(const c of POPSTAR_CITIES)assert.equal(placeIn(c.id,S.PLACES.find(p=>p.id==='label')).name,'Universal Records');
+ for(const c of POPSTAR_CITIES.filter(c=>c.id!=='vicecity'))assert.equal(placeIn(c.id,S.PLACES.find(p=>p.id==='label')).name,'Universal Records');
  const s=game();S.ensureStar(s);S.flyTo(s,'paris');S.ensureStar(s);
  assert.equal(S.place('club').name,'Le Faubourg');assert.equal(S.place('jet').name,'Charles de Gaulle');
  const party=S.careerActions(s).find(a=>a.id==='celebrity.birthday');

@@ -6,8 +6,11 @@ import {ACTIVITIES,activityFor} from '../src/classic/stream-activities.mjs';
 import {actions,stationaryPerformance} from '../src/character.mjs';
 import {CITIES} from '../strategy/classic-cities.js';
 import {STREAM_CITIES} from '../strategy/stream-cities/index.js';
+import {VICE_MOVES} from '../strategy/classic-data/vice-city.js';
 
-const ids=new Set([...CITIES.find(c=>c.id==='vicecity').unique,...STREAM_CITIES.flatMap(c=>c.unique)].flatMap(p=>(p.moves||[]).map(m=>m.id)));
+// Every deed in the Realms: the unique places' own and the shared places' (`vc.club.dance`, event deeds and so on).
+const deeds=[...CITIES.find(c=>c.id==='vicecity').unique,...STREAM_CITIES.flatMap(c=>c.unique)].flatMap(p=>p.moves||[]).concat(VICE_MOVES);
+const ids=new Set(deeds.map(m=>m.id));
 
 test('every activity names real Streamer Life actions, each in one activity only', ()=>{
  const seen=new Map();
@@ -28,7 +31,12 @@ test('combos only use moves the Rive file animates, and instruments only with mo
  }
 });
 
-test('the boxing gym boxes', ()=>{
- assert.deepEqual(activityFor('gym.train')?.combo.map(id=>actions[id]).slice(0,2),['Jab','Overhand punch']);
+test('every deed you do on camera plays an activity', ()=>{
+ const none=deeds.filter(m=>!m.offStream&&!activityFor(m.id)).map(m=>m.id);
+ assert.deepEqual(none,[]);
+});
+
+test('the Winterfell training yard boxes', ()=>{
+ assert.deepEqual(activityFor('winterfell.yard')?.combo.map(id=>actions[id]).slice(0,2),['Jab','Overhand punch']);
  assert.equal(activityFor('no.such-action'),null);
 });

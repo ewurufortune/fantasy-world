@@ -8,7 +8,7 @@ let configured:Promise<typeof import('react-native-purchases').default>|undefine
 async function sdk(){
  if(Platform.OS==='web'||Constants.appOwnership==='expo')throw new Error('Purchases are available in the iPhone and Android builds.');
  if(!configured)configured=(async()=>{
-  const key=Platform.OS==='ios'?(process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || ''):(process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY || '');
+  const key=Platform.OS==='ios'?(process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'appl_MZduXcpzItZHEohBKVjYIoplmLU'):(process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY || '');
   if(!key)throw new Error('The store is not connected yet.');
   const {default:Purchases}=await import('react-native-purchases');
   Purchases.configure({apiKey:key});return Purchases;
