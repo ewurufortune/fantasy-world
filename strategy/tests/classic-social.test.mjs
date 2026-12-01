@@ -100,7 +100,8 @@ test('a fan campaign grows the fanbase when it finishes',()=>{
 
 test('crises arrive early in the month and responses apply their cost',()=>{
  const s=game('2026-01-26T12:00:00Z');
- for(let i=0;i<12&&!s.council.crises.length;i++)C.nextWeek(s);
+ // Each month opens with a 35% roll per role, so give it half a year: the realm’s random stream shifted with the reskin.
+ for(let i=0;i<26&&!s.council.crises.length;i++)C.nextWeek(s);
  assert.ok(s.council.crises.length>0);
  const c=s.council.crises[0];
  assert.ok(c.pendingDecision.options.length>=4);
@@ -113,7 +114,8 @@ test('crises arrive early in the month and responses apply their cost',()=>{
 
 test('hiring the missing role ends that crisis',()=>{
  const s=game('2026-01-26T12:00:00Z');
- for(let i=0;i<12&&!s.council.crises.length;i++)C.nextWeek(s);
+ // Each month opens with a 35% roll per role, so give it half a year: the realm’s random stream shifted with the reskin.
+ for(let i=0;i<26&&!s.council.crises.length;i++)C.nextWeek(s);
  const c=s.council.crises[0];
  S.hireStaff(s,c.roleAffected);
  assert.ok(!s.council.crises.includes(c));

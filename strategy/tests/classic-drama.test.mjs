@@ -145,7 +145,8 @@ test('saying yes and never showing up gets you in trouble',()=>{
  const o=S.allOffers(s).find(x=>!x.story);assert.ok(o,'an offer comes in');
  S.book(s,o.key);clear(s);
  const before=Object.values(s.star.drama.counts).reduce((a,b)=>a+b,0),n=s.star.drama.notices.length;
- week(s);week(s);
+ // Play on until the night has come and gone (offers can be dated a couple of weeks out).
+ for(let i=0;i<8&&(i<2||s.week<=o.expires);i++)week(s);
  assert.ok(!S.allOffers(s).some(x=>x.key===o.key));
  assert.ok(s.star.drama.notices.length>n||Object.values(s.star.drama.counts).reduce((a,b)=>a+b,0)>before,'the no-show has consequences');
 });
