@@ -116,11 +116,16 @@ def name(text, x_art, y_art, size, mat, y=-0.4, extrude=0.05, board=None, pad=(0
 
 
 def gilt():
-    return mat_plain('gilt', '#E8B84A', rough=0.25, metal=1.0, coat=0.5)
+    """Painted gilt lettering: bright gold that glows a little, so the name reads from across the street at any hour."""
+    m = mat_plain('gilt', '#F0C050', rough=0.35, metal=0.35, coat=0.5)
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Emission Color'].default_value = col(hexrgb('#FFC860'))
+    b.inputs['Emission Strength'].default_value = 1.6
+    return m
 
 
 def dark_board():
-    return mat_wood('board', '#3a2414', '#1e120a')
+    return mat_wood('board', '#2a180c', '#140a04')
 
 
 def gate(x, w, h, wood=None, arch=True, glow=None, frame=None):
@@ -236,7 +241,7 @@ def f_minastirith(rng):
     gate(DOOR_X, 3.2, 4.4, frame=white)
     for k in range(6):
         cyl('Pilaster', 0.3, 9, (-12 + k * 3.0, -0.2, 0), white, verts=16)
-    name('MINAS TIRITH', 560, 210, 1.05, mat_plain('mt-gilt', '#C8A040', rough=0.3, metal=1.0))
+    name('MINAS TIRITH', 560, 210, 1.05, gilt())
     figure('MT guard 1', DOOR_X - 2.4, -0.8, 1.9, mat_plain('mt-black', '#1a1a20', rough=0.5)); figure('MT guard 2', DOOR_X + 2.4, -0.8, 1.9, mat_plain('mt-black', '#1a1a20', rough=0.5))
     return look
 
@@ -346,7 +351,7 @@ def f_hogwarts(rng):
     ground(flags('hw-f', '#6e6660', '#58524c', '#2a2622', 1.0))
     castle_wall(gs, 9, merlon=False)
     roof = mat_plain('hw-roof', '#2a3046', rough=0.5)
-    tower(-9, 2.6, 14, gs, roof); tower(9.5, 2.2, 16, gs, roof); tower(-2, 1.6, 18, gs, roof)
+    tower(-9.5, 2.6, 14, gs, roof); tower(9.5, 2.2, 16, gs, roof); tower(-5.6, 1.4, 18, gs, roof, y=3.0)
     windows((-11, -6.5, -3, 1, 6.5), (2.2, 5.6), 0.8, 1.6, lit('hw-win', '#ffc070', 2.2))
     gate(DOOR_X, 3.0, 4.2, glow='#FFC070', frame=gs)
     name('HOGWARTS', 560, 225, 1.05, gilt())
@@ -437,7 +442,7 @@ def f_mountdoom(rng):
     mesh('Lava', [(-11, -1.5, 0.02), (-10.3, -1.5, 0.02), (-8.6, -9, 0.02), (-9.6, -9, 0.02)], [(0, 1, 2, 3)], lava)
     for k in range(10):
         rock('MD boulder', rng.uniform(-12, 12), rng.uniform(-6, -1.5), rng.uniform(0.3, 0.9), rockm)
-    name('MOUNT DOOM', 560, 240, 1.0, mat_plain('md-carve', '#c8582a', rough=0.5), board=mat_plain('md-slab', '#1a1412', rough=0.9))
+    name('MOUNT DOOM', 560, 240, 1.0, gilt(), board=mat_plain('md-slab', '#1a1412', rough=0.9))
     return look
 
 
