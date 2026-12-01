@@ -187,7 +187,11 @@ def build_rivendell():
         cyl(f'Column {x}', 0.16, 3.4, (x, 9.6, 0), pale, verts=20)
     for x0, x1 in ((-6.5, -2.6), (2.6, 6.5)):
         bpy.ops.mesh.primitive_torus_add(major_radius=(x1 - x0) / 2, minor_radius=0.14, location=((x0 + x1) / 2, 9.6, 3.4), rotation=(math.radians(90), 0, 0), major_segments=48, minor_segments=10)
-        bpy.context.object.data.materials.append(pale)
+        arch = bpy.context.object; arch.data.materials.append(pale)
+        import bmesh
+        bm = bmesh.new(); bm.from_mesh(arch.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.05], context='VERTS')   # keep the upper half (local y is up)
+        bm.to_mesh(arch.data); bm.free()
     # the valley: wooded slopes, waterfalls and the far peaks
     leaf = mat_textured('rv-leaf', '#7a8a3a', '#a8862e', 6, 0.85, bump=0.3)
     hills('Valley left', 40, -60, -6, -6, 26, mat_textured('rv-slope', '#5e6a34', '#7a6a2e', 2, 0.9), n=3, seed=3, depth=20)
@@ -479,14 +483,14 @@ def build_lanternwaste():
 def build_mountdoom():
     setup(40, '#4a1a10', 0.7)
     sky(ASH_SKY, y=150, strength=1.6)
-    sun_light('Fire glow', (70, 0, 180), 1.2, hexrgb('#FF6A30'), 4.0)
+    sun_light('Fire glow', (70, 0, 180), 2.5, hexrgb('#FF7A40'), 4.0)
     room = make_room('fw-mountdoom', 12)
-    ash = mat_textured('md-ash', '#3a302c', '#221c1a', 5, 0.95, bump=0.5)
+    ash = mat_textured('md-ash', '#7a665c', '#4e403a', 5, 0.95, bump=0.5)
     room.floor_catcher(plane('Floor', (60, 60), (0, 26, 0), ash))
-    rockm = mat_textured('md-rock', '#2a2422', '#141010', 3, 0.9, bump=0.6)
+    rockm = mat_textured('md-rock', '#4a3e3a', '#2a2220', 3, 0.9, bump=0.6)
     # the slope climbing to the Sammath Naur, and the cone above it
     mesh('Slope', [(-30, 9, 0), (30, 9, 0), (30, 34, 6.5), (-30, 34, 6.5)], [(0, 1, 2, 3)], ash)
-    hills('Cone', 60, -60, 60, 4, 30, rockm, n=1, seed=6, depth=20)
+    hills('Cone', 70, -80, 80, 5, 9, rockm, n=2, seed=6, depth=20)
     box('Door frame', (3.4, 1.0, 3.4), (1.5, 27.0, 4.6), rockm)
     box('Door glow', (2.2, 0.3, 2.6), (1.5, 26.5, 4.7), lit('md-door', '#ff4a0a', 4))
     point_light('Door light', (1.5, 25.0, 6), 3000, hexrgb('#FF5A1A'), radius=1.0)
