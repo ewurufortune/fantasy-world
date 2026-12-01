@@ -97,13 +97,9 @@ test('God Mode: 300 energy a week, never without Premium',async()=>{
  setPremiumAccess(false);
 });
 
-test('Going Live: Miami and Los Angeles are free; Tokyo, Sao Paulo, Sydney, London and Lagos need Premium',()=>{
+test('Fantasy World: the Realms are free',()=>{
  setPremiumAccess(false);
- for(const id of ['vicecity','sl_losangeles'])assert.ok(!cityLocked(id),id);
- for(const id of ['sl_tokyo','sl_saopaulo','sl_sydney','sl_london','sl_lagos'])assert.ok(cityLocked(id),id);
- setPremiumAccess(true);
- for(const id of ['sl_tokyo','sl_saopaulo','sl_sydney','sl_london','sl_lagos'])assert.ok(!cityLocked(id),id);
- setPremiumAccess(false);
+ assert.ok(!cityLocked('vicecity'));
 });
 
 test('God Mode doubles the followers a stream brings',async()=>{

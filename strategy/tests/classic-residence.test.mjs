@@ -10,12 +10,12 @@ import * as L from '../classic-lifestyle.js';
 const game=(money=50000)=>{const s=C.createClassicGame({name:'Nova',seed:7,startDate:'2026-01-05T12:00:00Z'});s.player.money=money;return s;};
 const keys=(s,city)=>T.stayOptions(s,city).map(o=>o.key);
 
-test('a new career starts in a rented studio flat in Miami, and rent is taken at Next Week',()=>{
+test('a new career starts in a rented room in the Realms, and rent is taken at Next Week',()=>{
  const s=game(),r=T.residenceOf(s);
  assert.equal(r.city,'vicecity');assert.equal(r.key,'rent:starter');assert.equal(r.rate,T.rentRate('vicecity','starter'));
  assert.equal(S.homeOf(s).id,'starter');
  const before=s.player.money,week=C.nextWeek(s);
- assert.equal(week.rent.paid,r.rate);assert.equal(week.rent.city,'Miami');
+ assert.equal(week.rent.paid,r.rate);assert.equal(week.rent.city,'The Realms');
  assert.ok(s.player.money<=before-r.rate+week.income+(week.merch||0)+(week.brand||0)+(week.stream?.subPay||0));
 });
 

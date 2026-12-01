@@ -73,7 +73,7 @@ test('finishing a chapter pays its reward and queues its moment; the last chapte
  P.observePaths(s);
  assert.equal(s.paths.finished.trap,s.week);
  assert.equal(s.paths.titleOf,'trap');
- assert.equal(P.titleOf(s),'Trap Legend');
+ assert.equal(P.titleOf(s),'Legend of the Shire');
  assert.equal(s.player.money,P.CHAPTER_CASH.slice(0,path.chapters.length).reduce((t,x)=>t+x,0));
  assert.ok(s.star.xp.fame>xp);
  const kinds=s.paths.queue.map(m=>m.kind);
@@ -92,7 +92,7 @@ test('scars tick when the bad thing happens, and never block a path',()=>{
 test('the backstory sets the starting age and the head start; Nepo baby needs a famous parent',()=>{
  const s=game(),money=s.player.money;
  assert.equal(P.pathView(s,'nepo-baby').open,false);
- assert.throws(()=>P.setFocus(s,'nepo-baby'),/famous parent/);
+ assert.throws(()=>P.setFocus(s,'nepo-baby'),/highborn/);
  assert.throws(()=>P.applyOrigin(s,'famous-parent',17),/18 to 35/);
  P.applyOrigin(s,'famous-parent',24);
  assert.equal(s.player.age,24);
@@ -142,7 +142,7 @@ test('each backstory names real offers, and those offers come in more often',asy
  for(const o of P.ORIGINS){
   assert.ok(o.offers?.length>=2,`${o.id} offers`);
   for(const id of o.offers)assert.ok(ids.has(id),`${o.id}: ${id} is a Miami opportunity`);
-  assert.match(o.perk,/call more often/,`${o.id} perk says so`);
+  assert.match(o.perk,/find you more often/,`${o.id} perk says so`);
  }
  const s=popstar(game());
  assert.equal(S.leanOf(s),null,'no backstory, no lean');

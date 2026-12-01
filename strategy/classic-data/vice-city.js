@@ -54,7 +54,7 @@ export const VICE_MOVES=[
  move('home','gifts','fame','Open the gifts the great houses keep sending you','open the great houses’ gifts','pose',{minutes:60,restHours:24,followers:25000,opportunities:[o('sl-brand',.2),o('sl-merch',.1),o('sl-early-access',.08),o('sl-adread',.05)]}),
  // The Chameleon (Dandelion's cabaret, Novigrad)
  move('club','cabaret','celebrity','Take a front table at The Chameleon and stay for every act','spend the night at The Chameleon','party',{restHours:12,cost:[20,100,500,2000,8000],opportunities:[o('sl-house-party',.15),o('vc-date',.08),o('vc-hang-out',.1)]}),
- move('club','stage','fame','Talk Dandelion into letting you on stage between Priscilla’s sets','get up on The Chameleon’s stage','hype',{minutes:30,restHours:10,opportunities:[o('sl-celeb-guest',.08),o('sl-podcast',.1)]}),
+ move('club','stage','fame','Talk Dandelion into letting you on stage between Priscilla’s sets','get up on The Chameleon’s stage','hype',{minutes:30,restHours:10,opportunities:[o('sl-celeb-guest',.08),o('sl-podcast',.1),o('sl-reality',.05)]}),
  move('club','gwent','starQuality','Play Gwent against Zoltan Chivay for the fun of it','play Gwent with Zoltan','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-showmatch',.12),o('vc-hang-out',.06)]}),
  move('club','dance','starQuality','Start a reel on The Chameleon’s floor','start a reel at The Chameleon','dance',{restHours:10,opportunities:[o('sl-challenge',.1),o('vc-date',.08)]}),
  move('club','balcony','celebrity','Take the balcony box with your company','take the balcony box at The Chameleon','party',{needs:'entourage',restHours:12,cost:[200,1000,5000,20000,60000],followers:10000,opportunities:[o('sl-celeb-guest',.15),o('sl-brand',.1)]}),
@@ -127,7 +127,7 @@ export const VICE_OPPORTUNITIES=[
   cash:[0,300,2000,10000,40000],leadsTo:[o('sl-talkshow',.12),o('sl-brand',.1)],contactLine:'Tell me everything. I’ll make it rhyme.',
   did:()=>'Three hours of stories. The song is already in every tavern on the East Road.'}),
  opp('sl-brand','hogsmeade','fame',{blurb:'A merchant wants your name on their wares.',caller:'a merchant',kit:'present',minutes:60,
-  names:['Hot Pie wants your face on his direwolf loaves','Honeydukes names a toffee after you','Madam Malkin’s makes your cloak its window piece','Weasleys’ Wizard Wheezes builds a whole range around you','The smiths of Erebor want you to wear their mail across the Realms'],
+  names:['Hot Pie wants your face on his direwolf loaves','Honeydukes makes a toffee named after you','Madam Malkin’s makes your cloak its window piece','Weasleys’ Wizard Wheezes builds a whole range around you','Dáin of Erebor wants you to wear his smiths’ mail across the Realms'],
   cash:[200,1500,9000,45000,180000],leadsTo:[o('sl-merch',.12),o('sl-contract',.06)],contactLine:'Wear it, mention it, and the gold is yours.',
   did:()=>'You wore it, the crowd noticed, and the gold arrived by morning.'}),
  opp('sl-contract','kingslanding','starQuality',{blurb:'A crown wants your oath.',caller:'a royal steward',kit:'deal',minutes:90,
@@ -184,7 +184,7 @@ export const VICE_OPPORTUNITIES=[
   did:()=>'You did it. You regret some of it. Everyone is telling the story.'}),
  // ---- patrons ----
  opp('sl-early-access','hogsmeade','fame',{blurb:'A wizard wants you to try something new.',caller:'a wizard',kit:'present',minutes:120,
-  names:['George Weasley’s newest Skiving Snackbox','A first cloak from Madam Malkin’s new range','A blade from Elrond’s smiths before anyone else','Yennefer’s newest portal, if you dare','A gift from Galadriel, given only to you'],
+  names:['George Weasley wants you to try his newest Skiving Snackbox','Madam Malkin’s wants you in the first cloak of its new range','Elrond wants you to carry his smiths’ newest blade before anyone else','Yennefer wants you to step through her newest portal, if you dare','Galadriel wants you to have a gift, given only to you'],
   cash:[150,1000,6000,30000,120000],leadsTo:[o('sl-showmatch',.12),o('sl-brand',.08)],contactLine:'You try it first, in front of everyone. A few rules apply.',
   did:()=>'You tried it before anyone else. The crowd had a hundred questions and you answered every one.'}),
  opp('sl-adread','bree','fame',{blurb:'The patron everyone groans at wants a word from you.',caller:'a merchant',kit:'deal',minutes:60,
