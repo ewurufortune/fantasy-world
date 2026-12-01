@@ -41,7 +41,7 @@ const ROWS=[
  ['novigrad','offcam-market','scout','quietWalk','Walk the Novigrad fish market at dawn and hear what’s being said'],
  ['novigrad','offcam-fountain','rest','unwind','Sit by the Hierarch Square fountain and let the city go past'],
  ['kaermorhen','offcam-gauntlet','practice','running','Run the Gauntlet at Kaer Morhen alone until you stop falling'],
- ['kaermorhen','offcam-stew','people','catchUp','Eat Vesemir’s terrible stew and hear his stories'],
+ ['kaermorhen','offcam-stew','people','catchUp','Eat Vesemir’s terrible stew and hear the old witcher stories'],
  ['cairparavel','offcam-shore','rest','quietWalk','Walk the shore below Cair Paravel at low tide'],
  ['cairparavel','offcam-archery','practice','balance','Practise archery with Queen Susan on the castle lawn'],
  ['lanternwaste','offcam-tea','people','catchUp','Take tea and sardines on toast in Mr. Tumnus’s cave'],

@@ -35,7 +35,13 @@ for(const language of OFFERED.filter(id=>id!=='en')){
  });
 }
 test('language switching notifies subscribers and invalid language falls back safely',()=>{
- setLanguage('en');let calls=0;const stop=subscribeLanguage(()=>calls++);setLanguage('fr');setLanguage('fr');assert.equal(calls,1);stop();setLanguage('pt-BR');assert.equal(calls,1);setLanguage('invalid');assert.equal(getLanguage(),'en');assert.equal(t('Unknown\n  player title'),'Unknown\n  player title');
+ // Switch only between offered languages. With English the only one offered (Fantasy World launches in English),
+ // a language that isn't offered must neither switch nor notify.
+ const other=OFFERED.find(id=>id!=='en');
+ setLanguage('en');let calls=0;const stop=subscribeLanguage(()=>calls++);
+ if(other){setLanguage(other);setLanguage(other);assert.equal(calls,1);assert.equal(getLanguage(),other);stop();setLanguage('en');assert.equal(calls,1);}
+ else{setLanguage('fr');setLanguage('pt-BR');assert.equal(calls,0);assert.equal(getLanguage(),'en');stop();}
+ setLanguage('invalid');assert.equal(getLanguage(),'en');assert.equal(t('Unknown\n  player title'),'Unknown\n  player title');
 });
 test('reviewed menus, numbered chapters and compound labels remain complete',()=>{
  assert.equal(t('Album','pt-BR'),'Álbum');
