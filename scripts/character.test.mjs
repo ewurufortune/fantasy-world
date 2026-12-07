@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import controls from '../src/controls.json' with {type:'json'};
 import {defaultAppearance, validateAppearance, playAction, actions, toRiveAppearance} from '../src/character.mjs';
-test('all appearance defaults are selectable',()=>{assert.equal(controls.length,63);validateAppearance(defaultAppearance);});
+test('all appearance defaults are selectable',()=>{assert.equal(controls.length,64);validateAppearance(defaultAppearance);});
 test('rejects legacy and invalid controls',()=>{assert.throws(()=>validateAppearance({Hair:1}));assert.throws(()=>validateAppearance({bodyType:99}));});
 test('all actions select before firing, including repeated actions',()=>{const calls=[];const adapter={setNumber:(...args)=>calls.push(args),fireTrigger:name=>calls.push([name])};for(let i=0;i<actions.length;i++){playAction(adapter,i);assert.deepEqual(calls.splice(0),[['storyAction',i],['playStoryAction']]);}playAction(adapter,2);playAction(adapter,2);assert.equal(calls.length,4);assert.throws(()=>playAction(adapter,actions.length));});
 

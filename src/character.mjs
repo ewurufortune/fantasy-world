@@ -65,9 +65,15 @@ export function canPlayAction(appearance, id) { return !stationaryPerformance(ap
 // Torso number -> matching sleeve number as displayed after the initial reversal.
 // Unconfirmed torso numbers 1 and 13 retain their current selection.
 export const longSleeveMatches={14:13,12:2,11:7,10:5,9:1,8:9,7:10,6:3,5:6,4:11,3:4,2:8};
+// Rive properties the game sets to a fixed value. The character file is shared with Top Rope (wrestling-life-sim):
+// the editor saves its preview (armour on) in the file's defaults, and the wrestling gear, pads, muscle limbs and
+// width sliders exist in the rig but are not offered here, so they stay off / at their drawn size.
+const RIVE_ONLY_DEFAULTS={sideFringe:0,torsoStyle:0,armourStyle:0,armourHelmet:0,heldWeapon:0,hideBody:0,hideBackArm:0,hideFrontArm:0,
+ bodyWidth:100,armWidth:100,legWidth:100,elbowPads:0,kneePads:0,armStyle:0,legStyle:0,
+ handWraps:0,armGear:0,legGear:0,wrestlingBoots:0,faceStyle:0,entranceRobe:0,suspenders:0,dogTags:0,shoulderTowel:0,heldProp:0,titleBelt:0,beltWear:0};
 export function toRiveAppearance(values) {
   validateAppearance(values);
-  return Object.fromEntries(Object.entries({sideFringe:0,...values}).map(([name,value])=>{
+  return Object.fromEntries(Object.entries({...RIVE_ONLY_DEFAULTS,...values}).map(([name,value])=>{
     if(!/^(front|back)(Shoulder|Short|Extended|Full)SleeveVariant$/.test(name)||value===0)return [name,value];
     const matched=/^(front|back)(Shoulder|Full)SleeveVariant$/.test(name)?(longSleeveMatches[value]??value):value;
     return [name,15-matched];

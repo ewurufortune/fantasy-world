@@ -4,7 +4,7 @@ import {storyOptionAllowed,storyAppearance} from './story-appearance.mjs';
 import {fabricKind,fabricName,fabricShown,fabricOptions,dressFabric,keepTopFabric} from './fabrics.mjs';
 export {fabricKind,fabricShown};
 const order={
- Face:['bodyType','skinTone','headStyle','eyebrows','eyes','nose','mouth','lipColor'],
+ Face:['bodyType','skinTone','torsoStyle','headStyle','eyebrows','eyes','nose','mouth','lipColor'],
  Hair:['maleHairStyle','femaleHairStyle','hairColor','sideFringe'],
  Outfit:['shirtStyle','femaleShirtStyle','shirtVariant','femaleShirtVariant','frontSleeveStyle','frontShoulderSleeveVariant','frontShortSleeveVariant','frontExtendedSleeveVariant','frontArmStyle','frontFullSleeveVariant','vestStyle','outerwearVariant','frontThighStyle','frontThighPantsVariant','frontThighShortsVariant','waistClothingVariant','frontShinStyle','frontShinPantsVariant','frontShinPants2Variant','shoes','shoeColor','bootShinLength'],
  Accessories:['headwear','headwearColor','necklace','pendant','jewelryColor','earrings','glasses','wristAccessory'],
@@ -18,6 +18,8 @@ export function customizerRows(appearance,category,section=null){
   if(c.name==='headwearColor')return appearance.headwear>0;
   if(c.name==='jewelryColor')return appearance.necklace>0||appearance.earrings>0||appearance.wristAccessory>0;
   if(c.name==='hairColor')return appearance.hairSet>0;
+  // The body shapes are drawn for the masculine build only (the Rive file hides them on the feminine body).
+  if(c.name==='torsoStyle')return appearance.bodyType!==1;
   // Trousers are one fabric from waist to hem, chosen on the thigh row (see dressFabric).
   if(['waistClothingVariant','frontShinPantsVariant','frontShinPants2Variant'].includes(c.name))return false;
   return true;
@@ -44,7 +46,7 @@ export function setCustomizer(appearance,control,value){
 // Player-facing names. The Rive file's own labels are asset ids ("head_base", "Necklaces - Variant 03"),
 // so numbered pieces get a plain noun and a contiguous number, and named pieces keep their name.
 const nouns={headStyle:'Face',maleHairStyle:'Cut',femaleHairStyle:'Style',mouth:'Look',nose:'Nose',headwear:'Hat',necklace:'Chain',earrings:'Earrings',glasses:'Frames',femaleShirtStyle:'Style'};
-const renames={bodyType:{0:'Masculine',1:'Feminine'},skinTone:{0:'Light',1:'Brown'},eyes:{0:'Hidden'},hairColor:{0:'Natural'},lipColor:{0:'Natural'},headwearColor:{0:'Silver'}};
+const renames={bodyType:{0:'Masculine',1:'Feminine'},skinTone:{0:'Light',1:'Brown'},torsoStyle:{0:'Natural',1:'Buff',2:'Muscular',3:'Big belly'},eyes:{0:'Hidden'},hairColor:{0:'Natural'},lipColor:{0:'Natural'},headwearColor:{0:'Silver'}};
 const tidy={'Full rounded beard':'Full beard','Pants2':'Pants 2','Formal shoe':'Formal shoes','suit fabric black':'Black suiting','suit fabric blue':'Blue suiting','suit fabric biege':'Beige suiting','suit fabric deep plum':'Plum suiting','suit fabric grey':'Grey suiting','Black Leather':'Black leather','jeans':'Denim'};
 const raw=/variant|_|\.png|^\d+$|previous|copy of|merged|^(fe)?male hair \d+$|^hair \d+$|^nose \d+$|^style \d+$|^new \d+$/i;
 /** @returns {string} */
