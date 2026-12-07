@@ -1752,6 +1752,30 @@
     ]
   },
   {
+    "name": "torsoStyle",
+    "label": "Body",
+    "group": "Face & body",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "Natural"
+      },
+      {
+        "value": 1,
+        "label": "Buff"
+      },
+      {
+        "value": 2,
+        "label": "Muscular"
+      },
+      {
+        "value": 3,
+        "label": "Big belly"
+      }
+    ]
+  },
+  {
     "name": "waistClothingVariant",
     "label": "Waist clothing variant",
     "group": "Legs & shoes",
@@ -2483,19 +2507,19 @@
       },
       {
         "value": 4,
-        "label": "Jacket \u2014 Pink"
+        "label": "Jacket — Pink"
       },
       {
         "value": 5,
-        "label": "Jacket \u2014 Navy"
+        "label": "Jacket — Navy"
       },
       {
         "value": 6,
-        "label": "Jacket \u2014 Olive"
+        "label": "Jacket — Olive"
       },
       {
         "value": 7,
-        "label": "Jacket \u2014 Cream"
+        "label": "Jacket — Cream"
       },
       {
         "value": 8,
