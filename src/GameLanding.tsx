@@ -54,8 +54,12 @@ export default function GameLanding(p:Props){
  const [models,setModels]=useState<('loading'|'ready'|'error')[]>(['loading','loading']);
  const [loadError,setLoadError]=useState('');
  const [backgroundReady,setBackgroundReady]=useState(false),[backgroundError,setBackgroundError]=useState(false);
- const complete=p.ready&&backgroundReady&&models.every(state=>state==='ready');
- const failed=backgroundError||models.includes('error');
+ // The title figures and stage art are decoration: they never keep the player out of the game. The menu opens once the
+ // save check is done and the art has loaded, failed, or had 8 seconds (a stalled renderer on a reviewer's iPad must not
+ // leave an endless spinner or a Retry wall). A figure that fails is simply left off the stage.
+ const [waited,setWaited]=useState(false);
+ useEffect(()=>{setWaited(false);const t=setTimeout(()=>setWaited(true),8000);return()=>clearTimeout(t);},[attempt]);
+ const complete=p.ready&&(waited||((backgroundReady||backgroundError)&&models.every(state=>state!=='loading')));
  function retry(){setLoadError('');setModels(['loading','loading']);setBackgroundReady(false);setBackgroundError(false);setAttempt(value=>value+1);}
  function modelLoaded(index:number,state:'loading'|'ready'|'error',detail?:string){if(state==='error')setLoadError(`Character ${index+1}: ${detail||'Could not initialize the character renderer.'}`);setModels(previous=>previous[index]===state?previous:previous.map((value,i)=>i===index?state:value));}
 
@@ -77,7 +81,7 @@ export default function GameLanding(p:Props){
     // Map art pixels onto the cover-scaled background, then size the rig box so the figure stands at that spot.
     const k=Math.max(artWidth/ART.w,height/ART.h),ox=(artWidth-ART.w*k)/2,oy=(height-ART.h*k)/2;
     const boxH=ART.person*(person.feet-ART.horizon)*k/RIG.height,x=ox+person.x*k,feet=oy+person.feet*k;
-    return [<View key={'shadow-'+i} style={{position:'absolute',left:x-boxH*.1,top:feet-boxH*.018,width:boxH*.2,height:boxH*.035,borderRadius:boxH,backgroundColor:'rgba(0,0,0,.45)'}}/>,<Character key={`${attempt}-${i}`} onLoadState={(state,detail)=>modelLoaded(i,state,detail)} appearance={person.appearance} action={person.action} paused={complete&&reduced} style={{position:'absolute',left:x-boxH*RIG.aspect/2-person.flip*boxH*RIG.offset,top:feet-boxH*RIG.feet,height:boxH,width:boxH*RIG.aspect,transform:[{scaleX:person.flip}]}}/>];
+    return models[i]==='error'?null:[<View key={'shadow-'+i} style={{position:'absolute',left:x-boxH*.1,top:feet-boxH*.018,width:boxH*.2,height:boxH*.035,borderRadius:boxH,backgroundColor:'rgba(0,0,0,.45)'}}/>,<Character key={`${attempt}-${i}`} onLoadState={(state,detail)=>modelLoaded(i,state,detail)} appearance={person.appearance} action={person.action} paused={complete&&reduced} style={{position:'absolute',left:x-boxH*RIG.aspect/2-person.flip*boxH*RIG.offset,top:feet-boxH*RIG.feet,height:boxH,width:boxH*RIG.aspect,transform:[{scaleX:person.flip}]}}/>];
    })}
   </View>
   <Overlay top={insets.top}/>
@@ -105,7 +109,7 @@ export default function GameLanding(p:Props){
   </SafeAreaView>
   {!complete&&<ImageBackground source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,justifyContent:'center',alignItems:'center',gap:22,padding:28,backgroundColor:'#0E0E0F'}]} accessibilityViewIsModal>
    <View style={{alignItems:'center'}}><Text translate={false} style={s.popstar}>Going Live</Text><Text translate={false} style={s.essential}>A STREAMER LIFE SIM</Text></View>
-   {failed?<><Text accessibilityRole="alert" style={{color:'#F3F1EC',textAlign:'center'}}>Couldn’t load the title screen.</Text><ScrollView style={{maxHeight:160,alignSelf:'stretch'}}><Text selectable style={{color:'#A9A6A0',fontSize:13,textAlign:'center'}}>{loadError}</Text></ScrollView><MenuButton label="Retry" onPress={retry}/></>:<ActivityIndicator color="#FF4B3A" size="large" accessibilityLabel="Loading your game"/>}
+   {<ActivityIndicator color="#FF4B3A" size="large" accessibilityLabel="Loading your game"/>}
   </ImageBackground>}
  </View>;
 }
