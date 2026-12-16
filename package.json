@@ -21,7 +21,7 @@
     "start:dev-client": "expo start --dev-client",
     "start:lan": "expo start --go --lan",
     "build:strategy": "node scripts/build-strategy.cjs",
-    "test:strategy": "node --test scripts/strategy-load-order.test.mjs scripts/play-mode.test.mjs strategy/tests/*.test.mjs scripts/strategy-runtime.test.mjs scripts/music-catalog.test.mjs scripts/music-market.test.mjs scripts/player-identity.test.mjs scripts/update-scenes.test.mjs scripts/artist-chart.test.mjs scripts/connection-income.test.mjs scripts/campaign-social.test.mjs scripts/weekly-moments.test.mjs scripts/career-life.test.mjs scripts/ticket-presale.test.mjs scripts/chart-moments.test.mjs",
+    "test:strategy": "node --test scripts/strategy-load-order.test.mjs scripts/play-mode.test.mjs strategy/tests/*.test.mjs scripts/strategy-runtime.test.mjs scripts/music-catalog.test.mjs scripts/music-market.test.mjs scripts/player-identity.test.mjs scripts/update-scenes.test.mjs scripts/artist-chart.test.mjs scripts/connection-income.test.mjs scripts/campaign-social.test.mjs scripts/weekly-moments.test.mjs scripts/career-life.test.mjs scripts/ticket-presale.test.mjs scripts/chart-moments.test.mjs scripts/feats.test.mjs",
     "prestart": "npm run build:strategy",
     "preweb": "npm run build:strategy",
     "postinstall": "node scripts/patch-expo-jsi.cjs && node scripts/patch-expo-haptics.cjs",

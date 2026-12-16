@@ -10,13 +10,16 @@
 import {ensureStream,fmt,STREAM_EVENTS} from './classic-stream.js';
 
 export const MAX_SCENES=2;
-const ORDER=['switch-offer','big','rival-win','milestone','event','callout','raid','unbanned','heat-cleared'];
+const ORDER=['feat','switch-offer','big','rival-win','milestone','event','callout','raid','unbanned','heat-cleared'];
 const COOLDOWN={raid:6,'heat-cleared':8,unbanned:8};
 
 /** This week's candidate moments from the Next Week result, in order of how notable they are. */
 export function showcaseCandidates(s,result){
- const st=ensureStream(s),r=result?.stream;if(!r)return [];
- const out=[];
+ const st=ensureStream(s),r=result?.stream;
+ // Feats (classic-feats.js): the tourney day, a pilgrimage stop, the feast night. They play even with bannermen off.
+ const feats=(result?.feats?.scenes||[]).map(x=>({...x,key:`feat-${x.key}-${x.stop??''}`}));
+ if(!r)return feats;
+ const out=[...feats];
  if(r.big)out.push({type:'big',key:`big-${r.big.format}-${r.big.week}`,night:r.big,subject:bigSubject(r.big)});
  for(const m of r.moments||[])if(m.type==='rival-win')out.push({...m,key:`rival-win-${m.id}-${s.week}`});
  // Crossing two milestones in one week (a viral month) plays the bigger one.

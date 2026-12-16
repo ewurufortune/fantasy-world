@@ -13,6 +13,7 @@ import {GameButton} from '../GameUI';
 import {F,V} from './vice/theme';
 import * as Rivals from '../../strategy/classic-stream-rivals.js';
 import * as Stream from '../../strategy/classic-stream.js';
+import * as Feats from '../../strategy/classic-feats.js';
 
 // The week's showcase: after Next Week, before the steward's ledger, each of the week's notable moments plays as a
 // scene (strategy/classic-stream-showcase.js picks them). A title card first, like a chronicle's illuminated page:
@@ -107,7 +108,7 @@ function ChoicePanel({scene,act,onDone}:{scene:ShowcaseScene;act:(change:(g:any)
  const pick=(i:number)=>{
   if(picked!=null)return;tapHaptic();sound('dialogue-next');setPicked(i);
   const how=choice.options[i].how;
-  const r=act((g:any)=>{try{return choice.call==='switch'?(Stream as any).answerSwitch(g,how):(Rivals as any).answerRival(g,how);}catch(e:any){return {text:String(e?.message||e)};}});
+  const r=act((g:any)=>{try{return choice.call==='feat'?(Feats as any).answerFeat(g,how):choice.call==='switch'?(Stream as any).answerSwitch(g,how):(Rivals as any).answerRival(g,how);}catch(e:any){return {text:String(e?.message||e)};}});
   const out=[r?.text].filter(Boolean) as string[];
   if(r?.stream){out.push(...(r.stream.notes||[]).filter((n:string)=>n!==r.text));out.push((Stream as any).streamLine(r.stream));}
   setLines(out);

@@ -55,6 +55,9 @@ export const VICE_MOVES=[
  move('home','gifts','fame','Open gifts from the great houses','open gifts from the great houses','pose',{minutes:60,restHours:24,followers:25000,opportunities:[o('sl-brand',.2),o('sl-merch',.1),o('sl-early-access',.08),o('sl-adread',.05)]}),
  // The Chameleon (Dandelion's cabaret, Novigrad)
  move('club','cabaret','celebrity','Spend the night at The Chameleon','spend the night at The Chameleon','party',{restHours:12,cost:[20,100,500,2000,8000],opportunities:[o('sl-house-party',.15),o('vc-date',.08),o('vc-hang-out',.1)]}),
+ // Feats (classic-feats.js): only while you prepare for a tourney, or tell of one.
+ move('club','entrance-song','fame','Have your herald write your entrance song','have your entrance song written at The Chameleon','sitdown',{minutes:90,restHours:48}),
+ move('club','ballad','fame','Hear Dandelion sing your ballad','hear Dandelion sing your ballad at The Chameleon','party',{minutes:90,restHours:48}),
  move('club','stage','fame','Perform on stage at The Chameleon','perform on stage at The Chameleon','hype',{minutes:30,restHours:10,opportunities:[o('sl-celeb-guest',.08),o('sl-podcast',.1),o('sl-reality',.05)]}),
  move('club','gwent','starQuality','Play a game of Gwent','play a game of Gwent at The Chameleon','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-showmatch',.12),o('vc-hang-out',.06)]}),
  move('club','dance','starQuality','Start a dance on the floor','start a dance at The Chameleon','dance',{restHours:10,opportunities:[o('sl-challenge',.1),o('vc-date',.08)]}),
