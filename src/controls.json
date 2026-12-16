@@ -2932,6 +2932,18 @@
       {
         "value": 17,
         "label": "Castle Black Bearskin"
+      },
+      {
+        "value": 18,
+        "label": "Dragonstone Blackplate"
+      },
+      {
+        "value": 19,
+        "label": "Winterfell Riveted Brigandine"
+      },
+      {
+        "value": 20,
+        "label": "King in the North Plate"
       }
     ]
   },
