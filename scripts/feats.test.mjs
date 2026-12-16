@@ -77,3 +77,30 @@ test('stars read as halves',()=>{
  assert.equal(Feats.starsLabel(7.5),'7½ stars');assert.equal(Feats.starsLabel(1),'1 star');
  assert.equal(Feats.starsLabel(.5),'½ star');
 });
+
+// ---- the pilgrimage ----
+test('a pilgrimage takes 2 to 5 open stops; the Sammath Naur waits for the top tier',()=>{
+ const s=game();
+ assert.throws(()=>Feats.enter(s,'pilgrimage',{stops:['heart-tree'],weeks:1}),/2 to 5 stops/);
+ assert.throws(()=>Feats.enter(s,'pilgrimage',{stops:['heart-tree','sammath-naur'],weeks:1}),/isn’t open/);
+ const p=Feats.enter(s,'pilgrimage',{patron:'rivendell',team:team(s,'pilgrimage'),stops:['heart-tree','narsil','stone-table'],weeks:2});
+ assert.deepEqual(p.stops,['heart-tree','narsil','stone-table']);assert.equal(p.at,0);
+ assert.ok(Star.placeMoves(s,'cairparavel').some(m=>m.id==='cairparavel.maps'),'the road’s own deeds show while you prepare');
+});
+
+test('on the road each Next Week plays one stop, the first holds the fork, and home rates the whole road',()=>{
+ const s=game(7);Feats.enter(s,'pilgrimage',{team:team(s,'pilgrimage'),stops:['heart-tree','great-sept','white-tree'],weeks:1});
+ const money=s.player.money;
+ let r=C.nextWeek(s);
+ assert.equal(r.feats.scenes.length,1);assert.equal(r.feats.scenes[0].stopId,'heart-tree');
+ assert.ok(s.player.money>money-1000,'offerings come in');
+ assert.equal(Feats.featView(s,'pilgrimage').state,'road');
+ assert.throws(()=>Feats.withdraw(s),/on the road/);
+ assert.equal(s.feats.choice.options.length,2);
+ const a=Feats.answerFeat(s,'forest');assert.match(a.text,/Old Forest/);assert.equal(Feats.planOf(s).road,'forest');
+ r=C.nextWeek(s);assert.equal(r.feats.scenes[0].stopId,'great-sept');assert.equal(Feats.lastOf(s,'pilgrimage'),null);
+ r=C.nextWeek(s);const sc=r.feats.scenes[0];assert.equal(sc.stopId,'white-tree');assert.ok(sc.home);
+ const d=Feats.lastOf(s,'pilgrimage');assert.ok(d&&d.rating>=.5&&d.rating<=10);assert.equal(d.road,'forest');
+ assert.equal(Feats.planOf(s),null);assert.ok(sc.talk>0,'the road is talked about from the week you’re home');
+ assert.deepEqual([...s.feats.shrines].sort(),['great-sept','heart-tree','white-tree']);
+});

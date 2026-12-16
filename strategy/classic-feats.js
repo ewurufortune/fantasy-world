@@ -42,7 +42,33 @@ export const FEATS={
    {id:'herald',name:'Herald',choices:['vc_dandelion','vc_priscilla','vc_luna'],share:10,perk:'A bigger first week of Talk'},
   ],
   fee:[100,500,2500,12000,50000],purse:[800,4000,20000,100000,400000]},
+ // A pilgrimage is Popstar's tour: you pick the stops, and each stop plays as its own scene, one a week.
+ pilgrimage:{id:'pilgrimage',name:'The Road of Shrines',verb:'Go on a Pilgrimage',where:'the shrines of the Realms',place:'events',
+  patronTitle:'Who sends you',
+  patrons:[{id:'rivendell',name:'Elrond of Rivendell',who:'vc_elrond',line:'Lord of the Last Homely House'},{id:'hogwarts',name:'Minerva McGonagall',who:'vc_mcgonagall',line:'Headmistress of Hogwarts'},{id:'cairparavel',name:'King Caspian',who:'vc_caspian',line:'King of Narnia at Cair Paravel'}],
+  patronShare:10,
+  roles:[
+   {id:'guide',name:'Guide',choices:['vc_aragorn','vc_faramir','vc_ciri'],share:10,perk:'Bigger crowds at every stop'},
+   {id:'provisioner',name:'Provisioner',choices:['vc_samwise','vc_hot-pie','vc_rosmerta'],share:5,perk:'The road wearies you half as much'},
+   {id:'protector',name:'Protector',choices:['vc_brienne','vc_boromir','vc_lambert'],share:10,perk:'The Old Forest holds no danger for you'},
+   {id:'chronicler',name:'Chronicler',choices:['vc_bilbo','vc_samwell','vc_frodo'],share:5,perk:'Half a star more on the Rating'},
+  ],
+  fee:[60,300,1500,7000,30000],purse:[300,1500,7500,40000,150000]},
 };
+/** The pilgrimage's shrines, in the order the map shows them. `stat`: the blessing's XP. `tier`: opens at that tier. */
+export const STOPS=[
+ {id:'heart-tree',name:'The Heart Tree',where:'Winterfell',place:'winterfell',stat:'starQuality',line:'The godswood’s weirwood, its red leaves'},
+ {id:'great-sept',name:'The Great Sept of Baelor',where:'King’s Landing',place:'kingslanding',stat:'celebrity',line:'Seven towers on Visenya’s Hill'},
+ {id:'white-tree',name:'The White Tree',where:'Minas Tirith',place:'minastirith',stat:'fame',line:'The Court of the Fountain'},
+ {id:'narsil',name:'The Shards of Narsil',where:'Rivendell',place:'rivendell',stat:'starQuality',line:'The broken sword of Elendil'},
+ {id:'eternal-fire',name:'The Temple of the Eternal Fire',where:'Novigrad',place:'novigrad',stat:'celebrity',line:'Temple Isle, where the flame never sleeps'},
+ {id:'stone-table',name:'The Stone Table',where:'The Lantern Waste',place:'lanternwaste',stat:'starQuality',line:'Cracked in two on the hill of Aslan’s How'},
+ {id:'sammath-naur',name:'The Sammath Naur',where:'Mount Doom',place:'mountdoom',stat:'fame',line:'The Cracks of Doom, at the end of every road',tier:4,big:true},
+];
+export const stopOf=id=>STOPS.find(x=>x.id===id)||null;
+export const STOP_COUNT={min:2,max:5};
+const ROAD_WEARY=20;// energy the road takes each week you're on it (half with a provisioner)
+export const ROADS=[{how:'forest',label:'Through the Old Forest',line:'Tom Bombadil’s warning rings in your ears.'},{how:'road',label:'Keep to the East Road',line:'The long way, with everyone else.'}];
 export const KINDS=Object.keys(FEATS);
 
 /** Placings, best first: share of the purse and how much Renown and Talk they bring. */
@@ -66,16 +92,27 @@ export const PREP={
  'kaermorhen.gauntlet':{kinds:['tourney'],size:'small'},
  'cairparavel.lists':{kinds:['tourney'],size:'medium',only:true},
  'hogsmeade.gladrags':{kinds:['tourney'],size:'small',only:true},
- 'kaermorhen.stables':{kinds:['tourney'],size:'small',only:true},
+ 'kaermorhen.stables':{kinds:['tourney','pilgrimage'],size:'small',only:true},
  'vc.club.entrance-song':{kinds:['tourney'],size:'medium',only:true,big:'vc_dandelion'},
+ // The road (the pilgrimage design's preparation list; existing deeds where the place already has one).
+ 'hobbiton.bag-end':{kinds:['pilgrimage'],size:'medium'},
+ 'bree.ranger':{kinds:['pilgrimage'],size:'medium'},
+ 'rivendell.library':{kinds:['pilgrimage'],size:'small'},
+ 'minastirith.archives':{kinds:['pilgrimage'],size:'small'},
+ 'lanternwaste.tumnus':{kinds:['pilgrimage'],size:'small'},
+ 'minastirith.houses-of-healing':{kinds:['pilgrimage'],size:'small'},
+ 'cairparavel.maps':{kinds:['pilgrimage'],size:'medium',only:true},
+ 'lanternwaste.provisions':{kinds:['pilgrimage'],size:'medium',only:true,bigRole:'provisioner'},
 };
 export const TELL={
- 'vc.club.ballad':{kinds:['tourney'],size:'big',only:true},
- 'rivendell.hall-of-fire':{kinds:['tourney'],size:'medium'},
+ 'vc.club.ballad':{kinds:['tourney','pilgrimage'],size:'big',only:true},
+ 'rivendell.hall-of-fire':{kinds:['tourney','pilgrimage'],size:'medium'},
  'hogwarts.quibbler':{kinds:['tourney'],size:'medium',only:true},
  'hobbiton.lay-prize':{kinds:['tourney'],size:'big',only:true,champion:true},
  'kingslanding.flea-bottom':{kinds:['tourney'],size:'small'},
- 'bree.tell-tale':{kinds:['tourney'],size:'small',only:true},
+ 'bree.tell-tale':{kinds:['tourney','pilgrimage'],size:'small',only:true},
+ 'hogwarts.guest-lecture':{kinds:['pilgrimage'],size:'big'},
+ 'hobbiton.bag-end':{kinds:['pilgrimage'],size:'medium'},
 };
 export const isFeatOnly=id=>!!(PREP[id]?.only||TELL[id]?.only);
 
@@ -85,6 +122,7 @@ export function ensureFeats(s){
  if(f.plan===undefined)f.plan=null;
  f.done=Array.isArray(f.done)?f.done:[];
  if(f.choice===undefined)f.choice=null;
+ f.shrines=Array.isArray(f.shrines)?f.shrines:[];
  return f;
 }
 const tierOf=s=>{try{return Math.max(0,Math.min(4,Star.artistTier(s)));}catch{return 0;}};
@@ -130,15 +168,32 @@ export const edgePct=readiness=>Math.round((hypeMult(readiness)-1)*100);
 const crownOdds=power=>clamp((power-80)/100,.03,.9);
 /** The chance of the crown for a plan as it stands (the rolls at their average). */
 export const crownChance=(s,plan)=>crownOdds(expectedCraft(s,plan)*edgeOf(plan.readiness||0));
+/** The Rating a plan is heading for, before the rolls (the pilgrimage page shows it in place of the crown). */
+export function expectedRating(s,plan){
+ const n=plan.stops?.length||0;
+ return clamp(Math.round(((expectedCraft(s,plan)*edgeOf(plan.readiness||0)-30)/11.5+stopBonus(n)+(plan.team?.chronicler?.5:0))*2)/2,.5,10);
+}
+/** More stops score higher, the way a Popstar album rates above its singles. */
+const stopBonus=n=>n>2?(n-2)*.25:0;
+/** A shrine is open unless it waits for a higher tier (the Sammath Naur waits for the top). */
+export const stopOpen=(s,id)=>{const st=stopOf(id);return !!st&&tierOf(s)>=(st.tier||0);};
+/** Every shrine you've knelt at, over all your pilgrimages. */
+export const shrinesSeen=s=>ensureFeats(s).shrines;
+/** On the road: set out, with stops still ahead. */
+export const onRoad=s=>{const p=ensureFeats(s).plan;return !!p&&p.kind==='pilgrimage'&&s.week>=p.week;};
+/** Offerings at one stop, before shares: the tier's purse spread over the road, more for a guide or the Sammath Naur. */
+export const offeringsAt=(s,plan,id)=>Math.round(purseFor(s,'pilgrimage')/Math.max(2,plan.stops.length)*1.6*(stopOf(id)?.big?3:1)*(plan.team?.guide?1.2:1));
 
 /** What entering would cost and whether you can: {fee, patronPays, youPay, error}. */
-export function entryQuote(s,kind,{patron,team={},weeks=1}={}){
+export function entryQuote(s,kind,{patron,team={},weeks=1,stops=[]}={}){
  const F=FEATS[kind],f=ensureFeats(s);if(!F)return {error:'There’s no such feat.'};
  const fee=feeFor(s,kind),patronPays=patron?Math.round(fee/2):0,youPay=fee-patronPays;
  let error='';
  if(f.plan)error=`You’re already preparing for ${FEATS[f.plan.kind]?.name||'a feat'}. One at a time.`;
  else if(!(weeks>=SCHEDULE.min&&weeks<=SCHEDULE.max))error=`Pick a week 1 to ${SCHEDULE.max} weeks ahead.`;
- else if(patron&&!F.patrons.some(p=>p.id===patron))error='Pick whose colours you ride under.';
+ else if(kind==='pilgrimage'&&!(stops.length>=STOP_COUNT.min&&stops.length<=STOP_COUNT.max))error=`Pick ${STOP_COUNT.min} to ${STOP_COUNT.max} stops.`;
+ else if(kind==='pilgrimage'&&stops.some(id=>!stopOpen(s,id)))error='That shrine isn’t open to you yet.';
+ else if(patron&&!F.patrons.some(p=>p.id===patron))error=kind==='tourney'?'Pick whose colours you ride under.':'Pick who sends you.';
  else if(Object.entries(team).some(([r,id])=>id&&!F.roles.find(x=>x.id===r)?.choices.includes(id)))error='That person can’t fill that role.';
  else if(s.player.money<youPay)error=`You need ${I.money(youPay)}.`;
  else if(s.energy.current<ENTRY_ENERGY)error=`Not enough energy. You need ${ENTRY_ENERGY}.`;
@@ -150,20 +205,20 @@ export function sharesOf(kind,plan){
  return F.roles.reduce((t,r)=>t+(plan.team?.[r.id]?r.share:0),0)+(plan.patron?F.patronShare||0:0);
 }
 /** Enter: pays the fee and starts the preparation. Only people who said yes this week can be on the team. */
-export function enter(s,kind,{patron=null,team={},weeks=1}={}){
- I.active(s);const q=entryQuote(s,kind,{patron,team,weeks});if(q.error)I.fail(q.error);
+export function enter(s,kind,{patron=null,team={},weeks=1,stops=[]}={}){
+ I.active(s);const q=entryQuote(s,kind,{patron,team,weeks,stops});if(q.error)I.fail(q.error);
  const clean={};for(const [r,id] of Object.entries(team))if(id){if(!saysYes(s,id))I.fail(`${shortName(id)} said no this week.`);clean[r]=id;}
  s.player.money-=q.youPay;s.energy.current-=q.energy;
  const f=ensureFeats(s);
  f.plan={kind,key:`${kind}-${s.week}-${s.nextId++}`,name:FEATS[kind].name,patron,team:clean,week:s.week+weeks,entered:s.week,
-  readiness:weeks>=SCHEDULE.announceWeeks?SCHEDULE.announceBonus:0,drills:0,did:{},fee:q.fee};
+  readiness:weeks>=SCHEDULE.announceWeeks?SCHEDULE.announceBonus:0,drills:0,did:{},fee:q.fee,...(kind==='pilgrimage'?{stops:[...stops],at:0,visits:[]}:{})};
  return f.plan;
 }
 /** Withdraw before the day: the fee is not returned. */
-export function withdraw(s){const f=ensureFeats(s);if(!f.plan)I.fail('Nothing to withdraw from.');const p=f.plan;f.plan=null;return p;}
+export function withdraw(s){const f=ensureFeats(s);if(!f.plan)I.fail('Nothing to withdraw from.');if(onRoad(s))I.fail('You’re already on the road.');const p=f.plan;f.plan=null;return p;}
 
 // ---- deeds that prepare and tell ----
-const sizeFor=(entry,plan)=>entry.big&&Object.values(plan?.team||{}).includes(entry.big)?'big':entry.size;
+const sizeFor=(entry,plan)=>(entry.big&&Object.values(plan?.team||{}).includes(entry.big))||(entry.bigRole&&plan?.team?.[entry.bigRole])?'big':entry.size;
 /** What a map deed would do for your feat right now, in the shape the place screens show (classic-star.js moveInfo
  * `promo`), or null. */
 export function prepFor(s,id){
@@ -238,16 +293,54 @@ function runTourney(s,plan,result){
  return d;
 }
 
+// ---- the road ----
+/** One stop a week: the shrine, the crowd and its offerings, the blessing. After the last stop you're home, and the
+ * road is rated once and starts being talked about. */
+function runStop(s,plan,result){
+ const F=FEATS.pilgrimage,f=ensureFeats(s),i=plan.at,id=plan.stops[i],stop=stopOf(id),last=i===plan.stops.length-1;
+ const shares=sharesOf('pilgrimage',plan),offered=offeringsAt(s,plan,id),won=Math.round(offered*(1-shares/100));
+ s.player.money+=won;
+ const u=xpUnit(s),gains={[stop.stat]:Math.round(u*(stop.big?4:1.5))};addXp(s,gains);
+ if(!f.shrines.includes(id))f.shrines.push(id);
+ plan.visits.push({id,week:s.week,won,gains});plan.at++;
+ const weary=plan.team?.provisioner?ROAD_WEARY/2:ROAD_WEARY;s.energy.current=Math.max(0,s.energy.current-weary);
+ let d=null;
+ if(last){
+  const craft=stageCraft(s,plan),edge=edgeOf(plan.readiness),forest=plan.road==='forest',risky=forest&&!plan.team?.protector;
+  const power=craft*edge*(risky?.9:1);
+  const rating=clamp(ratingFor(plan.key,power)+stopBonus(plan.stops.length)+(plan.team?.chronicler?.5:0),.5,10);
+  const all=STOPS.filter(x=>stopOpen(s,x.id)).every(x=>f.shrines.includes(x.id));
+  const title=all&&!f.pilgrim?(f.pilgrim=s.week,'Pilgrim of the Realms'):null;
+  addXp(s,{starQuality:Math.round(u*rating/5)});
+  const total=plan.visits.reduce((t,v)=>t+v.won,0);
+  d={kind:'pilgrimage',key:plan.key,name:plan.name,week:s.week,placing:'home',placingName:'Home again',rating,craft,edge,power,
+   purse:total,won:total,shares,team:plan.team,patron:plan.patron,stops:[...plan.stops],road:plan.road||null,title,talk:[],buzz:0,told:{},
+   talkMult:(1+.15*(plan.stops.length-1))*(forest?1.15:1)};
+  f.done.unshift(d);f.done=f.done.slice(0,20);f.plan=null;
+  mail(s,HERALD,`Home from ${plan.name}`,`You knelt at ${plan.stops.length} shrines and came home with ${I.money(total)} in offerings after your company’s shares.${title?' The septons and the elves both call you Pilgrim of the Realms.':''}`);
+ }
+ if(i===0&&!last)f.choice={kind:'pilgrimage',key:plan.key,ask:'The road forks past Bree',options:ROADS.map(r=>({...r}))};
+ const patron=F.patrons.find(x=>x.id===plan.patron);
+ result.feats.scenes.push({type:'feat',kind:'pilgrimage',key:plan.key,stop:i,stops:plan.stops.length,stopId:id,stopName:stop.name,where:stop.where,place:stop.place,nextWhere:last?null:stopOf(plan.stops[i+1])?.where||null,
+  name:plan.name,won,stat:stop.stat,xp:gains[stop.stat],home:last,rating:d?.rating??null,title:d?.title??null,talk:0,
+  herald:shortName(plan.team?.chronicler||''),heraldId:plan.team?.chronicler||plan.team?.guide||null,patron:patron?.name||null,
+  choice:f.choice&&f.choice.key===plan.key?f.choice:null});
+ return d;
+}
+
 /** The answer to this week's decision in a feat's scene (WeeklyShowcase's two choices). Returns {text}. */
 export function answerFeat(s,how){
  const f=ensureFeats(s),c=f.choice;if(!c)I.fail('There’s nothing to decide.');
  const opt=c.options.find(o=>o.how===how)||I.fail('Pick one of the two.');
  const u=xpUnit(s);let gains={};
  if(c.kind==='tourney')gains=how==='court'?{celebrity:Math.round(u*2.5)}:{fame:Math.round(u*2.5)};
+ if(c.kind==='pilgrimage')gains=how==='forest'?{fame:Math.round(u*2)}:{starQuality:Math.round(u*2)};
  addXp(s,gains);f.choice=null;
  const d=f.done.find(x=>x.key===c.key);if(d)d.decision=how;
+ if(c.kind==='pilgrimage'&&f.plan?.key===c.key)f.plan.road=how;
  const stat=Object.keys(gains)[0],word={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'}[stat];
- return {text:`${opt.label.replace(/^Crown /,'You crown ')}. ${opt.line} +${gains[stat]} ${word} XP.`};
+ const said=c.kind==='pilgrimage'?(how==='forest'?'You take the Old Forest.':'You keep to the East Road.'):opt.label.replace(/^Crown /,'You crown ')+'.';
+ return {text:`${said} ${opt.line} +${gains[stat]} ${word} XP.`};
 }
 
 // ---- Talk, week by week ----
@@ -266,6 +359,7 @@ export function featsWeek(s,result){
  f.choice=null;// a decision left unanswered last week doesn't carry over
  if(f.plan&&s.week>=f.plan.week){
   if(f.plan.kind==='tourney')runTourney(s,f.plan,result);
+  else if(f.plan.kind==='pilgrimage')runStop(s,f.plan,result);
  }
  for(const d of f.done){
   const w=s.week-d.week+1;if(w<1||d.quiet)continue;
@@ -283,7 +377,8 @@ export function featsWeek(s,result){
 /** The Feats tab's view of one feat: the plan, or the last one done. */
 export function featView(s,kind){
  const p=planOf(s,kind);
- if(p)return {kind,state:'preparing',plan:p,weeks:Math.max(0,p.week-s.week),edge:edgePct(p.readiness),chance:crownChance(s,p),shares:sharesOf(kind,p)};
+ if(p&&kind==='pilgrimage'&&s.week>=p.week)return {kind,state:'road',plan:p,next:stopOf(p.stops[p.at]),visits:p.visits,edge:edgePct(p.readiness),rating:expectedRating(s,p),shares:sharesOf(kind,p)};
+ if(p)return {kind,state:'preparing',plan:p,weeks:Math.max(0,p.week-s.week),edge:edgePct(p.readiness),chance:crownChance(s,p),rating:expectedRating(s,p),shares:sharesOf(kind,p)};
  const d=lastOf(s,kind);
  if(d)return {kind,state:inWindow(s,d)?'telling':'done',done:d,talkNow:d.talk.at(-1)||0,total:totalTalk(d),windowLeft:Math.max(0,d.week+WINDOW_WEEKS-s.week)};
  return {kind,state:'open'};

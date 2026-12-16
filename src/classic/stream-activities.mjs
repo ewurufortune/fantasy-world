@@ -31,7 +31,7 @@ export const ACTIVITIES={
  hiking:{combo:[WALK,POINT_AT,WALK],still:WALK,moves:[
   'mountdoom.ash-road','lanternwaste.lamp-post','bree.caravan','novigrad.square-with']},
  haul:{combo:[HOLD,SHOW,NOD,SHOW],still:SHOW,talking:true,moves:[
-  'vc.home.gifts','hogsmeade.wheezes','hogsmeade.wand','rivendell.reforge']},
+  'vc.home.gifts','hogsmeade.wheezes','hogsmeade.wand','rivendell.reforge','lanternwaste.provisions']},
  outfit:{combo:[HOLD,FASHION,HAND_ON_HIP],still:FASHION,moves:['novigrad.armour','hogsmeade.gladrags']},
  // No talking over the food: the bite and chew is the mouth's job.
  eating:{combo:[EAT,NOD,EAT,LAUGH],still:EAT,moves:[
@@ -74,7 +74,7 @@ export const ACTIVITIES={
  sunset:{combo:[LOOK_AROUND,ARMS_FOLDED],still:ARMS_FOLDED,moves:[]},
  subathon:{combo:[PRAISE_ME,OVERHEAD_WAVE,APPLAUSE],still:PRAISE_ME,moves:[]},
  puzzle:{combo:[THINK,SHRUG,PRAISE_ME],still:THINK,talking:true,moves:[
-  'vc.club.gwent','vc.home.maps','minastirith.archives','rivendell.library']},
+  'vc.club.gwent','vc.home.maps','minastirith.archives','rivendell.library','cairparavel.maps']},
  hustle:{combo:[WAVE,POINT,OVERHEAD_WAVE],still:POINT,talking:true,moves:[]},
  powerCut:{combo:[FACEPALM,FIDGET,SHRUG],still:FACEPALM,talking:true,moves:[]},
  lifting:{combo:[PRAISE_ME,HAND_ON_HIP,PRAISE_ME],still:PRAISE_ME,rive:'Lift weights',moves:[]},
