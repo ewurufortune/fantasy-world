@@ -211,6 +211,24 @@ function lowerLayer(refs,G0){if(G0.coat){const inner=lowerLayer(refs,{...G0,...G
  const [t,tg]=mk(c.width,c.height);inRef(tg,box);tg.save();skirtPath(tg,G);tg.clip();tg.beginPath();tg.moveTo(-60,hem-15);tg.quadraticCurveTo(130,hem+10,320,hem-15);tg.lineTo(320,hem+40);tg.lineTo(-60,hem+40);tg.closePath();tg.clip();
  trim(tg,-60,hem-20,320,hem+30,G,G.hemKind||G.trimKind);tg.restore();wrapShade(t,{edges:c,warp:0,hi:.22,lo:-.6});g.setTransform(1,0,0,1,0,0);g.drawImage(t,0,0);
  return c;}
+// Heavy shaggy fur (a bearskin or sheepskin mantle): a dark under-layer, then thousands of strands in clumps, each one
+// dark at the root and lit at the tip, laid from the bottom row up so the upper fur lies over the lower, and the
+// clumps at the edge hang past the outline so the silhouette is ragged and thick. flow(x, y) gives the strands'
+// direction in the current frame. path draws the outline in the current frame.
+function shaggyFur(q,path,F){const {root='#1a1612',mid='#4a4239',tip='#9a9080',len=16,flow,density=1}=F;
+ q.save();path();q.fillStyle=root;q.shadowColor='rgba(0,0,0,.55)';q.shadowBlur=6*S;q.shadowOffsetY=4*S;q.fill();q.restore();
+ const m=q.getTransform();const inv=m.inverse();path();const bb=F.bbox;const pts=[];
+ const n=Math.round((bb[2]-bb[0])*(bb[3]-bb[1])/(9*(F.w||1)**2)*density);
+ for(let i=0;i<n;i++){const x=bb[0]+rnd()*(bb[2]-bb[0]),y=bb[1]+rnd()*(bb[3]-bb[1]);const P=m.transformPoint({x,y});if(q.isPointInPath(P.x,P.y))pts.push([x,y]);}
+ pts.sort((a,b)=>b[1]-a[1]);q.save();q.lineCap='round';
+ const R2=hex=>{const v=parseInt(hex.slice(1),16);return [v>>16,(v>>8)&255,v&255];};const [r0,r1,r2]=[R2(root),R2(mid),R2(tip)];
+ const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+ for(const [x,y] of pts){const [dx,dy]=flow(x,y);const L=len*(.55+rnd()*.7);const lit=Math.max(0,Math.min(1,.35+.5*rnd()-.25*Math.abs(dx)));
+  for(let k=0;k<5;k++){const sc=F.w||1,ox=x+(rnd()-.5)*4*sc,oy=y+(rnd()-.5)*3*sc,ll=L*(.7+rnd()*.5),bend=(rnd()-.5)*.6;
+   const ex=ox+(dx+bend*dy)*ll,ey=oy+(dy-bend*dx)*ll;const g2=q.createLinearGradient(ox,oy,ex,ey);
+   const c1=mix(r0,r1,.6),c2=mix(r1,r2,lit);g2.addColorStop(0,`rgb(${c1})`);g2.addColorStop(1,`rgb(${c2})`);
+   q.strokeStyle=g2;q.lineWidth=(.8+rnd()*1.4)*sc;q.beginPath();q.moveTo(ox,oy);q.quadraticCurveTo(ox+dx*ll*.5+bend*4,oy+dy*ll*.5,ex,ey);q.stroke();}}
+ q.restore();}
 // Gambeson quilting: stitched channels running down the garment, each one puffed between its seams.
 function quilt(g,x0,y0,w,h,G,step=15){g.save();for(let x=x0;x<x0+w;x+=step){g.filter=`blur(${1.4*S}px)`;g.fillStyle=rgba(shade(G.base,.45),.22);g.fillRect(x+step*.25,y0,step*.45,h);
   g.filter='none';g.strokeStyle=rgba(shade(G.base,-.75),.55);g.lineWidth=1.2;g.setLineDash([2.2,1.6]);g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+h);g.stroke();}g.setLineDash([]);g.restore();}
@@ -243,15 +261,20 @@ function coatSkirt(G){const O=G.coat,box=LOWBOX,hem=O.hem||600,fl=O.flare??14;co
  openEdges(g,O,G,290,hem+40);g.save();g.beginPath();g.moveTo(-80,hem-16);g.quadraticCurveTo(130,hem+12,340,hem-16);g.lineTo(340,hem+50);g.lineTo(-80,hem+50);g.closePath();g.clip();
  trim(g,-80,hem-22,340,hem+40,{...G,fur:O.fur,ermine:false},O.trimKind||G.trimKind);g.restore();g.globalCompositeOperation='source-over';return c;}
 // A cloak hanging from the shoulders behind the body: seen past the back and behind the arms, lined in a second colour.
-const CLOAKBOX=[-110,40,420,640];
+const CLOAKBOX=[-110,40,420,720];
 function cloakPicture(g,box,G){const C={...G,...G.cloak};const hem=C.hem||640;inRef(g,box);seed=31;
- const path=()=>{g.beginPath();g.moveTo(0,80);g.bezierCurveTo(60,60,180,60,226,82);g.bezierCurveTo(260,240,286,420,296,hem-10);g.quadraticCurveTo(130,hem+20,-70,hem-14);g.bezierCurveTo(-58,420,-30,240,0,80);g.closePath();};
+ // A heavy cloak hangs nearly straight under its own weight, in a few deep folds.
+ const heavy=!!C.heavy;
+ const xr=heavy?272:296,xl=heavy?-44:-70;
+ const path=()=>{g.beginPath();g.moveTo(0,80);g.bezierCurveTo(60,60,180,60,226,82);g.bezierCurveTo(250,240,xr-6,420,xr,hem-10);g.quadraticCurveTo(130,hem+20,xl,hem-14);g.bezierCurveTo(xl+8,420,-24,240,0,80);g.closePath();};
  path();g.fillStyle=C.base;g.fill();g.save();path();g.clip();weave(g,box[0],box[1],box[2],box[3],C);g.filter=`blur(${3*S}px)`;
- for(const f of [.08,.2,.32,.45,.58,.7,.82,.94]){const xt=10+f*210,xb=-66+f*360;g.fillStyle=rgba(shade(C.base,-.85),.5);g.beginPath();g.moveTo(xt-2,90);g.lineTo(xt+2,90);g.lineTo(xb+8,hem+20);g.lineTo(xb-10,hem+20);g.closePath();g.fill();
+ for(const f of (heavy?[.1,.3,.52,.74,.92]:[.08,.2,.32,.45,.58,.7,.82,.94])){const xt=10+f*210,xb=heavy?-40+f*310:-66+f*360;g.fillStyle=rgba(shade(C.base,-.85),heavy?.75:.5);const fw=heavy?2.2:1;g.beginPath();g.moveTo(xt-2*fw,90);g.lineTo(xt+2*fw,90);g.lineTo(xb+8*fw,hem+20);g.lineTo(xb-10*fw,hem+20);g.closePath();g.fill();
   g.fillStyle=rgba(shade(C.base,.45),.22);g.beginPath();g.moveTo(xt+4,90);g.lineTo(xt+6,90);g.lineTo(xb+20,hem+20);g.lineTo(xb+12,hem+20);g.closePath();g.fill();}
  g.filter='none';
  // The lining turns out along the front edge, past the front arm.
- if(C.lining){g.fillStyle=C.lining;g.beginPath();g.moveTo(226,82);g.bezierCurveTo(260,240,286,420,296,hem-10);g.lineTo(280,hem-6);g.bezierCurveTo(268,420,246,240,214,90);g.closePath();g.fill();}
+ if(C.lining){g.fillStyle=C.lining;g.beginPath();g.moveTo(226,82);g.bezierCurveTo(250,240,xr-6,420,xr,hem-10);g.lineTo(xr-16,hem-6);g.bezierCurveTo(xr-22,420,238,240,214,90);g.closePath();g.fill();}
+ // Weight: the hem is thick and dark where the heavy wool folds back on itself.
+ if(heavy){const gr=g.createLinearGradient(0,hem-60,0,hem+20);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=gr;g.fillRect(-120,hem-60,440,90);}
  if(C.fur){g.beginPath();g.moveTo(-80,hem-20);g.quadraticCurveTo(130,hem+14,320,hem-20);g.lineTo(320,hem+40);g.lineTo(-80,hem+40);g.closePath();g.clip();trim(g,-80,hem-26,320,hem+30,{...C,ermine:false},'fur');}
  g.restore();
  // Below the waist the cloak hangs open behind the legs: only its two sides show, beside the body, so it never
@@ -276,6 +299,9 @@ const PROP={
     gc.strokeStyle=G.lace||'#3b2615';gc.lineWidth=1.3;for(let y=82;y<122;y+=8){gc.beginPath();gc.moveTo(114,y);gc.lineTo(128,y+6);gc.moveTo(128,y);gc.lineTo(114,y+6);gc.stroke();}}
    else{gc.fillStyle='rgba(0,0,0,.3)';gc.fillRect(120,72,2,330);for(let y=84;y<300;y+=16){gc.fillStyle=G.trimKind==='brocade'?gold(gc,117,y-3,125,y+3):'#3a2a1a';gc.beginPath();gc.arc(124,y,3.2,0,7);gc.fill();}}}
   if(G.chest==='lacedbodice'){gc.fillStyle=shade(G.base,-.45);gc.beginPath();gc.moveTo(112,120);gc.lineTo(132,120);gc.lineTo(128,290);gc.lineTo(116,290);gc.closePath();gc.fill();gc.strokeStyle=G.lace||'#e8d9b0';gc.lineWidth=1.4;for(let y=128;y<284;y+=11){gc.beginPath();gc.moveTo(112,y);gc.lineTo(132,y+7);gc.moveTo(132,y);gc.lineTo(112,y+7);gc.stroke();}}
+  if(G.baldric){gc.save();gc.fillStyle=G.baldric;gc.beginPath();gc.moveTo(170,70);gc.lineTo(190,78);gc.lineTo(80,300);gc.lineTo(60,292);gc.closePath();gc.fill();gc.strokeStyle='rgba(0,0,0,.5)';gc.lineWidth=1;gc.stroke();
+   gc.setLineDash([1.6,1.6]);gc.strokeStyle='rgba(220,200,170,.35)';gc.beginPath();gc.moveTo(174,76);gc.lineTo(66,294);gc.moveTo(186,80);gc.lineTo(78,302);gc.stroke();gc.setLineDash([]);
+   gc.fillStyle=silver(gc,120,170,134,184);gc.fillRect(118,170,16,14);gc.fillStyle=G.baldric;gc.fillRect(122,174,8,6);gc.restore();}
   if(G.emblem==='cross'){gc.fillStyle=G.emblemColor;const [x,y]=[124,190];gc.fillRect(x-7,y-34,14,68);gc.fillRect(x-30,y-7,60,14);}
   if(G.emblem==='wolf'){gc.fillStyle=G.emblemColor;gc.save();gc.translate(124,190);gc.beginPath();gc.moveTo(-18,-26);gc.lineTo(-8,-12);gc.lineTo(8,-12);gc.lineTo(18,-26);gc.lineTo(16,0);gc.quadraticCurveTo(10,20,0,30);gc.quadraticCurveTo(-10,20,-16,0);gc.closePath();gc.fill();gc.fillStyle=G.base;for(const s2 of [-1,1]){gc.beginPath();gc.ellipse(s2*7,-2,3,1.6,s2*.4,0,7);gc.fill();}gc.restore();}
   gc.globalCompositeOperation='source-over';
@@ -308,7 +334,14 @@ const PROP={
    const C={...G,...G.cloak};g.save();shadowOn(g,3,2);m(g);g.fillStyle='rgba(0,0,0,.5)';g.fill();shadowOff(g);g.restore();
    layer(q=>{m(q);q.save();q.clip();q.fillStyle=C.base;q.fillRect(0,30,240,90);weave(q,0,30,240,90,C);q.filter=`blur(${1.6*S}px)`;for(const x of [40,70,170,200]){q.strokeStyle=rgba(shade(C.base,-.8),.45);q.lineWidth=4;q.beginPath();q.moveTo(x+(x<122?20:-20),58);q.lineTo(x,104);q.stroke();}q.restore();},{center:frontAt(box),warp:0,hi:.22,lo:-.5});
    const bx=FRONT(84),by=84;g.save();shadowOn(g,2,1.5);g.fillStyle=C.brooch==='silver'?silver(g,bx-7,by-7,bx+7,by+7):gold(g,bx-7,by-7,bx+7,by+7);g.beginPath();g.arc(bx,by,6.5,0,7);g.fill();shadowOff(g);g.fillStyle=C.gem||'#8c1d1d';g.beginPath();g.arc(bx,by,2.6,0,7);g.fill();g.restore();}
-  if(G.mantle){// A fur collar or mantle over the shoulders.
+  if(G.mantle==='bearskin'){// A heavy bearskin mantle: wide past the shoulders, thick round the neck, falling to the chest.
+   const m=q=>{q.beginPath();q.moveTo(-26,118);q.bezierCurveTo(-20,58,50,26,122,24);q.bezierCurveTo(194,26,256,58,262,118);q.bezierCurveTo(240,150,200,150,184,134);
+    q.bezierCurveTo(170,170,150,182,FRONT(150),186);q.bezierCurveTo(100,182,80,166,66,136);q.bezierCurveTo(40,152,0,150,-26,118);q.closePath();};
+   const [fc,fq]=mk(W,H);inRef(fq,box);seed=41;
+   shaggyFur(fq,()=>m(fq),{root:G.furRoot||'#15110d',mid:G.furMid||'#3e352b',tip:G.furTip||'#8d8274',len:18,bbox:[-34,16,270,196],
+    flow:(x,y)=>{const a=Math.atan2(y-10,(x-122)*.8);return [Math.cos(a),Math.sin(a)];}});
+   wrapShade(fc,{center:frontAt(box),warp:0,hi:.18,lo:-.45});g.setTransform(1,0,0,1,0,0);g.drawImage(fc,0,0);inRef(g,box);}
+  else if(G.mantle){// A fur collar or mantle over the shoulders.
    const m=q=>{q.beginPath();q.moveTo(30,92);q.bezierCurveTo(40,48,84,40,122,40);q.bezierCurveTo(160,40,204,48,214,92);q.bezierCurveTo(196,110,162,100,150,84);q.bezierCurveTo(140,66,104,66,94,84);q.bezierCurveTo(82,100,48,110,30,92);q.closePath();};
    g.save();shadowOn(g,3,2);m(g);g.fillStyle='rgba(0,0,0,.5)';g.fill();shadowOff(g);g.restore();
    layer(q=>{m(q);q.save();q.clip();trim(q,20,30,230,120,{...G,fur:G.mantleFur},'fur');q.restore();},{center:(STERNUM-box[0])*S,warp:0,hi:.2,lo:-.5});}},
@@ -401,6 +434,10 @@ function drawStyledSleeve(g,box,refImg,part,G){const W=box[2]*S,H=box[3]*S;const
    outline=()=>{q.beginPath();q.moveTo(lt-S,F.t0);q.bezierCurveTo(cm-wm*1.9,F.t0+L*.25,cm-wm*1.9,tb-L*.25,ce-we*1.05,tb);q.lineTo(ce+we*1.05,tb);q.bezierCurveTo(cm+wm*1.9,tb-L*.25,cm+wm*1.9,F.t0+L*.25,rt+S,F.t0);q.closePath();};
    for(const f of [-.8,-.4,0,.4,.8])folds.push([[cm+f*wm*.9,F.t0+L*.12],[ce+f*we*.9,tb-2*S]]);
    after=()=>{q.save();q.beginPath();q.rect(ce-we*1.2,tb-L*.02,we*2.4,L*.09);q.clip();trim(q,ce-we*1.3,tb-L*.02,ce+we*1.3,tb+L*.07,G,G.cuffKind||G.trimKind);q.restore();};}
+  else if(kind==='fur'){const tb=F.t0+L*.62;
+   // The bearskin carried down over the upper arm: wider than the arm, ragged at its lower edge.
+   outline=()=>{q.beginPath();q.moveTo(lt-wm*.9,F.t0-L*.06);q.bezierCurveTo(cm-wm*2,F.t0+L*.2,cm-wm*1.9,tb-L*.1,cm-wm*1.2,tb);q.quadraticCurveTo(cm,tb+L*.08,cm+wm*1.3,tb-L*.04);q.bezierCurveTo(cm+wm*1.9,tb-L*.2,cm+wm*1.8,F.t0+L*.15,rt+wm*.6,F.t0-L*.06);q.closePath();};
+   after=()=>{seed=43;shaggyFur(q,outline,{root:G.furRoot||'#15110d',mid:G.furMid||'#3e352b',tip:G.furTip||'#8d8274',len:16*S,w:S,bbox:[cm-wm*2.4,F.t0-L*.1,cm+wm*2.4,tb+L*.12],flow:(x,y)=>{const a=Math.PI/2+(x-cm)/(wm*6);return [Math.cos(a),Math.sin(a)];}});};}
   else if(kind==='padded'){const n=5;
    // Gambeson arm: quilted rolls round the arm, each one stitched and puffed.
    outline=()=>{q.beginPath();for(let t=F.t0-L*.02;t<=F.t1+L*.02;t+=L/40){const [l]=row(t);q.lineTo(l-3*S,t);}for(let t=F.t1+L*.02;t>=F.t0-L*.02;t-=L/40){const [,r]=row(t);q.lineTo(r+3*S,t);}q.closePath();};
@@ -420,6 +457,8 @@ function drawStyledSleeve(g,box,refImg,part,G){const W=box[2]*S,H=box[3]*S;const
  for(const [a,b] of folds){q.strokeStyle=rgba(shade(G.base,-.8),.3);q.lineWidth=3.5*S;q.beginPath();q.moveTo(...a);q.lineTo(...b);q.stroke();q.strokeStyle=rgba(shade(G.base,.5),.25);q.lineWidth=2*S;q.beginPath();q.moveTo(a[0]+3*S,a[1]);q.lineTo(b[0]+3*S,b[1]);q.stroke();}
  q.restore();after();F.local(q);
  // Fade the top of a forearm sleeve into the fitted sleeve under it, so no seam shows at the elbow.
+ // The bearskin on the arm melts into the mantle on the torso: its top fades out where the two meet.
+ if(upper&&kind==='fur'){q.globalCompositeOperation='destination-out';const t0=F.t0-L*.08,t1=F.t0+L*.16;const gr=q.createLinearGradient(0,t0,0,t1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(-W,-H,2*W,t1+H);q.globalCompositeOperation='source-over';}
  if(!upper&&kind!=='angel'&&kind!=='bag'){q.globalCompositeOperation='destination-out';const t0=kind==='trumpet'||kind==='wide'?F.t0+L*(kind==='wide'?.16:.41):F.t0+L*.08,t1=kind==='trumpet'||kind==='wide'?t0+L*.12:F.t0+L*.34;const gr=q.createLinearGradient(0,t0,0,t1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(-W,-H,2*W,t1+H);q.globalCompositeOperation='source-over';}
  q.setTransform(1,0,0,1,0,0);
  wrapShade(c,{warp:0,hi:.2,lo:-.55,at:.15});return c;}

@@ -451,14 +451,14 @@
   "x0": -110,
   "y0": 40,
   "w": 420,
-  "h": 640,
+  "h": 720,
   "S": 2
  },
  "garb-nights-watch-cloak": {
   "x0": -110,
   "y0": 40,
   "w": 420,
-  "h": 640,
+  "h": 720,
   "S": 2
  },
  "garb-dornish-kaftan-fUpper": {
@@ -591,7 +591,7 @@
   "x0": -110,
   "y0": 40,
   "w": 420,
-  "h": 640,
+  "h": 720,
   "S": 2
  },
  "garb-riverrun-gambeson-torso": {
@@ -648,6 +648,55 @@
   "y0": -40,
   "w": 223,
   "h": 467,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 380,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-castle-black-bearskin-cloak": {
+  "x0": -110,
+  "y0": 40,
+  "w": 420,
+  "h": 720,
   "S": 2
  }
 }

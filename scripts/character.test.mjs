@@ -114,7 +114,7 @@ test('every look is drawn in medieval garb: modern clothes off, a steady garment
  const modern={...defaultAppearance,shirtStyle:6,shirtVariant:9,vestStyle:4,frontShoe:3,backShoe:3,headwear:17,glasses:2,necklace:5,wristAccessory:1,frontThighStyle:2,frontThighShortsVariant:12};
  const out=toRiveAppearance(modern);
  for(const k of ['shirtStyle','femaleShirtStyle','vestStyle','frontShoe','backShoe','headwear','glasses','wristAccessory'])assert.equal(out[k],0,k);
- assert.ok(out.garb>=1&&out.garb<=16);assert.ok(out.garbBoots>=1&&out.garbBoots<=3);assert.equal(out.necklace,1);
+ assert.ok(out.garb>=1&&out.garb<=17);assert.ok(out.garbBoots>=1&&out.garbBoots<=3);assert.equal(out.necklace,1);
  assert.equal(out.frontThighStyle,1);assert.ok([1,2,3,4,5].includes(out.frontThighPantsVariant));
  assert.deepEqual(toRiveAppearance(modern),out);
  assert.equal(toRiveAppearance({...modern,garb:4,garbBoots:2}).garb,4);
