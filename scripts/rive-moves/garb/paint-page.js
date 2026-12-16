@@ -32,6 +32,8 @@ function weave(g,x0,y0,w,h,G){const tex=G.tex;const L=G.light,D=G.dark;
  else if(tex==='brocade'){// Woven damask: a faint repeating flower in a lighter tone.
   for(let i=0;i<w*h/12;i++){g.fillStyle=rnd()>.5?L:D;g.globalAlpha=.04;g.fillRect(x0+rnd()*w,y0+rnd()*h,1,1);}
   g.globalAlpha=.16;g.fillStyle=L;const s=26;for(let y=y0,r=0;y<y0+h+s;y+=s,r++)for(let x=x0+(r%2)*s/2;x<x0+w+s;x+=s){g.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/2;g.ellipse(x+Math.cos(a)*4,y+Math.sin(a)*4,4,2,a,0,7);}g.fill();}}
+ // Heavy felted wool (nap): coarse flecks lighter and darker than the cloth, so the surface never reads smooth.
+ if(G.nap){const z=G.napSize||1;for(let i=0;i<w*h/(5*z*z);i++){g.fillStyle=rnd()>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.22)';g.globalAlpha=1;const r=(.5+rnd()*1.1)*z;g.fillRect(x0+rnd()*w,y0+rnd()*h,r,r);}}
  g.globalAlpha=1;}
 // Vertical folds hanging down the cloth, placed across the width at the given fractions.
 function folds(g,x0,y0,w,h,G,at=[.3,.7]){for(const f of at){const x=x0+w*f,fw=w*.12;const gr=g.createLinearGradient(x-fw,0,x+fw,0);
@@ -77,7 +79,7 @@ const foldK=(u,at,w=.09,amt=.22)=>at.reduce((k,f)=>k-amt*Math.exp(-(((u-f)/w)**2
 // (shoulders) the hood's capelet over the top.
 function drawSleeve(g,b,W,H,part,G){const F=limbFrame(b,W,H);const arm=/Arm/.test(part),sh=/Shoulder/.test(part),thigh=/Thigh/.test(part),shin=/Shin/.test(part);
  const v1=arm?G.cuff??.86:1;const ta=vt(F,0)-4,tb=vt(F,v1);
- shadeLimb(g,F,W,H,G.base,ta,tb+1,u=>cyl(u)+foldK(u,sh?[.36]:[.3,.68]));
+ shadeLimb(g,F,W,H,G.base,ta,tb+1,u=>cyl(u,G.nap?{hi:.05,lo:-.45}:undefined)+foldK(u,sh?[.36]:[.3,.68],.09,G.nap?.12:.22));
  F.local(g);g.save();g.beginPath();g.rect(-400,ta,800,tb-ta+1);g.clip();
  const L=Math.max(W,H)*1.5;g.globalCompositeOperation='source-atop';weave(g,-L/2,ta,L,tb-ta+2,G);g.restore();
  // Cuff at the wrist and hem of a long robe's legs.
@@ -252,8 +254,8 @@ function furEdges(q,O,G,y0,y1){const k=O.edge||12,fx=y=>FRONT(Math.min(y,300));s
   shaggyFur(q,path,{root:G.furRoot||'#15110d',mid:G.furMid||'#3e352b',tip:G.furTip||'#8d8274',len:11,w:.8,density:1.2,bbox:[xs[0],y0,xs[1],y1],
    flow:()=>{const a=Math.PI/2-sd*.35;return [Math.cos(a),Math.sin(a)];}});}}
 // A deep band of shaggy fur round the coat's hem, hanging past it.
-function furHem(g,O,G,hem,fl){seed=61;const path=()=>{g.beginPath();g.moveTo(14-fl,hem-22);g.quadraticCurveTo(130,hem+2,242+fl,hem-22);g.lineTo(246+fl,hem);g.quadraticCurveTo(130,hem+26,10-fl,hem);g.closePath();};
- shaggyFur(g,path,{root:G.furRoot||'#15110d',mid:G.furMid||'#3e352b',tip:G.furTip||'#8d8274',len:13,w:.85,density:1.2,bbox:[6-fl,hem-26,250+fl,hem+16],
+function furHem(g,O,G,hem,fl){seed=61;const path=()=>{g.beginPath();hemTrace(g,O,hem,fl,-1,22);hemTrace(g,O,hem,fl,1);g.closePath();};
+ shaggyFur(g,path,{root:G.furRoot||'#15110d',mid:G.furMid||'#3e352b',tip:G.furTip||'#8d8274',len:13,w:.85,density:1.2,bbox:[6-fl,hem-26,250+fl,hem+24],
   flow:x=>{const a=Math.PI/2+(x-130)/900;return [Math.cos(a),Math.sin(a)];}});}
 // The coat over the torso: the garment's outline a little larger than the body, minus the opening, lit as the body.
 function coatTorso(refs,box,G,female){const O=G.coat,W=box[2]*S,H=box[3]*S;const [c,q]=mk(W,H);q.drawImage(bodyMask(refs,box,5,female),0,0);inRef(q,box);
@@ -261,19 +263,46 @@ function coatTorso(refs,box,G,female){const O=G.coat,W=box[2]*S,H=box[3]*S;const
  q.globalCompositeOperation='source-atop';seed=23;weave(q,-30,-10,270,430,G);drape(q,G);if(G.quilt)quilt(q,-30,-10,270,430,G);if(!O.shaggy)openEdges(q,O,G,40,460);
  q.globalCompositeOperation='source-over';if(O.shaggy)furEdges(q,O,G,40,440);wrapShade(c,{center:frontAt(box),warp:0,relief:reliefOf(refs,box,female),amt:female?.18:.6,hi:.18,lo:-.6});return c;}
 // The coat's skirts: longer and fuller than the garment under it, open down the front, with the edge band and hem.
+// The coat's hem line: a shallow curve, and on heavy cloth a row of rounded lobes where each deep fold comes forward
+// and rests on the ground.
+const LOBES=7;
+function hemY(x,O,hem,fl){const t=Math.max(0,Math.min(1,(x-(10-fl))/(236+2*fl)));let y=hem+52*t*(1-t)-13;
+ if(O.heavy){const f=t*LOBES%1;y+=9*Math.sin(Math.PI*f)-3;}return y;}
+// Traces the hem from right to left (dir 1) or left to right (dir -1), dy above it.
+function hemTrace(g,O,hem,fl,dir,dy=0){const x0=246+fl,x1=10-fl;for(let k=0;k<=96;k++){const t=k/96,x=dir>0?x0+(x1-x0)*t:x1+(x0-x1)*t;g.lineTo(x,hemY(x,O,hem,fl)+13-dy);}}
 function coatPath(g,O){const hem=O.hem||600,fl=O.flare??14;g.beginPath();g.moveTo(WAIST[0]-2,294);g.bezierCurveTo(100,288,160,288,WAIST[1]+2,294);g.bezierCurveTo(WAIST[1]+22,314,226,346,228,380);g.bezierCurveTo(234,440,240+fl,hem-90,246+fl,hem);
- g.quadraticCurveTo(130,hem+26,10-fl,hem);g.bezierCurveTo(16-fl,hem-90,26,440,32,380);g.bezierCurveTo(34,346,WAIST[0]-22,314,WAIST[0]-2,294);g.closePath();}
+ if(O.heavy)hemTrace(g,O,hem,fl,1);else g.quadraticCurveTo(130,hem+26,10-fl,hem);g.bezierCurveTo(16-fl,hem-90,26,440,32,380);g.bezierCurveTo(34,346,WAIST[0]-22,314,WAIST[0]-2,294);g.closePath();}
+// Heavy wool: a few deep, rounded folds, each a tube lit on its crest and dark in the valleys either side, gathered
+// narrow at the belt and opening out to the lobes of the hem; at the ground the cloth piles up in soft horizontal
+// breaks. The light stays broad and matte, with no sheen.
+function heavyFolds(g,G,hem,fl,O){const xl=10-fl,xr=246+fl,top=300,n=LOBES;const at=t=>xl+(xr-xl)*t,tx=t=>WAIST[0]+6+(WAIST[1]-WAIST[0]-12)*t;
+ const dark=rgba(shade(G.base,-.9),.7),lit=rgba(shade(G.base,.9),.1);
+ g.save();g.lineCap='round';
+ // Valleys between the folds, from the belt to the joins between the hem's lobes.
+ for(let k=0;k<=n;k++){const t=k/n,xb=at(t),xt=tx(t);g.filter=`blur(${3.2*S}px)`;g.strokeStyle=dark;g.lineWidth=7+5*Math.abs(t-.5);
+  g.beginPath();g.moveTo(xt,top);g.bezierCurveTo(xt,top+120,xb+(xt-xb)*.3,hem-160,xb,hem+6);g.stroke();}
+ // Crests: a soft lit band down the middle of each fold.
+ for(let k=0;k<n;k++){const t=(k+.5)/n,xb=at(t),xt=tx(t);g.filter=`blur(${7*S}px)`;g.strokeStyle=lit;g.lineWidth=14+6*(1-Math.abs(t-.5));
+  g.beginPath();g.moveTo(xt,top+30);g.bezierCurveTo(xt,top+140,xb+(xt-xb)*.3,hem-170,xb,hem-6);g.stroke();}
+ // Breaks where the hem rests on the ground: shallow arcs across each lobe, dark under, lit above.
+ for(const [dy,al] of [[44,.55],[24,.65]])for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,x0=at(t0)+3,x1=at(t1)-3,xm=(x0+x1)/2;const y=hemY(xm,O,hem,fl)+13-dy;
+  g.filter=`blur(${2.4*S}px)`;g.strokeStyle=rgba(shade(G.base,-.9),al);g.lineWidth=4;g.beginPath();g.moveTo(x0,y-4);g.quadraticCurveTo(xm,y+7,x1,y-4);g.stroke();
+  g.strokeStyle=rgba(shade(G.base,.9),.1);g.lineWidth=5;g.beginPath();g.moveTo(x0+2,y-9);g.quadraticCurveTo(xm,y+1,x1-2,y-9);g.stroke();}
+ g.restore();
+ // The felted nap again over the folds, so the light on them stays matte.
+ if(G.nap)weave(g,xl-20,280,xr-xl+40,hem-250,{tex:'none',nap:true});}
 function coatSkirt(G){const O=G.coat,box=LOWBOX,hem=O.hem||600,fl=O.flare??14;const [c,g]=mk(box[2]*S,box[3]*S);inRef(g,box);seed=29;
  coatPath(g,O);g.fillStyle=G.base;g.fill();g.globalCompositeOperation='source-atop';weave(g,box[0],box[1],box[2],box[3],G);if(G.quilt)quilt(g,box[0],box[1],box[2],box[3],G);
+ if(O.heavy){heavyFolds(g,G,hem,fl,O);g.globalCompositeOperation='source-over';wrapShade(c,{center:(FRONT(300)-box[0])*S,bow:3*S,warp:0,hi:.06,lo:-.5,at:.25});}else{
  g.save();g.filter=`blur(${2.5*S}px)`;for(const f of [.06,.2,.34,.66,.8,.94]){const xt=56+f*150,xb=10-fl+f*(236+2*fl),w=6+8*Math.abs(f-.5);
   g.fillStyle=rgba(shade(G.base,-.8),.42);g.beginPath();g.moveTo(xt-1,310);g.lineTo(xt+1,310);g.lineTo(xb+w*.3,hem+26);g.lineTo(xb-w,hem+26);g.closePath();g.fill();}g.restore();
- g.globalCompositeOperation='source-over';wrapShade(c,{center:(FRONT(300)-box[0])*S,bow:3*S,warp:0,hi:.18,lo:-.62});
+ g.globalCompositeOperation='source-over';wrapShade(c,{center:(FRONT(300)-box[0])*S,bow:3*S,warp:0,hi:.18,lo:-.62});}
  inRef(g,box);if(O.shaggy)furHem(g,O,G,hem,fl);g.globalCompositeOperation='destination-out';g.fillStyle='#000';openPath(g,O,290,hem+40);g.fill();
  if(O.shaggy){g.globalCompositeOperation='source-over';furEdges(g,O,G,290,hem-4);return c;}
  g.globalCompositeOperation='source-atop';openEdges(g,O,G,290,hem+40);g.save();g.beginPath();g.moveTo(-80,hem-16);g.quadraticCurveTo(130,hem+12,340,hem-16);g.lineTo(340,hem+50);g.lineTo(-80,hem+50);g.closePath();g.clip();
  trim(g,-80,hem-22,340,hem+40,{...G,fur:O.fur,ermine:false},O.trimKind||G.trimKind);g.restore();g.globalCompositeOperation='source-over';return c;}
 // A cloak hanging from the shoulders behind the body: seen past the back and behind the arms, lined in a second colour.
-const CLOAKBOX=[-110,40,420,760];
+const CLOAKBOX=[-110,40,420,780];
 function cloakPicture(g,box,G){const C={...G,...G.cloak};const hem=C.hem||640;inRef(g,box);seed=31;
  // A heavy cloak hangs nearly straight under its own weight, in a few deep folds.
  const heavy=!!C.heavy;
@@ -281,7 +310,7 @@ function cloakPicture(g,box,G){const C={...G,...G.cloak};const hem=C.hem||640;in
  const path=()=>{g.beginPath();g.moveTo(0,80);g.bezierCurveTo(60,60,180,60,226,82);g.bezierCurveTo(250,240,xr-6,420,xr,hem-10);g.quadraticCurveTo(130,hem+20,xl,hem-14);g.bezierCurveTo(xl+8,420,-24,240,0,80);g.closePath();};
  path();g.fillStyle=C.base;g.fill();g.save();path();g.clip();weave(g,box[0],box[1],box[2],box[3],C);g.filter=`blur(${3*S}px)`;
  for(const f of (heavy?[.1,.3,.52,.74,.92]:[.08,.2,.32,.45,.58,.7,.82,.94])){const xt=10+f*210,xb=heavy?-40+f*310:-66+f*360;g.fillStyle=rgba(shade(C.base,-.85),heavy?.75:.5);const fw=heavy?2.2:1;g.beginPath();g.moveTo(xt-2*fw,90);g.lineTo(xt+2*fw,90);g.lineTo(xb+8*fw,hem+20);g.lineTo(xb-10*fw,hem+20);g.closePath();g.fill();
-  g.fillStyle=rgba(shade(C.base,.45),.22);g.beginPath();g.moveTo(xt+4,90);g.lineTo(xt+6,90);g.lineTo(xb+20,hem+20);g.lineTo(xb+12,hem+20);g.closePath();g.fill();}
+  g.fillStyle=rgba(shade(C.base,.45),heavy?.08:.22);g.beginPath();g.moveTo(xt+4,90);g.lineTo(xt+(heavy?14:6),90);g.lineTo(xb+(heavy?40:20),hem+20);g.lineTo(xb+12,hem+20);g.closePath();g.fill();}
  g.filter='none';
  // The lining turns out along the front edge, past the front arm.
  if(C.lining){g.fillStyle=C.lining;g.beginPath();g.moveTo(226,82);g.bezierCurveTo(250,240,xr-6,420,xr,hem-10);g.lineTo(xr-16,hem-6);g.bezierCurveTo(xr-22,420,238,240,214,90);g.closePath();g.fill();}

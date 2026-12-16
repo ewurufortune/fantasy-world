@@ -55,14 +55,15 @@ export const GARMENTS=[
   trim:'#3c5a8a',trimKind:'plain',quilt:true,upper:'padded',sleeve:'quilted',cuffKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#3a2414',hang:[{kind:'pouch',at:.3}],hem:520},
  // The Lord Commander's look at Castle Black: a heavy bearskin over the shoulders and upper arms, a black leather
  // jerkin with a baldric, a long black wool coat lined with fur at its edges and hem, and a black wool cloak.
- {id:'castle-black-bearskin',name:'Castle Black Bearskin',...wool('#141316','rgba(150,150,165,.4)','rgba(0,0,0,.9)'),
-  trim:'#0e0c0a',trimKind:'fur',cuffKind:'leather',belt:'leather',beltColor:'#120c08',hang:[{kind:'knife',at:.84}],hem:740,
+ {id:'castle-black-bearskin',name:'Castle Black Bearskin',...wool('#1f1e23','rgba(150,150,165,.35)','rgba(0,0,0,.9)'),nap:true,
+  trim:'#0e0c0a',trimKind:'fur',cuffKind:'leather',belt:'leather',beltColor:'#120c08',hang:[{kind:'knife',at:.84}],hem:770,
   mantle:'bearskin',mantleSplit:12,upper:'fur',
-  // A long black wool coat, close round the chest, its edges and hem lined with the same shaggy fur.
-  coat:{open:[6,11,22],hem:744,flare:12,edge:16,trimKind:'fur',shaggy:true},
+  // A long, heavy black wool coat that drags on the ground in deep folds, close round the chest, its edges and hem
+  // lined with the same shaggy fur.
+  coat:{open:[6,11,22],hem:772,flare:22,heavy:true,edge:16,trimKind:'fur',shaggy:true},
   // The black leather jerkin under it, long enough that the coat's opening never shows the legs.
-  inner:{tex:'leather',base:'#0c0b0b',hi:.05,light:'rgba(160,150,140,.12)',dark:'rgba(0,0,0,.9)',fold:'rgba(0,0,0,.35)',trim:'#0e0c0a',trimKind:'leather',neck:'laced',lace:'#050505',baldric:'#2b1e15',hem:736,flare:6},
-  cloak:{base:'#121114',light:'rgba(140,140,150,.35)',dark:'rgba(0,0,0,.9)',lining:'#0a0a0b',hem:760,heavy:true,full:true}},
+  inner:{tex:'leather',nap:false,base:'#0c0b0b',hi:.05,light:'rgba(160,150,140,.12)',dark:'rgba(0,0,0,.9)',fold:'rgba(0,0,0,.35)',trim:'#0e0c0a',trimKind:'leather',neck:'laced',lace:'#050505',baldric:'#2b1e15',hem:768,flare:10},
+  cloak:{base:'#121114',light:'rgba(140,140,150,.35)',dark:'rgba(0,0,0,.9)',lining:'#0a0a0b',hem:788,heavy:true,full:true}},
 ];
 export const BOOTS=[
  {id:'riding-brown',name:'Brown riding boots',base:'#5a3a22',top:.04,cuff:.14,cuffShade:.1},
