@@ -698,5 +698,173 @@
   "w": 420,
   "h": 780,
   "S": 2
+ },
+ "garb-dragonstone-blackplate-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-dragonstone-blackplate-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-winterfell-brigandine-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-king-in-the-north-plate-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
  }
 }
