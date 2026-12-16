@@ -248,8 +248,23 @@ function stopScene(game:any,c:any,name:string):ShowcaseScene{
  return {plan:p,result:{id:`feat-${c.key}-${c.stop}`,with:who},stats,choice,note:c.title?`You are now ${c.title}.`:undefined,
   card:{kicker:`Go on a Pilgrimage · ${c.where}`,title:home?`Home from ${c.name}`:c.stopName,sub:home?(c.title||`${c.stops} shrines`):`Stop ${c.stop+1} of ${c.stops}`,colors:['#2a2340','#16122a','#07050f'],accent:'#d9c27a',big:home}};
 }
+/** The feast night: your hall full (or not), who came, and the seat at your right hand. */
+function feastScene(game:any,c:any,name:string):ShowcaseScene{
+ const who=c.heraldId||null,n=(c.came||[]).length,full=n>=Math.max(1,c.invited-1);
+ const p=plan({kind:'news',beats:[{action:29,seconds:1.3},{action:16},{action:42},{action:43}],backdrop:roomFor(game,c.place,'party'),crowd:n?ARENA:undefined,heat:full?5:n?3:1,from:NEWS,
+  title:n?`${name} Hosts ${c.name}`:`An Empty Hall For ${name}`,
+  sub:`${c.hall}, ${c.where}`,
+  lines:[`${NEWS} · Word from ${c.where}`,n?`${n} of ${c.invited} guests came`:'The ravens came back unanswered',`Rated ${STARS(c.rating)} of 10 stars`],
+  cast:who?{who:'with',actions:[42,16,10,42]}:undefined});
+ const honour=c.honour?(()=>{try{return (Star as any).celebrity(c.honour)?.name?.replace(/\s*\(.*\)$/,'')||'';}catch{return '';}})():'';
+ const stats:ShowcaseStat[]=[{label:'Guests came',value:`${n} of ${c.invited}`},{label:'Patronage XP',value:`+${num(c.patronage||0)}`},{label:'Rating',value:`${STARS(c.rating)} ★`},{label:'Talk this week',value:num(c.talk||0)}];
+ const choice:ShowcaseChoice|undefined=c.choice?{ask:c.choice.ask,call:'feat',options:c.choice.options.map((o:any,i:number)=>({label:o.label,how:o.how,tone:i?'cool':'hot'}))}:undefined;
+ return {plan:p,result:{id:`feat-${c.key}`,with:who},stats,choice,note:undefined,
+  card:{kicker:`Host a Grand Feast · ${c.where}`,title:c.name,sub:honour?`Guest of honour: ${honour}`:`${c.hall}`,colors:['#3a1f0c','#1e1006','#0a0502'],accent:'#e8b04a',big:full}};
+}
 function featScene(game:any,c:any,name:string):ShowcaseScene{
  if(c.kind==='pilgrimage')return stopScene(game,c,name);
+ if(c.kind==='feast')return feastScene(game,c,name);
  const won=c.placing==='champion',herald=c.herald||null;
  const head=won?`${name} Wins ${c.name}`:c.placing==='final'?`${name} Rides In The Final At ${c.name}`:c.placing==='four'?`${name} Reaches The Last Four At ${c.name}`:`${name} Falls Early At ${c.name}`;
  const p=plan({kind:'news',beats:[{action:29,seconds:1.3},{action:14},{action:won?43:16},{action:42}],backdrop:roomFor(game,'kingslanding','entrance'),crowd:ARENA,heat:won?5:3,from:NEWS,

@@ -104,3 +104,28 @@ test('on the road each Next Week plays one stop, the first holds the fork, and h
  assert.equal(Feats.planOf(s),null);assert.ok(sc.talk>0,'the road is talked about from the week you’re home');
  assert.deepEqual([...s.feats.shrines].sort(),['great-sept','heart-tree','white-tree']);
 });
+
+// ---- the feast ----
+test('a feast needs a hall and guests; the hall pulls its own crowd, a steward adds 5%',()=>{
+ const s=game();
+ assert.throws(()=>Feats.enter(s,'feast',{guests:['vc_sansa'],weeks:1}),/Pick a hall/);
+ assert.throws(()=>Feats.enter(s,'feast',{hall:'great-hall',weeks:1}),/at least one guest/);
+ const a=Feats.guestOdds(s,'vc_sansa',{hall:'three-broomsticks'}),b=Feats.guestOdds(s,'vc_sansa',{hall:'great-hall'});
+ assert.ok(b>a,'Winterfell pulls Westeros');
+ assert.ok(Feats.guestOdds(s,'vc_sansa',{hall:'great-hall',team:{steward:'vc_varys'}})>b);
+ const pool=Feats.guestPool(s,'great-hall');assert.ok(pool.length>20&&pool.every(id=>id.startsWith('vc_')));
+ const fee=Feats.feeFor(s,'feast',{hall:'great-hall',team:{cook:'vc_hot-pie'}});
+ assert.ok(fee>Feats.feeFor(s,'feast',{hall:'great-hall'}),'the household is paid');
+});
+
+test('the feast night: guests come or not, each who came gives Patronage, then the seating decision',()=>{
+ const s=game(3);
+ const p=Feats.enter(s,'feast',{hall:'great-hall',guests:['vc_sansa','vc_arya','vc_tyrion'],honour:'vc_sansa',weeks:1});
+ assert.equal(p.name,'The Feast in the Great Hall of Winterfell');assert.equal(p.honour,'vc_sansa');
+ p.force='all';
+ const r=C.nextWeek(s),d=Feats.lastOf(s,'feast');
+ assert.equal(d.guests.filter(g=>g.came).length,3);assert.ok(d.gains.celebrity>0);assert.ok(d.honourCame);
+ assert.equal(r.feats.scenes[0].kind,'feast');assert.equal(s.feats.choice.options.length,2);
+ assert.match(Feats.answerFeat(s,'sansa').text,/Sansa takes the seat/);
+ assert.ok(d.talk[0]>0);
+});

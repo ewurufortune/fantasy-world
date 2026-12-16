@@ -205,7 +205,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   case 'lifestyle':return <LifestyleDashboard {...p} onStore={openStore}/>;
   case 'career':return <CareerHub game={game} go={go}/>;
   case 'operations':case 'live':return <StreamHub {...p}/>;
-  case 'feat':return <FeatScreen {...p} id={route.id||'tourney'}/>;
+  case 'feat':return <FeatScreen {...p} id={route.id||'tourney'} appearance={appearance as any} onHome={()=>tab('home')}/>;
   case 'createTrack':return <SongBooking {...p}/>;
   case 'track':return <TrackActions {...p} id={route.id!}/>;
   case 'collaborators':return <Collaborators {...p} id={route.id!}/>;
