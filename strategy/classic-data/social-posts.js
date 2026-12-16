@@ -81,7 +81,7 @@ export const OWE={
 };
 
 // ---------- the post types ----------
-// chance: each opportunity's slice of one roll (scaled by Celebrity luck and the city you post from).
+// chance: each opportunity's slice of one roll (scaled by Patronage luck and the city you post from).
 // why: what the sender says made them reach out. song: the post needs one of your songs.
 export const POST_TYPES=[
  // Instagram: lifestyle and fashion

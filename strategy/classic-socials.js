@@ -254,7 +254,7 @@ export function deliver(s,dealId){
  return socialPost(s,d.app||'instagram',type,{deal:d.id,caption});
 }
 /** What a week of a deal pays: the full rate when you kept to it; the Creator Fund pays for that week's views; a podcast's
- * sponsor read grows with your Fame. */
+ * sponsor read grows with your Renown. */
 function weekPay(s,d,kept,week){
  if(!kept)return nice(d.weekly*(d.missedPay||0));
  if(d.views){const views=(s.tiktok?.posts||[]).filter(p=>p.week===week).reduce((t,p)=>t+(p.views||0),0);return nice(Math.max(d.weekly*.25,Math.min(d.weekly*2,views*FUND_RATE)));}

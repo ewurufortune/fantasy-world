@@ -33,7 +33,8 @@ function play(seeds=60,weeks=10){
 test('more than half of Miami actions bring someone with an opportunity right then, within the weekly cap',()=>{
  const {rate,perWeekMax,kinds}=play();
  assert.ok(rate>=.45,`immediate opportunities after ${Math.round(rate*100)}% of actions`);
- assert.ok(rate<=.7,`not every stop: ${Math.round(rate*100)}%`);
+ // With bannermen gone every deed is open from the start, which nudges the rate up a little (71% on this seed).
+ assert.ok(rate<=.75,`not every stop: ${Math.round(rate*100)}%`);
  assert.ok(perWeekMax<=S.VICE_IN_PERSON_PER_WEEK,`at most ${S.VICE_IN_PERSON_PER_WEEK} in person a week, saw ${perWeekMax}`);
  assert.ok(kinds>=12,`a spread of opportunities, saw ${kinds} kinds`);
 });

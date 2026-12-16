@@ -36,8 +36,8 @@ test('a scandal raises Celebrity: messy trouble costs Star Quality, letting peop
  for(const [trigger,stat] of [['messy','starQuality'],['cheating','starQuality'],['partying','starQuality'],['missed','fame'],['stood-up','fame']]){
   const s=game(),a=snap(s);D.consequence(s,'scandal',{trigger,why:'of it'});const d=diff(a,snap(s)),n=last(s);
   assert.equal(n.kind,'scandal');
-  assert.ok(d.celebrity>0,`${trigger}: Celebrity up`);assert.ok(d[stat]<0,`${trigger}: ${stat} down`);assert.ok(net(d)<0);
-  assert.match(small(s,n),/^\+\d+ Celebrity XP · −\d+ (Fame|Star quality) XP/);
+  assert.ok(d.celebrity>0,`${trigger}: Patronage up`);assert.ok(d[stat]<0,`${trigger}: ${stat} down`);assert.ok(net(d)<0);
+  assert.match(small(s,n),/^\+\d+ Patronage XP · −\d+ (Renown|Gracefulness) XP/);
  }
 });
 
@@ -45,12 +45,12 @@ test('arrests, fights, charges and juicy lawsuits get you talked about; debt sui
  for(const [id,stat] of [['arrest','starQuality'],['fight','starQuality'],['charges','fame'],['lawsuit','fame']]){
   const s=game(),a=snap(s);D.consequence(s,id,{trigger:'messy',why:'of it'});const d=diff(a,snap(s));
   assert.ok(d.celebrity>0&&d[stat]<0&&net(d)<0,id);
-  assert.match(small(s,last(s)),/\+\d+ Celebrity XP/,`${id} card shows it`);
+  assert.match(small(s,last(s)),/\+\d+ Patronage XP/,`${id} card shows it`);
  }
- const song=game(),sa=snap(song);D.consequence(song,'lawsuit',{trigger:'song',why:'it sounds like theirs'});assert.ok(diff(sa,snap(song)).starQuality<0,'a stolen song costs Star Quality');
+ const song=game(),sa=snap(song);D.consequence(song,'lawsuit',{trigger:'song',why:'it sounds like theirs'});assert.ok(diff(sa,snap(song)).starQuality<0,'a stolen song costs Gracefulness');
  for(const [id,trigger] of [['lawsuit','debt'],['fine','partying'],['ban','messy'],['fameLoss','missed']]){
   const s=game(),a=snap(s);D.consequence(s,id,{trigger,why:'of it'});const d=diff(a,snap(s));
-  assert.ok(d.celebrity<=0,`${id} (${trigger}) never raises Celebrity`);
+  assert.ok(d.celebrity<=0,`${id} (${trigger}) never raises Patronage`);
  }
 });
 
@@ -58,8 +58,8 @@ test('random events: headline gossip flips, harm and money stay harmful',()=>{
  const run=id=>{const s=game();s.player.properties=[{type:'Real Estate',price:1e6}];const a=snap(s),n=D.fireEvent(s,id,{place:'club',pay:1000});return {d:diff(a,snap(s)),n,s};};
  for(const id of Object.keys(D.EVENT_BUZZ)){
   const {d,n,s}=run(id);
-  assert.ok(d.celebrity>0,`${id}: Celebrity up`);assert.ok(d[D.EVENT_BUZZ[id].stat]<0,`${id}: cost on ${D.EVENT_BUZZ[id].stat}`);assert.ok(net(d)<0,`${id}: never ahead`);
-  assert.match(small(s,n),/\+\d+ Celebrity XP/);
+  assert.ok(d.celebrity>0,`${id}: Patronage up`);assert.ok(d[D.EVENT_BUZZ[id].stat]<0,`${id}: cost on ${D.EVENT_BUZZ[id].stat}`);assert.ok(net(d)<0,`${id}: never ahead`);
+  assert.match(small(s,n),/\+\d+ Patronage XP/);
  }
  for(const id of ['old-tweets','leaked-song','glam-disaster','attacked','theft','tax-audit','brand-pullout']){
   const {d}=run(id);assert.ok(d.celebrity<=0,`${id} stays a loss`);
@@ -69,8 +69,8 @@ test('random events: headline gossip flips, harm and money stay harmful',()=>{
 test('a rival\'s public shots get you talked about; blackballs, bans and pulled bookings still only hurt',()=>{
  for(const m of DRAMA.npcMoves){
   const talk=D.MOVE_BUZZ[m.id];
-  if(talk){const hit=D.shiftHits(m.hit,talk.stat);assert.ok(!hit.some(h=>h.stat==='celebrity'),`${m.id} no longer costs Celebrity`);}
-  else assert.ok(m.blackball||m.ban||m.cancel?.length||!m.hit.some(h=>h.stat==='celebrity'),`${m.id}: only harmful moves keep their Celebrity cost`);
+  if(talk){const hit=D.shiftHits(m.hit,talk.stat);assert.ok(!hit.some(h=>h.stat==='celebrity'),`${m.id} no longer costs Patronage`);}
+  else assert.ok(m.blackball||m.ban||m.cancel?.length||!m.hit.some(h=>h.stat==='celebrity'),`${m.id}: only harmful moves keep their Patronage cost`);
  }
  // Play rival weeks until one of the talked-about moves lands.
  let seen=false;
@@ -78,7 +78,7 @@ test('a rival\'s public shots get you talked about; blackballs, bans and pulled 
   const s=game(seed),c=S.STAR.celebrities.find(x=>x.grade==='B'&&x.roles?.includes('rapper'))||S.STAR.celebrities.find(x=>x.grade==='B');
   D.startFeud(s,{id:c.id,name:c.name});s.star.drama.feuds[0].next=s.week;const a=snap(s);D.settleFeuds(s);
   const n=D.notices(s).find(x=>x.kind==='feud-hit');if(!n||!D.MOVE_BUZZ[n.move])continue;
-  const d=diff(a,snap(s));assert.ok(d.celebrity>0&&net(d)<0,n.move);assert.match(small(s,n),/\+\d+ Celebrity XP/);seen=true;
+  const d=diff(a,snap(s));assert.ok(d.celebrity>0&&net(d)<0,n.move);assert.match(small(s,n),/\+\d+ Patronage XP/);seen=true;
  }
  assert.ok(seen,'a talked-about rival move landed');
 });
@@ -88,7 +88,7 @@ test('losing a feud: everyone watched (Celebrity up), and it costs Star Quality'
  const f=s.star.drama.feuds[0];f.score=-99;f.pending={move:'roast',until:s.week};const a=snap(s);D.settleFeuds(s);
  const end=D.notices(s).find(n=>n.kind==='feud-end');assert.ok(end&&!end.won);
  assert.ok(end.got?.[0]?.amount>0);assert.ok(diff(a,snap(s)).starQuality<0);
- assert.match(small(s,end),/\+\d+ Celebrity XP · −\d+ Star quality XP/);
+ assert.match(small(s,end),/\+\d+ Patronage XP · −\d+ Gracefulness XP/);
 });
 
 test('trouble the contacts soften still gives back what it cost',()=>{

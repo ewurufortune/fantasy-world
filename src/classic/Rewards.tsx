@@ -10,7 +10,7 @@ import {useHoldMoments} from './moment-gate';
 import {F,V} from './vice/theme';
 
 const ST:any=Star;
-const STATS:Record<string,{name:string;icon:string;color:string}>={fame:{name:'Fame',icon:'📜',color:'#B5532A'},celebrity:{name:'Celebrity',icon:'👑',color:'#A87A1C'},starQuality:{name:'Star quality',icon:'⚔️',color:'#2D4F94'}};
+const STATS:Record<string,{name:string;icon:string;color:string}>={fame:{name:'Renown',icon:'📜',color:'#B5532A'},celebrity:{name:'Patronage',icon:'👑',color:'#A87A1C'},starQuality:{name:'Gracefulness',icon:'⚔️',color:'#2D4F94'}};
 const native=false;
 /** Where an XP total sits: its level and how far through that level (0–1). */
 function progressAt(xp:number){

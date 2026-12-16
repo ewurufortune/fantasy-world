@@ -2,7 +2,7 @@
 // writer and a feature. Three jobs: the Outrider (gets everyone there and away), the Sword-arm (keeps it calm) and the
 // Go-between (knows who to pay and who to ask). Every job is optional: you can always run it yourself.
 // Ids keep Vice City's names so saves and portraits (src/classic/vice/art.ts crew.<id>) still line up.
-// `grade` is the tier they work at (D to S): big names only pick up once your Celebrity says you're worth the risk.
+// `grade` is the tier they work at (D to S): big names only pick up once your Patronage says you're worth the risk.
 // `skill` adds to the odds the venture comes together; `cut` is the share of the take they keep, in percent;
 // `fee` is paid up front, in gold.
 

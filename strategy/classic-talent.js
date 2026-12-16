@@ -6,7 +6,7 @@
 // have to be in that city's Backlot (or Arena, for the final) that week, or your place goes to the next act on the list.
 //
 // Every performance is one pick from three songs. Each song shows off one stat (the judges each care about one: Vivian
-// about Fame, Dante about Star quality, Kiki about Celebrity), and some are riskier than others. Some weeks something
+// about Renown, Dante about Gracefulness, Kiki about Patronage), and some are riskier than others. Some weeks something
 // happens backstage first, and what you choose there follows you: a sad edit of your story wins votes now and costs you
 // in the semi-final, and giving a rival your rehearsal slot costs you rehearsal but wins the room.
 //
@@ -36,7 +36,7 @@ export const JUDGES=[
   about:'She wants to see a person up there, not just a voice.',look:{bodyType:1,seed:77}},
 ];
 export const judge=id=>JUDGES.find(j=>j.id===id);
-export const STAT_NAME={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
+export const STAT_NAME={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'};
 const judgeFor=stat=>JUDGES.find(j=>j.stat===stat);
 
 // Only acts nobody has heard of yet: D-list at most, and not signed to a label.

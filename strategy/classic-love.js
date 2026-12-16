@@ -18,7 +18,7 @@ import {internals as I} from './classic.js';
 import {LOVE} from './classic-data/love.js';
 import * as Star from './classic-star.js';
 import * as Drama from './classic-drama.js';
-// Being caught: the Celebrity it gives (at most what it costs) and the Star Quality it costs, in a move's XP.
+// Being caught: the Patronage it gives (at most what it costs) and the Gracefulness it costs, in a move's XP.
 export const EXPOSED_GAIN=.8,EXPOSED_COST=1.5;
 export {LOVE};
 
@@ -154,7 +154,7 @@ function blackmailFor(s,about,by,aboutId=null){
  news(s,{kind:'blackmail',text:`${b.by} knows about you and ${about}. They want ${I.money(amount)} to keep quiet.`});
  return b;
 }
-/** It all comes out: everyone's talking (Celebrity up, Star Quality down), and everyone you're with who didn't know confronts you. Returns {lost,got}: the Star Quality XP it cost and the Celebrity XP it gave. */
+/** It all comes out: everyone's talking (Patronage up, Gracefulness down), and everyone you're with who didn't know confronts you. Returns {lost,got}: the Gracefulness XP it cost and the Patronage XP it gave. */
 function exposed(s,about,aboutId=null){
  const l=love(s);aboutId=aboutId||l.flings.find(f=>f.name===about)?.id||Star.STAR.celebrities.find(c=>c.name===about)?.id||null;
  const hurt=partners(s).filter(p=>p.id!==aboutId&&!knowsAbout(s,p.id,aboutId));
@@ -162,7 +162,7 @@ function exposed(s,about,aboutId=null){
  const me=s.player.name||'You',headline=pickOf(LOVE.headlines.cheating,I.rng(s)).replace('{me}',me).replace('{who}',hurt[0]?.name||partnerOf(s)?.name||about);
  const fling=l.flings.some(f=>aboutId?f.id===aboutId:f.name===about);
  l.flings=l.flings.filter(f=>aboutId?f.id!==aboutId:f.name!==about);
- news(s,{kind:'scandal',headline,lost,got,text:`${headline}. ${fling?'Your secret fling':'What you have'} with ${about} is the talk of every tavern (${[got?`+${got} Celebrity XP`:'',lost?`−${lost} Star quality XP`:''].filter(Boolean).join(', ')||'it blows over'}).`});
+ news(s,{kind:'scandal',headline,lost,got,text:`${headline}. ${fling?'Your secret fling':'What you have'} with ${about} is the talk of every tavern (${[got?`+${got} Patronage XP`:'',lost?`−${lost} Gracefulness XP`:''].filter(Boolean).join(', ')||'it blows over'}).`});
  for(const p of hurt)foundOut(s,p,aboutId,about);
  return {lost,got};
 }

@@ -13,7 +13,7 @@ const fail=m=>{throw new Error(m);};
 const songs=s=>[...s.packages.unreleased,...s.packages.released].filter(p=>p.type==='Studio Recording');
 
 // ---------- the studio and the people you hire ----------
-/** Rooms at the city's studio. Bigger rooms take longer, cost more, sound better and open up with Fame. */
+/** Rooms at the city's studio. Bigger rooms take longer, cost more, sound better and open up with Renown. */
 export const STUDIO_ROOMS={
  demo:{name:'Demo room',cost:2000,weeks:1,bonus:0,fame:1,blurb:'A small booth and a laptop. Quick and cheap.'},
  main:{name:'Main room',cost:20000,weeks:2,bonus:6,fame:2,blurb:'A real console, a live room and an engineer.'},
@@ -24,7 +24,7 @@ export const CITY_SOUND={vicecity:['Latin','Rap','Pop'],poppywood:['Pop','Countr
 export const CITY_SOUND_BONUS=4;
 export function studioOf(s){const c=cityOf(s);return {city:c.id,cityName:c.name,name:c.places?.studio?.name||'the studio',sound:CITY_SOUND[c.id]||[]};}
 const fameLevel=s=>s.star?.xp?level(s,'fame'):1;
-export const roomLocked=(s,id)=>{const r=STUDIO_ROOMS[id];return r&&fameLevel(s)<r.fame?`Needs Fame level ${r.fame}`:null;};
+export const roomLocked=(s,id)=>{const r=STUDIO_ROOMS[id];return r&&fameLevel(s)<r.fame?`Needs Renown level ${r.fame}`:null;};
 
 // Royalty each hire takes from the project, as a share of your revenue: a few points, as on real records.
 export const HIRE_ROYALTY={producer:4,writer:3,feature:5,director:2,costar:4};
@@ -39,7 +39,7 @@ export function hireChoices(s,slot){
  const roles=HIRE_ROLES[slot]||[],type=SLOT_TYPE[slot];
  return s.npcs.filter(n=>roles.includes(n.role)).map(n=>{
   const yes=willing(s,n),fee=C.collaboratorPrice(s,null,n.id,HIRE_ROYALTY[slot]||5,type);
-  return {id:n.id,name:n.name,role:n.role,fans:n.fans,genre:n.genre,company:n.company,fee:fee.isEnergy?0:fee.cost,contract:!!fee.isEnergy,reason:yes?null:'Not taking your calls yet. Grow your Fame or Momentum.'};
+  return {id:n.id,name:n.name,role:n.role,fans:n.fans,genre:n.genre,company:n.company,fee:fee.isEnergy?0:fee.cost,contract:!!fee.isEnergy,reason:yes?null:'Not taking your calls yet. Grow your Renown or Momentum.'};
  }).sort((a,b)=>(a.reason?1:0)-(b.reason?1:0)||b.fans-a.fans);
 }
 const SLOT_TYPE={producer:'Studio Recording',writer:'Studio Recording',feature:'Studio Recording',director:'Video Shoots',costar:'Video Shoots'};
@@ -137,10 +137,10 @@ export const VIDEO_CONCEPTS={
 export const VIDEO_BUDGETS={
  phone:{name:'Phone shoot',cost:1500,weeks:0,quality:.8,viral:.12,blurb:'Shot in an afternoon. Raw, cheap, sometimes the one that blows up.'},
  standard:{name:'Studio shoot',cost:40000,weeks:1,quality:1,viral:.06,blurb:'A crew, a set and a week of editing.'},
- blockbuster:{name:'Blockbuster',cost:250000,weeks:2,quality:1.35,viral:.04,fame:3,blurb:'Film crew, locations and a premiere. Needs Fame level 3.'},
+ blockbuster:{name:'Blockbuster',cost:250000,weeks:2,quality:1.35,viral:.04,fame:3,blurb:'Film crew, locations and a premiere. Needs Renown level 3.'},
 };
 export const CONCEPT_FIT=1.1,DIRECTOR_BOOST=1.1;
-export const budgetLocked=(s,id)=>{const b=VIDEO_BUDGETS[id];return b?.fame&&fameLevel(s)<b.fame?`Needs Fame level ${b.fame}`:null;};
+export const budgetLocked=(s,id)=>{const b=VIDEO_BUDGETS[id];return b?.fame&&fameLevel(s)<b.fame?`Needs Renown level ${b.fame}`:null;};
 function videoPlan(s,d){
  const track=songs(s).find(t=>t.id===d.trackId),concept=VIDEO_CONCEPTS[d.concept],budget=VIDEO_BUDGETS[d.budget],studio=studioOf(s);
  const people=track?hires([hire(s,'director',d.directorId),hire(s,'costar',d.costarId)]):[];

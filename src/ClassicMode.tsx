@@ -350,8 +350,8 @@ const heard=(report:any):any[]=>[...(report?.star?.calls||[]),...(report?.star?.
 // Screens you only look at have no header row: each draws a small back arrow in its own first row.
 // Song, album, video and tour screens draw their own top bar (back arrow, money and energy) above the hero.
 const VIEW_ONLY=new Set(['mail','achievements','paths','path','releases','spotlight','chartRun','firstWeek','track','album','video','tour']);
-// Fantasy World's four tabs: Home (the Realms map), Deeds (your bannermen, realm and great events), Scrolls (letters,
-// ravens and the realm halls; the route id stays 'apps') and Life.
+// Fantasy World's four tabs: Home (the Realms map), Deeds (empty for now), Scrolls (Letters; the route id stays 'apps')
+// and Life (Your Holdings: empty for now, with the store button).
 // Glossy jelly tab pictures rendered in Blender (scripts/blender-live/dock_icons.py).
 // Next Week: a gilded seal, burnished gold into deep lapis.
 const NEXT_HOLO=['#F2D27A','#C9962E','#8A5A12','#2D4F94'] as const;
@@ -673,7 +673,8 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   <Text style={rf.kicker}>{game?WeekLabel(game,r.week-1):'This week'}</Text>
   <Text style={rf.heading}>{vice?'The Steward’s Ledger':'Financial report'}</Text>
   <View style={rf.rule}/>
-  {vice?<>{line('Tithes this week',usd(r.stream?.subPay||0))}{r.stream?line('Bannermen',num(r.stream.total)):null}{r.stream?<Text style={[rf.caption,{marginTop:-6}]}>{`Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)}`}</Text>:null}</>:line('Music & tour revenue',usd(r.income))}
+  {/* Tithes and bannermen only when that mechanic is on (classic-stream.js BANNERMEN): r.stream is unset otherwise. */}
+  {vice?(r.stream?<>{line('Tithes this week',usd(r.stream.subPay||0))}{line('Bannermen',num(r.stream.total))}<Text style={[rf.caption,{marginTop:-6}]}>{`Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)}`}</Text></>:null):line('Music & tour revenue',usd(r.income))}
   {/* Streamer Life: the week's big moments (your Big Stream's night, milestones, events opening, rivals) play as the
      weekly showcase before this report (WeeklyShowcase.tsx), so the report keeps to the money and the lines left over. */}
   {vice&&r.stream?.big&&!r.showcase?.big?<Text style={rf.caption}>{`⚔️ ${r.stream.big.name}: ${num(r.stream.big.viewers)} onlookers, +${num(r.stream.big.followers)} bannermen.`}</Text>:null}
@@ -689,7 +690,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   {r.hotel?line(`Hotel: ${r.hotel.hotel}, ${r.hotel.city}`,`-${usd(r.hotel.rate)}`):null}
   {r.rent?.paid?line(r.rent.back?`Rent: ${r.rent.name}, ${r.rent.city} (with ${usd(r.rent.back)} back rent)`:`Rent: ${r.rent.name}, ${r.rent.city}`,`-${usd(r.rent.paid)}`):null}
   {r.debt>0?<View style={rf.result}><Text style={[rf.resultTitle,{color:'#a14c4c'}]}>{r.rent?'🏚️ Rent put you in debt':'💸 You\'re in debt'}</Text><Text style={rf.resultBody}>{r.rent?`Rent of ${usd(r.rent.paid)} was taken and you're now ${usd(r.debt)} in debt.`:`You spent more than you had and you're now ${usd(r.debt)} in debt.`} You can't buy anything until you're back above zero. Stay in debt for two weeks and your creditors take you to court.</Text></View>:null}
-  {r.fade?<View style={rf.result}><Text style={rf.resultTitle}>{r.fade.warning?(vice?'🕯️ It went quiet this week':'🤫 It went quiet this week'):`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={rf.resultBody}>{r.fade.warning?(vice?'One more quiet week and the Realms start to forget you. Do something somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
+  {r.fade?<View style={rf.result}><Text style={rf.resultTitle}>{r.fade.warning?(vice?'🕯️ It went quiet this week':'🤫 It went quiet this week'):`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={rf.resultBody}>{r.fade.warning?(vice?'One more quiet week and the Realms start to forget you. Do something somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
   {r.crisisFans?<Text style={rf.errorText}>Unresolved crises are cooling your momentum.</Text>:null}
   {line(vice?'Purse, this week':'Money',`${r.moneyChange>=0?'+':''}${usd(r.moneyChange)}`)}
   {!vice&&r.streams!=null?line('Streams',num(r.streams)):null}
@@ -700,7 +701,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   {!vice&&r.why?.length?<View style={rf.result}>{r.why.map((w:string,i:number)=><Text key={i} style={rf.resultBody}>{w}</Text>)}</View>:null}
   {!vice&&r.certifications?.length?<View style={rf.result}>{r.certifications.map((c:any)=><Text key={c.id} style={rf.resultTitle}>💿 “{c.name}” is certified {c.times>1?`${c.times}× `:''}{c.level}</Text>)}</View>:null}
   {r.star?.expired?.length?<Text style={rf.caption}>Ran out: {r.star.expired.join(', ')}</Text>:null}
-  {r.star?.idleEvent?<View style={rf.result}><Text style={rf.resultTitle}>🎟️ You showed up to {r.star.idleEvent.name} and did nothing</Text><Text style={rf.resultBody}>Nobody paid you, and people noticed.{r.star.idleEvent.lost?.length?` −${r.star.idleEvent.lost[0].amount} Celebrity XP.`:''}</Text></View>:null}
+  {r.star?.idleEvent?<View style={rf.result}><Text style={rf.resultTitle}>🎟️ You showed up to {r.star.idleEvent.name} and did nothing</Text><Text style={rf.resultBody}>Nobody paid you, and people noticed.{r.star.idleEvent.lost?.length?` −${r.star.idleEvent.lost[0].amount} Patronage XP.`:''}</Text></View>:null}
   {vice?(r.mail||[]).filter((m:string)=>!r.showcase?.subjects?.includes(m)).map((m:string,i:number)=><Text key={i} style={rf.caption}>✉️ {m}</Text>)
    :r.mail?.length?<View style={rf.result}>{r.mail.map((m:string,i:number)=><Text key={i} style={rf.resultBody}>📬 {m}</Text>)}</View>:null}
   {!vice&&r.chartEntries?.length?<View style={rf.result}>{r.chartEntries.map((c:any)=><Text key={`${c.chart}:${c.id}`} style={rf.resultTitle}>#{c.rank} on the {c.chart}: “{c.name}”</Text>)}</View>:null}

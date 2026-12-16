@@ -19,7 +19,7 @@ export const OFFER_SCALE=[1,.5,.25,.15,.1];
 export const PAID_REST_WEEKS=[0,0,1,2,3];
 
 /** Paid work also pays by how big a star you are overall (your grade: Unknown, E, D, C, B, A, S), not only by the
- * stat that opened the tier. Fame climbs fastest, so a famous name who isn't yet a celebrity or a polished performer
+ * stat that opened the tier. Renown climbs fastest, so a famous name who isn't yet a celebrity or a polished performer
  * gets booked for the big rooms at a fraction of an S-lister's fee. */
 export const STANDING_PAY=[.04,.05,.07,.1,.5,.9,1.6];
 /** The small jobs aren't cut: a D-tier gig always pays in full and a C-tier one at least half, so a new career can

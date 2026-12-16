@@ -46,7 +46,7 @@ const AGE_NOTE:[number,string][]=[
 const ageNote=(a:number)=>(AGE_NOTE.find(([max])=>a<=max)||AGE_NOTE[AGE_NOTE.length-1])[1];
 const SERIF=Platform.select({ios:'Georgia',android:'serif',default:'Georgia, "Times New Roman", serif'});
 const INK='#110c15',GOLD='#e8c37b';
-/** "Starts with +100 Fame and +75 Star quality XP. Opens the Nepo baby path" → the parts, without "Starts with". */
+/** "Starts with +100 Renown and +75 Gracefulness XP. Opens the Nepo baby path" → the parts, without "Starts with". */
 const perkParts=(perk:string)=>perk.replace(/^Starts with\s+/i,'').split(/\.\s+/).map(x=>x.trim()).filter(Boolean);
 
 /** The scene behind the character: the new one fades in over the last one. */

@@ -30,7 +30,7 @@ test('recording a city’s own genre there adds to the score; bigger rooms need 
  assert.equal(local.local,S.CITY_SOUND_BONUS);
  const unknown=C.createClassicGame({name:'Nova',seed:3,startDate:'2026-01-02T12:00:00Z'});unknown.player.money=1e9;unknown.energy.current=100;
  assert.ok(S.roomLocked(unknown,'legendary'));
- assert.match(S.songForecast(unknown,{name:'A',genre:'Pop',room:'legendary'}).error,/Fame level/);
+ assert.match(S.songForecast(unknown,{name:'A',genre:'Pop',room:'legendary'}).error,/Renown level/);
  assert.ok(S.budgetLocked(unknown,'blockbuster'));
 });
 

@@ -6,7 +6,7 @@
 //
 // The event's fee is what headlining used to pay (the retired arena.headline move's pay, scaled the same way), and it
 // rests the same way at the top tiers, so the money curve doesn't move. It's paid with the first thing you do there.
-// Show up and do nothing, and nobody pays you; at Next Week it costs you a little Celebrity, like cancelling does.
+// Show up and do nothing, and nobody pays you; at Next Week it costs you a little Patronage, like cancelling does.
 //
 // This module is data and plain helpers only; classic-star.js runs the rules (attendEvent, doMove, starWeek).
 
@@ -15,7 +15,7 @@ export const RETIRED_MOVES=new Set(['arena.headline']);
 /** The place that has an event each week, and the retired move whose pay is the event's fee. */
 export const EVENT_PLACES=new Set(['arena']);
 export const FEE_MOVE='arena.headline';
-/** Celebrity lost at Next Week for showing up to the event and doing nothing (cancelling a booking costs .3). */
+/** Patronage lost at Next Week for showing up to the event and doing nothing (cancelling a booking costs .3). */
 export const IDLE_HIT=.15;
 
 /** What kind of event a happening is: someone's 'concert', a sports 'game', a 'fight' night, or a 'family' show. */

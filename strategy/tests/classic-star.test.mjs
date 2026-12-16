@@ -207,12 +207,12 @@ test('a celebrity speaks their offer in their own words (2.5 call lines), graded
   const offer={key:2,id:o.id,tier,from:'social:photo:x',place:o.place,inPerson:true,who:{id:kylie.id,name:kylie.name},who2:{name:'Rihanna'},expires:s.week+1};
   const said=S.callLines(s,offer).join(' ');
   assert.ok(!said.includes(S.offerName(offer)),`${o.id}: ${said}`);
-  assert.ok(!/\b(XP|Celebrity|Fame|Star quality|tier)\b/.test(said),`${o.id}: ${said}`);
+  assert.ok(!/\b(XP|Patronage|Renown|Gracefulness|tier)\b/.test(said),`${o.id}: ${said}`);
  }
  assert.equal(S.callerOf(hang).grade,'S');
  assert.equal(S.speakerGrade({name:'Anna Wintour'}),'A');
  assert.equal(S.speakerGrade({name:'Someone New'}),'D');
- assert.equal(S.offerDeal({...hang,tier:4}).head,'S tier · Legendary · '+S.STAR.stats.find(x=>x.id==='celebrity').icon+' Celebrity');
+ assert.equal(S.offerDeal({...hang,tier:4}).head,'S tier · Legendary · '+S.STAR.stats.find(x=>x.id==='celebrity').icon+' Patronage');
  for(const c of S.STAR.celebrities)assert.ok(S.TIERS.includes(c.grade),c.name);
 });
 

@@ -20,7 +20,7 @@ test('every opportunity pitches in first person, with no title, game terms or st
   const beats=P.pitchBeats(s,offer),said=beats.join(' ');
   assert.equal(beats.length,2);
   assert.ok(!said.includes(S.offerName(offer)),`${o.id}: ${said}`);
-  assert.ok(!/\b(XP|Celebrity|Fame|Star quality|tier|opportunity)\b/.test(said),`${o.id}: ${said}`);
+  assert.ok(!/\b(XP|Patronage|Renown|Gracefulness|tier|opportunity)\b/.test(said),`${o.id}: ${said}`);
   assert.ok(!/this is/i.test(beats[0]),`phone hello in person: ${beats[0]}`);
   // Half of them skip the intro: the nameplate already says who's talking.
   if(!o.call&&!star&&!S.introSkipped(offer))assert.match(beats[0],/I('m [A-Z][\w' -]*?(, | from )(the|a|an|with) | could be your next)/,`${o.id}: ${beats[0]}`);

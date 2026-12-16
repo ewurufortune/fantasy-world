@@ -3,8 +3,8 @@
 // writer and a feature (or run it yourself), see the forecast, then one call pays, spends energy and sets it up.
 // After its setup weeks it either comes together or the heat shuts it down. One that comes together pays you a take
 // every Next Week until it winds down; one-off scores pay once, big. Your crew keeps their cut, as a hire keeps royalty.
-// The stats don't change: Fame, Celebrity and Star quality, from classic-star.js. Fame opens the bigger scales,
-// Celebrity decides who picks up your call, Star quality lifts the odds.
+// The stats don't change: Renown, Patronage and Gracefulness, from classic-star.js. Renown opens the bigger scales,
+// Patronage decides who picks up your call, Gracefulness lifts the odds.
 import {internals as I} from './classic.js';
 import {level,starInternals} from './classic-star.js';
 import {mail} from './classic-career.js';
@@ -31,7 +31,7 @@ export const OPERATION_KINDS={
  heist:{name:'Heist',emoji:'💰',take:16000,style:'score',fade:0,weeks:1,risk:18,favors:'muscle',stat:'fame',score:true,blurb:'An armoured truck, a jewellery store or a bank vault. One night, one big score, then you were never there.'},
  laundering:{name:'Laundering front',emoji:'🧺',take:1200,style:'steady',fade:.02,weeks:12,risk:-6,favors:'fixer',stat:'fame',blurb:'Car washes, condos and a restaurant nobody eats at. Dirty money goes in, clean money comes out. Slow, safe, respectable.'},
 };
-/** Scales, the studio rooms of Vice City. Bigger ones cost more, take longer to set up, pay far more and open with Fame. */
+/** Scales, the studio rooms of Vice City. Bigger ones cost more, take longer to set up, pay far more and open with Renown. */
 export const OPERATION_SCALES={
  corner:{name:'Small time',cost:3000,weeks:1,mult:1,odds:6,fame:1,xp:25,blurb:'A few friends and a good idea. Nobody’s watching yet.'},
  serious:{name:'Serious money',cost:35000,weeks:2,mult:7,odds:0,fame:3,xp:70,blurb:'Real backers, real payroll. People start to notice your name.'},
@@ -47,9 +47,9 @@ export const TAKE_FADE=.08;
 export const fadeOf=kind=>kind?.fade??TAKE_FADE;
 /** How each style plays, for the booking screen. */
 export const STYLE_LABEL={hit:'Hit: opens big, burns out fast',steady:'Steady: slow money for months',score:'Score: one night, paid once'};
-/** Celebrity level each crew grade needs before they pick up. */
+/** Patronage level each crew grade needs before they pick up. */
 export const CREW_GRADE_LEVEL={D:1,C:2,B:4,A:6,S:8};
-export const scaleLocked=(s,id)=>{const r=OPERATION_SCALES[id];return r&&lv(s,'fame')<r.fame?`Needs Fame level ${r.fame}`:null;};
+export const scaleLocked=(s,id)=>{const r=OPERATION_SCALES[id];return r&&lv(s,'fame')<r.fame?`Needs Renown level ${r.fame}`:null;};
 
 // ---------- the crew ----------
 /** Saves from before the operations were cut to the serious ones: what each old kind became. */
@@ -59,11 +59,11 @@ export function ensureOps(s){s.ops??={list:[],nextId:1};s.ops.list??=[];s.ops.ne
  return s.ops;}
 /** Crew members busy on another operation that hasn't finished. */
 const busyCrew=s=>new Set(ensureOps(s).list.filter(o=>o.status==='setup'||o.status==='running').flatMap(o=>o.crew.map(c=>c.id)));
-/** Whether someone picks up. Higher grades want a bigger Celebrity: they need to know your name is worth it. */
+/** Whether someone picks up. Higher grades want a bigger Patronage: they need to know your name is worth it. */
 export function crewReason(s,c){
  if(busyCrew(s).has(c.id))return 'On another operation right now.';
  const need=CREW_GRADE_LEVEL[c.grade]||1;
- return lv(s,'celebrity')<need?`Won’t pick up yet. Needs Celebrity level ${need}.`:null;
+ return lv(s,'celebrity')<need?`Won’t pick up yet. Needs Patronage level ${need}.`:null;
 }
 /** People you could bring for a job, with their fee, cut and whether they'd say yes. */
 export function crewChoices(s,role){
