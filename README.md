@@ -1,29 +1,29 @@
-# Going Live (Streamer Life)
+# Fantasy World
 
-A streamer life sim in the Essential Popstar / Vice City family. There are no releases: you go somewhere on the map of
-Miami and do something there, and that action is the stream. Each stream brings viewers, followers (Twitch or
-YouTube), clips, tips and the usual Fame / Celebrity / Star quality XP and opportunities. Follower milestones open new
-actions and events; the top is the Streamer Awards every December.
+A fantasy life sim built on the Essential Popstar 2 Classic engine. You arrive in Bree with a sword, a room above The
+Prancing Pony and nobody who knows your name. Ride somewhere on the map of the Realms and do a deed there: each deed
+brings onlookers, bannermen, tribute in gold and the usual Fame / Celebrity / Star quality, and the bards carry it to
+the other realms. Bannermen milestones open new deeds and great events; the top is the Tourney of the Hand at King's
+Landing every December. The world, cast and rules are in `docs/world.md`; the store listing is in `docs/store/`.
 
 ```sh
-cd ~/CodeForge/streamer-life
+cd ~/CodeForge/fantasy-world
 npm install
 npx expo start -c        # Expo Go on your phone
 npm run web              # browser preview
 ```
 
-Where things live:
-- `strategy/classic-stream.js`: the streaming loop, platforms, milestones, events and rankings.
-- `strategy/classic-data/vice-city.js`: actions at the shared places, event actions and every opportunity.
-- `strategy/classic-cities.js` (`VICECITY`): Miami's own places and their actions. The internal city id is still `vicecity`.
-- `strategy/classic-data/vice-people.js`: the made-up streamers, creators and locals.
-- `strategy/classic-pelicans.js`: the Streamer Awards.
-- `strategy/classic-stream-big.js`: the Big Stream (Streamer Life's release): plan a format, guest and sponsor, build hype, and see the night land on the week's Most-Watched Streams chart.
-- `strategy/classic-stream-deals.js`: how opportunities turn out (fight results, tournament placings, brand jobs, platform contracts, collabs that go great or start a beef, clips that blow up).
-- `strategy/classic-stream-rivals.js`: rivals who call you out (clap back, make up, or pass them) and dealing with a controversy (address it live or go dark).
-- Wild actions can go viral, or get you suspended or in a controversy (`classic-stream.js`), and every event comes back each year in its month, bigger.
-- Web preview of the Live tab: `npm run web`, then open `?live=1`, `?live=plan` or `?live=heat`.
-- `src/classic/vice/StreamHub.tsx` (Live tab) and `src/classic/vice/LedgerApp.tsx` (Rankings).
+Where things live (several file and id names are still the template's, kept so saves and tests keep working; the
+Realms' internal city id is `vicecity`):
+- `strategy/classic-stream.js`: the deed loop, realms (Westeros, Middle-earth, the Continent), milestones, great events and the Hall of Heroes.
+- `strategy/classic-data/vice-city.js`: deeds at the shared places, event deeds and every offer.
+- `strategy/classic-cities.js` (`VICECITY`): the Realms' own places and their deeds.
+- `strategy/classic-data/vice-people.js`: the cast and the made-up locals.
+- `strategy/classic-pelicans.js`: the Tourney of the Hand.
+- `strategy/classic-stream-big.js`: the Great Quest: pick the quest, a companion and a patron house, spread the rumour, and see it land on the Bards' Board.
+- `strategy/classic-stream-deals.js`: how offers turn out.
+- `strategy/classic-stream-rivals.js`: rivals who call you out, and scandals.
+- `src/classic/vice/StreamHub.tsx` (Deeds tab) and `src/classic/vice/LedgerApp.tsx` (Hall of Heroes).
 - `docs/store/`: store listing draft, privacy policy and the pre-submission checklist.
 
 For iPhone testing, install the current Expo Go from the App Store, connect the phone and Mac to the same Wi-Fi, and run `npm start` (or `npm run start:lan`). Scan the QR code with the iPhone Camera. Allow Expo Go access to the local network when prompted. Node 22.13+ is required. The Rive renderer uses bundled Canvas assets in WebView, which is included in Expo Go; no custom Rive native module is required.
