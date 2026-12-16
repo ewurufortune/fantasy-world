@@ -92,7 +92,7 @@ export function postInfo(s,t){
   energy:postEnergy(t),xp:postXp(s,t),wait,locked,leads,tilted:leads.some(l=>l.tilted)};
 }
 /** The kinds of thing you can post on `app`, in the order the composer lists them. */
-// Vice City has its own kinds of post (VICE_POST_TYPES): the fit, the car, the boat, the night out. No songs.
+// The Realms have their own kinds of post (VICE_POST_TYPES): the armour, the horse, the room, the night out. No songs.
 const typesHere=s=>isVice(here(s))?VICE_POST_TYPES:POST_TYPES;
 export function postTypes(s,app){return typesHere(s).filter(t=>t.app===app$(app)).map(t=>postInfo(s,t));}
 export const postType=id=>TYPES.get(id)||null;
@@ -104,12 +104,12 @@ const SHORT={'modelling-gig':'Modelling gigs','stylist-offer':'Stylists','design
  'sync-deal':'Sync deals','creator-collab':'Creator collabs','brand-challenge':'Brand challenges','remix-offer':'Remixes','label-offer':'Label interest','producer-session':'Producers',
  'panel':'Panels','guest-appearance':'TV spots','creator-fund':'Creator Fund','reality-offer':'Reality TV','interview-special':'Interviews','documentary-offer':'Documentaries',
  'brand-haul':'PR boxes','tiktok-shop':'TikTok Shop','radio-interview':'Radio',
- // Streamer Life
- 'vc-intro':'Introductions','vc-hang-out':'Nights out','vc-date':'Dates','sl-collab':'Collabs','sl-guest':'Guest spots','sl-podcast':'Podcasts','sl-brand':'Brand deals',
- 'sl-contract':'Platform deals','sl-meetup':'Meetups','sl-charity':'Charity streams','sl-celeb-guest':'Celebrity guests','sl-fight':'Fight nights','sl-football':'Matches',
- 'sl-trip':'IRL trips','sl-showmatch':'Showmatches','sl-talkshow':'TV spots','sl-merch':'Merch','sl-car':'Car deals','sl-house-party':'House parties','sl-challenge':'Challenges',
- 'sl-early-access':'Early access','sl-adread':'Ad reads','sl-raid-train':'Raid trains','sl-creator-group':'Creator groups','sl-frontpage':'Front page','sl-platform-offer':'Platform money',
- 'sl-speedrun':'Speedruns','sl-rp-server':'Roleplay','sl-documentary':'Documentaries','sl-reality':'Reality TV','sl-book':'Book deals'};
+ // Fantasy World (Going Live's ids, the Realms' names)
+ 'vc-intro':'Introductions','vc-hang-out':'Nights at the inn','vc-date':'Courtships','sl-collab':'Riding out together','sl-guest':'Seats at the high table','sl-podcast':'Ballads','sl-brand':'Merchants',
+ 'sl-contract':'Sworn oaths','sl-meetup':'Gatherings','sl-charity':'Alms and aid','sl-celeb-guest':'Legends at your fire','sl-fight':'Duels','sl-football':'Quidditch matches',
+ 'sl-trip':'Voyages','sl-showmatch':'Tourney bouts','sl-talkshow':'Tales in the great hall','sl-merch':'Banners and tunics','sl-car':'Horses','sl-house-party':'Feasts','sl-challenge':'Dares',
+ 'sl-early-access':'First looks','sl-adread':'Paid toasts','sl-raid-train':'Bannermen rides','sl-creator-group':'Fellowships','sl-frontpage':'Heralds’ cries','sl-platform-offer':'Crown gold',
+ 'sl-speedrun':'Races','sl-rp-server':'Masques','sl-documentary':'Chronicles','sl-reality':'A bard at your side','sl-book':'Books'};
 const shortName=o=>SHORT[o.id]||o.id;
 
 // ---------- posting ----------

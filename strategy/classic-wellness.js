@@ -36,11 +36,11 @@ const COLLAPSE_ODDS=b=>Math.max(0,(b-HIGH+10)/100)*.9,VOICE_ODDS=b=>Math.max(0,(
 // ---- the people at the Linden ----
 export const LINDEN={
  therapist:{name:'Dr. Imani Hale',role:'Your therapist',grade:'C'},
- voice:{name:'Dr. Sunil Rao',role:'Voice doctor, the Linden',grade:'C'},
+ voice:{name:'Marta Greenhand',role:'Keeps the herb garden at the Winterfell hot springs',grade:'C'},
  trainer:{name:'Dex Navarro',role:'Personal trainer',grade:'D'},
  chef:{name:'Aiko Mori',role:'Private chef',grade:'D'},
  sleep:{name:'Nell Whitaker',role:'Sleep coach',grade:'D'},
- residential:{name:'Ruth Calloway',role:'Runs the residential wing',grade:'C'},
+ residential:{name:'Mother Hesta',role:'Keeps the bathhouse at the Winterfell hot springs',grade:'C'},
 };
 const manager=()=>({name:DRAMA.staff.manager.name,tag:DRAMA.staff.manager.role,grade:DRAMA.staff.manager.grade});
 const person=p=>({name:p.name,tag:p.role,grade:p.grade});
@@ -64,7 +64,7 @@ export const inRehab=s=>W(s).rehab?.week===s.week;
 export const partyLimitDrop=s=>burnout(s)>=HIGH?1:0;
 export const meltdownBoost=s=>burnout(s)>=HIGH?.2:0;
 const singing=new Set([...STAR.opportunities,...CITY_OPPORTUNITIES].filter(o=>o.kit==='sing').map(o=>o.id));
-const nameOf=o=>{const def=[...STAR.opportunities,...CITY_OPPORTUNITIES].find(x=>x.id===o.id);return def?.tiers?.[Math.min(o.tier||0,def.tiers.length-1)]?.name||'your show';};
+const nameOf=o=>{const def=[...STAR.opportunities,...CITY_OPPORTUNITIES].find(x=>x.id===o.id);return def?.tiers?.[Math.min(o.tier||0,def.tiers.length-1)]?.name||'your next song at the feast';};
 
 // ---- what you do ----
 /** After a place action: what it did to your burnout, and the line said about it (shown after "You ..."), if any. */
@@ -115,7 +115,7 @@ export function checkIn(s,how){
  w.rehab={week:s.week,how};w.burnout=Math.min(w.burnout,20);
  return cleared;
 }
-const checkInNote=cleared=>`${LINDEN.residential.name} takes your phone at the front desk and walks you to a quiet room at the end of the residential wing. ${cleared?`${cleared} booking${cleared>1?'s are':' is'} cancelled for you, and nobody pushes back.`:'There was nothing on your list to cancel.'}`;
+const checkInNote=cleared=>`${LINDEN.residential.name} takes your sword at the gate and walks you to a quiet room above the hot springs. ${cleared?`${cleared} booking${cleared>1?'s are':' is'} called off for you, and nobody pushes back.`:'There was nothing on your list to call off.'}`;
 
 // ---- Next Week ----
 /** The week that just ended, before your energy refills (classic nextWeek calls this first). */
@@ -213,28 +213,28 @@ export function wellnessCard(s,n,me){
  const card=(who,lines,deal,room)=>({who,lines:lines.map(l=>Array.isArray(l)?`You: ${l[1]}`:l),beats:beats(lines),deal,room});
  switch(n.scene){
   case 'warning':return card(manager(),[
-   `${me}, can I be honest with you? You have played, partied and flown for weeks without a real break, and it\'s starting to show.`,
-   'You sounded hoarse at the last soundcheck, and you fell asleep in the car on the way here.',
-   ['me','I\'m fine. Everybody is tired at this point in a year.'],
-   'Not like this. The Linden, up the canyon road, has a voice doctor and a therapist who see half the people on the charts. Please book something before your body books it for you.'],
-   {head:'🌿 Running on empty',title:'Leo is worried about you',small:'The Linden Wellness Centre is on the map'},'office');
+   `${me}, can I be honest with you? You have ridden, feasted and fought for weeks without a real rest, and it\'s starting to show.`,
+   'You were hoarse at the last feast, and you fell asleep in the saddle on the way here.',
+   ['me','I\'m fine. Everybody is tired this late in the year.'],
+   'Not like this. Take a night at the hot springs under Winterfell, or a quiet day in Elrond\'s library. Rest before you fall off your horse.'],
+   {head:'🌿 Running on empty',title:`${manager().name.split(' ')[0]} is worried about you`,small:'The Winterfell hot springs and Elrond\'s library are on the map'},'office');
   case 'week-off':return card(manager(),[
-   'You didn\'t book a single thing this week, and honestly, it shows in a good way.',
-   ['me','I slept until ten three days in a row.'],
-   'Good. You look like yourself again. Keep a week like this in the calendar every so often, and you\'ll last a lot longer in this business.'],
+   'You didn\'t take on a single deed this week, and honestly, it shows in a good way.',
+   ['me','I slept past the noon bell three days running.'],
+   'Good. You look like yourself again. Keep a week like this every so often, and you\'ll last a lot longer on the road.'],
    {head:'🛋️ A week off',title:'You took the whole week off',small:'You feel rested'},'livingroom');
   case 'voice-out':return card(person(LINDEN.voice),[
-   'Your manager called me when you couldn\'t get through the warm-up. Open wide for me.',
-   `Your cords are swollen, and there\'s a small bleed on the left one. You are not singing this week, so I\'ve told them “${n.show}” is off.`,
-   ['me','I can\'t cancel. People bought tickets.'],
-   'I\'ve already spoken to the promoter. It\'s a medical cancellation, so nobody is suing anyone. Come up to the Linden for a week of vocal rest before you sing again.'],
-   {head:'🩺 Your voice gave out',title:`Cancelled: ${n.show}`,small:'A doctor\'s note: no fee, no penalty'},'backstage');
+   'Your steward sent for me when your voice cracked at the warm-up. Let me hear you.',
+   `That\'s a croak, not a voice. You are not singing this week, so I\'ve sent word that “${n.show}” is off.`,
+   ['me','I can\'t call it off. People paid to hear me.'],
+   'I\'ve already told the herald. Nobody will hold it against you. Come up to the hot springs for a quiet week and a pot of honey before you sing again.'],
+   {head:'🗣️ Your voice gave out',title:`Called off: ${n.show}`,small:'Called off for rest: no fee, no penalty'},'backstage');
   case 'rehab-out':return card(person(LINDEN.residential),[
-   n.how==='intervention'?'Seven days. Your team sent you here, but you were the one who stayed.':'Seven days. You walked in on your own, and you stayed the whole week.',
-   'You slept, you ate, and you came to group every morning, even the mornings you didn\'t want to.',
-   ['me','I didn\'t think I\'d make it past the second night.'],
-   'Most people don\'t think they will. Your phone is at the front desk, and Dr. Hale keeps Thursdays open if you want to keep talking to someone.'],
-   {head:'🌿 Finished the programme',title:'A week at the Linden',small:(n.got||[]).filter(x=>x.amount).map(x=>`+${x.amount} ${STAR.stats.find(t=>t.id===x.stat)?.name||x.stat} XP`).join(' · ')||'You feel clear-headed'},'landmark-wellness-suite');
+   n.how==='intervention'?'Seven days. Your friends sent you here, but you were the one who stayed.':'Seven days. You walked up the hill on your own, and you stayed the whole week.',
+   'You slept, you ate, and you sat in the warm water every morning, even the mornings you didn\'t want to.',
+   ['me','I didn\'t think I\'d last past the second night.'],
+   'Most folk don\'t. Your sword is waiting at the gate, and the springs are here whenever you want a quiet week again.'],
+   {head:'🌿 A week of rest',title:'A week at the Winterfell hot springs',small:(n.got||[]).filter(x=>x.amount).map(x=>`+${x.amount} ${STAR.stats.find(t=>t.id===x.stat)?.name||x.stat} XP`).join(' · ')||'You feel clear-headed'},'landmark-wellness-suite');
  }
- return card(manager(),['Something happened.'],{head:'🌿 The Linden',title:'',small:''},'office');
+ return card(manager(),['Something happened.'],{head:'🌿 Rest',title:'',small:''},'office');
 }

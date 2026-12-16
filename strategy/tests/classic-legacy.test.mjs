@@ -202,7 +202,7 @@ test('the Hall of Fame waits for ten years and a career worth inducting, then le
  Stories.answer(s,n.story,'legend');
  const date=s.star.offers.find(o=>o.id==='hall-of-fame');
  assert.equal(ST.offerCity(date),'poppywood');
- assert.match(ST.offerName(date),/^Your induction into the Poppywood Music Hall of Fame, with .+ inducting you$/);
+ assert.match(ST.offerName(date),/^Your banner hung in the Hall of Heroes, with .+ raising it$/);
  s.week=date.on;travel(s,date);
  assert.equal(pathCount(s,'legacy.hall-of-fame'),1);
  assert.ok(s.player.awards.some(a=>/^Poppywood Music Hall of Fame - Class of \d{4}$/.test(a)));
@@ -224,7 +224,7 @@ test('a museum exhibit: you choose the centrepiece, and opening night is logged'
  assert.equal(card.choices[1].label,'👗 The look from your first award win');
  Stories.answer(s,n.story,'notebook');
  const date=s.star.offers.find(o=>o.id==='exhibit-opening');
- assert.equal(ST.offerName(date),'Open Nova: Five Years of Pop, the exhibit of your career');
+ assert.equal(ST.offerName(date),'Unveil Nova: Five Years of Pop, the tapestry hall of your deeds');
  s.week=date.on;travel(s,date);
  assert.equal(pathCount(s,'legacy.exhibit'),1);
  const open=lastCard(s,'exhibit');assert.equal(open.scene,'exhibit-open');

@@ -533,6 +533,29 @@ export const setNameRandom=f=>{R=f||Math.random;};
   };
   
   // Example usage:
+  // Fantasy World: what a hero sends out by herald or raven in the Realms, built the same way from its own banks.
+  const viceBank = {
+    openers: ['Back from', 'Riding out to', 'One more night at', 'Fresh off the road from', 'Woke up in', 'Still dusty from', 'Raising a cup at', 'Packing for'],
+    places: ['The Prancing Pony', 'the Green Dragon in Bywater', 'The Three Broomsticks', 'The Chameleon', 'Hierarch Square', 'the Street of Steel', 'the Winterfell training yard', 'Castle Black', 'the Hall of Fire in Rivendell', 'the Tourney Grounds', 'Kaer Morhen', 'the Lantern Waste', 'Cair Paravel', 'Minas Tirith'],
+    deeds: ['Sharpened the sword, oiled the boots, fed the horse', 'Three days in the saddle and not one dry night', 'Lost a bout to Brienne of Tarth and learned more than I would from winning ten', 'Hal finally finished my new mail shirt', 'Spent the evening telling the Bree children about the Barrow-downs', 'Zoltan beat me at Gwent again, for the fun of it', 'Mended my cloak by candlelight', 'Wrote twelve letters and sent twelve ravens'],
+    thanks: ['To every one of you who rides with me', 'Thank you to my bannermen', 'A cup raised to my squires', 'Grateful to the folk of Bree', 'Thank you to everyone who stood in the cold to watch'],
+    teasers: ['Something big at the Tourney Grounds soon', 'A new quest is coming', 'The bards will have a new verse by next week', 'Watch the West Gate on market day', 'Big news from King’s Landing soon'],
+    closers: ['Ride with me.', 'See you on the road.', 'Keep your swords sharp.', 'Watch for the herald.', 'More soon.'],
+    emoji: ['⚔️', '🛡️', '🐎', '🍺', '🏰', '🔥', '🌙', '🗡️', '🎶', '🕯️', '👑', '🐉'],
+    tags: ['#therealms', '#bannermen', '#deeds', '#quest', '#tourney', '#sellsword', '#ballad', '#hallofheroes'],
+  };
+  export const generateViceCaption = () => {
+    const patterns = [
+      () => `${getRandomElement(viceBank.openers)} ${getRandomElement(viceBank.places)} ${getRandomElement(viceBank.emoji)}`,
+      () => `${getRandomElement(viceBank.deeds)}. ${getRandomElement(viceBank.emoji)}`,
+      () => `${getRandomElement(viceBank.thanks)}. ${getRandomElement(viceBank.emoji)} ${getRandomElement(viceBank.emoji)}`,
+      () => `${getRandomElement(viceBank.teasers)}. ${getRandomElement(viceBank.closers)} ${getRandomElement(viceBank.emoji)}`,
+    ];
+    const caption = getRandomElement(patterns)();
+    if (R() < 0.3) return `${caption}\n\n${getRandomElements(viceBank.tags, 2).join(' ')}`;
+    return caption;
+  };
+
   // console.log(generateSocialMediaCaption());
   // Possible outputs:
   // "Creating magic with these melodies in the studio 🎵 ✨"

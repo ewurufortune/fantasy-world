@@ -20,6 +20,7 @@ import {LEGACY_STORY_OPPS} from './classic-data/legacy-offers.js';
 import {LEGACY_STORIES} from './classic-legacy.js';
 import * as Msg from './classic-messages.js';
 import * as Wellness from './classic-wellness.js';
+import {STRANGER_FIRST,STRANGER_LAST} from './classic-data/handouts.js';
 
 // ---- pacing (in weeks) ----
 export const CHANCE=.35,FIRST_WEEK=2,THROWN_CHANCE=.05,LEAK_CHANCE=.08,SNUB_CHANCE=.5;
@@ -31,20 +32,22 @@ export const PR_DATES=3,RERECORD_SESSIONS=4,RERECORD_MAX=8,LEAK_SESSIONS=2,PARTY
 const PR_CLAWBACK=1.5,EXPOSE=.12,CRYPTO_MOON=4,CRYPTO_MOON_ODDS=.35,CRYPTO_RUG_ODDS=.5,CRYPTO_FIZZLE=.3,BACK_ODDS=.5,DENY_ODDS=.35,PATERNITY_ODDS=.5,TAX_CHARGE_ODDS=.3,MELTDOWN_ODDS=.6,SUE_ODDS=.45;
 
 // ---- the words that change from story to story (made up, so nobody real is cancelled or sued) ----
-const FIRST=[['Marcus','Dre','Tyler','Jamal','Kevin','Luis','Brandon','Darnell','Cody','Ricky','Malik','Jordan'],['Tasha','Brianna','Keisha','Megan','Alyssa','Destiny','Rosa','Jade','Courtney','Shay','Nicole','Tiana']];
-const LAST=['Pruitt','Okafor','Delgado','Whitmore','Banks','Kowalski','Reyes','Holloway','Mensah','Stroud','Fairchild','Booker'];
+// Bree-land, Shire, Northern and Novigrad names, the same pool as the strangers who write to you (handouts.js).
+const FIRST=STRANGER_FIRST;
+const LAST=STRANGER_LAST;
 const OLD_ROLES=[['rapper','Rapper, still on the mixtape circuit'],['singer','Singer, back home'],['producer','Producer, makes beats in a basement'],['creator','YouTuber with a grudge'],['comedian','Stand-up comic']];
 export const CLAIMS=['I wrote the hook on your first song. You never put my name on it','I paid for your first studio session. Four hundred dollars I never saw again','I was your hype man when nobody came to your shows','We started this together in my mom\'s garage, and you left me there','I filmed and posted your first video. That\'s the one that blew up','I gave you my couch for a whole year while you "found your sound"'];
-const HOMETOWNS=['Fresno','Toledo','Jacksonville','Tulsa','Bakersfield','Dayton','Akron','Stockton'];
+const HOMETOWNS=['Archet','Staddle','Combe','Bywater','Wintertown','Mole\'s Town','White Orchard','Beaversdam'];
 const RULER_TITLES=['General','President-for-Life','Supreme Leader','Field Marshal','His Excellency','Chairman','Grand Protector'],RULER_NAMES=['Valdor Kresh','Amadou Beye','Ruslan Tarkov','Teodoro Mbanza','Ilhan Vastrov','Augusto Pinero','Kazimir Dragan','Osei Mbeki-Lund','Bakhyt Orlov'];
 const COUNTRIES=['Ostravia','Zemboria','Karvonia','the Republic of Valdenia','Nazurstan','East Morravia','the Kalvar Islands','Duronia'];
 const OCCASIONS=['70th birthday','son\'s wedding','daughter\'s wedding','thirtieth year in power','new palace opening','victory gala after an election he "won" with 99% of the vote','national day celebrations','grandson\'s christening'];
 const REGIME_VENUES=[['regime-palm','the Palm Royale ballroom in Dubai'],['regime-mayfair','the Mayfair Grand in London'],['regime-desert','a private desert camp outside Dubai'],['regime-cliffs','a clifftop villa on Mykonos']];
-const REPUTATIONS=['jails journalists who criticise him','banned every opposition party','is accused of rigging six elections in a row','had protesters arrested by the thousand','renamed the capital after himself','is under sanctions in forty countries'],AGENTS=['Viktor Saal','Celeste Amari','Dmitri Volk','Anouk Brandt','Rafael Sorel'];
+const REPUTATIONS=['jails journalists who criticise him','banned every opposition party','is accused of rigging six elections in a row','had protesters arrested by the thousand','renamed the capital after himself','is under sanctions in forty countries'],AGENTS=['Viktor Saal','Celeste Amari','Dmitri Volk','Anouk Brandt','Rafael Sorel'],VICE_AGENTS=['Master Oswy Pell','Mistress Anwen Dray','Steward Halric Moss','Mistress Ide Farrow'];
+// The vote: the people of King's Landing elect a Lord Mayor, and the rally is at the Tourney Grounds outside the walls.
 const PARTIES=[
- {side:'left',party:'the Progress Forever Party',colour:'🟦',candidates:['Senator Juniper Moss-Okafor','Councillor Rain Delacroix','Mayor Sunny Abernathy'],pledges:['free oat milk for every citizen','a four-day work week, then a three-day one, then just vibes','turning every parking lot into a community garden','a sound bath before every school day','taxing billionaires, then millionaires, then anyone with two cars','a national day of feelings, twice a month']},
- {side:'right',party:'the Freedom Eagle Party',colour:'🟥',candidates:['Governor Buck Hardesty','Senator Chet Ironwood','Judge Colt Brannigan'],pledges:['a moat around the entire country','cutting taxes to zero and paying for the roads with a toll on every driveway','a flag on every flag','bringing back the gold standard, and the horse','banning anything invented after 1985','arming the bald eagles']}];
-const SPOKES=['Kim Alvarez','Pat Morrow','Sam Whitfield','Lee Castellano','Robin Achebe'];
+ {side:'left',party:'the Flea Bottom League',colour:'🟩',candidates:['Old Nob Thistledown','Widow Marta Hayward','Master Wilmot Fernbrake'],pledges:['free bread in Flea Bottom every morning','mending the Mud Gate before the autumn rains','a fountain in every square of the city','a tourney every month instead of once a year','turning the old pig market into a garden','clean water piped from the Blackwater to every street']},
+ {side:'right',party:'the Old Gate Party',colour:'🟥',candidates:['Captain Bram Hollowell','Master Godric Stonewall','Gatewarden Will Tuckaway'],pledges:['a toll on every cart that comes through the King\'s Gate','a curfew bell at sundown, rung twice to be sure','a Gold Cloak on every corner of the city','closing the Kingsroad to anyone without a city badge','a second wall round Flea Bottom','banning pigs from the Street of Steel']}];
+const SPOKES=['Lotte Briarwood','Ham Cobbler','Sim Waterlow','Bertie Mudwort','Ada Thornbury'];
 const THROWN=[['phone',true],['water bottle',true],['drink',false],['shoe',true],['bouquet of roses',false],['bra',false],['teddy bear',false],['handful of glitter',false]];
 export const STAGE_MOVES=new Set(['arena.headline','arena.new-song','arena.live-debut','arena.hit','arena.opener','arena.encore-guest','arena.b-stage','arena.halftime','arena.ring-walk','arena.singalong','arena.big-note','arena.surprise-guest','arena.partner-onstage','arena.acoustic','arena.fan-onstage','club.surprise-set','concert-booking','festival-slot','opening-slot','residency']);
 const COINS=['$MOONPUP','$LAMBO','$STARDUST','$YOLO','$HODLR','$POPCOIN','$DIAMONDHANDZ','$ROCKETFUEL','$GLITTER','$BIGBAG'],FOUNDERS=['Brayden Kessler','Chad Okonkwo','Tristan Vale','Jaxon Pryce','Skylar Monroe','Devin Strauss'];
@@ -52,19 +55,20 @@ const CANCELLED_FOR=['old messages that just leaked','a video from an after-part
 const POSTS=['some very bad jokes','a rant about your hometown','mean comments about other artists','a feud with a teenager','an old blog nobody was meant to find'],STUDIOS=['Northlight Pictures','Paramax','Silver Reel Studios','Bright Lane Films'];
 const DISASTERS=[['an earthquake','benefit-desert','the desert relief fund'],['a typhoon','benefit-dome','the Tokyo relief concert'],['a hurricane','benefit-paradise','the island relief fund'],['floods','benefit-desert','the flood relief fund'],['wildfires','benefit-paradise','the wildfire relief fund']];
 export const PARTY_MOVES=new Set(['yacht.hot-tub','club.bottle-parade','home.party','club.release-party','studio.listening-party','home.pool-party','home.bonfire','club.surprise-set']);
-const BABY_NAMES=['Nova','Kai','Luna','Milo','Zuri','Ezra','Ivy','Leo','Sky','Remy','Aria','Jude'];
+const BABY_NAMES=['Elin','Tamsin','Robin','Teo','Briar','Ash','Lark','Fenna','Willa','Odo','Nessa','Cade'];
 const isStudio=id=>!!id&&(id.startsWith('studio.')||id==='rerecord-session'||id==='leak-session');
-// ---- Vice City ----
-// Vice City plays only the storylines that belong on its streets: someone from before who says you owe them, a rally,
-// a paternity claim, a tax audit, the key to the city and an intervention after too many parties. The music-industry
+// ---- The Realms (internal city id 'vicecity') ----
+// The Realms play only the storylines that fit them: someone from before who says you owe them, the King's Landing
+// election, a claim that a child is yours, a dispute over the crown's levy, the key to King's Landing and your companions begging
+// you to rest after too many feasts. The music-industry
 // ones (a showmance, sold masters, a cancelled feature, a death hoax that sends your songs up the charts, a leaked
 // album, a dictator's private concert, a benefit gig, a biopic, award-night snubs, a crypto radio spot, a tell-all
 // answered with a diss track) stay in Popstar's cities. Of the windfalls, a billionaire's yacht and a viral clip stay.
 export const VICE_STORIES=new Set(['old','vote','paternity','tax','honours','rehab']),VICE_WINDFALLS=new Set(['yacht','viral']);
 const offVice=(s,id)=>viceNow(s)&&!VICE_STORIES.has(id);
-const VICE_OLD_ROLES=[['mod','Modded your chat in the early days'],['editor','Cut your first clips for free'],['duo','Your old duo partner'],['roommate','Lived with you when you started streaming'],['cameraman','Held the camera on your first IRL streams']];
-export const VICE_CLAIMS=['I modded your chat for two years for free and you never even said thanks','I edited your first viral clip. You never credited me','I gave you the idea for the bit that blew you up','We started streaming together and you left me behind','I lent you the money for your first camera. Four hundred dollars I never saw again','I gave you my couch for a whole year when you moved to Miami']
-const VICE_CLIPS=['you laughing so hard you fell off your chair on stream','you hitting an impossible shot on the beach pitch','you dancing on a table at Versailles','you rescuing a kitten from under a car on Biscayne Boulevard','you catching a stranger\'s phone mid-air and taking a selfie with them'];
+const VICE_OLD_ROLES=[['mod','Kept your door at The Prancing Pony in the early days'],['editor','Told the bards your first deeds, for free'],['duo','Your old sword-brother on the Bree road'],['roommate','Shared your room at The Prancing Pony when you started out'],['cameraman','Carried your shield on your first quests']];
+export const VICE_CLAIMS=['I kept your door at The Prancing Pony for two years for nothing, and you never even said thanks','I told the bards about your first great deed. You never once said my name','I gave you the idea for the dare at the Pony that made your name','We set out on the Bree road together, and you left me behind at Weathertop','I lent you the gold for your first sword. Forty crowns I never saw again','I gave you my floor for a whole winter when you first came to Bree']
+const VICE_CLIPS=['you laughing so hard you fell off your bench in the common room of The Prancing Pony','you splitting a thrown apple in two with one arrow at the Bree harvest fair','you dancing on a table at the Green Dragon in Bywater','you pulling a goat kid out of the West Gate ditch in Bree','you catching Barliman Butterbur\'s falling tray of ale mugs without spilling a drop'];
 const STARTERS=[['pr',3],['old',2],['regime',2],['vote',2],['masters',2],['feat',2],['posts',3],['tellall',2],['hoax',1],['paternity',2],['tax',1],['benefit',1],['biopic',1]];
 /** Every storyline Classic can play: the fourteen that start on their own, and five that follow from what you do. */
 export const STORYLINES=[...STARTERS.map(([id])=>id),'snub','honours','rehab','leak','thrown'];
@@ -76,8 +80,8 @@ export const STORYLINES=[...STARTERS.map(([id])=>id),'snub','honours','rehab','l
 export const WINDFALLS=['yacht','royal','viral','trailer'];
 export const WINDFALL_CHANCE=.04,WINDFALL_GAP=10,WINDFALL_AGAIN=26,WINDFALL_FIRST=4;
 export const YACHT_FEE=4,ROYAL_FEE=5,VIRAL_FEE=1,TRAILER_FEE=2,HOLD_OUT=2,HOLD_OUT_ODDS=.5;
-const BILLIONAIRES=['Magnus Thorne','Sasha Varga','Elliot Kingsbury','Priya Castellane','Konstantin Roe','Delphine Achterberg'];
-const YACHTS=['the Leviathan','Serenity IV','the Gilded Gull','Blue Meridian','the Aurelia'];
+const BILLIONAIRES=['Lord Ormund Goldwater of Pelargir','Lady Ysane Marrow of Lannisport','Master Faramund Hale, the richest merchant in Novigrad','Lady Celandine Brightwater of Dol Amroth','Lord Harrance Vell of Oldtown','Lady Merewyn Saltby of Gulltown'];
+const YACHTS=['the Silver Swan','the Pride of Pelargir','the Gilded Gull','the Sea Lantern','the Morning Star of Dol Amroth'];
 const ROYALS=['Prince Alexios and Lady Clara','Princess Sofia and Mateo Lind','Prince Leopold and Amara Osei','Crown Princess Ines and Theo Hart'];
 const FILMS=['Starfall','Iron Tide','The Last Horizon','Neon Kingdom','Wildfire Protocol','Echoes of Titan'];
 const CLIPS=['you laughing so hard you fell off a stool mid-interview','you singing along to your own song in a drive-thru','you dancing in the rain outside the studio','you rescuing a kitten from under a car before a show','you catching a fan\'s phone mid-air and taking a selfie'];
@@ -99,7 +103,7 @@ function canWindfall(s,id){
 }
 function beginWindfall(s,id){
  switch(id){
-  case 'yacht':{const host=pick(s,BILLIONAIRES);return ask(s,id,'yacht-ask',{host,yacht:pick(s,YACHTS),fee:fee(s,YACHT_FEE),who:{name:pick(s,AGENTS),tag:'Private events agent'},...(viceNow(s)?{vice:true}:{})});}
+  case 'yacht':{const host=pick(s,BILLIONAIRES);return ask(s,id,'yacht-ask',{host,yacht:pick(s,YACHTS),fee:fee(s,YACHT_FEE),who:{name:pick(s,viceNow(s)?VICE_AGENTS:AGENTS),tag:viceNow(s)?'Steward of the household':'Private events agent'},...(viceNow(s)?{vice:true}:{})});}
   case 'royal':return ask(s,id,'royal-ask',{couple:pick(s,ROYALS),fee:fee(s,ROYAL_FEE),who:{name:'Lady Harriet Vane',tag:'Private secretary to the palace'}});
   case 'viral':return ask(s,id,'viral-ask',{clip:pick(s,viceNow(s)?VICE_CLIPS:CLIPS),fee:fee(s,VIRAL_FEE)});
   case 'trailer':{const p=pick(s,tracks(s));return ask(s,id,'trailer-ask',{track:p.id,trackTitle:p.name,film:pick(s,FILMS),studio:pick(s,STUDIOS),fee:fee(s,TRAILER_FEE)});}
@@ -192,7 +196,7 @@ const when=(s,o)=>Cal.whenText(s,o);
 const datesOf=(s,key)=>s.star.offers.filter(o=>o.story===key).sort((a,b)=>(a.on??0)-(b.on??0)||(a.day??0)-(b.day??0));
 const spread=(s,dates)=>dates.map(o=>nightLabel(s,o.on,o.day)).join('; ');
 const STORY_MAP=new Map([...DRAMA.storyOpportunities,...WINDFALL_OPPS,...LEGACY_STORY_OPPS].map(o=>[o.id,o])),STORY_OPPS=()=>STORY_MAP;
-const where=o=>place(o.place)?.name||'the city';
+const where=o=>place(o.place)?.name||'the Realms';
 
 // ---- who's in them ----
 function costars(s){const tier=artistTier(s),works=['singer','actor','rapper','model','athlete','creator','dancer'];return STARS().filter(c=>Math.abs(gradeAt(c)-tier)<=1&&!s.star.circle[c.id]&&c.roles.some(r=>works.includes(r))).map(whoOf);}
@@ -252,7 +256,7 @@ function begin(s,id){
    const sides=PARTIES.map(p=>({side:p.side,party:p.party,colour:p.colour,name:pick(s,p.candidates),spoke:pick(s,SPOKES),pledges:R.shuffle(s,[...p.pledges]).slice(0,2)}));
    if(sides[0].spoke===sides[1].spoke)sides[1].spoke=SPOKES[(SPOKES.indexOf(sides[1].spoke)+1)%SPOKES.length];
    const st={key:s.star.nextOffer++,id,stage:'asked',until:s.week+1,sides,side:-1,passed:[]};put(s,st);
-   sides.forEach((side,i)=>card(s,st,'vote-ask',{call:i,who:{name:side.spoke,tag:`Spokesperson, ${side.party}`},side,until:st.until}));
+   sides.forEach((side,i)=>card(s,st,'vote-ask',{call:i,who:{name:side.spoke,tag:`Herald for ${side.party}`},side,until:st.until}));
    return true;
   }
   case 'masters':{
@@ -342,7 +346,7 @@ export function choices(n){
   case 'pr-ask':return [C('yes',f.payer==='you'?`Pay for it (${M(f.fee)}) · books ${f.dates} dates`:`Play along (+${M(f.fee)}) · books ${f.dates} dates`),C('no','No thanks','no')];
   case 'old-ask':return [C('pay',`Pay them (${M(f.demand)})`),C('deny','Never heard of you','no')];
   case 'regime-ask':return [C('yes',`Take the money (${M(f.pay)})`),C('no','Turn it down','no')];
-  case 'vote-ask':return [C(`back${f.call}`,`Back ${f.side.name}`),C(`pass${f.call}`,'Not my politics','no')];
+  case 'vote-ask':return [C(`back${f.call}`,`Back ${f.side.name}`),C(`pass${f.call}`,'Not my quarrel','no')];
   case 'thrown-ask':return [C('back','🎯 Throw it back'),C('curse','🤬 Curse them out'),C('sing','🎤 Keep singing')];
   case 'masters-ask':return [C('rerecord',`🎙️ Re-record everything · books ${f.sessions} sessions`,'yes',{title:'Name your new versions',text:'Every re-recorded song comes out with this after its title.',placeholder:"Taylor's Version"}),C('buy',`Buy them back (${M(f.price)})`),C('let','Let it go','no')];
   case 'crypto-ask':return [C('cash',`Cash fee (${M(f.fee)})`),C('coin',`Paid in ${f.coin}`),C('pass','Pass','no')];
@@ -352,14 +356,14 @@ export function choices(n){
   case 'snub-ask':return [C('storm','🎤 Storm the stage'),C('clap','👏 Clap for them'),C('walk','🚪 Walk out','no')];
   case 'tellall-ask':return [C('sue','⚖️ Sue'),C('diss','🎤 Answer with a diss track'),C('quiet','Stay quiet','no')];
   case 'hoax-ask':return [C('live','📱 Go live: "I\'m alive"'),C('cryptic','🕯️ Post something cryptic')];
-  case 'paternity-ask':return [C('test','🧬 Take the DNA test'),C('settle',`Settle quietly (${M(f.price)})`,'no')];
-  case 'rehab-ask':return [C('checkin','🌿 Check into the Linden for a week'),C('refuse','🙅 "I\'m fine"','no')];
+  case 'paternity-ask':return [C('test','📜 Let the maesters judge it'),C('settle',`Settle quietly (${M(f.price)})`,'no')];
+  case 'rehab-ask':return [C('checkin','🌿 Rest a week in Rivendell'),C('refuse','🙅 "I\'m fine"','no')];
   case 'benefit-ask':return [C('pledge','🙏 Pledge to play (unpaid)'),C('no','Not this time','no')];
   case 'biopic-ask':return [C('cameo','🎬 Shoot a cameo'),C('sue','⚖️ Sue to stop it'),C('trash',`🔥 Trash ${f.actor.name}`,'no')];
-  case 'honours-ask':return [C('accept','🔑 Accept the key'),C('decline','Decline politely','no')];
-  case 'yacht-ask':return [C('yes',`🛥️ Get on the boat (${M(f.fee)})`),C('no','Not my crowd','no')];
+  case 'honours-ask':return [C('accept','🔑 Accept the key to the city'),C('decline','Decline politely','no')];
+  case 'yacht-ask':return [C('yes',`⛵ Go aboard (${M(f.fee)})`),C('no','Not my crowd','no')];
   case 'royal-ask':return [C('yes',`👑 Accept (${M(f.fee)})`),C('no','Decline graciously','no')];
-  case 'viral-ask':return [C('ride','📱 Lean into it'),C('license',`💸 License the clip (${M(f.fee)})`),C('ignore','Let it be','no')];
+  case 'viral-ask':return [C('ride','🎶 Tell it everywhere'),C('license',`💰 Sell the tale to the bards (${M(f.fee)})`),C('ignore','Let it be','no')];
   case 'trailer-ask':return [C('take',`🎬 Take the fee (${M(f.fee)})`),C('hold',`🎲 Hold out for double (${M(f.fee*HOLD_OUT)})`),C('no','Keep it off the big screen','no')];
  }
  return EXTRA(f.id)?.choices?.(n)||[];
@@ -388,7 +392,7 @@ export function answer(s,key,pickId,title){
   case 'old':{
    if(pickId==='pay'){if(s.player.money<st.demand)fail(`You don't have ${M(st.demand)}.`);drop(s,key);s.player.money-=st.demand;d.text=`🤐 You paid ${st.npc.name} ${M(st.demand)}. They've gone quiet. For now.`;return d;}
    if(pickId!=='deny')badPick();
-   drop(s,key);startFeud(s,st.npc,{grade:st.npc.grade,role:st.npc.role,tag:st.npc.tag});d.text=`😤 ${st.npc.name} is going public. It's a feud now: beat them from the 🔥 beef strip.`;return d;
+   drop(s,key);startFeud(s,st.npc,{grade:st.npc.grade,role:st.npc.role,tag:st.npc.tag});d.text=`😤 ${st.npc.name} is telling every tavern their side. It's a feud now: find them by the 🔥 on the map and beat them.`;return d;
   }
   case 'regime':{
    if(pickId==='no'){drop(s,key);const g=help(s,[{stat:'celebrity',amount:.6}]);d.text=`🕊️ You turned down ${M(st.pay)} from ${st.ruler}. Word got out, and people respect it: +${g[0]?.amount||0} Celebrity XP.`;return d;}
@@ -402,12 +406,12 @@ export function answer(s,key,pickId,title){
    if(what==='pass'){
     if(!st.passed.includes(i))st.passed.push(i);
     s.star.drama.notices=s.star.drama.notices.filter(n=>!(n.story===key&&n.facts?.call===i));
-    if(st.passed.length>=st.sides.length){drop(s,key);d.text='You stayed out of politics. Your fans on both sides are relieved.';return d;}
+    if(st.passed.length>=st.sides.length){drop(s,key);d.text='You stayed out of the King\'s Landing election. Your bannermen on both sides are relieved.';return d;}
     d.text=`You told ${st.sides[i].party} no.`;return d;
    }
    const side=st.sides[i];st.stage='on';st.side=i;
    const b=book(s,st,'campaign-rally',side.name);done();
-   d.text=`${side.colour} You're backing ${side.name}. Their rally is at ${where(b)}, ${when(s,b)}. Don't leave them on stage alone.`;return d;
+   d.text=`${side.colour} You're backing ${side.name}. Their rally is at ${where(b)}, ${when(s,b)}. Don't leave them up on the speaking stone alone.`;return d;
   }
   case 'thrown':{
    if(!['back','curse','sing'].includes(pickId))badPick();
@@ -490,7 +494,7 @@ export function answer(s,key,pickId,title){
   case 'paternity':{
    if(pickId==='settle'){if(s.player.money<st.price)fail(`You need ${M(st.price)} to settle.`);drop(s,key);s.player.money-=st.price;card(s,st,'paternity-settled',{who:st.who,price:st.price});return d;}
    if(pickId!=='test')badPick();
-   st.stage='on';const b=book(s,st,'dna-test',st.who.name);d.text=`🧬 The court's DNA test is at ${where(b)}, ${when(s,b)}. Miss it and the judge decides without you.`;return d;
+   st.stage='on';const b=book(s,st,'dna-test',st.who.name);d.text=`📜 The maesters hear the claim at ${where(b)}, ${when(s,b)}. Miss it and the Small Council decides without you.`;return d;
   }
   case 'rehab':{
    if(pickId==='checkin'){
@@ -499,7 +503,7 @@ export function answer(s,key,pickId,title){
     card(s,st,'rehab-in',{cleared,got:help(s,[{stat:'celebrity',amount:1}])});return d;
    }
    if(pickId!=='refuse')badPick();
-   st.stage='waiting';st.due=s.week+1+Math.round(R.rng(s));d.text='🙅 You told your team you\'re fine. They don\'t look convinced.';return d;
+   st.stage='waiting';st.due=s.week+1+Math.round(R.rng(s));d.text='🙅 You told your companions you\'re fine. They don\'t look convinced.';return d;
   }
   case 'benefit':{
    if(pickId==='no'){drop(s,key);d.text=`You passed on ${st.fund}.`;return d;}
@@ -508,9 +512,9 @@ export function answer(s,key,pickId,title){
    d.text=`🙏 You pledged to play ${st.fund}. It's unpaid, and it's at ${where(b)}, ${when(s,b)}. The world is watching who shows up.`;return d;
   }
   case 'honours':{
-   if(pickId==='decline'){drop(s,key);d.text='You thanked the mayor and turned the key down. Nothing is booked.';return d;}
+   if(pickId==='decline'){drop(s,key);d.text='You thanked the Lord Mayor of King\'s Landing and turned the key to the city down. Nothing is booked.';return d;}
    if(pickId!=='accept')badPick();
-   st.stage='on';const b=book(s,st,'honours-ceremony');d.text=`🔑 The ceremony is at ${where(b)}, ${when(s,b)}. The whole city will be watching.`;return d;
+   st.stage='on';const b=book(s,st,'honours-ceremony');d.text=`🔑 The ceremony is at ${where(b)}, ${when(s,b)}. The whole of King\'s Landing will be watching.`;return d;
   }
   case 'biopic':{
    if(pickId==='cameo'){st.stage='on';const b=book(s,st,'biopic-cameo',st.actor.name,st.actor);d.text=`🎬 Your cameo is at ${where(b)}, with ${st.actor.name} playing you, ${when(s,b)}.`;return d;}
@@ -519,10 +523,10 @@ export function answer(s,key,pickId,title){
    drop(s,key);startFeud(s,st.actor);card(s,st,'biopic-trash',{actor:st.actor,got:help(s,[{stat:'fame',amount:.6}])});return d;
   }
   case 'yacht':{
-   if(pickId==='no'){drop(s,key);d.text=`You passed on ${st.host}'s yacht party.`;return d;}
+   if(pickId==='no'){drop(s,key);d.text=`You passed on ${st.host}'s feast aboard ${st.yacht}.`;return d;}
    if(pickId!=='yes')badPick();
    st.stage='on';const b=book(s,st,'yacht-party',st.host);b.cash=st.fee;
-   d.text=`🛥️ You're on ${st.yacht}: ${M(st.fee)} to sing at ${st.host}'s party, at ${where(b)}, ${when(s,b)}.`;return d;
+   d.text=`⛵ You're going aboard ${st.yacht}: ${M(st.fee)} to be the guest of honour at ${st.host}'s feast. Their boat collects you from ${where(b).replace(/^Your /,'your ')}, ${when(s,b)}.`;return d;
   }
   case 'royal':{
    if(pickId==='no'){drop(s,key);d.text='You sent your regrets to the palace, on very good paper.';return d;}
@@ -613,7 +617,7 @@ export function show(s,offer){
   }
   case 'tax':{
    const owed=capShareLoss(Math.round(Math.max(0,s.player.money)*TAX_SHARE[0]*.6/50)*50,artistTier(s));let charged=false;drop(s,st.key);
-   if(R.rng(s)<TAX_CHARGE_ODDS){consequence(s,'charges',{trigger:'tax',why:'the auditors found income you never declared',charge:'tax evasion'});charged=true;}
+   if(R.rng(s)<TAX_CHARGE_ODDS){consequence(s,'charges',{trigger:'tax',why:'the crown\'s tallymen found gold you never declared',charge:'cheating the crown\'s levy'});charged=true;}
    s.player.money-=owed;card(s,st,'tax-done',{owed,charged});return d;
   }
   case 'benefit':drop(s,st.key);card(s,st,'benefit-played',{fund:st.fund,disaster:st.disaster,got:help(s,[{stat:'celebrity',amount:2.5},{stat:'fame',amount:1}])});return d;
@@ -635,7 +639,7 @@ export function show(s,offer){
 function yours(s,st,skipped){
  const name=pick(s,BABY_NAMES);s.star.kids.push({name,withId:st.who.id||null,withName:st.who.name,week:s.week});drop(s,st.key);
  const b=buzz(s,.5,[{stat:'starQuality',amount:skipped?1.5:.8}]);card(s,st,'paternity-yours',{who:st.who,babyName:name,skipped,got:b.got,lost:b.lost});
- consequence(s,'lawsuit',{who:{id:st.who.id,name:st.who.name},trigger:'divorce',why:`of child support for ${name}`});
+ consequence(s,'lawsuit',{who:{id:st.who.id,name:st.who.name},trigger:'divorce',why:`of gold for ${name}'s keep`});
 }
 
 // ---- over time ----
@@ -661,7 +665,7 @@ function miss(s,st){
   case 'paternity':return yours(s,st,true);
   case 'tax':{
    const owed=capShareLoss(Math.round(Math.max(0,s.player.money)*TAX_SHARE[0]/50)*50,artistTier(s));drop(s,st.key);
-   consequence(s,'charges',{trigger:'tax',why:'you skipped your tax audit',charge:'tax evasion'});
+   consequence(s,'charges',{trigger:'tax',why:'you never turned up when the crown\'s tallymen came to count your coffers',charge:'cheating the crown\'s levy'});
    s.player.money-=owed;card(s,st,'tax-skipped',{owed});return;
   }
   case 'benefit':drop(s,st.key);card(s,st,'benefit-noshow',{fund:st.fund,disaster:st.disaster,lost:hurt(s,[{stat:'celebrity',amount:3},{stat:'fame',amount:1}]).lost});return;
@@ -706,7 +710,7 @@ function due(s,st){
   case 'rehab':{
    drop(s,st.key);
    if(R.rng(s)>=Math.min(.9,MELTDOWN_ODDS+Wellness.meltdownBoost(s))){card(s,st,'rehab-dodged',{});return;}
-   consequence(s,'scandal',{trigger:'partying',why:'your public meltdown',what:'a meltdown on camera'});
+   consequence(s,'scandal',{trigger:'partying',why:'the scene you made in the common room of The Prancing Pony',what:'a shouting, table-kicking scene in front of half of Bree'});
    card(s,st,'rehab-meltdown',{lost:hurt(s,[{stat:'fame',amount:1}]).lost});return;
   }
  }

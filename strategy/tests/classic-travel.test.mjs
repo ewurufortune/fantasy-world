@@ -29,7 +29,7 @@ test('economy is cheap but costs energy; first class and the jet land you rested
  assert.equal(S.cityOf(s).id,'tokyo');
  assert.equal(s.energy.current,energy-o.economy.energy);
  assert.equal(s.player.money,before-o.economy.price-r.stay.rate);
- assert.match(T.flightSummary(r),/Economy to Tokyo/);
+ assert.match(T.flightSummary(r),/The mail coach to Tokyo/);
 });
 
 test('owning a jet makes flying free, and a helicopter does not count',()=>{
@@ -105,12 +105,12 @@ test('the Forbes list slots you in by net worth: cash, what you own and your bra
  const me=list.rows.find(r=>r.you);assert.equal(me.rank,list.rank);assert.equal(me.name,'Nova');
  assert.ok(list.rows[me.rank-2].worth>=me.worth);
  s.player.money=5e9;assert.equal(B.forbesList(s).rank,1);
- assert.equal(B.worthText(1600000000),'$1.6B');assert.equal(B.worthText(45000000),'$45M');assert.equal(B.worthText(120000),'$120K');
+ assert.equal(B.worthText(1600000000),'1.6B gold');assert.equal(B.worthText(45000000),'45M gold');assert.equal(B.worthText(120000),'120K gold');assert.equal(B.worthText(800),'800 gold');
 });
 
 test('every Forbes profile ranks its person and compares them with you',()=>{
  const s=game(10000);
- const oprah=B.forbesProfile(s,'Oprah Winfrey');
+ const oprah=B.forbesProfile(s,'Tywin Lannister');
  assert.equal(oprah.person.rank,1);assert.equal(oprah.above,undefined);assert.equal(oprah.below.rank,2);
  assert.equal(oprah.vsYou,3000000000-10000);assert.equal(oprah.richerThan,100);assert.equal(oprah.nearby.length,2);
  const you=B.forbesProfile(s,'you');
@@ -119,6 +119,7 @@ test('every Forbes profile ranks its person and compares them with you',()=>{
  assert.ok(!B.forbesProfile(s,B.RICH_LIST.at(-1).name).nearby.some(n=>n.you));
  s.player.money=1e6;const ranked=B.forbesProfile(s,'you');assert.equal(ranked.person.rank,B.forbesList(s).rank);assert.ok(ranked.ranked);s.player.money=10000;
  assert.equal(B.forbesProfile(s,'Nobody Real'),null);
- assert.equal(B.industryOf('Rare Beauty, music'),'Beauty & Wellness');assert.equal(B.industryOf('Music, Dollywood'),'Music');
+ assert.equal(B.industryOf('Casterly Rock gold mines'),'Mines & Treasure');assert.equal(B.industryOf('Toussaint vineyards'),'Inns, Food & Drink');assert.equal(B.industryOf('Ferry on the Brandywine'),'Trade & Shipping');
+ assert.match(oprah.about,/^Tywin Lannister is #1 in the Ledger of the Realm's Richest/);assert.ok(!B.RICH_LIST.some(c=>/Oprah|Kardashian|MrBeast/.test(c.name)));
  for(const c of B.RICH_LIST)assert.ok(B.industryOf(c.source));
 });
