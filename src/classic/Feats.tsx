@@ -5,6 +5,8 @@ import Text from '../CampaignText';
 import {GameButton} from '../GameUI';
 import {tapHaptic} from '../haptics';
 import {PlaceArt} from './PlaceArt';
+import {CompanyPicture,PoseRenderer} from './CompanyPicture';
+import type {Appearance} from '../character-types';
 import {Avatar} from './ep1/kit';
 import {num,usd,type P} from './ui';
 import {F,V} from './vice/theme';
@@ -58,7 +60,8 @@ function FeatCard({card,width,height,status,onPress}:{card:Card;width:number;hei
 }
 
 // ---------- one feat: plan it, prepare for it, or look back on it ----------
-export function FeatScreen({id,...p}:P&{id:string}){
+type Extra={appearance?:Appearance|null;onHome?:()=>void};
+export function FeatScreen({id,...p}:P&{id:string}&Extra){
  const [again,setAgain]=useState(false);
  const v=FT.featView(p.game,id);
  if(v.state==='preparing'||v.state==='road')return <Preparing {...p} id={id} v={v}/>;
@@ -67,10 +70,10 @@ export function FeatScreen({id,...p}:P&{id:string}){
 }
 
 /** The painted header every feat page starts with: the room, the kicker, the title, and a back arrow. */
-function Header({id,title,kicker,onBack,children}:{id:string;title:string;kicker:string;onBack:()=>void;children?:ReactNode}){
- const {width}=useWindowDimensions(),w=Math.min(width,560),h=Math.round(w*.5),c=cardOf(id);
+function Header({id,title,kicker,onBack,children,company}:{id:string;title:string;kicker:string;onBack:()=>void;children?:ReactNode;company?:{team:string[];you?:Appearance|null}}){
+ const {width}=useWindowDimensions(),w=Math.min(width,560),h=Math.round(w*(company?.78:.5)),c=cardOf(id);
  return <View style={{width,alignItems:'center'}}><View style={{width:w,height:h}}>
-  <PlaceArt room={c.room} width={w} height={h} focus={c.focus}/>
+  {company?<CompanyPicture room={c.room} width={w} height={h} you={company.you} company={company.team} focus={c.focus} square/>:<PlaceArt room={c.room} width={w} height={h} focus={c.focus}/>}
   <LinearGradient colors={['rgba(20,12,6,.45)','transparent','rgba(20,12,6,.9)']} locations={[0,.35,1]} style={StyleSheet.absoluteFill}/>
   <Pressable accessibilityRole="button" accessibilityLabel="Back" hitSlop={12} onPress={()=>{tapHaptic();onBack();}} style={st.back}><Text style={st.backText}>‹</Text></Pressable>
   <View style={st.headText}>
@@ -100,7 +103,7 @@ function StopRow({stop,order,open,onPress}:{stop:any;order:number;open:boolean;o
   {on?<View style={st.order}><Text style={st.orderN}>{order}</Text></View>:open?null:<Text style={st.lock}>🔒</Text>}
  </Pressable>;
 }
-function Planner({game,act,back,id}:P&{id:string}){
+function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
  const F0=FT.FEATS[id],[step,setStep]=useState(0),[patron,setPatron]=useState<string|null>(null),[team,setTeam]=useState<Record<string,string>>({});
  const [role,setRole]=useState<string>(F0.roles[0].id),[refused,setRefused]=useState<string|null>(null),[weeks,setWeeks]=useState(3);
  const [stops,setStops]=useState<string[]>([]),pilgrim=id==='pilgrimage',PG=PAGES[id]||PAGES.tourney;
@@ -160,7 +163,7 @@ function Planner({game,act,back,id}:P&{id:string}){
    <View style={st.tiles}><Tile label="Head start" value={weeks>=3?`+${FT.SCHEDULE.announceBonus} Readiness`:'None'} tone={weeks>=3?'good':undefined}/><Tile label="Edge" value={`+${FT.edgePct(plan.readiness)}%`}/></View>
   </View>;
   default:return <View style={st.body}>
-   <View style={st.team}>{Object.values(team).length?Object.values(team).map(who=><Avatar key={who} name={FT.shortName(who)} celebId={who} size={46}/>):<Text style={st.rowLine}>{PG.teamWord}</Text>}</View>
+   {Object.values(team).length?null:<Text style={[st.rowLine,{textAlign:'center'}]}>{PG.teamWord}</Text>}
    <View style={st.tiles}>
     {pilgrim?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(FT.expectedRating(game,plan)).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(FT.crownChance(game,plan))} tone="good"/>}
     <Tile label="You pay" value={usd(quote.youPay)}/>
@@ -170,32 +173,36 @@ function Planner({game,act,back,id}:P&{id:string}){
    {quote.error?<Text style={[st.rowLine,{color:V.pink}]}>{quote.error}</Text>:null}
   </View>;
  }})();
- return <ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${step+1} of 5`} title={step?titles[step]:F0.name} onBack={backStep}><Dots n={5} at={step}/></Header>
+ return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
+  <Header id={id} kicker={`${F0.verb} · ${step+1} of 5`} title={step?titles[step]:F0.name} onBack={backStep} company={step===4?{team:Object.values(team),you:appearance}:undefined}><Dots n={5} at={step}/></Header>
   {page}
   <View style={st.foot}>{step<4?<GameButton label={blocked?`Pick ${FT.STOP_COUNT.min-stops.length} more`:'Next'} disabled={blocked} onPress={next}/>:<GameButton selected label={PG.go} disabled={!!quote.error} onPress={enter}/>}</View>
- </ScrollView>;
+ </ScrollView><PoseRenderer/></View>;
 }
 
 // ---------- preparing: how sharp you are, and where to get sharper ----------
-function Preparing({game,act,back,id,v}:P&{id:string;v:any}){
- const plan=v.plan,F0=FT.FEATS[id],road=v.state==='road',guide=road?[]:FT.featGuide(game).filter((x:any)=>!x.promo.telling);
+const GUIDE_SHOWN=3;
+function Preparing({game,act,back,id,v,appearance,onHome}:P&{id:string;v:any}&Extra){
+ const plan=v.plan,F0=FT.FEATS[id],road=v.state==='road',all=road?[]:FT.featGuide(game).filter((x:any)=>!x.promo.telling&&!x.promo.spent);
+ // The best few deeds, biggest first; the rest wait on the map with their 📜 mark.
+ const guide=[...all].sort((a:any,b:any)=>(b.promo.add||0)-(a.promo.add||0)).slice(0,GUIDE_SHOWN),more=all.length-guide.length;
  const visited=new Set((plan.visits||[]).map((x:any)=>x.id));
- return <ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${road?'On the road':inWeeks(v.weeks)}`} title={plan.name} onBack={back}/>
+ return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
+  <Header id={id} kicker={`${F0.verb} · ${road?'On the road':inWeeks(v.weeks)}`} title={plan.name} onBack={back} company={{team:Object.values(plan.team||{}) as string[],you:appearance}}/>
   <View style={st.body}>
    <View style={st.tiles}><Tile label="Edge" value={`+${v.edge}%`} tone="good"/>{id==='pilgrimage'?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(v.rating).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(v.chance)} tone="good"/>}</View>
    {plan.stops?<View style={st.road}>{plan.stops.map((sid:string,i:number)=>{const x=FT.stopOf(sid),done=visited.has(sid),nextUp=road&&i===plan.at;
     return <View key={sid} style={st.roadStop}><View style={[st.roadDot,done&&st.roadDone,nextUp&&st.roadNext]}><Text style={[st.orderN,!done&&!nextUp&&{color:V.chrome}]}>{done?'✓':i+1}</Text></View><Text style={st.roadName} numberOfLines={2}>{x?.where}</Text></View>;})}</View>:null}
-   <View style={st.team}>{Object.entries(plan.team).map(([r,who]:any)=><View key={r} style={{alignItems:'center',gap:2}}><Avatar name={FT.shortName(who)} celebId={who} size={46}/><Text style={st.circleRole}>{F0.roles.find((x:any)=>x.id===r)?.name}</Text></View>)}</View>
-   {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:<Text style={st.section}>Prepare on the map</Text>}
+   {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:<Text style={st.section}>Best deeds to prepare</Text>}
    {road?null:guide.length?guide.map((x:any)=><View key={x.id} style={[st.guide,(x.promo.spent||x.wait||x.locked)&&{opacity:.5}]}>
     <View style={{flex:1}}><Text style={st.rowTitle} numberOfLines={2}>{x.title}</Text><Text style={st.rowLine}>{x.placeName}{x.wait?` · again ${x.wait===1?'next week':`in ${x.wait} weeks`}`:''}</Text></View>
     <Text style={st.guideEffect}>{x.promo.effect}</Text>
-   </View>):<Text style={st.rowLine}>Ride out on the map: the deeds that sharpen you carry a 📜 mark.</Text>}
-   {road?null:<View style={{alignSelf:'center',marginTop:6}}><GameButton compact label="Withdraw" onPress={()=>act(g=>FT.withdraw(g),'You withdrew. The fee stays with the heralds.')}/></View>}
+   </View>):null}
+   {road?null:<Text style={st.rowLine}>{more>0?`${more} more on the map carry a 📜 mark.`:'Deeds that sharpen you carry a 📜 mark on the map.'}</Text>}
+   {onHome?<View style={{alignSelf:'center',marginTop:6}}><GameButton selected label="Back to the map" onPress={onHome}/></View>:null}
+   {road?null:<View style={{alignSelf:'center'}}><GameButton compact label="Withdraw" onPress={()=>act(g=>FT.withdraw(g),'You withdrew. The fee stays with the heralds.')}/></View>}
   </View>
- </ScrollView>;
+ </ScrollView><PoseRenderer/></View>;
 }
 
 // ---------- after: the Rating, the weeks of Talk, and the deeds that keep it going ----------
@@ -203,11 +210,11 @@ function StarsRow({rating,size=22}:{rating:number;size?:number}){
  return <View accessible accessibilityLabel={`${FT.starsLabel(rating)} of 10`} style={{flexDirection:'row',gap:1}}>{Array.from({length:10},(_,i)=>{const fill=Math.max(0,Math.min(1,rating-i));
   return <View key={i} style={{width:size*.92,height:size*1.15}}><Text style={{fontSize:size,color:V.dim}}>★</Text>{fill>0?<View style={{position:'absolute',left:0,top:0,bottom:0,width:size*.92*fill,overflow:'hidden'}}><Text style={{fontSize:size,color:'#C9962E'}}>★</Text></View>:null}</View>;})}</View>;
 }
-function Record({game,back,id,v,onAgain}:P&{id:string;v:any;onAgain:()=>void}){
+function Record({game,back,id,v,onAgain,appearance,onHome}:P&{id:string;v:any;onAgain:()=>void}&Extra){
  const d=v.done,F0=FT.FEATS[id],talk:number[]=d.talk||[],max=Math.max(1,...talk),now=v.talkNow;
  const guide=v.state==='telling'?FT.featGuide(game).filter((x:any)=>x.promo.telling):[];
- return <ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${d.placingName}`} title={d.name} onBack={back}/>
+ return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
+  <Header id={id} kicker={`${F0.verb} · ${d.placingName}`} title={d.name} onBack={back} company={{team:Object.values(d.team||{}) as string[],you:appearance}}/>
   <View style={st.body}>
    <View style={st.ratingBox}><Text style={st.section}>Rating</Text><StarsRow rating={d.rating}/><Text style={st.rowLine}>{FT.starsLabel(d.rating)} of 10</Text></View>
    {d.title?<Text style={[st.section,{alignSelf:'center',color:V.amber}]}>{d.title}</Text>:null}
@@ -219,9 +226,12 @@ function Record({game,back,id,v,onAgain}:P&{id:string;v:any;onAgain:()=>void}){
      <View style={{flex:1}}><Text style={st.rowTitle} numberOfLines={2}>{x.title}</Text><Text style={st.rowLine}>{x.placeName}</Text></View>
      <Text style={st.guideEffect}>{x.promo.effect}</Text>
     </View>)}</>:null}
-   {!FT.planOf(game)?<View style={{alignSelf:'center',marginTop:6}}><GameButton label={d.kind==='pilgrimage'?'Plan another road':'Enter again'} onPress={onAgain}/></View>:null}
+   <View style={{alignSelf:'center',marginTop:6,gap:10,alignItems:'center'}}>
+    {onHome?<GameButton selected label="Back to the map" onPress={onHome}/>:null}
+    {!FT.planOf(game)?<GameButton compact label={d.kind==='pilgrimage'?'Plan another road':'Enter again'} onPress={onAgain}/>:null}
+   </View>
   </View>
- </ScrollView>;
+ </ScrollView><PoseRenderer/></View>;
 }
 
 const st=StyleSheet.create({
