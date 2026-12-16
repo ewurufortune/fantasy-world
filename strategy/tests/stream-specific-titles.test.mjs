@@ -36,10 +36,10 @@ test('the person a title names makes the call, and a streamer who walks up takes
  const s=C.createClassicGame({name:'Nova',seed:3});S.ensureStar(s);
  const o=S.opportunity('sl-collab');
  const phoned=S.starInternals.makeOffer(s,o,4,'test');
- assert.equal(S.offerName(phoned),'Ride east with Aragorn and a company of Rangers');
+ assert.equal(S.offerName(phoned),'Ride east with Aragorn and the Rangers');
  assert.equal(phoned.caller?.name,'Aragorn');
  const met=S.starInternals.makeOffer(s,o,4,'test',{face:S.celebrityNamed('Legolas')});
- assert.equal(S.offerName(met),'Ride east with Legolas and a company of Rangers');
+ assert.equal(S.offerName(met),'Ride east with Legolas and the Rangers');
 });
 // Fantasy World has no other cities to fly to (STREAM_CITIES is empty), so the old London check becomes the Realms' own:
 // an everyday opportunity is called in by one of the Realms' people, never a leftover Popstar celebrity.
