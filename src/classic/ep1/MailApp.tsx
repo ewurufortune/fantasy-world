@@ -3,54 +3,48 @@ import {Animated,PanResponder,Pressable,ScrollView,StyleSheet,View,useWindowDime
 import {Modal} from '../NoticeModal';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Text from '../../CampaignText';
-import {LinearGradient} from '../../RoundedLinearGradient';
 import {tapHaptic} from '../../haptics';
-import {Avatar,Ionicons,celebFace} from './kit';
+import {Ionicons} from './kit';
+import {F,V} from '../vice/theme';
+import {PAPER,SenderMark,WaxSeal,parchment} from './parchment';
 import type {P} from '../ui';
 
-// The Mail sheet, styled after a phone's own mail app: sender pictures, unread dots, mail grouped by week,
-// swipe left to delete (with undo), a filter for unread mail, and a full reading view with newer/older arrows.
+// Letters: sealed parchment from named senders (the great houses, the Tourney heralds, the bards, your household).
+// A wax seal on each one (broken once read), letters grouped by week, swipe left to burn one (with undo), a filter
+// for unopened letters, and a full reading view with newer/older arrows. Same data as before: game.mail.
 
 type Mail={id:string;from:string;subject:string;body:string;date:string;read:boolean};
-type Kind={icon:keyof typeof Ionicons.glyphMap;colors:[string,string];label:string;domain:string};
+type Kind={icon:keyof typeof Ionicons.glyphMap;label:string};
 
-const BLUE='#007AFF',INK='#1C1C1E',GREY='#8E8E93',LINE='#E5E5EA',RED='#FF3B30';
+const INK=PAPER.ink,GREY=PAPER.faded,RED=V.pink,LAPIS=V.cyan,OFF=V.dim;
 
-// Who sent it decides the picture and the little label under the name. Anyone else (a sponsor, a celebrity)
-// gets their game face or initials from the shared Avatar.
+// Who sent it decides the little label under the seal ("Sealed by the Small Council").
 function kindOf(from:string):Kind|null{
  const f=String(from||'').toLowerCase();
- if(f.includes('attorney'))return {icon:'briefcase',colors:['#636366','#3A3A3C'],label:'Legal',domain:'law.com'};
- if(f.includes('court')||f.includes('clerk'))return {icon:'hammer',colors:['#8E8E93','#48484A'],label:'Courts',domain:'courts.gov'};
- if(f.includes('manager'))return {icon:'briefcase',colors:['#7D7AFF','#5856D6'],label:'Management',domain:'mgmt.com'};
- if(f.includes('academy')||f.includes('committee')||f.includes('award'))return {icon:'trophy',colors:['#FFCC4D','#FF9500'],label:'Awards',domain:'awards.org'};
- if(f.includes('documentary')||f.includes('film')||f.includes('studio'))return {icon:'film',colors:['#FF6482','#FF2D55'],label:'Film',domain:'pictures.com'};
- if(f.includes('council')||f.includes('city'))return {icon:'business',colors:['#5AC8FA','#30B0C7'],label:'City Hall',domain:'city.gov'};
- if(f.includes('bank')||f.includes('finance'))return {icon:'card',colors:['#4CD964','#28A745'],label:'Banking',domain:'bank.com'};
- if(f.includes('label')||f.includes('records')||f.includes('music'))return {icon:'disc',colors:['#AF52DE','#8E44AD'],label:'Music',domain:'records.com'};
- if(f.includes('tour')||f.includes('ticket'))return {icon:'ticket',colors:['#FF9F0A','#FF6B00'],label:'Touring',domain:'tickets.com'};
+ if(f.includes('attorney')||f.includes('maester'))return {icon:'document-text',label:'the maesters'};
+ if(f.includes('court')||f.includes('clerk')||f.includes('council'))return {icon:'hammer',label:'the Small Council'};
+ if(f.includes('manager')||f.includes('steward'))return {icon:'key',label:'your steward'};
+ if(f.includes('academy')||f.includes('committee')||f.includes('award')||f.includes('tourney'))return {icon:'trophy',label:'the Tourney heralds'};
+ if(f.includes('hall of heroes'))return {icon:'trophy',label:'the Hall of Heroes'};
+ if(f.includes('bard'))return {icon:'musical-notes',label:'the bards'};
+ if(f.includes('bank'))return {icon:'cash',label:'the Iron Bank'};
+ if(f.includes('lannister'))return {icon:'shield',label:'House Lannister'};
  return null;
 }
-const slug=(s:string)=>String(s||'mail').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');
-const address=(from:string)=>{const k=kindOf(from);return k?`${slug(from)}@${k.domain}`:`${slug(from)}@mail.com`;};
 
-function SenderPicture({from,size}:{from:string;size:number}){
- const k=kindOf(from);
- if(k&&!celebFace(from))return <LinearGradient accessible accessibilityLabel={from} colors={k.colors} start={{x:0,y:0}} end={{x:0,y:1}} style={{width:size,height:size,borderRadius:size/2,alignItems:'center',justifyContent:'center'}}>
-  <Ionicons name={k.icon} size={size*.46} color="#fff"/>
- </LinearGradient>;
- return <Avatar name={from} size={size}/>;
+function SenderPicture({from,size,broken}:{from:string;size:number;broken?:boolean}){
+ return <SenderMark name={from} size={size} broken={broken}/>;
 }
 
 const daysBetween=(game:any,iso:string)=>Math.max(0,Math.floor((new Date(game.date).getTime()-new Date(iso).getTime())/86400000));
 function stamp(game:any,iso:string){
  const d=daysBetween(game,iso),when=new Date(iso),now=new Date(game.date);
- if(d<1)return 'Today';
- if(d<7)return when.toLocaleDateString('en-US',{weekday:'long'});
- return when.toLocaleDateString('en-US',when.getFullYear()===now.getFullYear()?{month:'short',day:'numeric'}:{month:'numeric',day:'numeric',year:'2-digit'});
+ if(d<1)return 'This day';
+ if(d<7)return when.toLocaleDateString('en-GB',{weekday:'long'});
+ return when.toLocaleDateString('en-GB',when.getFullYear()===now.getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'});
 }
-const fullStamp=(iso:string)=>new Date(iso).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-function section(game:any,iso:string){const d=daysBetween(game,iso);return d<7?'This Week':d<14?'Last Week':d<31?'Earlier This Month':'Older';}
+const fullStamp=(iso:string)=>`Written ${new Date(iso).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
+function section(game:any,iso:string){const d=daysBetween(game,iso);return d<7?'This week':d<14?'Last week':d<31?'Earlier this moon':'Older letters';}
 
 // A row that slides left to show Delete. A long swipe deletes straight away, like the real thing.
 function SwipeRow({onPress,onDelete,label,children}:{onPress:()=>void;onDelete:()=>void;label:string;children:ReactNode}){
@@ -70,11 +64,11 @@ function SwipeRow({onPress,onDelete,label,children}:{onPress:()=>void;onDelete:(
  }),[width,onDelete]);
  return <View style={r.swipe}>
   <Pressable accessibilityRole="button" accessibilityLabel="Delete" onPress={()=>{tapHaptic();onDelete();}} style={r.swipeDelete}>
-   <Ionicons name="trash" size={20} color="#fff"/><Text style={r.swipeDeleteText}>Delete</Text>
+   <Ionicons name="flame" size={20} color="#fff"/><Text style={r.swipeDeleteText}>Burn</Text>
   </Pressable>
-  <Animated.View {...pan.panHandlers} style={{transform:[{translateX:x}],backgroundColor:'#fff'}}>
+  <Animated.View {...pan.panHandlers} style={{transform:[{translateX:x}],backgroundColor:V.midnight}}>
    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityActions={[{name:'delete',label:'Delete'}]} onAccessibilityAction={e=>{if(e.nativeEvent.actionName==='delete')onDelete();}}
-    onPress={()=>{if(open.current)snap(0);else onPress();}} style={({pressed})=>pressed&&{backgroundColor:'#F2F2F7'}}>
+    onPress={()=>{if(open.current)snap(0);else onPress();}} style={({pressed})=>pressed&&{backgroundColor:V.water}}>
     {children}
    </Pressable>
   </Animated.View>
@@ -84,14 +78,14 @@ function SwipeRow({onPress,onDelete,label,children}:{onPress:()=>void;onDelete:(
 function Row({game,mail,last}:{game:any;mail:Mail;last:boolean}){
  return <View style={r.row}>
   <View style={r.dotCol}>{!mail.read?<View style={r.dot}/>:null}</View>
-  <SenderPicture from={mail.from} size={44}/>
+  <SenderPicture from={mail.from} size={44} broken={mail.read}/>
   <View style={[r.rowBody,!last&&r.rowLine]}>
    <View style={r.rowTop}>
     <Text translate={false} numberOfLines={1} style={[r.from,!mail.read&&r.fromUnread]}>{mail.from}</Text>
-    <Text style={[r.stamp,!mail.read&&{color:BLUE}]}>{stamp(game,mail.date)}</Text>
-    <Ionicons name="chevron-forward" size={14} color="#C7C7CC" style={{marginLeft:4}}/>
+    <Text style={[r.stamp,!mail.read&&{color:LAPIS}]}>{stamp(game,mail.date)}</Text>
+    <Ionicons name="chevron-forward" size={14} color={OFF} style={{marginLeft:4}}/>
    </View>
-   <Text numberOfLines={1} style={[r.subject,!mail.read&&{fontWeight:'600'}]}>{mail.subject}</Text>
+   <Text numberOfLines={1} style={[r.subject,!mail.read&&{fontFamily:F.caps}]}>{mail.subject}</Text>
    <Text numberOfLines={2} style={r.preview}>{mail.body}</Text>
   </View>
  </View>;
@@ -101,32 +95,31 @@ function Reader({game,mail,onBack,onDelete,onUnread,onStep,canNewer,canOlder}:{g
  const k=kindOf(mail.from);
  return <View style={{flex:1}}>
   <View style={r.readerBar}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Back to inbox" onPress={onBack} hitSlop={8} style={r.back}><Ionicons name="chevron-back" size={26} color={BLUE}/><Text style={r.backText}>Inbox</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Back to your letters" onPress={onBack} hitSlop={8} style={r.back}><Ionicons name="chevron-back" size={24} color={LAPIS}/><Text style={r.backText}>Letters</Text></Pressable>
    <View style={{flexDirection:'row',alignItems:'center'}}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Newer message" disabled={!canNewer} onPress={()=>onStep(-1)} hitSlop={6} style={r.barIcon}><Ionicons name="chevron-up" size={24} color={canNewer?BLUE:'#C7C7CC'}/></Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Older message" disabled={!canOlder} onPress={()=>onStep(1)} hitSlop={6} style={r.barIcon}><Ionicons name="chevron-down" size={24} color={canOlder?BLUE:'#C7C7CC'}/></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Newer letter" disabled={!canNewer} onPress={()=>onStep(-1)} hitSlop={6} style={r.barIcon}><Ionicons name="chevron-up" size={24} color={canNewer?LAPIS:OFF}/></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Older letter" disabled={!canOlder} onPress={()=>onStep(1)} hitSlop={6} style={r.barIcon}><Ionicons name="chevron-down" size={24} color={canOlder?LAPIS:OFF}/></Pressable>
    </View>
   </View>
-  <ScrollView style={{flex:1}} contentContainerStyle={{paddingHorizontal:20,paddingTop:8,paddingBottom:32}}>
-   <Text style={r.readSubject}>{mail.subject}</Text>
-   <View style={r.readSender}>
-    <SenderPicture from={mail.from} size={44}/>
-    <View style={{flex:1,marginLeft:12}}>
-     <View style={{flexDirection:'row',alignItems:'center'}}>
-      <Text translate={false} numberOfLines={1} style={r.readFrom}>{mail.from}</Text>
-      <Text style={r.readStamp}>{stamp(game,mail.date)}</Text>
+  <ScrollView style={{flex:1}} contentContainerStyle={{paddingHorizontal:16,paddingTop:6,paddingBottom:32}}>
+   <View style={r.leaf}>
+    <View style={r.readSender}>
+     <SenderPicture from={mail.from} size={52}/>
+     <View style={{flex:1,marginLeft:12}}>
+      <Text translate={false} numberOfLines={2} style={r.readFrom}>{mail.from}</Text>
+      <Text style={r.readAddress}>{k?`Sealed by ${k.label}`:'Sealed by their own hand'}</Text>
      </View>
-     <Text translate={false} numberOfLines={1} style={r.readAddress}>{address(mail.from)}</Text>
-     <Text style={r.readTo}>To: <Text style={{color:INK}}>Me</Text></Text>
     </View>
+    <Text style={r.readDate}>{fullStamp(mail.date)}</Text>
+    <View style={r.readRule}/>
+    <Text style={r.readSubject}>{mail.subject}</Text>
+    <Text style={r.readBody}>{mail.body}</Text>
+    <Text translate={false} style={r.readSign}>{`· ${mail.from} ·`}</Text>
    </View>
-   {k?<View style={r.tagRow}><View style={[r.tag,{backgroundColor:k.colors[1]+'1A'}]}><Ionicons name={k.icon} size={12} color={k.colors[1]}/><Text style={[r.tagText,{color:k.colors[1]}]}>{k.label}</Text></View><Text style={r.readDate}>{fullStamp(mail.date)}</Text></View>:<Text style={[r.readDate,{marginTop:14}]}>{fullStamp(mail.date)}</Text>}
-   <View style={r.readRule}/>
-   <Text style={r.readBody}>{mail.body}</Text>
   </ScrollView>
   <View style={r.toolbar}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Mark as unread" onPress={onUnread} hitSlop={8} style={r.toolButton}><Ionicons name="mail-unread-outline" size={24} color={BLUE}/><Text style={r.toolLabel}>Unread</Text></Pressable>
-   <Pressable accessibilityRole="button" accessibilityLabel="Delete email" onPress={onDelete} hitSlop={8} style={r.toolButton}><Ionicons name="trash-outline" size={24} color={BLUE}/><Text style={r.toolLabel}>Delete</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Reseal, mark as unopened" onPress={onUnread} hitSlop={8} style={r.toolButton}><Ionicons name="mail-unread-outline" size={24} color={LAPIS}/><Text style={r.toolLabel}>Reseal</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Burn this letter" onPress={onDelete} hitSlop={8} style={r.toolButton}><Ionicons name="flame-outline" size={24} color={LAPIS}/><Text style={r.toolLabel}>Burn</Text></Pressable>
   </View>
  </View>;
 }
@@ -158,61 +151,62 @@ export function MailSheet({game,act,visible,onClose}:{game:any;act:P['act'];visi
  for(const m of shown){const t=section(game,m.date);const last=groups[groups.length-1];if(last&&last.title===t)last.items.push(m);else groups.push({title:t,items:[m]});}
 
  return <Modal visible={visible} animationType="slide" transparent onRequestClose={()=>{if(confirm)setConfirm(false);else if(open)setOpen(null);else onClose();}}>
-  <View style={[r.overlay,{paddingTop:insets.top+10}]}>
-   <View style={[r.sheet,{maxHeight:height*.94,paddingBottom:insets.bottom}]}>
-    <View style={r.grabber}/>
+  <View style={[parchment.overlay,{paddingTop:insets.top+10}]}>
+   <View style={[parchment.sheet,{maxHeight:height*.94,paddingBottom:insets.bottom}]}>
+    <View style={parchment.grabber}/>
     {email?<Reader game={game} mail={email} onBack={()=>setOpen(null)} onDelete={()=>remove(email.id)}
      onUnread={()=>{act(g=>{const e=g.mail.find((m:any)=>m.id===email.id);if(e)e.read=false;});setOpen(null);}}
      onStep={dir=>{const next=emails[at+dir];if(next)read(next.id);}} canNewer={at>0} canOlder={at>=0&&at<emails.length-1}/>
     :<View style={{flex:1}}>
      <View style={r.topBar}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Mark all as read" disabled={!unread} onPress={()=>{tapHaptic();act(g=>{g.mail.forEach((x:any)=>{x.read=true;});});}} hitSlop={8}>
-       <Text style={[r.topAction,!unread&&{color:'#C7C7CC'}]}>Read All</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel="Open every letter" disabled={!unread} onPress={()=>{tapHaptic();act(g=>{g.mail.forEach((x:any)=>{x.read=true;});});}} hitSlop={8}>
+       <Text style={[parchment.link,!unread&&{color:OFF}]}>Open all</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={8} style={r.close}><Ionicons name="close" size={18} color="#3C3C43"/></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={8} style={parchment.close}><Ionicons name="close" size={18} color={INK}/></Pressable>
      </View>
      <View style={r.titleRow}>
-      <Text style={r.title}>Inbox</Text>
-      <Text style={r.subtitle}>{emails.length?unread?`${unread} Unread`:'All read':''}</Text>
+      <Text style={parchment.kicker}>Sealed and sent to you</Text>
+      <Text style={parchment.title}>Letters</Text>
+      <Text style={r.subtitle}>{emails.length?unread?`${unread} still sealed`:'Every seal broken':''}</Text>
      </View>
      <ScrollView style={{flex:1}} showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:16,flexGrow:1}}>
       {shown.length===0?<View style={r.empty}>
-       <LinearGradient colors={['#E8F1FF','#D3E4FF']} style={r.emptyIcon}><Ionicons name={unreadOnly&&emails.length?'checkmark-done':'mail-open-outline'} size={40} color={BLUE}/></LinearGradient>
-       <Text style={r.emptyTitle}>{unreadOnly&&emails.length?"You're All Caught Up":'No Mail'}</Text>
-       <Text style={r.emptySub}>{unreadOnly&&emails.length?'Every message has been read.':'News from your manager, sponsors and award committees will show up here.'}</Text>
-       {unreadOnly&&emails.length?<Pressable accessibilityRole="button" onPress={()=>setUnreadOnly(false)} style={r.emptyButton}><Text style={r.emptyButtonText}>Show All Mail</Text></Pressable>:null}
+       <WaxSeal name={unreadOnly&&emails.length?'Opened':'Letters'} size={84} broken={!!(unreadOnly&&emails.length)}/>
+       <Text style={r.emptyTitle}>{unreadOnly&&emails.length?'Every seal is broken':'No letters yet'}</Text>
+       <Text style={r.emptySub}>{unreadOnly&&emails.length?'You have read every letter that came.':'Word from the great houses, the Tourney heralds at King’s Landing and the bards of the Hall of Heroes comes here, sealed in wax.'}</Text>
+       {unreadOnly&&emails.length?<Pressable accessibilityRole="button" onPress={()=>setUnreadOnly(false)} style={r.emptyButton}><Text style={r.emptyButtonText}>Show every letter</Text></Pressable>:null}
       </View>:groups.map(g=><View key={g.title}>
        <Text style={r.section}>{g.title}</Text>
-       {g.items.map((m,i)=><SwipeRow key={m.id} label={`${m.read?'':'Unread. '}${m.from}. ${m.subject}`} onPress={()=>read(m.id)} onDelete={()=>remove(m.id)}>
+       {g.items.map((m,i)=><SwipeRow key={m.id} label={`${m.read?'':'Sealed. '}${m.from}. ${m.subject}`} onPress={()=>read(m.id)} onDelete={()=>remove(m.id)}>
         <Row game={game} mail={m} last={i===g.items.length-1}/>
        </SwipeRow>)}
       </View>)}
      </ScrollView>
      <View style={r.toolbar}>
-      <Pressable accessibilityRole="button" accessibilityLabel={unreadOnly?'Show all mail':'Show unread only'} accessibilityState={{selected:unreadOnly}} onPress={()=>{tapHaptic();setUnreadOnly(v=>!v);}} hitSlop={8} style={r.toolIcon}>
-       <Ionicons name={unreadOnly?'filter-circle':'filter-circle-outline'} size={26} color={BLUE}/>
+      <Pressable accessibilityRole="button" accessibilityLabel={unreadOnly?'Show every letter':'Show sealed letters only'} accessibilityState={{selected:unreadOnly}} onPress={()=>{tapHaptic();setUnreadOnly(v=>!v);}} hitSlop={8} style={r.toolIcon}>
+       <Ionicons name={unreadOnly?'filter-circle':'filter-circle-outline'} size={26} color={LAPIS}/>
       </Pressable>
       <View style={{flex:1,alignItems:'center'}}>
-       <Text style={r.status}>{emails.length?`${emails.length} Message${emails.length===1?'':'s'}`:'Updated This Week'}</Text>
-       {unreadOnly?<Text style={r.statusFilter}>Filtered by: Unread</Text>:null}
+       <Text style={r.status}>{emails.length?`${emails.length} letter${emails.length===1?'':'s'}`:'Nothing came this week'}</Text>
+       {unreadOnly?<Text style={r.statusFilter}>Showing sealed letters</Text>:null}
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Clear all emails" disabled={!emails.length} onPress={()=>setConfirm(true)} hitSlop={8} style={r.toolIcon}>
-       <Ionicons name="trash-outline" size={24} color={emails.length?BLUE:'#C7C7CC'}/>
+      <Pressable accessibilityRole="button" accessibilityLabel="Burn every letter" disabled={!emails.length} onPress={()=>setConfirm(true)} hitSlop={8} style={r.toolIcon}>
+       <Ionicons name="flame-outline" size={24} color={emails.length?LAPIS:OFF}/>
       </Pressable>
      </View>
     </View>}
     {undo?<View pointerEvents="box-none" style={[r.toastWrap,{bottom:insets.bottom+64}]}><View style={r.toast}>
-     <Text style={r.toastText}>Message deleted</Text>
+     <Text style={r.toastText}>Letter burned</Text>
      <Pressable accessibilityRole="button" onPress={restore} hitSlop={8}><Text style={r.toastUndo}>Undo</Text></Pressable>
     </View></View>:null}
    </View>
    {confirm?<View style={r.alertShade}><View style={r.alert}>
-    <Text style={r.alertTitle}>Delete All Mail?</Text>
-    <Text style={r.alertBody}>{`All ${emails.length} message${emails.length===1?'':'s'} will be removed. This can't be undone.`}</Text>
+    <Text style={r.alertTitle}>Burn every letter?</Text>
+    <Text style={r.alertBody}>{`All ${emails.length} letter${emails.length===1?'':'s'} go into the fire. There is no getting them back.`}</Text>
     <View style={r.alertRow}>
-     <Pressable accessibilityRole="button" onPress={()=>setConfirm(false)} style={r.alertButton}><Text style={r.alertCancel}>Cancel</Text></Pressable>
-     <View style={{width:StyleSheet.hairlineWidth,backgroundColor:'#BBB'}}/>
-     <Pressable accessibilityRole="button" onPress={clearAll} style={r.alertButton}><Text style={r.alertDelete}>Delete All</Text></Pressable>
+     <Pressable accessibilityRole="button" onPress={()=>setConfirm(false)} style={r.alertButton}><Text style={r.alertCancel}>Keep them</Text></Pressable>
+     <View style={{width:1,backgroundColor:PAPER.rule}}/>
+     <Pressable accessibilityRole="button" onPress={clearAll} style={r.alertButton}><Text style={r.alertDelete}>Burn them</Text></Pressable>
     </View>
    </View></View>:null}
   </View>
@@ -220,67 +214,57 @@ export function MailSheet({game,act,visible,onClose}:{game:any;act:P['act'];visi
 }
 
 const r=StyleSheet.create({
- overlay:{flex:1,backgroundColor:'rgba(0,0,0,.4)',justifyContent:'flex-end'},
- sheet:{flex:1,backgroundColor:'#fff',borderTopLeftRadius:14,borderTopRightRadius:14,overflow:'hidden'},
- grabber:{alignSelf:'center',width:36,height:5,borderRadius:3,backgroundColor:'#D1D1D6',marginTop:6,marginBottom:2},
  topBar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:16,paddingTop:8,height:44},
- topAction:{fontSize:17,color:BLUE},
- close:{width:30,height:30,borderRadius:15,backgroundColor:'#EFEFF4',alignItems:'center',justifyContent:'center'},
  titleRow:{paddingHorizontal:16,paddingBottom:6},
- title:{fontSize:34,fontWeight:'700',letterSpacing:.2,color:INK},
- subtitle:{fontSize:15,color:GREY,marginTop:2,minHeight:18},
- section:{fontSize:13,fontWeight:'600',color:GREY,textTransform:'uppercase',letterSpacing:.4,paddingHorizontal:16,paddingTop:18,paddingBottom:6,backgroundColor:'#fff'},
- swipe:{backgroundColor:RED,overflow:'hidden'},
+ subtitle:{fontFamily:F.semi,fontSize:14,color:GREY,marginTop:0,minHeight:18},
+ section:{fontFamily:F.caps,fontSize:11.5,letterSpacing:1.8,color:V.chrome,textTransform:'uppercase',paddingHorizontal:16,paddingTop:18,paddingBottom:6},
+ swipe:{backgroundColor:RED,overflow:'hidden',marginHorizontal:12,marginBottom:8,borderRadius:14},
  swipeDelete:{position:'absolute',right:0,top:0,bottom:0,width:84,alignItems:'center',justifyContent:'center'},
- swipeDeleteText:{color:'#fff',fontSize:13,fontWeight:'600',marginTop:2},
- row:{flexDirection:'row',alignItems:'flex-start',paddingLeft:4,paddingTop:10},
- dotCol:{width:16,alignItems:'center',paddingTop:18},
- dot:{width:10,height:10,borderRadius:5,backgroundColor:BLUE},
- rowBody:{flex:1,marginLeft:12,paddingRight:14,paddingBottom:11},
- rowLine:{borderBottomWidth:StyleSheet.hairlineWidth,borderBottomColor:'#C6C6C8'},
+ swipeDeleteText:{fontFamily:F.caps,color:'#fff',fontSize:13,marginTop:2},
+ row:{flexDirection:'row',alignItems:'flex-start',paddingLeft:4,paddingTop:12,backgroundColor:V.velvet,borderRadius:14,borderWidth:1,borderColor:V.paperEdge,borderBottomWidth:3,borderBottomColor:V.lip},
+ dotCol:{width:14,alignItems:'center',paddingTop:20},
+ dot:{width:8,height:8,borderRadius:4,backgroundColor:PAPER.wax},
+ rowBody:{flex:1,marginLeft:10,paddingRight:14,paddingBottom:12},
+ rowLine:{},
  rowTop:{flexDirection:'row',alignItems:'center'},
- from:{flex:1,fontSize:16,fontWeight:'500',color:INK,marginRight:8},
- fromUnread:{fontWeight:'700'},
- stamp:{fontSize:14,color:GREY},
- subject:{fontSize:15,color:INK,marginTop:2},
- preview:{fontSize:15,color:GREY,lineHeight:20,marginTop:2},
- toolbar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:16,paddingVertical:8,minHeight:52,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'#C6C6C8',backgroundColor:'#F9F9F9'},
+ from:{flex:1,fontFamily:F.semi,fontSize:16,color:INK,marginRight:8},
+ fromUnread:{fontFamily:F.caps},
+ stamp:{fontFamily:F.semi,fontSize:13,color:GREY},
+ subject:{fontFamily:F.semi,fontSize:15,color:INK,marginTop:2},
+ preview:{fontFamily:F.body,fontStyle:'italic',fontSize:14.5,color:GREY,lineHeight:20,marginTop:2},
+ toolbar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:16,paddingVertical:8,minHeight:52,borderTopWidth:1,borderTopColor:PAPER.rule,backgroundColor:V.water},
  toolIcon:{width:40,alignItems:'center'},
  toolButton:{alignItems:'center',minWidth:64},
- toolLabel:{fontSize:11,color:BLUE,marginTop:2},
- status:{fontSize:12,fontWeight:'500',color:INK},
- statusFilter:{fontSize:11,color:BLUE,marginTop:1},
+ toolLabel:{fontFamily:F.caps,fontSize:11,color:LAPIS,marginTop:2},
+ status:{fontFamily:F.caps,fontSize:12,color:INK},
+ statusFilter:{fontFamily:F.semi,fontSize:11,color:LAPIS,marginTop:1},
  empty:{flex:1,alignItems:'center',justifyContent:'center',paddingHorizontal:40,paddingBottom:40},
- emptyIcon:{width:84,height:84,borderRadius:42,alignItems:'center',justifyContent:'center',marginBottom:18},
- emptyTitle:{fontSize:22,fontWeight:'700',color:INK},
- emptySub:{fontSize:15,color:GREY,textAlign:'center',lineHeight:21,marginTop:6},
- emptyButton:{marginTop:18,paddingHorizontal:18,paddingVertical:9,borderRadius:18,backgroundColor:'#EAF2FF'},
- emptyButtonText:{fontSize:15,fontWeight:'600',color:BLUE},
+ emptyTitle:{fontFamily:F.display,fontSize:22,color:INK,marginTop:18,textAlign:'center'},
+ emptySub:{fontFamily:F.body,fontSize:15,color:GREY,textAlign:'center',lineHeight:21,marginTop:6},
+ emptyButton:{marginTop:18,paddingHorizontal:18,paddingVertical:9,borderRadius:18,backgroundColor:V.velvet,borderWidth:1,borderColor:V.paperEdge,borderBottomWidth:3,borderBottomColor:V.lip},
+ emptyButtonText:{fontFamily:F.caps,fontSize:15,color:LAPIS},
  readerBar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:8,height:48},
  back:{flexDirection:'row',alignItems:'center'},
- backText:{fontSize:17,color:BLUE,marginLeft:-2},
+ backText:{fontFamily:F.caps,fontSize:16,color:LAPIS,marginLeft:-2},
  barIcon:{paddingHorizontal:8},
- readSubject:{fontSize:24,fontWeight:'700',color:INK,lineHeight:30,marginBottom:16},
+ leaf:{backgroundColor:V.plush,borderRadius:6,borderWidth:1,borderColor:V.paperEdge,padding:20,paddingTop:22,shadowColor:'#3C2610',shadowOpacity:.16,shadowRadius:12,shadowOffset:{width:0,height:5},elevation:3},
+ readSubject:{fontFamily:F.display,fontSize:21,color:INK,lineHeight:28,marginBottom:12},
  readSender:{flexDirection:'row',alignItems:'center'},
- readFrom:{flex:1,fontSize:16,fontWeight:'600',color:INK,marginRight:8},
- readStamp:{fontSize:14,color:GREY},
- readAddress:{fontSize:14,color:GREY,marginTop:1},
- readTo:{fontSize:14,color:GREY,marginTop:1},
- tagRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:14},
- tag:{flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:9,paddingVertical:4,borderRadius:10},
- tagText:{fontSize:12,fontWeight:'600'},
- readDate:{fontSize:13,color:GREY},
- readRule:{height:StyleSheet.hairlineWidth,backgroundColor:'#C6C6C8',marginVertical:18},
- readBody:{fontSize:17,color:INK,lineHeight:26},
+ readFrom:{fontFamily:F.caps,fontSize:17,color:INK},
+ readAddress:{fontFamily:F.body,fontStyle:'italic',fontSize:14,color:GREY,marginTop:2},
+ readDate:{fontFamily:F.semi,fontSize:13,color:GREY,marginTop:14},
+ readRule:{height:1,backgroundColor:PAPER.rule,marginVertical:16},
+ readBody:{fontFamily:F.body,fontSize:17,color:INK,lineHeight:26},
+ readSign:{fontFamily:F.display,fontSize:14,color:GREY,textAlign:'right',marginTop:22},
  toastWrap:{position:'absolute',left:16,right:16,alignItems:'center'},
- toast:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',alignSelf:'stretch',backgroundColor:'#2C2C2E',borderRadius:12,paddingHorizontal:16,paddingVertical:12,shadowColor:'#000',shadowOpacity:.2,shadowRadius:10,shadowOffset:{width:0,height:4},elevation:6},
- toastText:{color:'#fff',fontSize:15},
- toastUndo:{color:'#64D2FF',fontSize:15,fontWeight:'700'},
- alertShade:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(0,0,0,.4)',alignItems:'center',justifyContent:'center',padding:40},
- alert:{width:'100%',maxWidth:270,backgroundColor:'#F2F2F2',borderRadius:14,overflow:'hidden'},
- alertTitle:{fontSize:17,fontWeight:'600',textAlign:'center',paddingTop:18,paddingHorizontal:16,color:'#000'},
- alertBody:{fontSize:13,textAlign:'center',paddingHorizontal:16,paddingTop:4,paddingBottom:18,color:'#000',lineHeight:18},
- alertRow:{flexDirection:'row',borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'#BBB'},
+ toast:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',alignSelf:'stretch',backgroundColor:V.ink,borderRadius:12,paddingHorizontal:16,paddingVertical:12,shadowColor:'#000',shadowOpacity:.2,shadowRadius:10,shadowOffset:{width:0,height:4},elevation:6},
+ toastText:{fontFamily:F.semi,color:V.paper,fontSize:15},
+ toastUndo:{fontFamily:F.caps,color:'#E8C46A',fontSize:15},
+ alertShade:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(20,12,6,.5)',alignItems:'center',justifyContent:'center',padding:40},
+ alert:{width:'100%',maxWidth:290,backgroundColor:V.velvet,borderRadius:14,overflow:'hidden',borderWidth:1.5,borderColor:'#C9A14A'},
+ alertTitle:{fontFamily:F.display,fontSize:18,textAlign:'center',paddingTop:18,paddingHorizontal:16,color:INK},
+ alertBody:{fontFamily:F.body,fontSize:14,textAlign:'center',paddingHorizontal:16,paddingTop:6,paddingBottom:18,color:GREY,lineHeight:19},
+ alertRow:{flexDirection:'row',borderTopWidth:1,borderTopColor:PAPER.rule},
  alertButton:{flex:1,paddingVertical:12,alignItems:'center'},
- alertCancel:{fontSize:17,color:BLUE},alertDelete:{fontSize:17,color:RED,fontWeight:'600'},
+ alertCancel:{fontFamily:F.caps,fontSize:16,color:LAPIS},alertDelete:{fontFamily:F.caps,fontSize:16,color:RED},
 });
