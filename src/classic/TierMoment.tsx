@@ -5,15 +5,17 @@ import Text from '../CampaignText';
 import {celebrateHaptic,outcomeHaptic,tapHaptic} from '../haptics';
 import {sound} from '../audio';
 import {Confetti,useReducedMotion} from './charts/fx';
+import {F,V} from './vice/theme';
 
-// Each tier has its own look, so reaching A-list never feels like a repeat of C-list.
+// Each standing has its own heraldic metal, so reaching A-list never feels like a repeat of C-list:
+// bronze, emerald, steel, amethyst, gold, then silver and moonlight.
 const LOOK:Record<number,{bg:[string,string,string];accent:string;ray:string;badge:[string,string,string];ink:string}>={
  1:{bg:['#3a2a1a','#21170e','#0d0905'],accent:'#f2b37a',ray:'#f2b37a',badge:['#fff3e6','#f5c99c','#b0784a'],ink:'#3a220c'},
- 2:{bg:['#0d3a3a','#09242c','#050f14'],accent:'#4fe3c1',ray:'#4fe3c1',badge:['#e9fff8','#7ff0d2','#1f9e86'],ink:'#06352d'},
- 3:{bg:['#17306a','#0d1a3d','#050a1c'],accent:'#8fd0ff',ray:'#8fd0ff',badge:['#ffffff','#cfe3f5','#7d93ad'],ink:'#1b2c45'},
- 4:{bg:['#4a1266','#22093a','#0c0316'],accent:'#ff73d9',ray:'#ff73d9',badge:['#ffe6fa','#ff9be6','#b3329a'],ink:'#4a0c3e'},
+ 2:{bg:['#123a22','#0b2416','#050f09'],accent:'#8fd19e',ray:'#8fd19e',badge:['#eefbe9','#a9dcae','#3A6B35'],ink:'#0c2e14'},
+ 3:{bg:['#1c2a44','#111a2c','#070b14'],accent:'#b9cde6',ray:'#b9cde6',badge:['#ffffff','#d6e0ec','#7d8ea6'],ink:'#1b2c45'},
+ 4:{bg:['#3a1450','#1e0a2c','#0c0414'],accent:'#d3a6e6',ray:'#d3a6e6',badge:['#f8eefc','#d9b6ea','#7a4a96'],ink:'#2e0c3e'},
  5:{bg:['#5a3306','#2a1603','#100801'],accent:'#ffd24d',ray:'#ffc23a',badge:['#fff6cf','#ffd36b','#d08a1c'],ink:'#4a2a02'},
- 6:{bg:['#2a0f5c','#120633','#04020d'],accent:'#b9f3ff',ray:'#d9b8ff',badge:['#ffffff','#c9f6ff','#9a7bff'],ink:'#251056'},
+ 6:{bg:['#1a1a2e','#0e0e1c','#04040a'],accent:'#F6E7C1',ray:'#F6E7C1',badge:['#ffffff','#efe6cf','#b8a77e'],ink:'#2a2214'},
 };
 
 export type TierMomentData={kind:'up'|'down';rank:number;from:number;best:number;grade:string;name:string;emoji:string;title:string;unlocks:string[];headline:string;fromName:string;bestName:string;skipped:number};
@@ -59,7 +61,7 @@ function TierUp({moment,onClose}:{moment:TierMomentData;onClose:()=>void}){
   Animated.timing(shade,{toValue:0,duration:180,useNativeDriver:true}).start(()=>onClose());
  };
  const R=Math.hypot(W,H)*.65,RAYS=big?18:12;
- const rainbow=moment.rank===6?['#ff8ad8','#8fd0ff','#ffe58a','#9dffb0','#c9a6ff']:null;
+ const rainbow=moment.rank===6?['#F6E7C1','#E9C46A','#d6e0ec','#C9A24A']:null;
  return <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={close}>
   <Animated.View style={[StyleSheet.absoluteFill,{opacity:shade}]}>
    <LinearGradient colors={look.bg} style={StyleSheet.absoluteFill}/>
@@ -75,7 +77,7 @@ function TierUp({moment,onClose}:{moment:TierMomentData;onClose:()=>void}){
    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill,{backgroundColor:'#fff',opacity:flash.interpolate({inputRange:[0,1],outputRange:[0,.55]})}]}/>
    <View style={[t.content,{paddingTop:Math.max(64,H*.09)}]}>
     <Animated.View style={{opacity:kicker,transform:[{translateY:kicker.interpolate({inputRange:[0,1],outputRange:[-16,0]})}]}}>
-     <View style={[t.kicker,{borderColor:look.accent}]}><Text style={[t.kickerText,{color:look.accent}]}>{moment.skipped?`NEW TIER · UP ${moment.skipped+1} TIERS`:'NEW TIER UNLOCKED'}</Text></View>
+     <View style={[t.kicker,{borderColor:look.accent}]}><Text style={[t.kickerText,{color:look.accent}]}>{moment.skipped?`A NEW STANDING · UP ${moment.skipped+1}`:'A NEW STANDING'}</Text></View>
     </Animated.View>
     <Animated.View style={{transform:[{scale:badge},{rotate:badge.interpolate({inputRange:[0,1],outputRange:['-25deg','0deg']})}]}}>
      <LinearGradient colors={look.badge} start={{x:.2,y:0}} end={{x:.8,y:1}} style={[t.badge,{shadowColor:look.accent}]}>
@@ -87,9 +89,9 @@ function TierUp({moment,onClose}:{moment:TierMomentData;onClose:()=>void}){
      <Text style={t.badgeEmoji}>{moment.emoji}</Text>
     </Animated.View>
     <Animated.View style={[t.center,{gap:6,opacity:head,transform:[{scale:head.interpolate({inputRange:[0,1],outputRange:[1.8,1]})}]}]}>
-     <Text style={t.youAre}>{/^[AES]/.test(moment.name)?'You are now an':'You are now a'}</Text>
+     <Text style={t.youAre}>{/^[AES]/.test(moment.name)?'The bards now call you an':'The bards now call you a'}</Text>
      <Text style={[t.tierName,{color:look.accent,textShadowColor:look.accent}]}>{moment.name.toUpperCase()}</Text>
-     <Text style={t.celebrity}>celebrity</Text>
+     <Text style={t.celebrity}>hero of the Realms</Text>
     </Animated.View>
     <Animated.View style={[t.unlocks,{opacity:list,transform:[{translateY:list.interpolate({inputRange:[0,1],outputRange:[20,0]})}]}]}>
      <Text style={t.meaning}>{moment.title}</Text>
@@ -113,13 +115,13 @@ function TierDown({moment,onClose}:{moment:TierMomentData;onClose:()=>void}){
  const rise=useRef(new Animated.Value(0)).current;
  useEffect(()=>{Animated.spring(rise,{toValue:1,friction:7,useNativeDriver:true}).start();outcomeHaptic('warning');},[]);
  const close=()=>{tapHaptic();onClose();};
- const where=moment.rank>0?(/^[AES]/.test(moment.name)?`an ${moment.name} celebrity`:`a ${moment.name} celebrity`):'Unknown';
+ const where=moment.rank>0?(/^[AES]/.test(moment.name)?`an ${moment.name} hero`:`a ${moment.name} hero`):'Unknown';
  return <Modal visible transparent animationType="fade" onRequestClose={close}>
   <View style={t.shade}>
    <Animated.View style={[t.card,{opacity:rise,transform:[{translateY:rise.interpolate({inputRange:[0,1],outputRange:[30,0]})}]}]}>
-    <Text style={t.downIcon}>📉</Text>
+    <Text style={t.downIcon}>🍂</Text>
     <Text style={t.downTitle}>You slipped to {moment.rank>0?moment.name:'Unknown'}</Text>
-    <Text style={t.downBody}>You were {moment.fromName}, and now you're {where}. Your best is still {moment.bestName}. Releases, shows and anything that earns Fame or Celebrity will get you back up.</Text>
+    <Text style={t.downBody}>You were {moment.fromName}, and now you're {where}. Your best is still {moment.bestName}. Deeds, great events and anything that earns Fame or Celebrity will win it back.</Text>
     <Pressable accessibilityRole="button" onPress={close} style={({pressed})=>[t.downButton,{opacity:pressed?.8:1}]}><Text style={t.downButtonText}>Continue</Text></Pressable>
    </Animated.View>
   </View>
@@ -132,27 +134,27 @@ const t=StyleSheet.create({
  wave:{position:'absolute',width:200,height:200,borderRadius:100,borderWidth:6,alignSelf:'center'},
  content:{flex:1,alignItems:'center',gap:18,paddingHorizontal:24},
  kicker:{borderWidth:2,borderRadius:16,paddingHorizontal:14,paddingVertical:5,backgroundColor:'rgba(0,0,0,.25)'},
- kickerText:{fontSize:12,fontWeight:'900',letterSpacing:3},
+ kickerText:{fontSize:12,fontFamily:F.caps,letterSpacing:3},
  badge:{width:150,height:150,borderRadius:75,alignItems:'center',justifyContent:'center',borderWidth:4,borderColor:'rgba(255,255,255,.85)',shadowOpacity:.95,shadowRadius:30,shadowOffset:{width:0,height:0},elevation:16},
  badgeInner:{width:118,height:118,borderRadius:59,alignItems:'center',justifyContent:'center',backgroundColor:'rgba(255,255,255,.55)',borderWidth:2},
- grade:{fontSize:70,lineHeight:76,fontWeight:'900'},gradeSub:{fontSize:13,fontWeight:'900',letterSpacing:4,marginTop:-6},
+ grade:{fontSize:66,lineHeight:76,fontFamily:F.display},gradeSub:{fontSize:13,fontFamily:F.caps,letterSpacing:4,marginTop:-6},
  badgeEmoji:{position:'absolute',right:-8,top:-6,fontSize:40,lineHeight:48},
- youAre:{fontSize:20,fontWeight:'800',color:'rgba(255,255,255,.85)',textAlign:'center'},
- tierName:{fontSize:54,lineHeight:60,fontWeight:'900',letterSpacing:2,textAlign:'center',textShadowRadius:20,textShadowOffset:{width:0,height:0}},
- celebrity:{fontSize:26,fontWeight:'900',color:'#fff',textAlign:'center'},
+ youAre:{fontSize:20,fontFamily:F.semi,color:'rgba(255,255,255,.85)',textAlign:'center'},
+ tierName:{fontSize:50,lineHeight:60,fontFamily:F.display,letterSpacing:2,textAlign:'center',textShadowRadius:20,textShadowOffset:{width:0,height:0}},
+ celebrity:{fontSize:24,fontFamily:F.display,color:'#fff',textAlign:'center'},
  unlocks:{alignSelf:'stretch',maxWidth:420,width:'100%',marginHorizontal:'auto',gap:8,padding:16,borderRadius:18,backgroundColor:'rgba(255,255,255,.08)',borderWidth:1,borderColor:'rgba(255,255,255,.16)'},
- meaning:{fontSize:16,fontWeight:'900',color:'#fff',textAlign:'center',marginBottom:2},
- unlockRow:{flexDirection:'row',gap:8,alignItems:'flex-start'},check:{fontSize:15,lineHeight:20,fontWeight:'900'},
- unlockText:{flex:1,fontSize:14.5,lineHeight:20,fontWeight:'700',color:'rgba(255,255,255,.9)'},
+ meaning:{fontSize:16,fontFamily:F.caps,color:'#fff',textAlign:'center',marginBottom:2},
+ unlockRow:{flexDirection:'row',gap:8,alignItems:'flex-start'},check:{fontSize:15,lineHeight:20,fontFamily:F.caps},
+ unlockText:{flex:1,fontSize:14.5,lineHeight:20,fontFamily:F.semi,color:'rgba(255,255,255,.9)'},
  footer:{position:'absolute',left:24,right:24,alignItems:'center',gap:10},
- from:{fontSize:13,fontWeight:'800',color:'rgba(255,255,255,.65)',letterSpacing:.5},
+ from:{fontSize:13,fontFamily:F.semi,color:'rgba(255,255,255,.65)',letterSpacing:.5},
  button:{alignSelf:'stretch',maxWidth:420,width:'100%',borderRadius:22,paddingVertical:15,alignItems:'center',borderWidth:2,borderColor:'rgba(255,255,255,.75)'},
- buttonText:{fontSize:19,fontWeight:'900',letterSpacing:.5},
- shade:{flex:1,backgroundColor:'rgba(12,6,24,.6)',alignItems:'center',justifyContent:'center',padding:24},
- card:{width:'100%',maxWidth:380,backgroundColor:'#fffaf2',borderRadius:22,padding:20,gap:10,alignItems:'center',borderWidth:3,borderColor:'#e5d3ee'},
+ buttonText:{fontSize:19,fontFamily:F.caps,letterSpacing:.5},
+ shade:{flex:1,backgroundColor:'rgba(26,18,12,.6)',alignItems:'center',justifyContent:'center',padding:24},
+ card:{width:'100%',maxWidth:380,backgroundColor:V.paper,borderRadius:14,padding:20,gap:10,alignItems:'center',borderWidth:2,borderColor:'#C9A24A'},
  downIcon:{fontSize:40,lineHeight:48},
- downTitle:{fontSize:21,fontWeight:'900',color:'#3d2350',textAlign:'center'},
- downBody:{fontSize:14.5,lineHeight:20,fontWeight:'600',color:'#5c4470',textAlign:'center'},
- downButton:{marginTop:4,alignSelf:'stretch',backgroundColor:'#553765',borderRadius:16,paddingVertical:12,alignItems:'center'},
- downButtonText:{color:'#fff4d2',fontSize:17,fontWeight:'900'},
+ downTitle:{fontSize:20,fontFamily:F.display,color:V.moon,textAlign:'center'},
+ downBody:{fontSize:14.5,lineHeight:20,fontFamily:F.body,color:V.chrome,textAlign:'center'},
+ downButton:{marginTop:4,alignSelf:'stretch',backgroundColor:V.cyan,borderRadius:16,paddingVertical:12,alignItems:'center'},
+ downButtonText:{color:'#fff4d2',fontSize:17,fontFamily:F.caps},
 });
