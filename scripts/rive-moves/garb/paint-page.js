@@ -119,12 +119,9 @@ function wrapShade(c,{edges=null,center=null,warp=1,bow=0,hi=.16,lo=-.55,at=.12,
    for(let q=0;q<3;q++){const v=d[i+q];d[i+q]=k>0?v+(255-v)*k:v*(1+k);}}}
  g.putImageData(img,0,0);}
 // The body's relief from the torso picture's own shading: fine detail (pecs, ribs, the bust) minus the broad shape,
-// so the cloth lifts over the chest and sinks under it. The feminine torso adds the bust the shirts are cut for.
+// so the cloth lifts over the chest and sinks under it.
 function reliefOf(refs,box,female){const W=box[2]*S,H=box[3]*S;const lum=blur=>{const [c,g]=mk(W,H);g.filter=`blur(${blur}px)`;inRef(g,box);
   g.drawImage(female?refs.torsoF:refs.torso,0,0);
-  if(female){g.globalCompositeOperation='source-atop';for(const [x,y,r] of [[150,170,36],[96,174,28]]){const gr=g.createRadialGradient(x+4,y-10,2,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.26)');gr.addColorStop(.7,'rgba(255,255,255,.07)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}
-   // Soft shade under each breast, no hard line.
-   for(const [x,y,r] of [[152,200,34],[98,202,28]]){const gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,'rgba(50,20,10,.28)');gr.addColorStop(1,'rgba(50,20,10,0)');g.fillStyle=gr;g.save();g.translate(x,y);g.scale(1,.45);g.translate(-x,-y);g.fillRect(x-r,y-r,2*r,2*r);g.restore();}}
   const d=g.getImageData(0,0,W,H).data;const o=new Float32Array(W*H);for(let i=0;i<W*H;i++)o[i]=d[i*4+3]>20?(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11):NaN;return o;};
  const a=lum(3),b=lum(30),o=new Float32Array(W*H);for(let i=0;i<W*H;i++){const v=(a[i]-b[i])/30;o[i]=isNaN(v)?0:Math.max(-1,Math.min(1,v));}return o;}
 // Folds that hang from the body: pulls from the armpits to the waist and the cloth blousing over the belt.
@@ -190,6 +187,13 @@ const PROP={
   const body=bodyMask(refs,box,3,female);const [c,gc]=mk(W,H);gc.drawImage(body,0,0);gc.globalCompositeOperation='source-in';inRef(gc,box);
   gc.fillStyle=G.base;gc.fillRect(-40,-40,300,500);gc.globalCompositeOperation='source-atop';
   weave(gc,-30,-10,270,430,G);drape(gc,G);
+  // The bust as the rig's feminine shirts draw it: one soft curve under the near breast and a short one at the far
+  // side, a shade under each and a little light above, no round highlights.
+  if(female){gc.save();gc.lineCap='round';const curves=[[[91,190],[100,204],[128,206],[140,189]],[[166,192],[172,198],[180,199],[186,194]]];
+   const cv=(p,dy)=>{gc.beginPath();gc.moveTo(p[0][0],p[0][1]+dy);gc.bezierCurveTo(p[1][0],p[1][1]+dy,p[2][0],p[2][1]+dy,p[3][0],p[3][1]+dy);};
+   for(const p of curves){gc.filter=`blur(${3*S}px)`;gc.strokeStyle=rgba(shade(G.base,.5),.22);gc.lineWidth=10;cv(p,-9);gc.stroke();
+    gc.strokeStyle=rgba(shade(G.base,-.8),.32);gc.lineWidth=8;cv(p,5);gc.stroke();gc.filter=`blur(${.6*S}px)`;gc.strokeStyle=rgba(shade(G.base,-.85),.55);gc.lineWidth=1.6;cv(p,0);gc.stroke();}
+   gc.restore();}
   if(G.panel){gc.fillStyle=G.panel;gc.fillRect(96,60,58,400);gc.fillStyle='rgba(0,0,0,.25)';gc.fillRect(94,60,2,400);gc.fillRect(154,60,2,400);}
   if(G.neck==='v'){gc.globalCompositeOperation='destination-out';gc.beginPath();gc.moveTo(98,58);gc.lineTo(146,58);gc.lineTo(124,170);gc.closePath();gc.fill();gc.globalCompositeOperation='source-atop';
    for(const side of [[[98,58],[124,170],[116,174],[88,62]],[[146,58],[124,170],[132,174],[156,62]]]){gc.beginPath();gc.moveTo(...side[0]);for(const q of side.slice(1))gc.lineTo(...q);gc.closePath();gc.save();gc.clip();trim(gc,80,50,170,180,G,G.trimKind==='embroidery'?'embroidery':'plain');gc.restore();}
@@ -203,7 +207,7 @@ const PROP={
   if(G.emblem==='cross'){gc.fillStyle=G.emblemColor;const [x,y]=[124,190];gc.fillRect(x-7,y-34,14,68);gc.fillRect(x-30,y-7,60,14);}
   if(G.emblem==='wolf'){gc.fillStyle=G.emblemColor;gc.save();gc.translate(124,190);gc.beginPath();gc.moveTo(-18,-26);gc.lineTo(-8,-12);gc.lineTo(8,-12);gc.lineTo(18,-26);gc.lineTo(16,0);gc.quadraticCurveTo(10,20,0,30);gc.quadraticCurveTo(-10,20,-16,0);gc.closePath();gc.fill();gc.fillStyle=G.base;for(const s2 of [-1,1]){gc.beginPath();gc.ellipse(s2*7,-2,3,1.6,s2*.4,0,7);gc.fill();}gc.restore();}
   gc.globalCompositeOperation='source-over';
-  wrapShade(c,{center:(STERNUM-box[0])*S,bow:2*S,relief:reliefOf(refs,box,female),amt:female?.6:.85,hi:.16,lo:-.58});
+  wrapShade(c,{center:(STERNUM-box[0])*S,bow:2*S,relief:reliefOf(refs,box,female),amt:female?.18:.85,hi:.16,lo:-.58});
   g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);inRef(g,box);
   const layer=(draw,opt)=>{const [lc,lg]=mk(W,H);inRef(lg,box);draw(lg);wrapShade(lc,opt);g.setTransform(1,0,0,1,0,0);g.drawImage(lc,0,0);inRef(g,box);};
   if(G.capelet){const C={...G,...G.capelet};
