@@ -1,4 +1,4 @@
-import {useState,type ReactNode} from 'react';
+import {useMemo,useState,type ReactNode} from 'react';
 import {Pressable,ScrollView,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {LinearGradient} from 'expo-linear-gradient';
 import Text from '../CampaignText';
@@ -32,6 +32,8 @@ function statusLine(game:any,id:string):string|null{
  if(!FT.FEATS[id])return null;
  const v=FT.featView(game,id);
  if(v.state==='road')return `On the road · next, ${v.next?.where||'home'}`;
+ if(v.state==='preparing'&&id==='feast')return `${inWeeks(v.weeks)} · Edge +${v.edge}% · about ${Math.round(v.guests)} of ${v.plan.guests.length} coming`;
+ if((v.state==='telling'||v.state==='done')&&id==='feast')return `${v.done.placingName} · ${FT.starsLabel(v.done.rating)} · ${num(v.talkNow)} talking`;
  if(v.state==='preparing')return id==='pilgrimage'?`${inWeeks(v.weeks)} · Edge +${v.edge}% · ${v.plan.stops.length} shrines`:`${inWeeks(v.weeks)} · Edge +${v.edge}% · Crown ${pct(v.chance)}`;
  if(v.state==='telling'||v.state==='done')return `${v.done.placingName} · ${FT.starsLabel(v.done.rating)} · ${num(v.talkNow)} talking`;
  return null;
@@ -93,6 +95,7 @@ const STAT_WORD:Record<string,string>={fame:'Renown',celebrity:'Patronage',starQ
 const PAGES:Record<string,{titles:string[];patronLead:string;go:string;teamWord:string}>={
  tourney:{titles:['The tourney','Your colours','Your entourage','When','Ride in'],patronLead:'A great house pays half your entry and takes {n}% of the purse.',go:'Enter the tourney',teamWord:'You ride alone.'},
  pilgrimage:{titles:['Your shrines','Who sends you','Your company','When','Set out'],patronLead:'Your patron pays half the provisions and takes {n}% of the offerings.',go:'Set out',teamWord:'You walk alone.'},
+ feast:{titles:['Your hall','Your guests','Your household','When','Send the invitations'],patronLead:'',go:'Send the invitations',teamWord:'You cook and pour yourself.'},
 };
 /** One shrine on the pilgrimage's first page: its picture, where it is, its blessing, and its place in your road. */
 function StopRow({stop,order,open,onPress}:{stop:any;order:number;open:boolean;onPress:()=>void}){
@@ -103,15 +106,28 @@ function StopRow({stop,order,open,onPress}:{stop:any;order:number;open:boolean;o
   {on?<View style={st.order}><Text style={st.orderN}>{order}</Text></View>:open?null:<Text style={st.lock}>🔒</Text>}
  </Pressable>;
 }
+/** A hall for the feast: its picture, where it is, who it pulls, and its hire. */
+function HallRow({hall,on,price,onPress}:{hall:any;on:boolean;price:string;onPress:()=>void}){
+ return <Pressable accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${hall.name}, ${hall.where}, ${price}`} onPress={onPress} style={[st.stopRow,on&&st.choiceOn]}>
+  <View style={st.stopArt}><PlaceArt room={hall.place==='club'?'sl-club':`fw-${hall.place}`} width={74} height={52} focus={.5}/></View>
+  <View style={{flex:1}}><Text style={st.rowTitle} numberOfLines={1}>{hall.name}</Text><Text style={st.rowLine} numberOfLines={1}>{hall.line}</Text></View>
+  <Text style={st.hallPrice}>{price}</Text>
+ </Pressable>;
+}
+const GUESTS_SHOWN=15;
 function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
  const F0=FT.FEATS[id],[step,setStep]=useState(0),[patron,setPatron]=useState<string|null>(null),[team,setTeam]=useState<Record<string,string>>({});
  const [role,setRole]=useState<string>(F0.roles[0].id),[refused,setRefused]=useState<string|null>(null),[weeks,setWeeks]=useState(3);
- const [stops,setStops]=useState<string[]>([]),pilgrim=id==='pilgrimage',PG=PAGES[id]||PAGES.tourney;
- const plan={team,patron,stops,readiness:weeks>=FT.SCHEDULE.announceWeeks?FT.SCHEDULE.announceBonus:0,drills:0};
- const quote=FT.entryQuote(game,id,{patron,team,weeks,stops}),shares=FT.sharesOf(id,plan);
+ const [stops,setStops]=useState<string[]>([]),pilgrim=id==='pilgrimage',feast=id==='feast',PG=PAGES[id]||PAGES.tourney;
+ const [hall,setHall]=useState<string|null>(null),[guests,setGuests]=useState<string[]>([]),[honour,setHonour]=useState<string|null>(null);
+ const plan={team,patron,stops,hall,guests,honour,readiness:weeks>=FT.SCHEDULE.announceWeeks?FT.SCHEDULE.announceBonus:0,drills:0};
+ const quote=FT.entryQuote(game,id,{patron,team,weeks,stops,hall,guests,honour}),shares=FT.sharesOf(id,plan);
+ const pool=useMemo(()=>feast?FT.guestPool(game,hall):[],[feast,hall,game.week]);// eslint-disable-line react-hooks/exhaustive-deps
+ const shown=[...guests,...pool.filter((g:string)=>!guests.includes(g))].slice(0,Math.max(GUESTS_SHOWN,guests.length));
+ const toggleGuest=(g:string)=>{tapHaptic('selection');if(guests.includes(g)){setGuests(guests.filter(x=>x!==g));if(honour===g)setHonour(null);}else if(guests.length<FT.MAX_GUESTS)setGuests([...guests,g]);};
  const titles=PG.titles;
  const toggleStop=(sid:string)=>{tapHaptic('selection');setStops(stops.includes(sid)?stops.filter(x=>x!==sid):stops.length<FT.STOP_COUNT.max?[...stops,sid]:stops);};
- const blocked=pilgrim&&step===0&&stops.length<FT.STOP_COUNT.min;
+ const blocked=(pilgrim&&step===0&&stops.length<FT.STOP_COUNT.min)||(feast&&step===0&&!hall)||(feast&&step===1&&!guests.length);
  const next=()=>{if(blocked)return;tapHaptic();setStep(step+1);};
  const backStep=()=>step?setStep(step-1):back();
  const ask=(who:string)=>{tapHaptic('selection');
@@ -120,17 +136,31 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
   setRefused(null);setTeam({...team,[role]:who});
   const i=F0.roles.findIndex((r:any)=>r.id===role),open=F0.roles.find((r:any,j:number)=>j>i&&!team[r.id]);if(open)setRole(open.id);
  };
- const enter=()=>{act(g=>FT.enter(g,id,{patron,team,weeks,stops}),pilgrim?`You set out on ${F0.name} ${inWeeks(weeks).toLowerCase()}.`:`You’re entered in ${F0.name}.`);};
+ const enter=()=>{act(g=>FT.enter(g,id,{patron,team,weeks,stops,hall,guests,honour}),feast?`The ravens are out: ${guests.length} invitations for ${inWeeks(weeks).toLowerCase()}.`:pilgrim?`You set out on ${F0.name} ${inWeeks(weeks).toLowerCase()}.`:`You’re entered in ${F0.name}.`);};
  const roleNow=F0.roles.find((r:any)=>r.id===role);
  const page=(()=>{switch(step){
-  case 0:return pilgrim?<View style={st.body}>
+  case 0:return feast?<View style={st.body}>
+   <Text style={st.lead}>Where you’ll host. Each hall pulls its own crowd.</Text>
+   {FT.HALLS.map((h:any)=><HallRow key={h.id} hall={h} on={hall===h.id} price={usd(FT.feeFor(game,'feast',{hall:h.id}))} onPress={()=>{tapHaptic('selection');setHall(h.id);}}/>)}
+  </View>:pilgrim?<View style={st.body}>
    <Text style={st.lead}>Pick {FT.STOP_COUNT.min} to {FT.STOP_COUNT.max} shrines, in the order you’ll walk them. One a week.</Text>
    {FT.STOPS.map((x:any)=><StopRow key={x.id} stop={x} order={stops.indexOf(x.id)+1} open={FT.stopOpen(game,x.id)} onPress={()=>toggleStop(x.id)}/>)}
   </View>:<View style={st.body}>
    <Text style={st.lead}>Ride the lists against the best of the Realms. The better you place, the bigger the purse.</Text>
    <View style={st.tiles}><Tile label="Purse" value={usd(FT.purseFor(game,id))} tone="gold"/><Tile label="Entry" value={usd(FT.feeFor(game,id))}/></View>
   </View>;
-  case 1:return <View style={st.body}>
+  case 1:return feast?<View style={st.body}>
+   <Text style={st.lead}>Up to {FT.MAX_GUESTS} at the high table. Tap someone at your table to make them guest of honour.</Text>
+   <View style={st.table}>{Array.from({length:FT.MAX_GUESTS},(_,i)=>{const g=guests[i];return <Pressable key={i} disabled={!g} accessibilityRole="button" accessibilityLabel={g?`${FT.shortName(g)}${honour===g?', guest of honour':''}`:'Empty seat'} onPress={()=>{if(!g)return;tapHaptic('selection');setHonour(honour===g?null:g);}} style={[st.seat,honour===g&&st.seatHonour]}>
+    {g?<Avatar name={FT.shortName(g)} celebId={g} size={38}/>:null}{honour===g?<Text style={st.honourStar}>★</Text>:null}
+   </Pressable>;})}</View>
+   <View style={st.guestGrid}>{shown.map((g:string)=>{const on=guests.includes(g),odds=FT.guestOdds(game,g,{hall,team});
+    return <Pressable key={g} accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${FT.shortName(g)}, ${FT.oddsWord(odds)}`} onPress={()=>toggleGuest(g)} style={[st.guest,on&&st.pickOn]}>
+     <Avatar name={FT.shortName(g)} celebId={g} size={44}/>
+     <Text style={st.pickName} numberOfLines={1}>{FT.shortName(g)}</Text>
+     <Text style={st.pickOdds} numberOfLines={1}>{on?'Invited':FT.oddsWord(odds)}</Text>
+    </Pressable>;})}</View>
+  </View>:<View style={st.body}>
    <Text style={st.lead}>{PG.patronLead.replace('{n}',String(F0.patronShare))}</Text>
    {F0.patrons.map((h:any)=>{const on=patron===h.id;return <Pressable key={h.id} accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${h.name}. ${h.line}`} onPress={()=>{tapHaptic('selection');setPatron(on?null:h.id);}} style={[st.choiceRow,on&&st.choiceOn]}>
     <Avatar name={FT.shortName(h.who)} celebId={h.who} size={52}/>
@@ -146,12 +176,12 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
    </Pressable>;})}</View>
    <View style={st.pickPanel}>
     <Text style={st.rowTitle}>{roleNow.name}</Text>
-    <Text style={st.rowLine}>{roleNow.perk} · takes {roleNow.share}%</Text>
+    <Text style={st.rowLine}>{roleNow.perk} · {feast?`paid ${usd(FT.wageFor(game))}`:`takes ${roleNow.share}%`}</Text>
     <View style={st.pickRow}>{roleNow.choices.map((who:string)=>{const odds=FT.askOdds(game,who),on=team[role]===who,no=refused===who;
      return <Pressable key={who} accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${FT.shortName(who)}, ${FT.oddsWord(odds)}`} onPress={()=>ask(who)} style={[st.pick,on&&st.pickOn]}>
       <Avatar name={FT.shortName(who)} celebId={who} size={48}/>
       <Text style={st.pickName} numberOfLines={1}>{FT.shortName(who)}</Text>
-      <Text style={[st.pickOdds,no&&{color:V.pink}]} numberOfLines={1}>{no?'Said no this week':on?'Riding with you':FT.oddsWord(odds)}</Text>
+      <Text style={[st.pickOdds,no&&{color:V.pink}]} numberOfLines={1}>{no?'Said no this week':on?(feast?'Hired':pilgrim?'Walking with you':'Riding with you'):FT.oddsWord(odds)}</Text>
      </Pressable>;})}</View>
    </View>
   </View>;
@@ -165,9 +195,9 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
   default:return <View style={st.body}>
    {Object.values(team).length?null:<Text style={[st.rowLine,{textAlign:'center'}]}>{PG.teamWord}</Text>}
    <View style={st.tiles}>
-    {pilgrim?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(FT.expectedRating(game,plan)).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(FT.crownChance(game,plan))} tone="good"/>}
+    {feast?<Tile label="Guests likely to come" value={`${Math.round(FT.expectedGuests(game,plan))} of ${guests.length}`} tone="good"/>:pilgrim?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(FT.expectedRating(game,plan)).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(FT.crownChance(game,plan))} tone="good"/>}
     <Tile label="You pay" value={usd(quote.youPay)}/>
-    <Tile label={pilgrim?'Shares of the offerings':'Shares of the purse'} value={`${shares}%`}/>
+    {feast?<Tile label="Guest of honour" value={honour?FT.shortName(honour):'None'}/>:<Tile label={pilgrim?'Shares of the offerings':'Shares of the purse'} value={`${shares}%`}/>}
     <Tile label="Edge" value={`+${FT.edgePct(plan.readiness)}%`}/>
    </View>
    {quote.error?<Text style={[st.rowLine,{color:V.pink}]}>{quote.error}</Text>:null}
@@ -190,7 +220,7 @@ function Preparing({game,act,back,id,v,appearance,onHome}:P&{id:string;v:any}&Ex
  return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
   <Header id={id} kicker={`${F0.verb} · ${road?'On the road':inWeeks(v.weeks)}`} title={plan.name} onBack={back} company={{team:Object.values(plan.team||{}) as string[],you:appearance}}/>
   <View style={st.body}>
-   <View style={st.tiles}><Tile label="Edge" value={`+${v.edge}%`} tone="good"/>{id==='pilgrimage'?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(v.rating).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(v.chance)} tone="good"/>}</View>
+   <View style={st.tiles}><Tile label="Edge" value={`+${v.edge}%`} tone="good"/>{id==='feast'?<Tile label="Guests likely to come" value={`${Math.round(v.guests)} of ${plan.guests.length}`} tone="good"/>:id==='pilgrimage'?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(v.rating).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(v.chance)} tone="good"/>}</View>
    {plan.stops?<View style={st.road}>{plan.stops.map((sid:string,i:number)=>{const x=FT.stopOf(sid),done=visited.has(sid),nextUp=road&&i===plan.at;
     return <View key={sid} style={st.roadStop}><View style={[st.roadDot,done&&st.roadDone,nextUp&&st.roadNext]}><Text style={[st.orderN,!done&&!nextUp&&{color:V.chrome}]}>{done?'✓':i+1}</Text></View><Text style={st.roadName} numberOfLines={2}>{x?.where}</Text></View>;})}</View>:null}
    {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:<Text style={st.section}>Best deeds to prepare</Text>}
@@ -214,11 +244,12 @@ function Record({game,back,id,v,onAgain,appearance,onHome}:P&{id:string;v:any;on
  const d=v.done,F0=FT.FEATS[id],talk:number[]=d.talk||[],max=Math.max(1,...talk),now=v.talkNow;
  const guide=v.state==='telling'?FT.featGuide(game).filter((x:any)=>x.promo.telling):[];
  return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${d.placingName}`} title={d.name} onBack={back} company={{team:Object.values(d.team||{}) as string[],you:appearance}}/>
+  <Header id={id} kicker={`${F0.verb} · ${d.placingName}`} title={d.name} onBack={back} company={{team:d.kind==='feast'?(d.guests||[]).filter((g:any)=>g.came).sort((a:any,b:any)=>(b.id===d.honour?1:0)-(a.id===d.honour?1:0)).map((g:any)=>g.id):Object.values(d.team||{}) as string[],you:appearance}}/>
   <View style={st.body}>
    <View style={st.ratingBox}><Text style={st.section}>Rating</Text><StarsRow rating={d.rating}/><Text style={st.rowLine}>{FT.starsLabel(d.rating)} of 10</Text></View>
    {d.title?<Text style={[st.section,{alignSelf:'center',color:V.amber}]}>{d.title}</Text>:null}
-   <View style={st.tiles}><Tile label={d.kind==='pilgrimage'?'Offerings':'Purse'} value={d.won?usd(d.won):'None'} tone="gold"/><Tile label="Talk this week" value={num(now)} tone="good"/><Tile label="Talk so far" value={num(v.total)}/></View>
+   {d.kind==='feast'?<View style={st.team}>{(d.guests||[]).map((g:any)=><View key={g.id} style={{alignItems:'center',gap:2,opacity:g.came?1:.35}}><Avatar name={FT.shortName(g.id)} celebId={g.id} size={44}/><Text style={st.circleRole}>{g.id===d.honour?'★ ':''}{g.came?FT.shortName(g.id).split(' ')[0]:'Sent regrets'}</Text></View>)}</View>:null}
+   <View style={st.tiles}>{d.kind==='feast'?<Tile label="Guests came" value={d.placingName.replace(' came','')} tone="gold"/>:<Tile label={d.kind==='pilgrimage'?'Offerings':'Purse'} value={d.won?usd(d.won):'None'} tone="gold"/>}<Tile label="Talk this week" value={num(now)} tone="good"/><Tile label="Talk so far" value={num(v.total)}/></View>
    <View style={st.bars} accessible accessibilityLabel={`Talk by week: ${talk.map(num).join(', ')}`}>{talk.map((t,i)=><View key={i} style={[st.bar,{height:6+64*t/max},i===talk.length-1&&{backgroundColor:V.cyan}]}/>)}</View>
    <View style={{gap:4}}>{FT.TALK_SPLIT.map(([inn,share]:[string,number])=><View key={inn} style={st.splitRow}><Text style={st.rowLine}>{inn}</Text><Text style={st.splitNum}>{num(now*share)}</Text></View>)}</View>
    {guide.length?<><Text style={st.section}>Keep them talking · {v.windowLeft===0?'last week':`${v.windowLeft+1} weeks left`}</Text>
@@ -228,7 +259,7 @@ function Record({game,back,id,v,onAgain,appearance,onHome}:P&{id:string;v:any;on
     </View>)}</>:null}
    <View style={{alignSelf:'center',marginTop:6,gap:10,alignItems:'center'}}>
     {onHome?<GameButton selected label="Back to the map" onPress={onHome}/>:null}
-    {!FT.planOf(game)?<GameButton compact label={d.kind==='pilgrimage'?'Plan another road':'Enter again'} onPress={onAgain}/>:null}
+    {!FT.planOf(game)?<GameButton compact label={d.kind==='pilgrimage'?'Plan another road':d.kind==='feast'?'Host another feast':'Enter again'} onPress={onAgain}/>:null}
    </View>
   </View>
  </ScrollView><PoseRenderer/></View>;
@@ -290,6 +321,13 @@ const st=StyleSheet.create({
  bar:{flex:1,maxWidth:26,borderRadius:4,backgroundColor:V.dim},
  splitRow:{flexDirection:'row',justifyContent:'space-between'},
  splitNum:{fontFamily:F.caps,fontSize:14,color:V.moon},
+ hallPrice:{fontFamily:F.caps,fontSize:13,color:V.amber},
+ table:{flexDirection:'row',justifyContent:'space-between',paddingVertical:10,paddingHorizontal:8,borderRadius:16,backgroundColor:'#5a3a22',borderBottomWidth:4,borderBottomColor:'#3a2614'},
+ seat:{width:38,height:38,borderRadius:19,backgroundColor:'rgba(255,255,255,.14)',alignItems:'center',justifyContent:'center'},
+ seatHonour:{borderWidth:2,borderColor:'#F2D27A'},
+ honourStar:{position:'absolute',top:-9,right:-6,fontSize:15,color:'#F2D27A'},
+ guestGrid:{flexDirection:'row',flexWrap:'wrap',gap:8},
+ guest:{width:'31.5%',alignItems:'center',gap:3,paddingVertical:9,borderRadius:14,backgroundColor:V.velvet,borderWidth:1.5,borderColor:V.paperEdge},
  stopRow:{flexDirection:'row',alignItems:'center',gap:12,padding:8,paddingRight:12,borderRadius:16,backgroundColor:V.velvet,borderWidth:1.5,borderColor:V.paperEdge,borderBottomWidth:4,borderBottomColor:V.lip},
  stopArt:{width:74,height:52,borderRadius:10,overflow:'hidden'},
  order:{width:30,height:30,borderRadius:15,backgroundColor:V.cyan,alignItems:'center',justifyContent:'center'},
