@@ -182,7 +182,7 @@ test('A Music reads your A Music listeners and streams, not Spotify\'s',()=>{
 test('your Instagram likes and followers come from your audience and Celebrity',()=>{
  const s=game();M.setAudience(s,1000000);
  const low=A.instagramFollowers(s);assert.ok(low>0);
- s.star.xp.celebrity=50*9*8;assert.ok(A.instagramFollowers(s)>low,'Celebrity grows followers');
+ s.star.xp.celebrity=50*9*8;assert.ok(A.instagramFollowers(s)>low,'Patronage grows followers');
  const p=A.createPost(s,'');C.nextWeek(s);const first=p.weeklySales[0];
  assert.ok(first>0);C.nextWeek(s);assert.ok(p.weeklySales[1]<first,'posts fade after their first week');
 });

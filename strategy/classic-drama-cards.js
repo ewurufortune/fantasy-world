@@ -17,7 +17,7 @@ const M=n=>I.money(n);
 const statName=id=>STAR.stats.find(x=>x.id===id)?.name||id;
 export const xpText=(xp,sign)=>(xp||[]).filter(x=>x.amount).map(x=>`${sign}${x.amount} ${statName(x.stat)} XP`).join(' · ');
 const join=(...bits)=>bits.filter(Boolean).join(' · ');
-// What a notice did to your XP: Celebrity gained from the talk first, then what it cost.
+// What a notice did to your XP: Patronage gained from the talk first, then what it cost.
 const talkText=n=>join(xpText(n.got,'+'),xpText(n.xp,'−'));
 const because=why=>why?`because ${why}`:'';
 const upper=t=>t?t[0].toUpperCase()+t.slice(1):t;
@@ -76,7 +76,7 @@ function card(s,n,me){
   case 'fine':{const reckless=n.what==='speeding ticket';return {who:staff('deskSergeant'),lines:[`${me}, I'm fining you for ${reckless?'reckless riding':'disturbing the peace'}.`,reckless?'You came through the Mud Gate at a full gallop and nearly flattened a cart of turnips.':`We've had complaints ${because(n.why)}.`,`That's ${M(n.amount)}.`],deal:deal('🧾 Fine',reckless?'Reckless riding':'Disturbing the peace',`−${M(n.amount)}`)};}
   case 'arrest':return {who:staff('jailer'),lines:[`${me}, in the king's name, you're under arrest ${because(n.why)}.`,'Hands where I can see them.',`You're in a cell at ${police()} until the end of the week. Bail is ${M(n.bail)}.`],deal:deal('⛓️ Arrested','A night in a cell',join(`Bail ${M(n.bail)} · or serve your time`,talkText(n))),ok:'Go quietly'};
   case 'service':return {who:staff('judge'),lines:[`The Small Council sentences you to ${n.hours} hours of penance work, feeding the poor of Flea Bottom.`,`Report to ${police()} and get it done by ${weekText(n.by,w)}. If you don't, there'll be a warrant.`],deal:deal('🧹 Penance work',`${n.hours} hours in Flea Bottom`,`Due by ${weekText(n.by,w)} · ${police()}`)};
-  case 'fameLoss':return {who:staff('marketing'),lines:['We have a problem.',`Word got out ${because(n.why)}, and every taproom in Bree is talking about it. Not in a good way.`],deal:deal('📉 Fame','Your name took a hit',join(xpText(n.xp,'−'),n.levelDown?`down to level ${n.levelDown}`:''))};
+  case 'fameLoss':return {who:staff('marketing'),lines:['We have a problem.',`Word got out ${because(n.why)}, and every taproom in Bree is talking about it. Not in a good way.`],deal:deal('📉 Renown','Your name took a hit',join(xpText(n.xp,'−'),n.levelDown?`down to level ${n.levelDown}`:''))};
   case 'scandal':return {who:{...staff('reporter'),tag:TABLOID},lines:[`Hello, ${me}. ${DRAMA.staff.reporter.name}, of the Daily Prophet. We're printing this in tomorrow's edition.`,'Any comment? No? I didn\'t think so.'],deal:deal('📰 The Daily Prophet',String(n.headline||'').replaceAll('{me}',me).replaceAll('{who}',n.who?.name||'Their Sweetheart'),join(talkText(n),n.levelDown?`down to level ${n.levelDown}`:''))};
   case 'cancelled':{const f=n.offers[0];return {who:f.caller?them(f.caller,'sent a letter'):staff('manager'),lines:['I heard about what happened.','I won\'t have my name next to that.',`We're pulling out${n.offers.length>1?', and so are they':''}.`],deal:deal('📅 Called off',n.offers.map(o=>o.name).join(' · '),n.offers.length>1?`${n.offers.length} plans gone`:'Taken off your list')};}
   case 'ban':return {who:someone(`${placeName(n.place)}'s doorwarden`,'keeps the door'),lines:[`You're barred from ${placeName(n.place)}.`,`The owners don't want you back ${because(n.why)}. Not this week.`],deal:deal('🚫 Barred',placeName(n.place),'Until next week')};

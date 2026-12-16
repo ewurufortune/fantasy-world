@@ -204,9 +204,9 @@ const NEWYORK=[
 // the cold north and east, Middle-earth across the middle, the Wizarding World in the north-west glens, the Witcher's
 // Continent in the east and Narnia on the south-west coast. Their buildings are drawn in the map render at the same
 // `at` spots. Every action here is a deed the bards carry (classic-stream.js). `followers` (bannermen) opens one later.
-// Like Popstar's places, every deed is something a hero would really do to get on: Fame comes from feats done in front
-// of a crowd (bounties, contracts, songs, bouts), Celebrity from being received and seen by the great and the good,
-// Star quality from training under a named master. Some pay a wage or a purse (`pay`), the way busking and the tip jar
+// Like Popstar's places, every deed is something a hero would really do to get on: Renown comes from feats done in front
+// of a crowd (bounties, contracts, songs, bouts), Patronage from being received and seen by the great and the good,
+// Gracefulness from training under a named master. Some pay a wage or a purse (`pay`), the way busking and the tip jar
 // do in Popstar, training costs coin (`cost`), and a few let you rest (`ease` takes weariness off, classic-wellness.js).
 function sm(place,key,stat,name,seen,kit,opts={}){const {followers=0,hype=0,ease=0,...rest}=opts;return {...move(place,key,stat,name,seen,kit,rest),...(followers?{followers}:{}),...(hype?{hype}:{}),...(ease?{ease}:{})};}
 const op=(id,chance)=>({id,chance});

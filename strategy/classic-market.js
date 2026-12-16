@@ -2,13 +2,13 @@
 // (constants in classic-sales.js, types in src/classic/sales-types.ts).
 //
 // The artist side:
-//  - Fame floor: people who check out anything you put out. It comes from Fame XP, so it rises and never falls.
+//  - Renown floor: people who check out anything you put out. It comes from Renown XP, so it rises and never falls.
 //  - Momentum: how hot you are right now (0.25 to 3). Hits and viral moments push it up; flops and gaps cool it.
-//  - Audience = Fame floor × Momentum. It replaces the old Reach in every check.
-//  - Core fans: the buyers (physical, first week, tickets), a share of the floor set by Star quality and Momentum.
+//  - Audience = Renown floor × Momentum. It replaces the old Reach in every check.
+//  - Core fans: the buyers (physical, first week, tickets), a share of the floor set by Gracefulness and Momentum.
 // The song side:
 //  - streams = audience × quality × freshness + release-week rush + buzz. Buzz is per song and snowballs when a
-//    viral trigger lands (Celebrity raises the odds). Outperforming your Fame pours Fame XP in.
+//    viral trigger lands (Patronage raises the odds). Outperforming your Renown pours Renown XP in.
 import {internals as I,findNPC,findPackage} from './classic.js';
 import {levelFor,xpForLevel,level as statLevel,luckOf,artistTier} from './classic-star.js';
 import * as K from './classic-sales.js';
@@ -23,7 +23,7 @@ const STREAMS_PER_FAN=.55,RUSH=.6;
 export const PLAYS_PER_LISTENER=3.5;
 
 // ---- the artist ----
-/** Fame level as a smooth number from 1 to 10 (level plus progress to the next). */
+/** Renown level as a smooth number from 1 to 10 (level plus progress to the next). */
 export function fameLevel(s){
  const xp=s.star?.xp?.fame||0,lv=levelFor(xp);if(lv>=10)return 10;
  const a=xpForLevel(lv),b=xpForLevel(lv+1);return lv+(xp-a)/(b-a);
@@ -34,7 +34,7 @@ export function levelForFloor(people){return clamp(1+Math.log10(Math.max(500,peo
 function xpForSmoothLevel(L){const lv=Math.floor(L);if(lv>=10)return xpForLevel(10);const a=xpForLevel(lv),b=xpForLevel(lv+1);return Math.round(a+(b-a)*(L-lv));}
 export const fameFloor=s=>floorAt(fameLevel(s));
 export const momentumOf=s=>s.sales?.momentum?.value??1;
-/** Who is paying attention right now: Fame floor × Momentum. This replaces Reach. */
+/** Who is paying attention right now: Renown floor × Momentum. This replaces Reach. */
 export const audience=s=>Math.round(fameFloor(s)*momentumOf(s));
 export function coreFans(s){
  const sq=s.star?statLevel(s,'starQuality'):1;
@@ -53,15 +53,15 @@ function setMomentum(s,v){
  const m=s.sales.momentum;m.value=Math.round(clamp(v,K.MOMENTUM_RANGE.min,K.MOMENTUM_RANGE.max)*1000)/1000;
  Object.assign(m,K.momentumLabel(m.value));
 }
-/** Likes on one of your Instagram posts this week: your audience (Fame floor × Momentum) engages at a rate set by
- *  Celebrity, artists tagged in it bring a slice of their own audience, and posts fade fast after their first week. */
+/** Likes on one of your Instagram posts this week: your audience (Renown floor × Momentum) engages at a rate set by
+ *  Patronage, artists tagged in it bring a slice of their own audience, and posts fade fast after their first week. */
 export function postLikes(s,p){
  const celeb=s.star?statLevel(s,'celebrity'):1,w=Math.max(1,p.weeksOut||1);
  const engage=.02+.006*(celeb-1),tagged=(p.collaborators||[]).reduce((t,c)=>t+npcAudience(findNPC(s,c.id)||c)*.01,0);
  const fresh=Math.pow(.35,w-1),floor=w>1?.002:0,noise=.85+I.rng(s)*.3;
  return Math.round((audience(s)*engage+tagged)*Math.max(fresh,floor)*noise);
 }
-/** Something good happened in public (a festival set, a talk show, a viral post): Momentum rises and a little Fame XP comes in. `people` is how many it reached. */
+/** Something good happened in public (a festival set, a talk show, a viral post): Momentum rises and a little Renown XP comes in. `people` is how many it reached. */
 export function boostAudience(s,people,why){
  ensureMarket(s);const a=Math.max(1,audience(s)),n=Math.max(0,Number(people)||0);if(!n)return 0;
  const lift=Math.min(.35,.25*n/a);setMomentum(s,momentumOf(s)+lift);
@@ -78,7 +78,7 @@ export function coolAudience(s,people,why){
 }
 
 // ---- a song ----
-/** 0.05 to 1 from the record's real quality, `craft` (Star quality raises it at release). Metacritic's published
+/** 0.05 to 1 from the record's real quality, `craft` (Gracefulness raises it at release). Metacritic's published
  * scores are on a different, realistic scale (classic-metacritic.js) and don't feed sales; older releases without
  * `craft` read their old scores. */
 export function quality(p){
@@ -410,7 +410,7 @@ export function rankMarket(s,W){
 function trackingFor(s){return K.trackingWeek(s.date);}
 /**
  * Runs one tracking week for every release (yours and the AI's), pays you, ranks the charts and moves
- * Momentum, Fame XP, core fans and listeners. Called from Next Week before the date advances.
+ * Momentum, Renown XP, core fans and listeners. Called from Next Week before the date advances.
  */
 export function marketWeek(s,result,{setlist=new Set(),showEnergy=30}={}){
  ensureMarket(s);
@@ -514,7 +514,7 @@ function updateListeners(s,W,streams){
 }
 
 // ---- setup and old saves ----
-/** Adds the sales record, and moves old saves off fans and Reach: their fans become Fame XP. */
+/** Adds the sales record, and moves old saves off fans and Reach: their fans become Renown XP. */
 export function ensureMarket(s){
  if(!s.sales){
   s.sales=K.emptyPlayerSales();
@@ -567,7 +567,7 @@ export function marketStatus(s){
  return {fameFloor:fameFloor(s),audience:audience(s),coreFans:coreFans(s),momentum:{value:S.momentum.value,label:S.momentum.label,icon:S.momentum.icon,trend:S.momentum.trend},monthlyListeners:S.listeners.monthly,certifications:S.certifications.length};
 }
 
-/** Set the Fame floor to about `people` with Momentum making up the rest, so audience(s) is exactly `people`. Used by old-save migration tools and tests. */
+/** Set the Renown floor to about `people` with Momentum making up the rest, so audience(s) is exactly `people`. Used by old-save migration tools and tests. */
 export function setAudience(s,people){
  ensureMarket(s);const n=Math.max(1,Math.round(people));
  s.star.xp.fame=xpForSmoothLevel(levelForFloor(n));

@@ -87,7 +87,7 @@ const npcOf=(s,id)=>s.npcs.find(n=>n.id===id)||null;
 // ---------- founding ----------
 export function foundBlock(s){
  if(isFounded(s))return 'You already run a label.';
- if(fameLevel(s)<FOUND.fame)return `Universal will only distribute a label for an artist with Fame level ${FOUND.fame} or higher. You’re at level ${fameLevel(s)}.`;
+ if(fameLevel(s)<FOUND.fame)return `Universal will only distribute a label for an artist with Renown level ${FOUND.fame} or higher. You’re at level ${fameLevel(s)}.`;
  if(s.player.money<FOUND.cost)return `Setting up costs ${I.money(FOUND.cost)}. You have ${I.money(Math.max(0,s.player.money))}.`;
  return '';
 }

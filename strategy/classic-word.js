@@ -236,7 +236,7 @@ const WEIGHTS={
  friend:{scene:20,call:30,instagram:35,tiktok:15},
 };
 /**
- * How this offer reaches you. Fame (1-10) shifts it: nobody has an unknown's number, so they DM; once you're big,
+ * How this offer reaches you. Renown (1-10) shifts it: nobody has an unknown's number, so they DM; once you're big,
  * your team takes calls. A DM needs an account in that app (`accounts`). Storylines, summonses, love-life plans and
  * people already in the room keep the in-person scene, and a once-in-a-career offer always comes by phone.
  */

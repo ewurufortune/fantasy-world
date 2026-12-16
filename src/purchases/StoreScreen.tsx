@@ -20,7 +20,8 @@ const PREMIUM_GROUPS:{id:StorePage|'story'|'everywhere';title:string;items:strin
  {id:'everywhere',title:'Your adventure',items:['+50 energy: Next Week refills you to 150 instead of 100','All 5 save slots, not just slot 1','The Highborn backstory: 250,000 gold and a family name every hall in the Realms already knows']},
 ];
 // God Mode is the top tier of the same subscription: everything above, plus these.
-const GOD_PERKS=['Everything in Premium','300 energy every week instead of 100','Double the bannermen from every deed'];
+// (Its double bannermen went with the bannermen mechanic, December 2026.)
+const GOD_PERKS=['Everything in Premium','300 energy every week instead of 100'];
 const STORE_NAME=Platform.OS==='ios'?'App Store':'Google Play';
 const ACCOUNT=Platform.OS==='ios'?'Apple ID':'Google Play account';
 const UNAVAILABLE='Some items could not be loaded from the App Store. Check your connection and tap Refresh store, then try again.';

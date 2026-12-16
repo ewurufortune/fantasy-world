@@ -57,8 +57,6 @@ const beefPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?ne
 // from your backstory's people (src/classic/BackstoryPreview).
 // ?operations=1|new previews the operations screen (src/classic/OperationsPreview).
 const operationsPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('operations'):null;
-// ?live=1|plan|heat previews Streamer Life's Live tab on a sample save (src/classic/LivePreview).
-const livePreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('live'):null;
 // ?streamresult=peak|plain|big|banned previews the after-stream card (src/classic/StreamResultPreview).
 // ?moment=<id>[&move=<action id>&followers=N] plays a real action with that awkward moment (src/classic/MomentPreview).
 const momentPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('moment'):null;
@@ -81,7 +79,6 @@ function App(){if(socialPreview){const SocialPreview=require('./src/classic/ep1/
  if(showcasePreview){const ShowcasePreview=require('./src/classic/ShowcasePreview').default;const ClassicMode=require('./src/ClassicMode').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><ShowcasePreview state={showcasePreview} render={()=><ClassicMode slot={4} name="Nova" onBack={()=>{}}/>}/></SafeAreaProvider>;}
  if(momentPreview){const MomentPreview=require('./src/classic/MomentPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><MomentPreview id={momentPreview}/></SafeAreaProvider>;}
  if(streamResultPreview){const StreamResultPreview=require('./src/classic/StreamResultPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><StreamResultPreview state={streamResultPreview}/></SafeAreaProvider>;}
- if(livePreview){const LivePreview=require('./src/classic/LivePreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><LivePreview state={livePreview}/></SafeAreaProvider>;}
  if(operationsPreview){const OperationsPreview=require('./src/classic/OperationsPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><OperationsPreview state={operationsPreview}/></SafeAreaProvider>;}
  if(producingPreview){const ProducingPreview=require('./src/classic/ProducingPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><ProducingPreview state={producingPreview}/></SafeAreaProvider>;}
  if(backstoryPreview){const BackstoryPreview=require('./src/classic/BackstoryPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><BackstoryPreview state={backstoryPreview}/></SafeAreaProvider>;}

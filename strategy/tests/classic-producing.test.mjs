@@ -113,7 +113,7 @@ test('sessions roll on their own stream: an unused feature never changes a seede
 
 test('founding a label needs Fame level 4 and $100,000',()=>{
  const s=game();
- assert.match(M.foundBlock(s),/Fame level 4/);
+ assert.match(M.foundBlock(s),/Renown level 4/);
  s.star.xp.fame=5000;s.player.money=50000;
  assert.match(M.foundBlock(s),/100,000 gold/);
  s.player.money=500000;

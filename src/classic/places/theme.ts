@@ -54,5 +54,5 @@ export function shade(hex:string,k:number){
  return '#'+[n>>16&255,n>>8&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 
-export const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
+export const STAT_NAME:Record<string,string>={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'};
 export const STAT_COLOR:Record<string,string>={fame:'#B5651D',celebrity:'#A8261C',starQuality:'#2D4F94'};

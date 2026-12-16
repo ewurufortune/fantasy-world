@@ -395,7 +395,7 @@ export function answer(s,key,pickId,title){
    drop(s,key);startFeud(s,st.npc,{grade:st.npc.grade,role:st.npc.role,tag:st.npc.tag});d.text=`😤 ${st.npc.name} is telling every tavern their side. It's a feud now: find them by the 🔥 on the map and beat them.`;return d;
   }
   case 'regime':{
-   if(pickId==='no'){drop(s,key);const g=help(s,[{stat:'celebrity',amount:.6}]);d.text=`🕊️ You turned down ${M(st.pay)} from ${st.ruler}. Word got out, and people respect it: +${g[0]?.amount||0} Celebrity XP.`;return d;}
+   if(pickId==='no'){drop(s,key);const g=help(s,[{stat:'celebrity',amount:.6}]);d.text=`🕊️ You turned down ${M(st.pay)} from ${st.ruler}. Word got out, and people respect it: +${g[0]?.amount||0} Patronage XP.`;return d;}
    if(pickId!=='yes')badPick();
    st.stage='on';const b=book(s,st,st.gig,`${st.ruler}'s ${st.occasion}`);
    d.text=`💰 Booked: ${st.ruler}'s ${st.occasion} at ${st.where}. ${M(st.pay)} when you play. Your flight leaves from ${where(b)}, ${when(s,b)}. It's on your opportunities list.`;return d;
@@ -425,7 +425,7 @@ export function answer(s,key,pickId,title){
   }
   case 'masters':{
    if(pickId==='let'){letMastersGo(s,st,false,d);return d;}
-   if(pickId==='buy'){if(s.player.money<st.price)fail(`Buying them back takes ${M(st.price)}.`);drop(s,key);const g=help(s,[{stat:'celebrity',amount:1}]);s.player.money-=st.price;d.text=`🗝️ They're yours again: −${M(st.price)}. Every song you ever made belongs to you. +${g[0]?.amount||0} Celebrity XP.`;return d;}
+   if(pickId==='buy'){if(s.player.money<st.price)fail(`Buying them back takes ${M(st.price)}.`);drop(s,key);const g=help(s,[{stat:'celebrity',amount:1}]);s.player.money-=st.price;d.text=`🗝️ They're yours again: −${M(st.price)}. Every song you ever made belongs to you. +${g[0]?.amount||0} Patronage XP.`;return d;}
    if(pickId!=='rerecord')badPick();
    st.suffix=String(title||'').trim().slice(0,30)||'My Version';st.stage='on';st.total=RERECORD_SESSIONS;st.done=0;
    const all=bookSteps(s,st,RERECORD_SESSIONS,i=>['rerecord-session',`${i+1} of ${RERECORD_SESSIONS} (${st.suffix})`]),b=all[0];
@@ -469,7 +469,7 @@ export function answer(s,key,pickId,title){
    if(!['storm','clap','walk'].includes(pickId))badPick();
    drop(s,key);
    if(pickId==='clap'){card(s,st,'snub-clap',{winner:st.winner,show:st.show,got:help(s,[{stat:'celebrity',amount:.8}])});return d;}
-   // Crashing someone's big moment, or walking out on it, is all anyone talks about: Celebrity up, Star Quality down.
+   // Crashing someone's big moment, or walking out on it, is all anyone talks about: Patronage up, Gracefulness down.
    const storm=pickId==='storm',b=buzz(s,storm?1.5:.6,[{stat:'starQuality',amount:storm?2:.8}]),got=b.got,lost=b.lost;
    const feud=!!st.winner?.id&&!!startFeud(s,st.winner);
    if(storm)consequence(s,'ban',{place:'events',trigger:'partying',why:`you stormed the stage at the ${st.show}`});

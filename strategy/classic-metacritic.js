@@ -2,7 +2,7 @@
 //
 // Two numbers live on a release and they do different jobs:
 //  - `craft` is how good the record really is, on the game's old 0 to 100 recipe scale (base roll, producers and
-//    writers, studio room, Star quality, album shape). Sales read it (classic-market.js quality()), so the economy
+//    writers, studio room, Gracefulness, album shape). Sales read it (classic-market.js quality()), so the economy
 //    is exactly what it was before this module.
 //  - `criticScore` (the Metascore) and `audienceScore` (the user score, out of 100, shown out of 10) are what
 //    critics and listeners publish about it. They follow real Metacritic for music:

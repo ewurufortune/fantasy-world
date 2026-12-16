@@ -121,7 +121,7 @@ function TierDown({moment,onClose}:{moment:TierMomentData;onClose:()=>void}){
    <Animated.View style={[t.card,{opacity:rise,transform:[{translateY:rise.interpolate({inputRange:[0,1],outputRange:[30,0]})}]}]}>
     <Text style={t.downIcon}>🍂</Text>
     <Text style={t.downTitle}>You slipped to {moment.rank>0?moment.name:'Unknown'}</Text>
-    <Text style={t.downBody}>You were {moment.fromName}, and now you're {where}. Your best is still {moment.bestName}. Deeds, great events and anything that earns Fame or Celebrity will win it back.</Text>
+    <Text style={t.downBody}>You were {moment.fromName}, and now you're {where}. Your best is still {moment.bestName}. Deeds, great events and anything that earns Renown or Patronage will win it back.</Text>
     <Pressable accessibilityRole="button" onPress={close} style={({pressed})=>[t.downButton,{opacity:pressed?.8:1}]}><Text style={t.downButtonText}>Continue</Text></Pressable>
    </Animated.View>
   </View>
