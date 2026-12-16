@@ -32,7 +32,7 @@ export const ACTIVITIES={
   'mountdoom.ash-road','lanternwaste.lamp-post','bree.caravan','novigrad.square-with']},
  haul:{combo:[HOLD,SHOW,NOD,SHOW],still:SHOW,talking:true,moves:[
   'vc.home.gifts','hogsmeade.wheezes','hogsmeade.wand','rivendell.reforge']},
- outfit:{combo:[HOLD,FASHION,HAND_ON_HIP],still:FASHION,moves:[]},
+ outfit:{combo:[HOLD,FASHION,HAND_ON_HIP],still:FASHION,moves:['novigrad.armour','hogsmeade.gladrags']},
  // No talking over the food: the bite and chew is the mouth's job.
  eating:{combo:[EAT,NOD,EAT,LAUGH],still:EAT,moves:[
   'vc.hobbiton.feast','vc.home.cook','hogwarts.great-hall','kingslanding.flea-bottom']},
@@ -40,7 +40,7 @@ export const ACTIVITIES={
  toast:{combo:[TOAST,LAUGH,TOAST],talking:true,moves:[
   'winterfell.feast-with','bree.taproom','hogsmeade.broomsticks','kaermorhen.winter-with','vc.home.tales-with','vc.club.cabaret','vc.club.balcony','vc.events.host-feast','vc.events.victory-feast','vc.yacht.sail-out']},
  fan:{combo:[CHEER,APPLAUSE,CHEER,PRAISE_ME],still:CHEER,moves:[
-  'vc.hogwarts.final-stands','vc.club.wolven-storm']},
+  'vc.hogwarts.final-stands','vc.club.wolven-storm','vc.club.ballad']},
  ballSport:{combo:[RUN,KICK,PRAISE_ME,KICK],still:KICK,moves:[
   'lanternwaste.snowball']},
  gaming:{combo:[THINK,FIDGET,THINK,PRAISE_ME],still:THINK,talking:true,moves:[]},
@@ -68,7 +68,7 @@ export const ACTIVITIES={
  crafting:{combo:[PAINT,THINK,PAINT,SHOW],still:PAINT,moves:[
   'vc.home.sharpen']},
  animals:{combo:[HOLD,LAUGH,SHOW],still:HOLD,moves:[
-  'hogwarts.hagrid']},
+  'hogwarts.hagrid','kaermorhen.stables']},
  koala:{combo:[HOLD,WIPE_TEARS,HOLD],still:HOLD,moves:[]},
  planeSpot:{combo:[POINT_AT,LOOK_AROUND,POINT_AT],still:POINT_AT,moves:[]},
  sunset:{combo:[LOOK_AROUND,ARMS_FOLDED],still:ARMS_FOLDED,moves:[]},
@@ -85,11 +85,11 @@ export const ACTIVITIES={
  watch:{combo:[ARMS_FOLDED,LOOK_AROUND,NOD,ARMS_FOLDED],still:ARMS_FOLDED,moves:[
   'minastirith.guard','castleblack.ride-cage','rivendell.falls-with','kingslanding.sept-with','vc.court.petition']},
  tales:{combo:[LAUGH,NOD,POINT,LAUGH],still:LAUGH,talking:true,moves:[
-  'novigrad.harbour','hobbiton.bag-end','lanternwaste.tumnus','bree.ranger','vc.police.explain','vc.police.bail']},
+  'novigrad.harbour','hobbiton.bag-end','lanternwaste.tumnus','bree.ranger','vc.police.explain','vc.police.bail','bree.tell-tale','hogwarts.quibbler','vc.club.entrance-song']},
  speech:{combo:[WAVE,POINT,LAUGH,BOW],still:POINT,talking:true,moves:[
-  'winterfell.great-hall','hogwarts.guest-lecture','cairparavel.court','vc.court.steps','vc.rivendell.council-seat','vc.hogwarts.commentary']},
+  'winterfell.great-hall','hogwarts.guest-lecture','cairparavel.court','vc.court.steps','vc.rivendell.council-seat','vc.hogwarts.commentary','hobbiton.lay-prize']},
  joust:{combo:[POINT,TAKE_BODY_HIT,PRAISE_ME],still:POINT,moves:[
-  'vc.events.tilt','vc.events.charity-joust','vc.events.joust-final']},
+  'vc.events.tilt','vc.events.charity-joust','vc.events.joust-final','castleblack.quintain','cairparavel.lists']},
 };
 
 

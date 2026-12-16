@@ -76,6 +76,7 @@ import {useViceFonts,V,F} from './classic/vice/theme';
 import MorningInvoice,{hasInvoice} from './classic/vice/MorningInvoice';
 import {isVice} from '../strategy/classic-vice.js';
 import {StreamHub} from './classic/vice/StreamHub';
+import {FeatScreen} from './classic/Feats';
 import StreetStanding from './classic/vice/StreetStanding';
 import {WeeklyShowcase} from './classic/WeeklyShowcase';
 import {defaultAppearance} from './character.mjs';
@@ -204,6 +205,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   case 'lifestyle':return <LifestyleDashboard {...p} onStore={openStore}/>;
   case 'career':return <CareerHub game={game} go={go}/>;
   case 'operations':case 'live':return <StreamHub {...p}/>;
+  case 'feat':return <FeatScreen {...p} id={route.id||'tourney'}/>;
   case 'createTrack':return <SongBooking {...p}/>;
   case 'track':return <TrackActions {...p} id={route.id!}/>;
   case 'collaborators':return <Collaborators {...p} id={route.id!}/>;

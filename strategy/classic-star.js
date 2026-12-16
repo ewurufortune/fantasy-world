@@ -39,6 +39,7 @@ import * as Features from './classic-features.js';
 import {applyFeatureNames} from './classic-data/feature-offers.js';
 import {VICE_MOVES,VICE_OPPORTUNITIES,VICE_VENUES,STREAM_CITY_VENUES,STREAM_PEOPLE,VICE_WEEK_CALLS,VICE_OP_LEADS,VICE_PUSH_CALLS,VICE_OP_WHY} from './classic-data/vice-city.js';
 import * as Push from './classic-op-push.js';
+import * as Feats from './classic-feats.js';
 import {VICE,POPSTAR_PLACES,inViceWorld,isVice,streamCity} from './classic-vice.js';
 import {recordMoved} from './classic-ledger.js';
 import * as Stream from './classic-stream.js';
@@ -531,14 +532,15 @@ export function moveInfo(s,m){
  const wait=cooldownLeft(s,`loc:${m.id}`);
  const speech=SPEECH_MOVES.has(m.id)?pendingSpeech(s):null;
  const title=speech?`${m.id==='events.speech'?'Accept':'Give a moving speech for'} your ${speech.trophy} (${speech.short})`:m.event?eventWords(s,withName(m.name,m.needs,comp?.name),song):withName(m.name,m.needs,comp?.name);
- return {...m,title,song:song?.name||null,songId:song?.id||null,promo:Promo.promoFor(s,m.id,song?.id)||(isVice(HERE)?Push.pushFor(s,m.id):null),energy:energyFor(m.minutes),xp:STAR.locationXp[own],cost:standingCost(m.cost[tier],m.pay[tier],gradeRank(artistGrade(s)),tier),pay:standingPay(m.pay[tier],gradeRank(artistGrade(s)),tier),tier,boosted:tier>own,locked,wait};
+ return {...m,title,song:song?.name||null,songId:song?.id||null,promo:Promo.promoFor(s,m.id,song?.id)||(isVice(HERE)?Push.pushFor(s,m.id):null)||Feats.prepFor(s,m.id),energy:Math.round(energyFor(m.minutes)*Feats.energyCut(s,m.id)),xp:STAR.locationXp[own],cost:standingCost(m.cost[tier],m.pay[tier],gradeRank(artistGrade(s)),tier),pay:standingPay(m.pay[tier],gradeRank(artistGrade(s)),tier),tier,boosted:tier>own,locked,wait};
 }
 /** The actions on a place's screen. The arena's happen inside its event instead (eventMoves). */
 // An acceptance speech needs something to accept: it only shows up in the weeks after you win an award.
 const speechOff=(s,id)=>SPEECH_MOVES.has(id)&&!pendingSpeech(s);
 // Promo-only actions (classic-promo.js) show only while there's a release they can help.
 // Vice City's push actions (classic-op-push.js) show only while an operation is live.
-const promoOff=x=>(!!Promo.PROMO_MOVES[x.id]?.only||Push.isPushOnly(x.id))&&!x.promo;
+// Feats' own deeds (classic-feats.js) show only while you prepare for, or tell of, a tournament, pilgrimage or feast.
+const promoOff=x=>(!!Promo.PROMO_MOVES[x.id]?.only||Push.isPushOnly(x.id)||Feats.isFeatOnly(x.id))&&!x.promo;
 // Vice City shows only its own actions; Popstar's (no city of their own) stay in other cities.
 // In Miami an event's actions only show while it's on (classic-stream.js).
 const awardsOn=s=>{try{return pelicansReady(s);}catch{return false;}};
@@ -654,7 +656,7 @@ export function doMove(s,id,at){
   if(!m.fits?.includes(ev.kind))I.fail(`That doesn't fit ${ev.name}.`);
  }
  const info=moveInfo(s,m);
- if(promoOff(info))I.fail(Push.isPushOnly(id)?'Start an operation first. This is how you push it.':'There\'s nothing to promote right now. Schedule a release first.');
+ if(promoOff(info))I.fail(Feats.isFeatOnly(id)?'That’s for when you’re preparing a feat. Plan one on the Feats tab.':Push.isPushOnly(id)?'Start an operation first. This is how you push it.':'There\'s nothing to promote right now. Schedule a release first.');
  if(info.locked)I.fail(info.locked);
  if(isVice(HERE)&&m.ev&&!Stream.eventOn(s,m.ev,awardsOn(s)))I.fail('That event isn\'t on right now.');
  if(info.wait)I.fail(`You can do that again ${info.wait===1?'next week':`in ${info.wait} weeks`}.`);
@@ -694,7 +696,8 @@ export function doMove(s,id,at){
  const note=Wellness.afterMove(s,m);
  // Promo actions land on what you're promoting (classic-promo.js).
  // In Vice City they push your operation instead (classic-op-push.js).
- const promo=Promo.applyPromo(s,id,info.songId)||(isVice(HERE)?Push.applyPush(s,id):null);
+ // A feat you're preparing for (or telling of) takes it as preparation or Talk (classic-feats.js).
+ const promo=Promo.applyPromo(s,id,info.songId)||(isVice(HERE)?Push.applyPush(s,id):null)||Feats.applyPrep(s,id,m.stat);
  // In Miami the action went out live (classic-stream.js): viewers, followers, clips and tips.
  if(isVice(HERE)&&Stream.BANNERMEN)Deals.notePractice(s,id);
  const stream=isVice(HERE)&&Stream.BANNERMEN?Stream.streamMove(s,m,info):null;

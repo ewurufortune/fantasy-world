@@ -1,0 +1,79 @@
+// Fantasy World's Feats (strategy/classic-feats.js): entering a tourney, preparing on the map, the day, the decision,
+// the Telling window and the weeks of Talk after it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../strategy/classic.js';
+import * as Star from '../strategy/classic-star.js';
+import * as Feats from '../strategy/classic-feats.js';
+
+function game(seed=5){
+ const s=C.createClassicGame({name:'Nova',seed});Star.ensureStar(s);
+ s.player.money=50000;return s;
+}
+/** Whoever says yes this week in each role. */
+function team(s,kind='tourney'){
+ const out={};for(const r of Feats.FEATS[kind].roles){const id=r.choices.find(x=>Feats.saysYes(s,x));if(id)out[r.id]=id;}return out;
+}
+
+test('entering takes the fee (half paid by the patron), and three weeks out starts on +20 Readiness',()=>{
+ const s=game(),money=s.player.money,fee=Feats.feeFor(s,'tourney');
+ const p=Feats.enter(s,'tourney',{patron:'stark',team:team(s),weeks:3});
+ assert.equal(s.player.money,money-(fee-Math.round(fee/2)));
+ assert.equal(p.readiness,20);assert.equal(p.week,s.week+3);
+ assert.throws(()=>Feats.enter(s,'tourney',{weeks:2}),/One at a time/);
+});
+
+test('preparation deeds show their Edge on the map and count once, then half, then nothing',()=>{
+ const s=game();Feats.enter(s,'tourney',{team:team(s),weeks:2});
+ const tilt=Star.placeMoves(s,'events').find(m=>m.id==='vc.events.tilt');
+ assert.equal(tilt.promo.kind,'feat');assert.match(tilt.promo.effect,/Edge/);
+ const p=Feats.planOf(s);
+ Feats.applyPrep(s,'vc.events.tilt','starQuality');assert.equal(p.readiness,30);
+ Feats.applyPrep(s,'vc.events.tilt','starQuality');assert.equal(p.readiness,45);
+ assert.equal(Feats.applyPrep(s,'vc.events.tilt','starQuality'),null);
+ // The tourney's own deeds only show while you prepare.
+ const t=game();
+ assert.ok(!Star.placeMoves(t,'castleblack').some(m=>m.id==='castleblack.quintain'));
+ assert.ok(Star.placeMoves(s,'castleblack').some(m=>m.id==='castleblack.quintain'));
+});
+
+test('a real deed on the map prepares for the tourney',()=>{
+ const s=game();Feats.enter(s,'tourney',{team:team(s),weeks:2});
+ const r=Star.doMove(s,'vc.events.tilt','events');
+ assert.equal(r.promo?.kind,'feat');assert.ok(Feats.planOf(s).readiness>0);
+});
+
+test('the day comes at Next Week: a placing, a purse, a Rating in half stars and a scene',()=>{
+ let champion=null;
+ for(let seed=1;seed<40;seed++){
+  const s=game(seed);Feats.enter(s,'tourney',{patron:'lannister',team:team(s),weeks:1});
+  Feats.planOf(s).readiness=300;
+  const r=C.nextWeek(s);
+  const d=Feats.lastOf(s,'tourney');
+  assert.ok(d,'the tourney ran');assert.equal(Feats.planOf(s),null);
+  assert.ok(d.rating>=.5&&d.rating<=10&&d.rating*2===Math.round(d.rating*2));
+  assert.equal(r.feats.scenes.length,1);assert.equal(r.feats.scenes[0].type,'feat');
+  assert.equal(d.talk.length,1,'the week of the day already has Talk');
+  if(d.placing==='champion'){champion=s;break;}
+ }
+ assert.ok(champion,'a well-prepared hero wins sometimes');
+ const c=champion.feats.choice;assert.equal(c.options.length,2);
+ const out=Feats.answerFeat(champion,'common');
+ assert.match(out.text,/Wren/);assert.equal(champion.feats.choice,null);
+});
+
+test('Talk keeps counting after the day and fades; the Telling window takes deeds as Talk',()=>{
+ const s=game();Feats.enter(s,'tourney',{team:team(s),weeks:1});C.nextWeek(s);
+ const d=Feats.lastOf(s);
+ const tale=Star.placeMoves(s,'bree').find(m=>m.id==='bree.tell-tale');
+ assert.ok(tale?.promo?.telling,'telling deed shows in the window');
+ Feats.applyPrep(s,'bree.tell-tale','fame');assert.ok(d.buzz>0);
+ for(let i=0;i<4;i++)C.nextWeek(s);
+ assert.ok(d.talk.length>=4);assert.ok(d.talk[3]<d.talk[0]);
+ assert.ok(!Star.placeMoves(s,'bree').some(m=>m.id==='bree.tell-tale'),'the window has closed');
+});
+
+test('stars read as halves',()=>{
+ assert.equal(Feats.starsLabel(7.5),'7½ stars');assert.equal(Feats.starsLabel(1),'1 star');
+ assert.equal(Feats.starsLabel(.5),'½ star');
+});
