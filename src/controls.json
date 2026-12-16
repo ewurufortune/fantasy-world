@@ -2854,5 +2854,125 @@
         "label": "Black"
       }
     ]
+  },
+  {
+    "name": "garb",
+    "label": "Garb",
+    "group": "Garb",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Shire-spun Linen Tunic"
+      },
+      {
+        "value": 2,
+        "label": "Casterly Crimson Doublet"
+      },
+      {
+        "value": 3,
+        "label": "Rivendell Midnight Robe"
+      },
+      {
+        "value": 4,
+        "label": "Dúnedain Ranger's Gugel"
+      },
+      {
+        "value": 5,
+        "label": "Winterfell Grey Wool Surcoat"
+      },
+      {
+        "value": 6,
+        "label": "Night's Watch Blacks"
+      },
+      {
+        "value": 7,
+        "label": "Kaer Morhen Leather Jerkin"
+      },
+      {
+        "value": 8,
+        "label": "Dornish Sand Kaftan"
+      },
+      {
+        "value": 9,
+        "label": "Highgarden Rose Kirtle"
+      },
+      {
+        "value": 10,
+        "label": "Braavosi Merchant Houppelande"
+      },
+      {
+        "value": 11,
+        "label": "Hogwarts Scholar's Robe"
+      },
+      {
+        "value": 12,
+        "label": "Lothlórien Elven Tunic"
+      }
+    ]
+  },
+  {
+    "name": "armourStyle",
+    "label": "Armour",
+    "group": "Garb",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Steel plate armour"
+      },
+      {
+        "value": 2,
+        "label": "Plate & Templar surcoat"
+      }
+    ]
+  },
+  {
+    "name": "armourHelmet",
+    "label": "Helm",
+    "group": "Garb",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Crusader great helm"
+      }
+    ]
+  },
+  {
+    "name": "garbBoots",
+    "label": "Boots",
+    "group": "Garb",
+    "default": 0,
+    "options": [
+      {
+        "value": 0,
+        "label": "None"
+      },
+      {
+        "value": 1,
+        "label": "Brown riding boots"
+      },
+      {
+        "value": 2,
+        "label": "Black riding boots"
+      },
+      {
+        "value": 3,
+        "label": "Tan turnshoes"
+      }
+    ]
   }
 ]

@@ -1,3 +1,4 @@
+import {medievalLook} from './medieval-look.mjs';
 import controls from './controls.json' with { type: 'json' };
 
 export const ARTBOARD = 'Main';
@@ -73,7 +74,7 @@ const RIVE_ONLY_DEFAULTS={sideFringe:0,torsoStyle:0,armourStyle:0,armourHelmet:0
  handWraps:0,armGear:0,legGear:0,wrestlingBoots:0,faceStyle:0,entranceRobe:0,suspenders:0,dogTags:0,shoulderTowel:0,heldProp:0,titleBelt:0,beltWear:0};
 export function toRiveAppearance(values) {
   validateAppearance(values);
-  return Object.fromEntries(Object.entries({...RIVE_ONLY_DEFAULTS,...values}).map(([name,value])=>{
+  return Object.fromEntries(Object.entries({...RIVE_ONLY_DEFAULTS,...medievalLook(values)}).map(([name,value])=>{
     if(!/^(front|back)(Shoulder|Short|Extended|Full)SleeveVariant$/.test(name)||value===0)return [name,value];
     const matched=/^(front|back)(Shoulder|Full)SleeveVariant$/.test(name)?(longSleeveMatches[value]??value):value;
     return [name,15-matched];

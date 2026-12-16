@@ -28,3 +28,13 @@ and run `npm run test:rive` and `npm run test:seated`.
 
 The moves are not in the Rive editor's source file. To edit one there, recreate it in the editor
 (the poses are in `moves.mjs`) and remove it from `MOVES`, keeping its id.
+
+## Medieval garb (Fantasy World)
+
+`apply-garb.mjs` (last in `npm run rive:moves`) adds the twelve garments on `garb` (Shire-spun Linen Tunic, Casterly
+Crimson Doublet, Rivendell Midnight Robe, Dúnedain Ranger's Gugel, ...) and the riding boots and turnshoes on
+`garbBoots`, and copies the rig's plate armour and surcoat onto the feminine torso. Garments are described in
+`garb/items.mjs` and painted by `node scripts/rive-moves/garb/paint.cjs assets/character/episodes.riv` (painters in
+`garb/paint-page.js`, output in assets/character/garb): sleeves and boots on each limb picture's own outline, lit along
+the limb's measured axis; the torso, pelvis and skirt as pictures placed in the torso and pelvis pixels. The game takes
+the shared file's modern clothes off every look in `src/medieval-look.mjs`.

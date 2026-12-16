@@ -1,29 +1,42 @@
 import controls from './controls.json' with {type:'json'};
 import {editorControls,changeAppearance} from './editor-controls.mjs';
 import {storyOptionAllowed,storyAppearance} from './story-appearance.mjs';
+import {HOSE_FABRICS} from './medieval-look.mjs';
 import {fabricKind,fabricName,fabricShown,fabricOptions,dressFabric,keepTopFabric} from './fabrics.mjs';
 export {fabricKind,fabricShown};
 const order={
  Face:['bodyType','skinTone','torsoStyle','headStyle','eyebrows','eyes','nose','mouth','lipColor'],
  Hair:['maleHairStyle','femaleHairStyle','hairColor','sideFringe'],
- Outfit:['shirtStyle','femaleShirtStyle','shirtVariant','femaleShirtVariant','frontSleeveStyle','frontShoulderSleeveVariant','frontShortSleeveVariant','frontExtendedSleeveVariant','frontArmStyle','frontFullSleeveVariant','vestStyle','outerwearVariant','frontThighStyle','frontThighPantsVariant','frontThighShortsVariant','waistClothingVariant','frontShinStyle','frontShinPantsVariant','frontShinPants2Variant','shoes','shoeColor','bootShinLength'],
- Accessories:['headwear','headwearColor','necklace','pendant','jewelryColor','earrings','glasses','wristAccessory'],
+ // Fantasy World: medieval garb only (src/medieval-look.mjs takes the modern clothes off every look).
+ Outfit:['garb','armourStyle','armourHelmet','frontThighPantsVariant','garbBoots'],
+ Accessories:['necklace','pendant','jewelryColor','earrings','wristAccessory'],
 };
-export function outfitSection(name){return ['shoes','shoeColor','bootShinLength','frontShoe','backShoe'].includes(name)?'Shoes':/Thigh|Shin|waist/.test(name)?'Bottom':'Top';}
+// Garments and boots are always worn (no None); hose come in the plain fabrics; iced chains and the watch are modern.
+function medievalOption(name,value){
+ if(name==='garb'||name==='garbBoots')return value>0;
+ if(name==='frontThighPantsVariant')return HOSE_FABRICS.includes(value);
+ if(name==='necklace')return ![5,6,7].includes(value);
+ if(name==='wristAccessory')return value!==1;
+ return true;
+}
+export function outfitSection(name){return /^armour/.test(name)?'Armour':/Thigh|Shin|waist|garbBoots|Shoe|shoes/.test(name)?'Hose & boots':'Garb';}
 /** @param {Record<string,number>} appearance @param {string} category @param {string|null} section */
 export function customizerRows(appearance,category,section=null){
- const available=['Face & body','Hair & details','Clothing','Sleeves','Legs & shoes','Pelvis'].flatMap(g=>editorControls(appearance,g));
+ const available=['Face & body','Hair & details','Clothing','Sleeves','Legs & shoes','Pelvis','Garb'].flatMap(g=>editorControls(appearance,g));
  return (order[category]||[]).map(name=>available.find(c=>c.name===name)).filter(Boolean).filter(c=>category!=='Outfit'||!section||outfitSection(c.name)===section).filter(c=>{
   if(c.name==='pendant')return [5,6,7].includes(appearance.necklace);
   if(c.name==='headwearColor')return appearance.headwear>0;
   if(c.name==='jewelryColor')return appearance.necklace>0||appearance.earrings>0||appearance.wristAccessory>0;
+  // Under plate armour the garb, hose and boots don't show; the helm goes with armour.
+  if(['garb','frontThighPantsVariant','garbBoots'].includes(c.name)&&appearance.armourStyle>0)return false;
+  if(c.name==='armourHelmet')return appearance.armourStyle>0;
   if(c.name==='hairColor')return appearance.hairSet>0;
   // The body shapes are drawn for the masculine build only (the Rive file hides them on the feminine body).
   if(c.name==='torsoStyle')return appearance.bodyType!==1;
   // Trousers are one fabric from waist to hem, chosen on the thigh row (see dressFabric).
   if(['waistClothingVariant','frontShinPantsVariant','frontShinPants2Variant'].includes(c.name))return false;
   return true;
- }).map(c=>({...c,appearance,options:fabricOptions(c.name,c.options,appearance).filter(o=>storyOptionAllowed(appearance,c.name,o.value)).map(o=>({...o,label:controls.find(x=>x.name===(c.name==='shoes'?'frontShoe':c.name))?.options.find(x=>x.value===o.value)?.label||o.label}))}));
+ }).map(c=>({...c,appearance,options:fabricOptions(c.name,c.options,appearance).filter(o=>storyOptionAllowed(appearance,c.name,o.value)&&medievalOption(c.name,o.value)).map(o=>({...o,label:controls.find(x=>x.name===(c.name==='shoes'?'frontShoe':c.name))?.options.find(x=>x.value===o.value)?.label||o.label}))}));
 }
 export function cycleCustomizer(appearance,control,direction){
  const options=control.options;if(!options.length)return appearance;

@@ -24,7 +24,7 @@ import {tapHaptic} from './haptics';
 // file) with their names, so leather, linen and mail are easy to find.
 const categories=[{id:'Face',icon:'happy',color:C.hot},{id:'Hair',icon:'cut',color:C.grape},{id:'Outfit',icon:'shirt',color:C.sky},{id:'Accessories',icon:'diamond',color:C.sun}] as const;
 type Category=typeof categories[number]['id'];
-const names:Record<string,string>={bodyType:'Build',skinTone:'Skin tone',torsoStyle:'Body',headStyle:'Face shape & beard',eyes:'Eyes',eyebrows:'Brows',nose:'Nose',mouth:'Expression',lipColor:'Lip color',maleHairStyle:'Short & cropped',femaleHairStyle:'Long & styled',hairColor:'Hair color',sideFringe:'Side fringe',shirtStyle:'Top',femaleShirtStyle:'Top',shirtVariant:'Top fabric',femaleShirtVariant:'Top fabric',vestStyle:'Outerwear',outerwearVariant:'Outerwear fabric',frontSleeveStyle:'Sleeves',frontShoulderSleeveVariant:'Sleeve fabric',frontShortSleeveVariant:'Sleeve fabric',frontExtendedSleeveVariant:'Sleeve fabric',frontArmStyle:'Lower sleeves',frontFullSleeveVariant:'Lower sleeve fabric',frontThighStyle:'Bottoms',frontThighPantsVariant:'Trouser fabric',frontThighShortsVariant:'Shorts fabric',frontShinStyle:'Trouser length',frontShinPantsVariant:'Lower fabric',frontShinPants2Variant:'Lower fabric',shoes:'Shoes',shoeColor:'Shoe color',bootShinLength:'Boot height',waistClothingVariant:'Waist fabric',headwear:'Headwear',headwearColor:'Headwear color',necklace:'Necklace',pendant:'Pendant',jewelryColor:'Jewelry color',earrings:'Earrings',glasses:'Glasses',wristAccessory:'Wristwear'};
+const names:Record<string,string>={bodyType:'Build',skinTone:'Skin tone',torsoStyle:'Body',headStyle:'Face shape & beard',eyes:'Eyes',eyebrows:'Brows',nose:'Nose',mouth:'Expression',lipColor:'Lip color',maleHairStyle:'Short & cropped',femaleHairStyle:'Long & styled',hairColor:'Hair color',sideFringe:'Side fringe',shirtStyle:'Top',femaleShirtStyle:'Top',shirtVariant:'Top fabric',femaleShirtVariant:'Top fabric',vestStyle:'Outerwear',outerwearVariant:'Outerwear fabric',frontSleeveStyle:'Sleeves',frontShoulderSleeveVariant:'Sleeve fabric',frontShortSleeveVariant:'Sleeve fabric',frontExtendedSleeveVariant:'Sleeve fabric',frontArmStyle:'Lower sleeves',frontFullSleeveVariant:'Lower sleeve fabric',frontThighStyle:'Bottoms',frontThighPantsVariant:'Hose',frontThighShortsVariant:'Shorts fabric',frontShinStyle:'Trouser length',frontShinPantsVariant:'Lower fabric',frontShinPants2Variant:'Lower fabric',shoes:'Shoes',shoeColor:'Shoe color',bootShinLength:'Boot height',waistClothingVariant:'Waist fabric',headwear:'Headwear',headwearColor:'Headwear color',necklace:'Necklace',pendant:'Pendant',jewelryColor:'Jewelry color',earrings:'Earrings',glasses:'Glasses',wristAccessory:'Wristwear',garb:'Garb',garbBoots:'Boots',armourStyle:'Armour',armourHelmet:'Helm'};
 const idle={id:1,sequence:0};
 const ART={height:.733,feet:.8,lean:.075};
 type Control={name:string;value:number;options:{value:number;label:string}[];appearance?:Appearance};
@@ -71,7 +71,7 @@ export default function PlayerCustomization({appearance,onSave,onCancel,copy=CRE
  const [draft,setDraft]=useState<Appearance>(()=>storyAppearance(appearance));
  const [history,setHistory]=useState<Appearance[]>([]);
  const [category,setCategory]=useState<Category>('Face');
- const [outfitTab,setOutfitTab]=useState('Top');
+ const [outfitTab,setOutfitTab]=useState('Garb');
  const [field,setField]=useState('skinTone');
  const [load,setLoad]=useState('loading');
  const [beat,setBeat]=useState(0);
@@ -87,9 +87,13 @@ export default function PlayerCustomization({appearance,onSave,onCancel,copy=CRE
  useEffect(()=>{if(field)scrollToField(field);else list.current?.scrollTo({y:0,animated:false});},[category,outfitTab,field]);
  function selectPart(part:BodyPart){
   const nextCategory:Category=part.id==='face'?'Face':part.id==='hair'?'Hair':'Outfit';
-  const nextField=part.id==='torso'?(draft.bodyType===1?'femaleShirtStyle':'shirtStyle')
-   :part.id==='hair'?(draft.hairSet===2||draft.bodyType===1?'femaleHairStyle':'maleHairStyle')
-   :part.control.replace(/^back/,'front');
+  // Body, arms and shoulders open the garment (or the armour while it's on); legs the hose; feet the boots.
+  const armoured=(draft.armourStyle??0)>0;
+  const nextField=part.id==='hair'?(draft.hairSet===2||draft.bodyType===1?'femaleHairStyle':'maleHairStyle')
+   :part.id==='face'?part.control
+   :/Shoe$/.test(part.id)?(armoured?'armourStyle':'garbBoots')
+   :/Thigh$|Shin$/.test(part.id)?(armoured?'armourStyle':'frontThighPantsVariant')
+   :armoured?'armourStyle':'garb';
   sound('ui-click');setSelectedPart(part.id);setCategory(nextCategory);if(nextCategory==='Outfit')setOutfitTab(outfitSection(nextField));setField(nextField);
   scrollToField(nextField);
  }
@@ -132,7 +136,7 @@ export default function PlayerCustomization({appearance,onSave,onCancel,copy=CRE
       <Text numberOfLines={1} adjustsFontSizeToFit style={[s.tabText,on&&{color:'#fff'}]}>{tab.id}</Text>
      </View>
     </Pressable>;})}</View>
-    {category==='Outfit'&&<View accessibilityRole="tablist" style={{flexDirection:'row',gap:6,marginTop:8}}>{[['Top','shirt-outline'],['Bottom','walk-outline'],['Shoes','footsteps-outline']].map(([tab,icon])=>{const on=outfitTab===tab;return <Pressable key={tab} accessibilityRole="tab" accessibilityState={{selected:on}} onPressIn={()=>sound('ui-click')} onPress={()=>{setOutfitTab(tab);setField('');}} style={[s.subTab,on&&{borderColor:accent,backgroundColor:accent+'14'}]}><Ionicons name={icon as any} size={14} color={on?accent:C.soft}/><Text style={[s.subTabText,on&&{color:accent}]}>{tab}</Text></Pressable>;})}</View>}
+    {category==='Outfit'&&<View accessibilityRole="tablist" style={{flexDirection:'row',gap:6,marginTop:8}}>{[['Garb','shirt-outline'],['Armour','shield-outline'],['Hose & boots','footsteps-outline']].map(([tab,icon])=>{const on=outfitTab===tab;return <Pressable key={tab} accessibilityRole="tab" accessibilityState={{selected:on}} onPressIn={()=>sound('ui-click')} onPress={()=>{setOutfitTab(tab);setField('');}} style={[s.subTab,on&&{borderColor:accent,backgroundColor:accent+'14'}]}><Ionicons name={icon as any} size={14} color={on?accent:C.soft}/><Text style={[s.subTabText,on&&{color:accent}]}>{tab}</Text></Pressable>;})}</View>}
     <ScrollView ref={list} style={{flex:1}} contentContainerStyle={{paddingTop:6,paddingBottom:14}} showsVerticalScrollIndicator={false}>
      {fields.map(control=><OptionRow key={control.name} control={control} accent={accent} focused={field===control.name}
       onLayout={y=>{rowPositions.current[control.name]=y;if(field===control.name)scrollToField(field);}}

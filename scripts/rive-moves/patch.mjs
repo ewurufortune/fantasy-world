@@ -17,7 +17,7 @@ export function load(path){const buf=fs.readFileSync(path);const r=parse(buf);
  const comp=[];for(let i=ai;i<la;i++)if(tname(r.objects[i].type)!=='DataBindContext')comp.push(i);
  const anims=[];let cur,ko,kp;
  for(let i=la;i<r.objects.length;i++){const o=r.objects[i],t=tname(o.type);
-  if(t==='LinearAnimation'){cur={i,name:str(buf,P(o,55)),dur:P(o,57)??60,loop:P(o,59)??0,keyed:[]};anims.push(cur);}
+  if(t==='LinearAnimation'){cur={i,name:P(o,55)?str(buf,P(o,55)):"",dur:P(o,57)??60,loop:P(o,59)??0,keyed:[]};anims.push(cur);}
   else if(t==='KeyedObject'){ko={id:P(o,51),props:[]};cur.keyed.push(ko);}
   else if(t==='KeyedProperty'){kp={key:P(o,53),frames:[]};ko.props.push(kp);}
   else if(t.startsWith('KeyFrame')){kp.frames.push({type:t,f:P(o,67)??0,v:P(o,70)??P(o,122)??0,interp:P(o,68)??0,interpolator:P(o,69)});}
