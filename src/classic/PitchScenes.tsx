@@ -16,7 +16,7 @@ import {PhoneCall} from './PhoneCall';
 
 // The calls that came in at Next Week, played one after another as someone at the place asking you in person.
 // Pitches in the same room share one scene: the background stays and only the person talking changes.
-// A pitch that came in as a phone call (offer.medium 'call') plays as the comic split screen instead (PhoneCall).
+// A pitch that came in from afar (offer.medium 'call') plays as a sending in the glass instead (PhoneCall).
 const ST:any=Star;
 function seededRandom(text:string){let v=0;for(const ch of text)v=(v*31+ch.charCodeAt(0))%2147483647;v=v||7;return ()=>(v=v*16807%2147483647)/2147483647;}
 type Pitched={offer:any;who:any;look:Appearance;beats:string[];deal:{head:string;title:string;small:string;when?:string};location:any;seated:boolean;call:boolean;
@@ -58,7 +58,7 @@ export function PitchScenes({game,act,calls,name,appearance,onDone}:{game:any;ac
  return <View style={{flex:1,backgroundColor:'#21182e'}}>
   <LocationScene key={p.location} initialLocation={p.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onDone} player={{name,appearance:look}} scripted={scripted}/>
   <InsetView edges={['top']} pointerEvents="box-none" style={st.top}>
-   <View style={st.pill}><Text style={st.pillText}>📞 {list.length>1?`${at+1} of ${list.length} · `:''}{ST.place(p.offer.place)?.name}</Text></View>
+   <View style={st.pill}><Text style={st.pillText}>⚜️ {list.length>1?`${at+1} of ${list.length} · `:''}{ST.place(p.offer.place)?.name}</Text></View>
    <Pressable accessibilityRole="button" onPress={onDone} style={({pressed})=>[st.pill,{opacity:pressed?.8:1}]}><Text style={st.pillText}>Later ›</Text></Pressable>
   </InsetView>
   {!ready?<View style={st.loading}><Text style={{color:'#fff',fontWeight:'800'}}>{p.who.name} wants a word…</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}

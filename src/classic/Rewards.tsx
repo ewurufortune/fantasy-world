@@ -7,9 +7,10 @@ import {Confetti,useReducedMotion} from './charts/fx';
 import * as Star from '../../strategy/classic-star.js';
 import {usd} from './ui';
 import {useHoldMoments} from './moment-gate';
+import {F,V} from './vice/theme';
 
 const ST:any=Star;
-const STATS:Record<string,{name:string;icon:string;color:string}>={fame:{name:'Fame',icon:'📣',color:'#ff8a3d'},celebrity:{name:'Celebrity',icon:'📸',color:'#ff5fa2'},starQuality:{name:'Star quality',icon:'✨',color:'#8b6cff'}};
+const STATS:Record<string,{name:string;icon:string;color:string}>={fame:{name:'Fame',icon:'📜',color:'#B5532A'},celebrity:{name:'Celebrity',icon:'👑',color:'#A87A1C'},starQuality:{name:'Star quality',icon:'⚔️',color:'#2D4F94'}};
 const native=false;
 /** Where an XP total sits: its level and how far through that level (0–1). */
 function progressAt(xp:number){
@@ -52,11 +53,11 @@ export function RewardPanel({game,gains,cash=0,energy=0,levelUps,onDone}:{game:a
  useEffect(()=>{Animated.spring(rise,{toValue:1,useNativeDriver:native,friction:7}).start();},[]);
  return <>
   <Animated.View style={[r.panel,{opacity:rise,transform:[{translateY:rise.interpolate({inputRange:[0,1],outputRange:[30,0]})}]}]}>
-   <Text style={r.title}>{ups?'⭐ Level up!':'Nice work'}</Text>
+   <Text style={r.title}>{ups?'⭐ Your renown grows!':'Well done'}</Text>
    {entries.map(([k,v],i)=><StatGain key={k} stat={k} before={before[k]} gain={v} delay={250+i*350} onLevel={level=>setTimeout(()=>setBadge({stat:k,level}),350)}/>)}
    {cash||energy?<View style={r.chips}>
-    {cash?<View style={[r.chip,{backgroundColor:cash>0?'#e3f9e5':'#fde6e6'}]}><Text style={[r.chipText,{color:cash>0?'#1d7a36':'#a12d2d'}]}>{cash>0?'+':'−'}{usd(Math.abs(cash))}</Text></View>:null}
-    {energy?<View style={[r.chip,{backgroundColor:'#efeaff'}]}><Text style={[r.chipText,{color:'#5b3fc4'}]}>⚡ −{energy}</Text></View>:null}
+    {cash?<View style={[r.chip,{backgroundColor:cash>0?'#F1E4BE':'#F3DCD3'}]}><Text style={[r.chipText,{color:cash>0?V.amberDeep:V.pink}]}>{cash>0?'+':'−'}{usd(Math.abs(cash))}</Text></View>:null}
+    {energy?<View style={[r.chip,{backgroundColor:V.well}]}><Text style={[r.chipText,{color:V.accentDeep}]}>⚡ −{energy}</Text></View>:null}
    </View>:null}
   </Animated.View>
   {badge?<LevelBadge stat={badge.stat} level={badge.level} onClose={()=>{setBadge(null);onDone?.();}}/>:null}
@@ -127,7 +128,7 @@ export function LevelBadge({stat,level,onClose}:{stat:string;level:number;onClos
        <View style={[r.levelPill,{backgroundColor:info.color}]}><Text style={r.levelPillText}>Lv {level}</Text></View>
       </View>
       <Text style={r.statLine}>{info.name}</Text>
-      {word?<View style={[r.ribbon,newTier&&r.ribbonNew]}>{newTier?<Text style={r.ribbonKicker}>NEW TIER</Text>:null}<Text style={[r.ribbonWord,newTier&&{color:'#3d2350'}]}>{word}</Text></View>:null}
+      {word?<View style={[r.ribbon,newTier&&r.ribbonNew]}>{newTier?<Text style={r.ribbonKicker}>NEW TIER</Text>:null}<Text style={[r.ribbonWord,newTier&&{color:V.ink}]}>{word}</Text></View>:null}
      </Animated.View>
     </View>
     <Confetti fire={burst} origin={{x:.5,y:.42}} count={reduced?0:80} duration={2400}/>
@@ -141,36 +142,36 @@ export function LevelBadge({stat,level,onClose}:{stat:string;level:number;onClos
 function Sparkles({color,reduced}:{color:string;reduced:boolean}){
  const spots=useMemo(()=>Array.from({length:8},(_,i)=>{const a=i/8*Math.PI*2+.3,d=92+(i%3)*14;return {x:Math.cos(a)*d,y:Math.sin(a)*d,size:i%2?16:24,t:new Animated.Value(0),delay:i*110};}),[]);
  useEffect(()=>{if(reduced)return;const a=Animated.loop(Animated.stagger(110,spots.map(p=>Animated.sequence([Animated.timing(p.t,{toValue:1,duration:320,useNativeDriver:true}),Animated.timing(p.t,{toValue:0,duration:420,useNativeDriver:true})]))));a.start();return()=>a.stop();},[reduced]);
- return <View pointerEvents="none" style={r.sparkles}>{spots.map((p,i)=><Animated.Text key={i} style={{position:'absolute',left:p.x-p.size/2,top:p.y-p.size/2,fontSize:p.size,lineHeight:p.size*1.1,color:i%3?'#fff3c4':color,opacity:reduced?.8:p.t,transform:[{scale:reduced?1:p.t.interpolate({inputRange:[0,1],outputRange:[.3,1.2]})}]}}>✦</Animated.Text>)}</View>;
+ return <View pointerEvents="none" style={r.sparkles}>{spots.map((p,i)=><Animated.Text key={i} style={{position:'absolute',left:p.x-p.size/2,top:p.y-p.size/2,fontSize:p.size,lineHeight:p.size*1.1,color:i%3?'#F6E3C4':color,opacity:reduced?.8:p.t,transform:[{scale:reduced?1:p.t.interpolate({inputRange:[0,1],outputRange:[.3,1.2]})}]}}>✦</Animated.Text>)}</View>;
 }
 
 const r=StyleSheet.create({
- panel:{backgroundColor:'#fffaf2',borderRadius:22,padding:16,gap:12,borderWidth:3,borderColor:'#f3cd6d',shadowColor:'#000',shadowOpacity:.3,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:8},
- title:{fontSize:22,fontWeight:'900',color:'#3d2350',textAlign:'center'},
+ panel:{backgroundColor:V.velvet,borderRadius:18,padding:16,gap:12,borderWidth:2,borderColor:'#C9A14A',shadowColor:'#000',shadowOpacity:.3,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:8},
+ title:{fontFamily:F.display,fontSize:21,color:V.moon,textAlign:'center'},
  stat:{gap:5},statHead:{flexDirection:'row',alignItems:'center',gap:8},
- statName:{fontSize:15,fontWeight:'900',color:'#3d2350',flex:1},
- level:{borderRadius:10,paddingHorizontal:8,paddingVertical:2},levelText:{color:'#fff',fontWeight:'900',fontSize:12},
- plus:{fontSize:15,fontWeight:'900',minWidth:70,textAlign:'right'},
- track:{height:16,borderRadius:8,backgroundColor:'#ece3f2',overflow:'hidden',borderWidth:1,borderColor:'#dccbe8'},
+ statName:{fontFamily:F.caps,fontSize:15,color:V.moon,flex:1},
+ level:{borderRadius:10,paddingHorizontal:8,paddingVertical:2},levelText:{fontFamily:F.caps,color:'#fff',fontSize:12},
+ plus:{fontFamily:F.heavy,fontSize:15,minWidth:70,textAlign:'right'},
+ track:{height:16,borderRadius:8,backgroundColor:V.water,overflow:'hidden',borderWidth:1,borderColor:V.paperEdge},
  fill:{height:'100%',borderRadius:8,overflow:'hidden'},shine:{position:'absolute',left:0,right:0,top:2,height:4,borderRadius:2,backgroundColor:'rgba(255,255,255,.45)'},
- caption:{fontSize:11.5,color:'#7b5a8e',fontWeight:'700'},
- chips:{flexDirection:'row',gap:8,justifyContent:'center'},chip:{borderRadius:12,paddingHorizontal:12,paddingVertical:5},chipText:{fontWeight:'900',fontSize:14},
- stage:{flex:1,backgroundColor:'rgba(12,6,24,.9)',alignItems:'center',justifyContent:'center',overflow:'hidden'},
+ caption:{fontFamily:F.semi,fontSize:11.5,color:V.chrome},
+ chips:{flexDirection:'row',gap:8,justifyContent:'center'},chip:{borderRadius:12,paddingHorizontal:12,paddingVertical:5},chipText:{fontFamily:F.heavy,fontSize:14},
+ stage:{flex:1,backgroundColor:'rgba(20,12,6,.92)',alignItems:'center',justifyContent:'center',overflow:'hidden'},
  center:{alignItems:'center',justifyContent:'center'},
  orb:{position:'absolute',width:300,height:300,borderRadius:150},
  wave:{position:'absolute',width:180,height:180,borderRadius:90,borderWidth:6},
  content:{alignItems:'center',gap:18,paddingHorizontal:24},
- bigTitle:{fontSize:54,lineHeight:62,fontWeight:'900',letterSpacing:2,color:'#ffd94d',textAlign:'center',textShadowColor:'rgba(255,170,40,.85)',textShadowRadius:18,textShadowOffset:{width:0,height:0}},
+ bigTitle:{fontFamily:F.display,fontSize:46,lineHeight:56,letterSpacing:2,color:'#F3D27A',textAlign:'center',textShadowColor:'rgba(255,170,40,.85)',textShadowRadius:18,textShadowOffset:{width:0,height:0}},
  medal:{width:150,height:150,borderRadius:75,borderWidth:6,alignItems:'center',justifyContent:'center',shadowColor:'#ffcf5a',shadowOpacity:.9,shadowRadius:28,shadowOffset:{width:0,height:0},elevation:16},
  medalInner:{width:112,height:112,borderRadius:56,backgroundColor:'rgba(255,250,235,.92)',alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'rgba(184,137,43,.5)'},
  medalIcon:{fontSize:62,lineHeight:74},
  sparkles:{position:'absolute',left:75,top:75,width:0,height:0},
  levelRow:{flexDirection:'row',alignItems:'center',gap:12},
- levelOld:{fontSize:20,fontWeight:'800',color:'rgba(255,255,255,.55)'},levelArrow:{fontSize:30,lineHeight:32,fontWeight:'900',color:'#ffd94d'},
- levelPill:{borderRadius:18,paddingHorizontal:16,paddingVertical:6,borderWidth:2,borderColor:'rgba(255,255,255,.7)'},levelPillText:{fontSize:24,fontWeight:'900',color:'#fff'},
- statLine:{fontSize:26,fontWeight:'900',color:'#fff',textAlign:'center'},
+ levelOld:{fontFamily:F.caps,fontSize:20,color:'rgba(255,255,255,.55)'},levelArrow:{fontSize:30,lineHeight:32,fontWeight:'900',color:'#F3D27A'},
+ levelPill:{borderRadius:18,paddingHorizontal:16,paddingVertical:6,borderWidth:2,borderColor:'rgba(255,255,255,.7)'},levelPillText:{fontFamily:F.heavy,fontSize:24,color:'#fff'},
+ statLine:{fontFamily:F.display,fontSize:26,color:'#F6E9CF',textAlign:'center'},
  ribbon:{borderRadius:14,paddingHorizontal:18,paddingVertical:7,backgroundColor:'rgba(255,255,255,.12)',borderWidth:1,borderColor:'rgba(255,255,255,.25)',alignItems:'center'},
- ribbonNew:{backgroundColor:'#ffd94d',borderColor:'#fff3c4',borderWidth:2},
- ribbonKicker:{fontSize:11,fontWeight:'900',letterSpacing:3,color:'#8a5a12'},ribbonWord:{fontSize:18,fontWeight:'900',color:'#fff3c4'},
- tapHint:{position:'absolute',fontSize:15,fontWeight:'800',color:'rgba(255,255,255,.8)',letterSpacing:.5},
+ ribbonNew:{backgroundColor:'#E8C46A',borderColor:'#F6E3C4',borderWidth:2},
+ ribbonKicker:{fontFamily:F.caps,fontSize:11,letterSpacing:3,color:'#8a5a12'},ribbonWord:{fontFamily:F.display,fontSize:18,color:'#F6E3C4'},
+ tapHint:{position:'absolute',fontFamily:F.caps,fontSize:15,color:'rgba(255,255,255,.8)',letterSpacing:.5},
 });

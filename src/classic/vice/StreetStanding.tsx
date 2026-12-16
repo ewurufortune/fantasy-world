@@ -13,7 +13,7 @@ import {AmberButton,GhostButton,Kicker,Money,Sign,Title,Velvet,Windows} from './
 // much, who you passed, who passed you, what's driving it and what it would take to climb (strategy/classic-standing.js).
 // Night design: one lit sign (the screen's title), cyan for rising, pink for falling, amber for money.
 const SIGNAL:Record<string,string>={good:V.cyan,bad:V.pink,hold:V.amber,wait:V.chrome};
-const VERDICT:Record<string,string>={top:'Top of the city',rising:'Climbing',holding:'Holding',slipping:'Slipping',failing:'Failing',opening:'Setting up',busted:'Busted'};
+const VERDICT:Record<string,string>={top:'Top of the Realms',rising:'Climbing',holding:'Holding',slipping:'Slipping',failing:'Failing',opening:'Setting up',busted:'Busted'};
 
 /** A rank that counts from last week's place to this week's, so a climb feels like one. */
 function RankTicker({rank,last,size,color}:{rank:number;last:number|null;size:number;color:string}){
@@ -47,17 +47,17 @@ function Boards({v}:{v:any}){
  return <Velvet on={!!L.rank} style={{gap:14}}>
   <View style={st.between}>
    <View style={{flex:1}}>
-    <Kicker color={L.rank?V.cyan:V.chrome}>The Street Ledger</Kicker>
+    <Kicker color={L.rank?V.cyan:V.chrome}>The Bards’ Board</Kicker>
     {L.rank?<View style={st.rankRow}><RankTicker rank={L.rank} last={L.last} size={56} color={V.moon}/><Move move={L.move} isNew={!L.last}/></View>
      :<Title size={24} style={{marginTop:6}}>Not on the board yet</Title>}
    </View>
    <View style={{alignItems:'flex-end'}}>
-    <Kicker>Top Crews</Kicker>
+    <Kicker>Top Companies</Kicker>
     {Cw.rank?<View style={[st.rankRow,{justifyContent:'flex-end'}]}><RankTicker rank={Cw.rank} last={Cw.last} size={34} color={V.chrome}/><Move move={Cw.move} isNew={!Cw.last}/></View>
      :<Text style={[st.small,{marginTop:8}]}>Not yet</Text>}
    </View>
   </View>
-  {L.rank?<Text style={st.body}>{L.rank===1?'Nobody in Vice City moved more than you this month.':L.move>0?`Up ${L.move} this week. The city is starting to say your name.`:L.move<0?`Down ${-L.move} this week. Somebody else is moving more.`:L.last?'Holding your place on the board.':'You made the board. People are asking who you are.'}</Text>:null}
+  {L.rank?<Text style={st.body}>{L.rank===1?'Nobody in the Realms moved more than you this month.':L.move>0?`Up ${L.move} this week. The taverns are starting to say your name.`:L.move<0?`Down ${-L.move} this week. Somebody else is moving more.`:L.last?'Holding your place on the board.':'You made the board. Bards are asking who you are.'}</Text>:null}
   {!L.rank?<View style={{gap:8}}>
    <View style={st.bar}><View style={[st.barFill,{width:`${progress*100}%` as any}]}/></View>
    <Text style={st.body}>{worthText(L.moved)} moved in four weeks. <Text style={{color:V.amber,fontFamily:F.caps}}>{worthText(L.gap)} more</Text> makes #50.</Text>
@@ -72,7 +72,7 @@ function Board({rows,signal}:{rows:any[];signal:string}){
   {rows.map(r=>{const gap=r.rank-prev>1;prev=r.rank;
    return <View key={r.id}>
     {gap?<Text style={st.gapDots}>⋮</Text>:null}
-    <View style={[st.bRow,r.you&&{backgroundColor:'#26272C',borderColor:SIGNAL[signal]||V.cyan}]}>
+    <View style={[st.bRow,r.you&&{backgroundColor:V.plush,borderColor:SIGNAL[signal]||V.cyan}]}>
      <Text style={[st.bRank,r.you&&{color:V.moon}]}>{r.rank}</Text>
      <Avatar name={r.owner} celebId={r.you?null:r.id} size={26}/>
      <View style={{flex:1,minWidth:0,gap:4}}>
@@ -118,7 +118,7 @@ function OpCard({o,game,onPush}:{o:any;game?:any;onPush?:(id:string)=>boolean}){
   <View style={[st.between,{alignItems:'flex-end'}]}>
    <View style={{flex:1,paddingRight:10}}>
     <Title size={26}>{o.name}</Title>
-    <Text style={st.small}>{o.kindName}{o.of?` · ${o.of} in the city`:''}</Text>
+    <Text style={st.small}>{o.kindName}{o.of?` · ${o.of} in the Realms`:''}</Text>
    </View>
    {o.rank?<View style={{alignItems:'flex-end'}}><RankTicker rank={o.rank} last={o.last} size={46} color={color}/><Move move={o.move} isNew={o.last==null}/></View>
     :o.projected?<View style={{alignItems:'flex-end'}}><Text style={[st.small,{textAlign:'right'}]}>Would open at</Text><Text style={[st.projected]}>#{o.projected}</Text></View>:null}
@@ -143,17 +143,17 @@ function OpCard({o,game,onPush}:{o:any;game?:any;onPush?:(id:string)=>boolean}){
 
 export default function StreetStanding({view,week,game,onPush,onDone,onLedger,next}:{view:any;week:number;game?:any;onPush?:(id:string)=>boolean;onDone:()=>void;onLedger?:()=>void;next?:string}){
  const up=view.ops.filter((o:any)=>o.signal==='good').length,down=view.ops.filter((o:any)=>o.signal==='bad').length;
- const mood=up&&!down?'Your name is moving up.':down&&!up?'The city is moving past you.':up&&down?'Some of it is climbing. Some of it is slipping.':'Nobody moved much this week. Push, and that changes.';
+ const mood=up&&!down?'Your name is moving up.':down&&!up?'The Realms are moving past you.':up&&down?'Some of it is climbing. Some of it is slipping.':'Nobody moved much this week. Push, and that changes.';
  return <View style={{flex:1,backgroundColor:V.midnight}}>
   <ScrollView contentContainerStyle={st.page} showsVerticalScrollIndicator={false}>
-   <Kicker>Week {week} · the word on the street</Kicker>
+   <Kicker>Week {week} · the word in the taverns</Kicker>
    <Sign size={30} flicker>Where you stand</Sign>
    <Text style={st.mood}>{mood}</Text>
    <Rise i={0}><Boards v={view}/></Rise>
    {view.ops.map((o:any,i:number)=><Rise key={o.id} i={i+1}><OpCard o={o} game={game} onPush={onPush}/></Rise>)}
   </ScrollView>
   <View style={st.footer}>
-   {onLedger?<GhostButton label="Ledger" onPress={onLedger} style={{flex:1}}/>:null}
+   {onLedger?<GhostButton label="Bards’ Board" onPress={onLedger} style={{flex:1}}/>:null}
    <AmberButton label={next||'Continue'} onPress={onDone} style={{flex:1.3}}/>
   </View>
  </View>;
