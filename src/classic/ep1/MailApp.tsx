@@ -32,8 +32,12 @@ function kindOf(from:string):Kind|null{
  return null;
 }
 
+// Template senders still in older saves, as they read in the Realms.
+const ALIAS:Record<string,string>={'Your manager':'Your steward','Recording Academy':'The Tourney heralds','Documentary Distribution Team':'The Novigrad players'};
+const who=(from:string)=>ALIAS[from]||from;
+
 function SenderPicture({from,size,broken}:{from:string;size:number;broken?:boolean}){
- return <SenderMark name={from} size={size} broken={broken}/>;
+ return <SenderMark name={who(from)} size={size} broken={broken}/>;
 }
 
 const daysBetween=(game:any,iso:string)=>Math.max(0,Math.floor((new Date(game.date).getTime()-new Date(iso).getTime())/86400000));
@@ -81,7 +85,7 @@ function Row({game,mail,last}:{game:any;mail:Mail;last:boolean}){
   <SenderPicture from={mail.from} size={44} broken={mail.read}/>
   <View style={[r.rowBody,!last&&r.rowLine]}>
    <View style={r.rowTop}>
-    <Text translate={false} numberOfLines={1} style={[r.from,!mail.read&&r.fromUnread]}>{mail.from}</Text>
+    <Text translate={false} numberOfLines={1} style={[r.from,!mail.read&&r.fromUnread]}>{who(mail.from)}</Text>
     <Text style={[r.stamp,!mail.read&&{color:LAPIS}]}>{stamp(game,mail.date)}</Text>
     <Ionicons name="chevron-forward" size={14} color={OFF} style={{marginLeft:4}}/>
    </View>
@@ -106,7 +110,7 @@ function Reader({game,mail,onBack,onDelete,onUnread,onStep,canNewer,canOlder}:{g
     <View style={r.readSender}>
      <SenderPicture from={mail.from} size={52}/>
      <View style={{flex:1,marginLeft:12}}>
-      <Text translate={false} numberOfLines={2} style={r.readFrom}>{mail.from}</Text>
+      <Text translate={false} numberOfLines={2} style={r.readFrom}>{who(mail.from)}</Text>
       <Text style={r.readAddress}>{k?`Sealed by ${k.label}`:'Sealed by their own hand'}</Text>
      </View>
     </View>
@@ -114,7 +118,7 @@ function Reader({game,mail,onBack,onDelete,onUnread,onStep,canNewer,canOlder}:{g
     <View style={r.readRule}/>
     <Text style={r.readSubject}>{mail.subject}</Text>
     <Text style={r.readBody}>{mail.body}</Text>
-    <Text translate={false} style={r.readSign}>{`· ${mail.from} ·`}</Text>
+    <Text translate={false} style={r.readSign}>{`· ${who(mail.from)} ·`}</Text>
    </View>
   </ScrollView>
   <View style={r.toolbar}>
@@ -177,7 +181,7 @@ export function MailSheet({game,act,visible,onClose}:{game:any;act:P['act'];visi
        {unreadOnly&&emails.length?<Pressable accessibilityRole="button" onPress={()=>setUnreadOnly(false)} style={r.emptyButton}><Text style={r.emptyButtonText}>Show every letter</Text></Pressable>:null}
       </View>:groups.map(g=><View key={g.title}>
        <Text style={r.section}>{g.title}</Text>
-       {g.items.map((m,i)=><SwipeRow key={m.id} label={`${m.read?'':'Sealed. '}${m.from}. ${m.subject}`} onPress={()=>read(m.id)} onDelete={()=>remove(m.id)}>
+       {g.items.map((m,i)=><SwipeRow key={m.id} label={`${m.read?'':'Sealed. '}${who(m.from)}. ${m.subject}`} onPress={()=>read(m.id)} onDelete={()=>remove(m.id)}>
         <Row game={game} mail={m} last={i===g.items.length-1}/>
        </SwipeRow>)}
       </View>)}
