@@ -286,7 +286,8 @@ for(const p of LUMEN_PLACES){
 // Going Live's own rooms (scripts/blender-going-live/scenes.py): every stream from home is at your setup, and each
 // event's actions are in that event's venue: TwitchCon's show floor at the Knight Center, the Misfits ring at loanDepot
 // park, the charity match pitch at Crandon Park and the Streamer Awards stage at the Arsht Center.
-const EVENT_ROOMS:Record<string,LocationId>={twitchcon:'gl-convention',fightnight:'gl-ring',charitymatch:'gl-pitch',awards:'gl-awards'};
+// Fantasy World: the Chameleon's charity night stays in The Chameleon, and the Tourney of the Hand's honours are on the royal stand.
+const EVENT_ROOMS:Record<string,LocationId>={twitchcon:'gl-convention',fightnight:'gl-ring',charitymatch:'sl-club',awards:'fw-royalbox'};
 // The Realms' rooms for the places every city has (scripts/blender-fantasy-world/rooms.py, keeping Going Live's ids):
 // The Chameleon's cabaret stage, the Tourney Grounds, the Small Council chamber, the Gold Cloaks' barracks and your
 // swan-prowed ship at the Grey Havens; home is your room at The Prancing Pony (gl-setup).

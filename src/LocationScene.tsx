@@ -21,6 +21,7 @@ import {AccessibilityInfo,Animated,Image,Pressable,StyleSheet,View,ScrollView} f
 import Character from './Character';
 import {cinematicFraming,cinematicHeadPosition,sceneCamera,conversationScreenX,standingGroupCamera} from './scene-camera.mjs';
 import {locationAssets,type LocationId,type SceneAsset} from './location-assets';
+import {realmRoom} from './realm-rooms';
 import {LocationSigns} from './location-signs';
 import {EventWalls} from './classic/frames/event-walls';
 import {locationLayouts,type CastId} from './location-layouts';
@@ -54,7 +55,8 @@ export default function LocationScene({onBack,initialLocation='office',player,st
  const [decor,setDecor]=useState({paintings:true,busts:false,chandelier:false});
  const [cast,setCast]=useState<Record<string,Appearance>>(()=>({...makeCast(),...Object.fromEntries((scripted?.participants||[]).map(p=>[p.id,p.appearance])),...(player?{maya:player.appearance}:{}),...(scripted?{jordan:scripted.npc,...(scripted.guest?{guest:scripted.guest}:{})}:{})}));
  const [editorLocation,setLocation]=useState<LocationId>(initialLocation);
- const location=storyMode?initialLocation:editorLocation;
+ // Fantasy World: whatever room a scene asks for, it plays in that room's medieval match (src/realm-rooms.mjs).
+ const location=realmRoom(storyMode?initialLocation:editorLocation);
  const sceneAssets=useMemo<SceneAsset[]>(()=>questSceneAssets(careerSceneAssets(location,scripted?.scenery),location,scripted?.setup,(scripted?.participants?.length??(scripted?.guest?2:1))+1),[location,scripted?.scenery,scripted?.setup,scripted?.participants?.length,!!scripted?.guest]);
  useEffect(()=>{if(!storyMode)return;setCast(old=>({...old,...Object.fromEntries((scripted?.participants||[]).map(p=>[p.id,p.appearance])),...(player?{maya:player.appearance}:{}),...(scripted?{jordan:scripted.npc,...(scripted.guest?{guest:scripted.guest}:{})}:{})}));},[storyMode,player?.appearance,scripted?.npc,scripted?.guest,scripted?.participants]);
  useMusic(storyMode?null:locationMusic(location),true);
