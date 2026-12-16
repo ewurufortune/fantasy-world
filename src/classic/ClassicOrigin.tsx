@@ -133,7 +133,7 @@ export function OriginPicker({name,appearance,existing=false,initial,onBack,onCh
      </LinearGradient>
     </Pressable>:<Pressable accessibilityRole="button" onPress={()=>{tapHaptic();onChoose(o.id,existing?undefined:age);}} style={({pressed})=>[s.cta,pressed&&{transform:[{scale:.98}],opacity:.92}]}>
      <LinearGradient colors={['#f6dd9f','#e1b765','#c8973f']} start={{x:0,y:0}} end={{x:1,y:1}} style={s.ctaFill}>
-      <Text style={s.ctaText}>{existing?'Set my backstory':'Go live'}</Text>
+      <Text style={s.ctaText}>{existing?'Set my backstory':'Set out'}</Text>
      </LinearGradient>
     </Pressable>}
    </View>

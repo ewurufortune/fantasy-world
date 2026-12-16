@@ -244,7 +244,7 @@ export function CityHome({game,act,go,setToast,appearance,name,extra,hold,onMapS
 
 /** What a Premium city shows instead of the flight (the airport's board and the Travel app both use it). */
 export function CityLock({id,onPremium,onClose}:{id:string;onPremium:()=>void;onClose:()=>void}){
- return <PremiumLock title={`${ST.city(id).name} is a Premium city`} body="The Realms are free. Premium adds more to stream from, creators to meet and events to crash."
+ return <PremiumLock title={`${ST.city(id).name} is a Premium city`} body="The Realms are free. Premium adds more lands to ride to, heroes to meet and great events to join."
   perks={['+50 energy every week (150 instead of 100)','All 5 Career Mode save slots','The Highborn backstory','God Mode: 300 energy a week and double bannermen']} onPremium={onPremium} onClose={onClose}/>;
 }
 
