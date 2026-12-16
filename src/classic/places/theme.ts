@@ -1,5 +1,5 @@
 // The look of each place's screen: colours, and what its sections are called.
-// Core places (Poppywood's eleven) each have their own; a city's own landmarks borrow the look that fits them best.
+// The shared places each have their own; the Realms' own places take the parchment or torch-lit look in their colour.
 export type PlaceTheme={
  dark:boolean;
  hero:[string,string,...string[]];// the header's gradient, top to bottom
@@ -13,33 +13,39 @@ export type PlaceTheme={
 };
 
 const T=(t:PlaceTheme)=>t;
+// Fantasy World: every place is parchment and leather with gold trim (the Realms' look, vice/theme.ts), lit by day or
+// by torch. PARCHMENT is a hall or a green in daylight; TORCH is a castle, cave or cabaret at night.
+const PARCHMENT={dark:false,bg:'#EFE5CF',card:'#FBF5E6',cardEdge:'#CDBB95',ink:'#24180F',soft:'#6B5A45',accentInk:'#FFFFFF'};
+const TORCH={dark:true,bg:'#1A120C',card:'#2A1D14',cardEdge:'#6B4A2A',ink:'#F6E7C1',soft:'#C9A87E',accentInk:'#2A1606'};
+const look=(base:typeof PARCHMENT|typeof TORCH,accent:string,hero:[string,string,string],tagline:string,actionsTitle:string,peopleTitle:string)=>
+ T({...base,accent,hero,tagline,actionsTitle,peopleTitle});
 export const THEMES:Record<string,PlaceTheme>={
- club:T({dark:true,hero:['#2a0838','#5c0f6e','#13041c'],bg:'#13041c',card:'#22102e',cardEdge:'#6c2a85',ink:'#fbe9ff',soft:'#c79bd6',accent:'#ff3fd8',accentInk:'#1a0322',tagline:'Velvet ropes, bass you feel in your chest.',actionsTitle:'On the floor tonight',peopleTitle:'In the VIP'}),
- studio:T({dark:true,hero:['#061a33','#0e3d6e','#08111f'],bg:'#08111f',card:'#0f2238',cardEdge:'#2a5c8f',ink:'#e6f2ff',soft:'#8fb3d9',accent:'#38b6ff',accentInk:'#03192b',tagline:'Red light on. Make something that lasts.',actionsTitle:'In the booth',peopleTitle:'In the session'}),
- arena:T({dark:true,hero:['#1d0b45','#4d1fa8','#0d0622'],bg:'#0d0622',card:'#1b1238',cardEdge:'#5a3cb0',ink:'#efe8ff',soft:'#a897d8',accent:'#ffd23f',accentInk:'#2a1a00',tagline:'Twenty thousand seats. One spotlight.',actionsTitle:'Take the stage',peopleTitle:'Backstage'}),
- label:T({dark:false,hero:['#ff8fc0','#e2558f','#a4245e'],bg:'#fff3f8',card:'#ffffff',cardEdge:'#f4c1d6',ink:'#4a1530',soft:'#9a5a78',accent:'#e2558f',accentInk:'#ffffff',tagline:'The lobby where careers get signed.',actionsTitle:'Around the label',peopleTitle:'In the lobby'}),
- events:T({dark:true,hero:['#3a0a0e','#8c1520','#1c0507'],bg:'#1c0507',card:'#2c0d10',cardEdge:'#a8862f',ink:'#fff4dc',soft:'#d9b98a',accent:'#f2c14e',accentInk:'#2b1800',tagline:'Flashbulbs, gowns and the red carpet.',actionsTitle:'Tonight’s program',peopleTitle:'On the carpet'}),
- backlot:T({dark:false,hero:['#ffb35c','#e0722f','#8a3a0c'],bg:'#fff6ec',card:'#ffffff',cardEdge:'#f2c9a1',ink:'#40210b',soft:'#9a6a45',accent:'#e0722f',accentInk:'#ffffff',tagline:'Quiet on set. Rolling… and action.',actionsTitle:'Call sheet',peopleTitle:'On set'}),
- yacht:T({dark:false,hero:['#7fe3ef','#1aa6b7','#0a5a6e'],bg:'#effbfc',card:'#ffffff',cardEdge:'#b4e3ea',ink:'#0b3640',soft:'#4c8794',accent:'#1aa6b7',accentInk:'#ffffff',tagline:'Champagne on the deck, the coast going gold.',actionsTitle:'On deck',peopleTitle:'On board'}),
- jet:T({dark:true,hero:['#0d1b3d','#2c4a85','#0a1226'],bg:'#0a1226',card:'#141f3a',cardEdge:'#3e5a96',ink:'#e8eeff',soft:'#9aa9cf',accent:'#ffb648',accentInk:'#241400',tagline:'Wheels up whenever you say so.',actionsTitle:'In the cabin',peopleTitle:'Flying with you'}),
- police:T({dark:true,hero:['#0b1a3f','#1f3c8a','#3a0b14'],bg:'#0a1124',card:'#131d38',cardEdge:'#34509a',ink:'#e8eeff',soft:'#97a7d1',accent:'#ff4d5e',accentInk:'#ffffff',tagline:'Flashing lights and a front desk sergeant.',actionsTitle:'At the precinct',peopleTitle:'In the station'}),
- court:T({dark:false,hero:['#c9a27a','#8a6a4a','#4a3420'],bg:'#f8f2ea',card:'#fffdf9',cardEdge:'#e2d1bb',ink:'#3a2a1a',soft:'#8a7058',accent:'#8a6a4a',accentInk:'#ffffff',tagline:'All rise. The cameras are waiting outside.',actionsTitle:'On the docket',peopleTitle:'In the gallery'}),
- wellness:T({dark:false,hero:['#cfe7d6','#5f9e7f','#2f5a44'],bg:'#f3f8f3',card:'#ffffff',cardEdge:'#cfe2d4',ink:'#1f3a2c',soft:'#5f7f6c',accent:'#5f9e7f',accentInk:'#ffffff',tagline:'Up the canyon road, under the linden. Nobody takes photos here.',actionsTitle:'Today at the Linden',peopleTitle:'Staff on today'}),
- lantern:T({dark:true,hero:['#3a1a0c','#8a3d16','#1a0c06'],bg:'#1a0f0a',card:'#2a1a12',cardEdge:'#8a4a24',ink:'#fff1e0',soft:'#d9a87e',accent:'#ff9a3c',accentInk:'#2a1200',tagline:'Eighty mismatched chairs and a paper lantern over the mic.',actionsTitle:'On the sign-up sheet',peopleTitle:'In the chairs tonight'}),
- home:T({dark:false,hero:['#9fe0b5','#3fa36b','#1e5e3b'],bg:'#f1faf4',card:'#ffffff',cardEdge:'#bfe3cc',ink:'#173b27',soft:'#5d8a70',accent:'#3fa36b',accentInk:'#ffffff',tagline:'Shoes off. Your space, your rules.',actionsTitle:'At home',peopleTitle:'Over at yours'}),
+ // The shared places every save has.
+ club:look(TORCH,'#E0A442',['#3a1a0c','#7a3d16','#1A120C'],'Dandelion’s cabaret in Novigrad: Priscilla on stage, wine and song till dawn.','Deeds tonight','At the tables'),
+ events:look(PARCHMENT,'#A8261C',['#c9a27a','#8c1520','#3a0a0e'],'Pavilions, pennants and the lists outside the Mud Gate.','In the lists','In the stands'),
+ yacht:look(PARCHMENT,'#2D6F8A',['#9fd0da','#2D6F8A','#0f3442'],'Círdan’s harbour at the Grey Havens, the sea going gold at dusk.','On deck','On board'),
+ police:look(TORCH,'#D9A93A',['#3a2a0c','#7a5a16','#1A120C'],'Torches, gold cloaks and a watch sergeant at the gate.','At the barracks','In the barracks'),
+ court:look(PARCHMENT,'#8a6a4a',['#c9a27a','#8a6a4a','#4a3420'],'All rise for the Hand. The whole court is listening.','Before the council','In the gallery'),
+ home:look(PARCHMENT,'#3F7A3A',['#b8d49a','#3F7A3A','#1e3d1b'],'A low room over the yard at The Prancing Pony. Boots off, sword on the hook.','In your room','Visiting you'),
+ // Template places no Fantasy World map shows, kept in the same look so nothing streamer-coloured can leak through.
+ studio:look(TORCH,'#E0A442',['#3a1a0c','#7a3d16','#1A120C'],'Candles lit. Write something the bards will keep.','At the desk','With you'),
+ arena:look(PARCHMENT,'#A8261C',['#c9a27a','#8c1520','#3a0a0e'],'Banners on every pole. One champion.','Take the field','In the pavilions'),
+ label:look(PARCHMENT,'#2D4F94',['#c9b48a','#2D4F94','#1E3770'],'','Deeds here','Around you'),
+ backlot:look(PARCHMENT,'#9A6A12',['#e0c98a','#9A6A12','#4a3208'],'','Deeds here','Around you'),
+ jet:look(TORCH,'#E0A442',['#1a2238','#2c3a5e','#1A120C'],'','Deeds here','Around you'),
+ wellness:look(PARCHMENT,'#3F7A3A',['#cfe7d6','#5f9e7f','#2f5a44'],'','Deeds here','Around you'),
+ lantern:look(TORCH,'#E0A442',['#3a1a0c','#8a3d16','#1a0c06'],'','Deeds here','Around you'),
 };
 
-// A city's own landmark takes the closest core look, recoloured with its own colour.
-const LANDMARK_LOOK:Record<string,string>={
- musicshow:'studio',radio:'studio',karaoke:'club',anime:'backlot',academy:'label',
- westend:'events',broadway:'events',opera:'events',apollo:'arena',shrine:'club',baile:'club',
- pier:'yacht',beach:'yacht',copacabana:'yacht',piedmont:'home',ponce:'label',eiffel:'events',
-};
+// The Realms' own places (Bree, Winterfell, Rivendell…) take the parchment look in their own colour; the dark ones
+// (Mount Doom, Castle Black, Kaer Morhen, the Lantern Waste) are torch-lit.
+const TORCHLIT=new Set(['mountdoom','castleblack','kaermorhen','lanternwaste']);
 export function themeFor(p:any):PlaceTheme{
  if(THEMES[p?.id])return THEMES[p.id];
- const base=THEMES[LANDMARK_LOOK[p?.id]]||THEMES.label,c=p?.color;
- // Streamer Life: a city's own place is somewhere you stream from, whatever core look it borrows.
- return {...base,actionsTitle:'Go live here',peopleTitle:'Around you',tagline:'',...(c?{accent:c,cardEdge:base.dark?c+'99':c+'55',hero:base.dark?[shade(c,-.55),shade(c,-.15),base.bg]:[shade(c,.35),c,shade(c,-.45)]}:{})};
+ const dark=TORCHLIT.has(p?.id),c=p?.color||'#9A6A12';
+ const accent=dark?shade(c,.25):shade(c,-.3);
+ return {...(dark?TORCH:PARCHMENT),accent,accentInk:dark?'#1A120C':'#FFFFFF',tagline:'',actionsTitle:'Deeds here',peopleTitle:'Around you',
+  hero:dark?[shade(c,-.55),shade(c,-.15),TORCH.bg]:[shade(c,.35),c,shade(c,-.45)]};
 }
 /** Lightens (+) or darkens (−) a #rrggbb colour. */
 export function shade(hex:string,k:number){
@@ -49,4 +55,4 @@ export function shade(hex:string,k:number){
 }
 
 export const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
-export const STAT_COLOR:Record<string,string>={fame:'#ff8a3d',celebrity:'#ff4fa3',starQuality:'#a46bff'};
+export const STAT_COLOR:Record<string,string>={fame:'#B5651D',celebrity:'#A8261C',starQuality:'#2D4F94'};

@@ -14,14 +14,15 @@ import {AmberButton,Face,GhostButton,Kicker,RoundButton} from './kit';
 import {artFor} from './art';
 import {celebFace} from '../ep1/kit';
 
-// The Live tab: Streamer Life's home base. A picture and a handful of numbers: your Big Stream, your rival (only when
-// someone has actually called you out) and your three channels, each opening its platform app (PlatformApp.tsx), where
-// the rankings, last week's top streams, deals and events now live. Words are kept to labels.
-// No alert strips: a controversy plays as a scene after the stream that caused it (stream-moments.js CONTROVERSIES), a
-// rival's call-out is answered inside its weekly scene, and a suspension shows on that platform's app.
+// The Deeds tab: your hero's record. A picture and a handful of numbers: your Great Quest, your rival (only when
+// someone has actually called you out) and the three realms whose banners you can ride under, each opening its Hall of
+// Heroes (PlatformApp.tsx), where the rankings, last week's greatest deeds, oaths and great events live.
+// No alert strips: a scandal plays as a scene after the deed that caused it (stream-moments.js CONTROVERSIES), a
+// rival's call-out is answered inside its weekly scene, and a banishment shows in that realm's hall.
+// (Internal ids twitch/youtube/kick are kept so saves and the engine keep working.)
 const SR:any=Stream,BG:any=Big,RV:any=Rivals;
 const fmt=(n:number)=>SR.fmt(n);
-const usd=(n:number)=>`$${SR.fmt(n)}`;
+const usd=(n:number)=>`${SR.fmt(n)} gold`;
 type Page='home'|'big'|'rival';
 const APP_OF:Record<string,string>={twitch:'twitch',youtube:'ytchannel',kick:'kick'};
 const ICON:Record<string,any>={twitch:require('../../../assets/apps/twitch.webp'),youtube:require('../../../assets/apps/youtube.png'),kick:require('../../../assets/apps/kick.webp')};
@@ -50,10 +51,11 @@ export function StreamHub({game,act,go,setToast}:P){
  const planned=big.planned;
  const banned=SR.banned(game);
  return <View style={{flex:1}}><ScrollView contentContainerStyle={st.page} showsVerticalScrollIndicator={false}>
-  <Pressable accessibilityRole="button" accessibilityLabel="Big Stream" onPress={()=>open('big')} style={({pressed})=>[st.raised,pressed&&st.pressed]}>
+  <Pressable accessibilityRole="button" accessibilityLabel="The Great Quest" onPress={()=>open('big')} style={({pressed})=>[st.raised,pressed&&st.pressed]}>
    <Hero art={planned?`live.${planned.format}`:'live.subathon'} height={200} go>
     <Kicker color={planned?'#7FE3B4':V.onArt}>{planned?(planned.weeksLeft?`Great Quest · ${planned.weeksLeft} wk`:'Great Quest · this week'):'Great Quest'}</Kicker>
-    <Text style={st.cardTitle}>{planned?planned.name:'Plan your great quest'}</Text>
+    <Text style={st.cardTitle}>{planned?planned.name:'Choose your Great Quest'}</Text>
+    {planned?null:<Text style={st.heroSub}>A quest, a companion and a patron house</Text>}
     {planned?<View style={[st.bar,{marginTop:10}]}><View style={[st.fill,{width:`${Math.round(planned.hype/planned.max*100)}%`}]}/></View>:null}
     {planned?<Text style={st.heroSub}>{`Rumours ${planned.hype}/${planned.max}`}</Text>:null}
    </Hero>
@@ -71,7 +73,7 @@ export function StreamHub({game,act,go,setToast}:P){
    </Hero>
   </Pressable>:null}
 
-  <Kicker style={{marginTop:6}}>Your banners</Kicker>
+  <Kicker style={{marginTop:6}}>The realms · Hall of Heroes</Kicker>
   <View style={{gap:10}}>
    {v.platforms.map((p:any)=>{const on=p.id===v.platform;return <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name}: ${fmt(p.followers)} ${p.unit}, rank ${p.rank}${on?', you ride under this banner':''}`}
     onPress={()=>{tapHaptic();go({name:APP_OF[p.id]});}} style={({pressed})=>[st.raised,st.chan,on&&{borderColor:p.color,borderWidth:2,borderBottomWidth:4},pressed&&st.pressed]}>
@@ -80,7 +82,7 @@ export function StreamHub({game,act,go,setToast}:P){
      <Text style={st.chanName}>{p.name}</Text>
      <Text style={st.chanMeta} numberOfLines={1}>{`${fmt(p.followers)} ${p.unit} · #${p.rank}`}</Text>
     </View>
-    {on?<View style={[st.liveTag,banned&&{backgroundColor:V.dim}]}><Text style={st.liveTagText}>{banned?'BANISHED':'● LIVE HERE'}</Text></View>:null}
+    {on?<View style={[st.liveTag,banned&&{backgroundColor:V.dim}]}><Text style={st.liveTagText}>{banned?'BANISHED':'⚑ YOUR BANNER'}</Text></View>:null}
     <Chevron/>
    </Pressable>;})}
   </View>
@@ -88,7 +90,7 @@ export function StreamHub({game,act,go,setToast}:P){
   {/* Your numbers sit in a bar just above the dock (Fortune: "put them on top of the navigational bar"). */}
   <View style={st.numBar}>
    <View style={{flex:1,minWidth:0}} accessible accessibilityLabel={`${fmt(v.total)} bannermen${v.next?`, ${fmt(v.next-v.total)} more to reach ${fmt(v.next)}`:''}`}>
-    <View style={st.liveRow}><View style={st.dot}/><Text numberOfLines={1} style={st.numBig}>{fmt(v.total)}<Text style={st.numUnit}> bannermen</Text></Text></View>
+    <View style={st.liveRow}><Text style={st.sigil}>⚑</Text><Text numberOfLines={1} style={st.numBig}>{fmt(v.total)}<Text style={st.numUnit}> bannermen</Text></Text></View>
     <View style={[st.bar,{marginTop:6}]}><View style={[st.fill,{width:`${pct}%`}]}/></View>
     <Text numberOfLines={1} style={st.numSub}>{v.next?`${fmt(v.next-v.total)} to ${fmt(v.next)}`:'bannermen'}</Text>
    </View>
@@ -131,7 +133,7 @@ function BigPage({game,big,run,back,setToast}:{game:any;big:any;run:(fn:(g:any)=
      <LinearGradient colors={['rgba(16,17,19,0)','rgba(16,17,19,.92)']} style={StyleSheet.absoluteFill}/>
      <View style={st.fmtText}>
       <Text style={st.fmtName}>{x.name}</Text>
-      <Text style={st.fmtMeta}>{x.locked?`🔒 ${fmt(x.at)}`:`${x.prep} wk · ${usd(x.cost)}`}</Text>
+      <Text style={st.fmtMeta}>{x.locked?`🔒 ${fmt(x.at)} bannermen`:`${x.prep} wk · ${usd(x.cost)}`}</Text>
      </View>
     </Pressable>;})}
    </ScrollView>
@@ -248,9 +250,10 @@ const st=StyleSheet.create({
  summary:{paddingHorizontal:4,paddingTop:4,paddingBottom:6},
  liveRow:{flexDirection:'row',alignItems:'center',gap:8},
  dot:{width:8,height:8,borderRadius:4,backgroundColor:V.pink},
+ sigil:{fontFamily:F.caps,fontSize:15,color:V.amberDeep},
  liveText:{fontFamily:F.mono,fontSize:11,letterSpacing:1.4,color:V.moon},
  heroNum:{fontFamily:F.heavy,fontSize:52,lineHeight:58,letterSpacing:-1.5,color:V.moon,marginTop:4,fontVariant:['tabular-nums']},
- heroSub:{fontFamily:F.mono,fontSize:12,color:V.chrome,marginTop:4},
+ heroSub:{fontFamily:F.mono,fontSize:12,color:V.onArtSoft,marginTop:4},
  bar:{height:6,borderRadius:3,backgroundColor:'rgba(23,25,29,.10)',marginTop:12,overflow:'hidden'},
  fill:{height:6,borderRadius:3,backgroundColor:V.cyan},
  platforms:{flexDirection:'row',gap:10},
@@ -287,8 +290,8 @@ const st=StyleSheet.create({
  chanIcon:{width:44,height:44,borderRadius:11},
  chanName:{fontFamily:F.caps,fontSize:16,color:V.moon},
  chanMeta:{fontFamily:F.mono,fontSize:12,color:V.chrome,marginTop:2},
- liveTag:{borderRadius:7,backgroundColor:V.pink,paddingHorizontal:7,paddingVertical:4},
- liveTagText:{fontFamily:F.mono,fontSize:9.5,letterSpacing:.6,color:'#fff'},
+ liveTag:{borderRadius:4,backgroundColor:V.moon,borderWidth:1,borderColor:V.amber,paddingHorizontal:7,paddingVertical:4},
+ liveTagText:{fontFamily:F.mono,fontSize:9.5,letterSpacing:.6,color:'#E9C46A'},
  faces:{flexDirection:'row',gap:16,marginTop:12,flexWrap:'wrap'},
  faceCell:{width:72,alignItems:'center',gap:4},
  faceName:{fontFamily:F.semi,fontSize:12,color:V.moon,textAlign:'center'},

@@ -18,10 +18,9 @@ import {Stage,type Shot} from './Stage';
 import {scenePartner,partnerBeats} from './partner';
 import {poseAt} from '../places/snap';
 import {cachedPose,requestPose,PoseRenderer} from '../../PortraitCache';
-import {PostChrome,StoryChrome,TikTokChrome,XChrome,type ChromeProps,type FrameProps} from './Chrome';
-import {CarpetChrome,CommercialChrome,FanCamChrome,FilmSetChrome,LiveChrome,PodcastChrome,StudioChrome,TVChrome,YouTubeChrome} from './VideoFrames';
-import {CctvChrome} from './ViceFrames';
-import {BillboardChrome,MagazineChrome,MugshotChrome,NewsChrome,PaparazziChrome,SketchChrome,TextsChrome} from './PhotoFrames';
+import {type ChromeProps,type FrameProps} from './Chrome';
+import {BoardFrame,CrowdFrame,HeraldFrame,LetterFrame} from './RealmFrames';
+import {F} from '../vice/theme';
 
 const ST:any=Star;
 
@@ -34,7 +33,13 @@ const REACT_MS=1700,INTRO_MS=380,LOAD_TIMEOUT_MS=6000,PARTNER_TIMEOUT_MS=9000;
 
 /** How each frame is laid out: the camera's shot, the frame's shape (width ÷ height) and what shows while it loads. */
 type Look={shot:Shot;aspect?:number;max?:number;loading:string;chrome:(p:FrameProps)=>React.ReactNode};
+// Fantasy World: every kind plays in one of the Realms' own frames (RealmFrames.tsx). The template's phone-screen
+// chromes (Chrome.tsx, VideoFrames.tsx, PhotoFrames.tsx) stay in the tree but nothing routes to them.
+const crowd=(aspect=9/16,shot:Shot='waist'):Look=>({shot,aspect,loading:'The crowd gathers…',chrome:p=><CrowdFrame {...p}/>});
+const board=(shot:Shot='knees'):Look=>({shot,loading:'Nailing it to the Bards’ Board…',chrome:p=><BoardFrame {...p}/>});
+const herald=(aspect=.7,shot:Shot='knees'):Look=>({shot,aspect,loading:'The herald clears his throat…',chrome:p=><HeraldFrame {...p}/>});
 const LOOKS:Record<FrameKind,Look>={
+<<<<<<< HEAD
  tiktok:{shot:'knees',aspect:9/16,loading:'Rolling…',chrome:p=><TikTokChrome {...p}/>},
  igStory:{shot:'knees',aspect:9/16,loading:'Rolling…',chrome:p=><StoryChrome {...p}/>},
  igPost:{shot:'full',loading:'Taking the shot…',chrome:p=><PostChrome {...p}/>},
@@ -56,6 +61,13 @@ const LOOKS:Record<FrameKind,Look>={
  sketch:{shot:'knees',aspect:1.05,max:520,loading:'Sketching…',chrome:p=><SketchChrome {...p}/>},
  billboard:{shot:'knees',aspect:.7,loading:'Going up…',chrome:p=><BillboardChrome {...p}/>},
  cctv:{shot:'full',aspect:.8,loading:'Pulling the tape…',chrome:p=><CctvChrome {...p}/>},
+=======
+ tiktok:board(),igStory:crowd(9/16,'knees'),igPost:board('full'),x:board(),
+ youtube:herald(.66,'waist'),live:crowd(),fancam:crowd(9/16,'crowd'),studio:herald(.7,'waist'),tv:herald(.66,'waist'),
+ podcast:herald(.7,'waist'),filmset:herald(),commercial:herald(),carpet:herald(.66,'full'),magazine:herald(),
+ paparazzi:herald(),news:herald(.66,'waist'),texts:{shot:'waist',aspect:9/16,loading:'',chrome:p=><LetterFrame {...p}/>},
+ mugshot:herald(.7,'chest'),sketch:herald(),billboard:herald(),cctv:herald(.7,'full'),
+>>>>>>> fw-deeds
 };
 const handleOf=(name:string)=>'@'+name.toLowerCase().replace(/[^a-z0-9_.]/g,'');
 function latestSong(game:any){
@@ -104,7 +116,7 @@ export function FramePlayer({game,plan,result,name,appearance,withName,onDone,ou
  const words=useMemo(()=>({name,with:withName||partner?.name||whoOf(result),song:result?.song||latestSong(game),venue:show.venue,event:show.event}),[name,withName,partner?.name,result,game,show]);
  const said=useMemo(()=>({caption:fill(plan.caption,words),tag:plan.tag?fill(plan.tag,words):undefined,title:fill(plan.title,words),sub:fill(plan.sub,words),from:fill(plan.from,words),
   lines:plan.lines.map(t=>fill(t,words)),comments:plan.comments.map(t=>fill(t,words))}),[plan,words]);
- // A live stream knows its own viewers; everything else reaches as far as your stats carry it.
+ // A deed before the crowd knows its own onlookers; everything else reaches as far as your stats carry it.
  const counts=useMemo(()=>{const c=reach(game,plan.heat,(result?.id||'')+game.week);return plan.views?{...c,views:plan.views}:c;},[]);
  const timers=useRef<ReturnType<typeof setTimeout>[]>([]);
  const later=(ms:number,fn:()=>void)=>{timers.current.push(setTimeout(fn,ms));};
@@ -135,7 +147,7 @@ export function FramePlayer({game,plan,result,name,appearance,withName,onDone,ou
   timers.current.push(id as any);
  }
  // 3 and 4. The frame reacts, then the reward card comes in by itself.
- // A post whose comments open, or a stream's chat, stays up long enough to read them.
+ // A notice whose replies open, or the crowd's shouts, stays up long enough to read them.
  function finish(){setProgress(1);setPhase(p=>p==='reward'?p:'react');later(reducedRef.current?300:plan.sheet?REACT_MS+2800:plan.variant==='stream'?REACT_MS+1500:REACT_MS,()=>setPhase('reward'));}
  function skip(){timers.current.forEach(clearTimeout);timers.current=[];setProgress(1);setPhase('reward');}
 
@@ -146,14 +158,14 @@ export function FramePlayer({game,plan,result,name,appearance,withName,onDone,ou
 
  const enter=useRef(new Animated.Value(0)).current,flash=useRef(new Animated.Value(0)).current;
  useEffect(()=>{if(phase==='intro')Animated.timing(enter,{toValue:1,duration:INTRO_MS,easing:Easing.out(Easing.back(1.2)),useNativeDriver:false}).start();},[phase]);
- // A camera flash for each pose struck, and one as the photo is taken.
+ // A flash of light for each pose struck, and one as the moment is caught.
  function pop(){if(reducedRef.current)return;flash.setValue(.85);Animated.timing(flash,{toValue:0,duration:450,useNativeDriver:false}).start();}
  useEffect(()=>{if(phase==='react'&&plan.photo&&onCamera)pop();},[phase]);
 
  const stage=onCamera?<Stage fx backdrop={plan.backdrop} appearance={dressed} action={action} shot={look.shot} paused={still} seated={plan.seated} blur={plan.blur} seed={plan.title+plan.caption} onReady={()=>setShown(true)} partner={partner?{uri:partner.uri}:undefined} crowd={plan.crowd}/>:null;
  const picture=<View style={{flex:1}}>{stage}<Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill,{backgroundColor:'#fff',opacity:flash}]}/></View>;
  const reacting=phase==='react'||phase==='reward',started=phase==='perform'||reacting;
- // A clipper's or a local page's post shows their name; yours shows yours.
+ // A bard's or a herald's notice shows their name; yours shows yours.
  const props:ChromeProps&FrameProps={name:plan.poster?.name||name,handle:plan.poster?.handle||handleOf(name),sheet:plan.sheet,commenters:plan.commenters,source:plan.source?{...plan.source,from:handleOf(name)}:undefined,...said,...counts,progress,reacting,children:picture,variant:plan.variant,phase,started,clip};
  const maxW=Math.max(0,size.w-32),maxH=Math.max(0,size.h-16);
  const box=look.aspect?(()=>{const w=Math.min(maxW,look.max??(look.aspect>=1?560:440),maxH*look.aspect);return {width:w,height:w/look.aspect};})():{width:Math.min(maxW,420)};
@@ -179,15 +191,15 @@ export function FramePlayer({game,plan,result,name,appearance,withName,onDone,ou
 }
 
 const f=StyleSheet.create({
- screen:{flex:1,backgroundColor:'#140d20'},
+ screen:{flex:1,backgroundColor:'#1A120C'},
  stageArea:{flex:1},
  center:{flex:1,alignItems:'center',justifyContent:'center'},
  loading:{position:'absolute',alignSelf:'center'},
- loadingText:{color:'rgba(255,255,255,.8)',fontWeight:'800'},
+ loadingText:{color:'rgba(246,231,193,.85)',fontFamily:F.caps},
  skipWrap:{position:'absolute',top:0,right:0,padding:12},
- skip:{backgroundColor:'rgba(12,8,24,.6)',borderRadius:10,borderWidth:1,borderColor:'rgba(255,255,255,.22)',paddingVertical:8,paddingHorizontal:12},
- skipText:{color:'#fff',fontWeight:'800',fontSize:13},
+ skip:{backgroundColor:'rgba(26,18,12,.7)',borderRadius:6,borderWidth:1,borderColor:'#C9A24A',paddingVertical:8,paddingHorizontal:12},
+ skipText:{color:'#F6E7C1',fontFamily:F.caps,fontSize:13},
  rewardWrap:{position:'absolute',left:0,right:0,top:0,bottom:0,justifyContent:'flex-end'},
- rewardShade:{position:'absolute',left:0,right:0,top:0,bottom:0,backgroundColor:'rgba(14,8,26,.45)'},
+ rewardShade:{position:'absolute',left:0,right:0,top:0,bottom:0,backgroundColor:'rgba(26,18,12,.45)'},
  rewardBox:{padding:16,gap:12},
 });

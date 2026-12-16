@@ -16,7 +16,7 @@ import {ActionTile,k as kit,type PlaceProps} from './kit';
 import {clapShot} from './snap';
 import type {PlaceTheme} from './theme';
 
-// The beef: while you're feuding, a strip near the top of every place's list says who with and how it's going.
+// The feud: while you're feuding, a strip near the top of every place's list says who with and how it's going.
 // Tap it for the ways to hit back at this place, each a picture tile like the place's own actions. Hitting back
 // plays its scene (you on the radio, on the couch, on set), then your rival answers in theirs.
 const D:any=Drama,K:any=Cards,ST:any=Star;
@@ -33,7 +33,7 @@ export function Beef({theme,game,pl,run,act,setToast}:{theme:PlaceTheme;game:any
   <BeefBanner feuds={feuds} ways={pins} onPress={()=>{tapHaptic();sound('ui-click');setOpen(true);}}/>
   <BeefSheet visible={open} theme={theme} game={game} feuds={feuds} pl={pl} onClose={()=>setOpen(false)}
    onHit={(c,rival)=>{setOpen(false);run(g=>D.fireBack(g,c.id,pl,rival),pl);}}
-   onRally={rival=>{const r=act(g=>D.rally(g,rival,'home'));if(r){setOpen(false);setToast(r.answers.map((a:any)=>`${a.name}: “${a.line}”`).join('\n')||'Nobody picked up.');}}}/>
+   onRally={rival=>{const r=act(g=>D.rally(g,rival,'home'));if(r){setOpen(false);setToast(r.answers.map((a:any)=>`${a.name}: “${a.line}”`).join('\n')||'Nobody came.');}}}/>
  </>;
 }
 
@@ -48,9 +48,9 @@ export function BeefBanner({feuds,ways,onPress}:{feuds:any[];ways:number;onPress
  },[owed]);
  const hit=lead.pending?D.npcMove(lead.pending.move):null;
  const line=owed?`${hit?.head?`${hit.head} · `:''}answer by Next Week`:`${String(lead.say).replace(/^./,(c:string)=>c.toUpperCase())}`;
- return <Pressable accessibilityRole="button" accessibilityLabel={`Beef with ${feuds.map(f=>f.name).join(', ')}. ${line} ${ways?`${ways} ways to hit back here.`:'Tap to see where to hit back.'}`} onPress={onPress}
+ return <Pressable accessibilityRole="button" accessibilityLabel={`Feud with ${feuds.map(f=>f.name).join(', ')}. ${line} ${ways?`${ways} ways to hit back here.`:'Tap to see where to hit back.'}`} onPress={onPress}
   style={({pressed})=>[b.banner,{transform:[{scale:pressed?.98:1}]}]}>
-  <LinearGradient colors={['#2b0a12','#7d1622','#d9472a']} start={{x:0,y:.5}} end={{x:1,y:.5}} style={StyleSheet.absoluteFill}/>
+  <LinearGradient colors={['#2b0a12','#6E140D','#A8261C']} start={{x:0,y:.5}} end={{x:1,y:.5}} style={StyleSheet.absoluteFill}/>
   <Text style={b.bgFlame}>🔥</Text>
   <View style={b.faces}>
    {feuds.slice(0,2).map((f,i)=><View key={f.id} style={[b.face,{marginLeft:i?-16:0,zIndex:5-i}]}><Avatar name={f.name} celebId={D.isMadeUp(f.id)?null:f.id} size={44}/></View>)}
@@ -81,7 +81,7 @@ export function BeefSheet({visible,theme,game,feuds,pl,onClose,onHit,onRally}:{v
   {f?<View style={{flex:1,backgroundColor:'#1a0b10'}}>
    <LinearGradient colors={['#5a1020','#1a0b10']} style={[b.head,{paddingTop:16}]}>
     <View style={[b.row,{justifyContent:'space-between'}]}>
-     <Text style={b.title}>😤 The beef</Text>
+     <Text style={b.title}>⚔ The feud</Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={12} style={b.close}><Ionicons name="close" size={20} color="#fff"/></Pressable>
     </View>
     {feuds.length>1?<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8}}>
@@ -112,11 +112,11 @@ export function BeefSheet({visible,theme,game,feuds,pl,onClose,onHit,onRally}:{v
     </>:null}
     {pl==='home'&&onRally?<Pressable accessibilityRole="button" onPress={()=>{tapHaptic();onRally(f.id);}} style={({pressed})=>[b.rally,{opacity:pressed?.85:1}]}>
      <Text style={{fontSize:24}}>📞</Text>
-     <View style={{flex:1}}><Text style={b.rallyTitle}>Call friends to back you</Text><Text style={b.rallySmall}>Up to {D.RALLY_MAX} friends speak up for you</Text></View>
+     <View style={{flex:1}}><Text style={b.rallyTitle}>Send for friends to back you</Text><Text style={b.rallySmall}>Up to {D.RALLY_MAX} friends speak up for you</Text></View>
      <Ionicons name="chevron-forward" size={18} color="#ffffffaa"/>
     </Pressable>:null}
     {!pins.length?<Text style={b.note}>There's no way to hit back at {f.name} here.</Text>:null}
-    <Text style={b.note}>{pins.length?'More ways to hit back':'Hit back'} at {elsewhere.join(', ')}{pl==='home'?'':', or call friends from home'}.</Text>
+    <Text style={b.note}>{pins.length?'More ways to hit back':'Hit back'} at {elsewhere.join(', ')}{pl==='home'?'':', or send for friends from your room'}.</Text>
    </ScrollView>
   </View>:null}
  </Modal>;

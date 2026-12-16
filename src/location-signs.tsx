@@ -32,14 +32,16 @@ const SIGNS:Partial<Record<LocationId,Sign[]>>={
 // Where the awards wall's screen hangs, in the wall layer's pixels: over the plain curtain between the light columns.
 const AWARD_SCREEN:[number,number,number,number]=[640,80,1280,500];
 const SERIF=Platform.select({ios:'Georgia',android:'serif',default:'Georgia, serif'});
+// Fantasy World: no neon in the Realms. What were neon signs are gilded letters lit by candle glow, in the display face.
+const GILT='FWDisplay';
 const LOOKS:Record<Look,TextStyle>={
- neon:{color:'#ffe6f3',fontWeight:'700',letterSpacing:.12,textShadowColor:'#ff4fae'},
- neonLetter:{color:'#ffe6f3',fontWeight:'700',textShadowColor:'#ff4fae'},
- boothLetter:{color:'#f4eef6',fontWeight:'700'},
- plaque:{color:'#1f2633',fontWeight:'700',letterSpacing:.14},
+ neon:{color:'#F6D98A',fontFamily:GILT,letterSpacing:.08,textShadowColor:'#B5651D'},
+ neonLetter:{color:'#F6D98A',fontFamily:GILT,textShadowColor:'#B5651D'},
+ boothLetter:{color:'#F4ECD8',fontFamily:GILT},
+ plaque:{color:'#24180F',fontFamily:GILT,letterSpacing:.1},
  stone:{color:'#6e5f4c',fontFamily:SERIF,fontWeight:'700',letterSpacing:.1,textShadowColor:'rgba(255,248,235,.55)'},
 };
-const GLOW:Partial<Record<Look,number>>={neon:14,neonLetter:16};
+const GLOW:Partial<Record<Look,number>>={neon:6,neonLetter:7};
 
 /** The word a sign shows: the place's name in the city you're in, or its first letter for a monogram. */
 export function signText(sign:Pick<Sign,'place'|'initial'|'look'>):string{

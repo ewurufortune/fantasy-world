@@ -16,7 +16,7 @@ const SHOT:Record<string,Shotlist>={
 export function EventStage({props,theme,mv}:{props:PlaceProps;theme:PlaceTheme;mv:ReturnType<typeof useMoves>}){
  const {game,act,pl}=props,ev=ST.eventAt(game,pl);
  if(!ev)return null;
- if(!ev.attending)return <Section theme={theme} title="On tonight">
+ if(!ev.attending)return <Section theme={theme} title="Tonight’s great event">
   <Poster colors={COLORS[ev.kind]||COLORS.concert} shot={SHOT[ev.kind]||SHOT.concert} title={ev.name} detail={ev.blurb} cta="Show up" onPress={()=>act(g=>ST.attendEvent(g,pl))}/>
  </Section>;
  const moves=ST.eventMoves(game,pl),perform=moves.filter((m:any)=>m.group!=='look'),look=moves.filter((m:any)=>m.group==='look');
