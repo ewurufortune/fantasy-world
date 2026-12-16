@@ -8,6 +8,7 @@ import {GuestListModal} from '../LoveScreens';
 import {usd} from '../ui';
 import {ActionGrid,DramaPanel,Opportunities,PlaceFrame,Poster,Section,StayList,ST,TR,LV,WhosHere,useMoves,type PlaceProps} from './kit';
 import {themeFor} from './theme';
+import {F} from '../vice/theme';
 import {EventStage} from './event';
 import {Beef} from './beef';
 import {TalentCard} from '../TalentShow';
@@ -151,21 +152,21 @@ function CourtScreen(props:PlaceProps){
  </PlaceFrame>;
 }
 
-// The glam room: the character creator again, for a new look. Build, skin tone and nose stay yours.
-const GLAM_COPY:CustomizerCopy={eyebrow:'THE GLAM ROOM',title:'Your next look',cancel:'Leave',save:'Debut this look',
- unchanged:'Change your hair, makeup, outfit or accessories to debut a new look. Your build, skin tone and nose stay as they are.'};
+// The looking glass: the character creator again, for a new look. Build, skin tone and nose stay yours.
+const GLAM_COPY:CustomizerCopy={eyebrow:'THE LOOKING GLASS',title:'A new look',cancel:'Leave',save:'Wear this look',
+ unchanged:'Change your hair, face paint, garb or trinkets for a new look. Your build, skin tone and nose stay as they are.'};
 const agoWords=(n:number)=>n===0?'this week':n===1?'last week':`${n} weeks ago`;
 function GlamRoom({game,act,setToast,t}:{game:any;act:PlaceProps['act'];setToast:(t:string)=>void;t:ReturnType<typeof themeFor>}){
  const [open,setOpen]=useState(false),look=game.playerIdentity?.appearance,g=Restyle.glamStatus(game);
- const line=g.last?`Your last new look was ${agoWords(g.weeksAgo??0)}: you ${Restyle.listChanges(g.last.changes)}.`:'Your stylist, hairdresser and makeup artist can give you a new look whenever you want one.';
- return <Section theme={t} title="Glam room">
+ const line=g.last?`Your last new look was ${agoWords(g.weeksAgo??0)}: you ${Restyle.listChanges(g.last.changes)}.`:'Bree’s barber and the tailor on the East Road can turn you out in a new look whenever you want one.';
+ return <Section theme={t} title="The looking glass">
   <View style={[a.lease,{backgroundColor:t.card,borderColor:t.cardEdge}]}>
    <View style={[a.leaseIcon,{backgroundColor:t.accent+'22'}]}><Ionicons name="sparkles" size={22} color={t.accent}/></View>
    <View style={{flex:1,gap:2}}>
     <Text style={[a.leaseTitle,{color:t.ink}]}>Change your look</Text>
     <Text style={[a.leaseSmall,{color:t.soft}]}>{line}</Text>
    </View>
-   <Pressable accessibilityRole="button" accessibilityLabel="Open the glam room" disabled={!look} onPress={()=>{tapHaptic();setOpen(true);}} style={({pressed})=>[a.leaseBtn,{backgroundColor:t.accent,opacity:!look?.4:pressed?.8:1}]}><Text style={[a.leaseBtnText,{color:t.accentInk}]}>Sit down</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Sit at the looking glass" disabled={!look} onPress={()=>{tapHaptic();setOpen(true);}} style={({pressed})=>[a.leaseBtn,{backgroundColor:t.accent,opacity:!look?.4:pressed?.8:1}]}><Text style={[a.leaseBtnText,{color:t.accentInk}]}>Sit down</Text></Pressable>
   </View>
   {open&&look?<Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={()=>setOpen(false)}>
    <PlayerCustomization appearance={look} copy={GLAM_COPY} locked={Restyle.GLAM_LOCKED} onCancel={()=>setOpen(false)}
@@ -174,7 +175,7 @@ function GlamRoom({game,act,setToast,t}:{game:any;act:PlaceProps['act'];setToast
  </Section>;
 }
 
-// Home: where you live in this city, the glam room, and the option to move.
+// Home: your room, the looking glass, and the option to move.
 function HomeScreen(props:PlaceProps){
  const {game,act,setToast}=props,t=themeFor(ST.place('home')),home=ST.homeOf(game),res=TR.residenceOf(game),[moving,setMoving]=useState(false);
  const lease=<Section theme={t} title="Where you live">
@@ -220,8 +221,8 @@ const a=StyleSheet.create({
  boardOwn:{fontSize:11,color:'#8899bb',marginTop:2},
  lease:{flexDirection:'row',alignItems:'center',gap:12,padding:14,borderRadius:20,borderWidth:1.5},
  leaseIcon:{width:44,height:44,borderRadius:14,alignItems:'center',justifyContent:'center'},
- leaseTitle:{fontSize:15,fontWeight:'900'},
- leaseSmall:{fontSize:12},
+ leaseTitle:{fontSize:15,fontFamily:F.caps},
+ leaseSmall:{fontSize:12,fontFamily:F.body},
  leaseBtn:{paddingHorizontal:12,paddingVertical:8,borderRadius:12},
- leaseBtnText:{fontSize:12,fontWeight:'900'},
+ leaseBtnText:{fontSize:12,fontFamily:F.caps},
 });
