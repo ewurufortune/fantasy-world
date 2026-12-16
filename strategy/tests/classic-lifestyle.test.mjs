@@ -12,14 +12,14 @@ const game=()=>{const s=C.createClassicGame({name:'Nova',seed:33,startDate:'2026
 const club=()=>C.VENUES.find(v=>v.type==='club');
 
 test('luxury purchases cost their price and charge weekly upkeep',()=>{
- const s=game(),money=s.player.money,item=L.luxuryItems('Cars')[0];
+ const s=game(),money=s.player.money,item=L.luxuryItems('Ships')[0];
  const p=L.buyLuxury(s,item.name);
  assert.equal(s.player.money,money-item.price);assert.equal(p.year,2026);
  const fee=L.upkeep(s,p),[pct,min]={S:[.06,1250],A:[.05,1000],B:[.04,700],C:[.03,500],D:[.02,250],E:[.012,190],F:[.01,150]}[p.tier];
  assert.equal(fee,Math.round(Math.max(min,p.price*pct)));
  const r=C.nextWeek(s);assert.equal(r.maintenance,fee);
  p.year=2024;assert.equal(L.upkeep(s,p),Math.round(Math.max(min,p.price*pct)*1.2));
- assert.throws(()=>L.buyLuxury(s,'Not a thing'),/store/);
+ assert.throws(()=>L.buyLuxury(s,'Not a thing'),/for sale in the market/);
 });
 
 test('selling costs 40 energy and a giveaway always finds a buyer',()=>{
@@ -107,21 +107,20 @@ test('each crisis waiting on a decision costs 3% of fans a week',()=>{
  const r=C.nextWeek(s);assert.ok(r.crisisFans>=Math.floor(900000*.03));
 });
 
-test("the store sells 2.5's vehicles, and a car bought there is the one you ride in",async()=>{
+test("the Realms sell no cars or jets: 2.5's vehicles stay in the data for old saves, off the shelves",async()=>{
  const A=await import('../classic-arrival.js');
  const cars=L.luxuryItems('Cars');
  assert.deepEqual(cars.map(c=>c.rive).sort((a,b)=>a-b),[0,1,2,3,4,5,6,7,8,9,10]);
- assert.ok(cars.every(c=>c.description&&L.sellOptions(c.tier).length));
- assert.ok(L.luxuryItems('Aircrafts').some(a=>a.rive===11));
- const s=game();L.buyLuxury(s,'Silver sport coupe');
- assert.equal(A.rideOf(s).vehicle,1);
- L.buyLuxury(s,'Orange supercar');assert.equal(A.rideOf(s).vehicle,3);
- assert.throws(()=>L.buyLuxury(s,'Ferrari 488'),/store/);
+ assert.equal(L.departmentOf('Cars'),null);assert.equal(L.departmentOf('Aircrafts'),null);
+ assert.throws(()=>L.buyLuxury(game(),'Silver sport coupe'),/for sale in the market/);
+ const s=game();s.player.properties.push({...cars.find(c=>c.rive===1),id:'old'});
+ assert.equal(A.rideOf(s).vehicle,1,'a car from an old save is still the one you ride in');
 });
 
 test('every category has a department, and the Fashion department holds the ones without art',()=>{
- for(const c of L.LUXURY_CATEGORIES)assert.ok(L.departmentOf(c),c);
- assert.deepEqual(L.STORE_DEPARTMENTS.map(d=>d.id),['cars','sky','yachts','homes','fashion']);
+ for(const c of L.LUXURY_CATEGORIES.filter(c=>!['Cars','Aircrafts'].includes(c)))assert.ok(L.departmentOf(c),c);
+ assert.deepEqual(L.STORE_DEPARTMENTS.map(d=>d.id),['yachts','homes','fashion']);
+ for(const c of ['Cars','Aircrafts'])assert.equal(L.departmentOf(c),null,c);
  assert.ok(L.STORE_DEPARTMENTS.find(d=>d.id==='fashion').categories.includes('Designer Fashion'));
 });
 

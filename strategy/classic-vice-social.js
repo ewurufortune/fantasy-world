@@ -67,7 +67,7 @@ export const VICE_BEEF={
   '{name} made peace with @{target}. That’s growth.',
  ],
 };
-const STAN=['Sworn','Loyal','Banner','Squire','Bard'];
+const STAN=['Sworn Sword','Shieldbearer','Bannerman','Squire','Bard'];
 
 export function ensureViceSocial(s){
  s.viceSocial||={posts:[],beefs:[]};
@@ -76,7 +76,9 @@ export function ensureViceSocial(s){
 }
 const people=()=>VICE_PEOPLE;
 const findPerson=id=>VICE_PEOPLE.find(c=>c.id===id)||null;
-const handle=name=>`@${String(name).toLowerCase().replace(/[^a-z0-9]/g,'')}`;
+/** A person's name without the job in brackets: "Hal (Smith on the Street of Steel)" is Hal. */
+const bare=name=>String(name).replace(/\s*\(.*\)\s*$/,'');
+const handle=name=>`@${bare(name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}`;
 
 /** One Instagram-style post by a Vice City person. Same shape as a music sim post, so the apps can show it. */
 function makePost(s,c){
@@ -92,9 +94,9 @@ function tweet(s,author,content,{fans,stanOf=null,personId=null}){
   week:s.week,date:s.date,likes,retweets:Math.floor(likes*.18),replies:Math.floor(likes*.06)});
 }
 function beef(s,a,b,start){
- const fill=t=>t.replace(/{target}/g,b.name.replace(/\s+/g,'')).replace(/{name}/g,a.name);
+ const fill=t=>t.replace(/{target}/g,bare(b.name).replace(/\s+/g,'')).replace(/{name}/g,bare(a.name));
  tweet(s,a.name,fill(I.pick(s,start?VICE_BEEF.start:VICE_BEEF.end)),{fans:fansOf(a),personId:a.id});
- tweet(s,a.name+I.pick(s,STAN),fill(I.pick(s,start?VICE_BEEF.startStan:VICE_BEEF.endStan)),{fans:Math.floor(fansOf(a)*.1),stanOf:a.name});
+ tweet(s,`${bare(a.name)}’s ${I.pick(s,STAN)}`,fill(I.pick(s,start?VICE_BEEF.startStan:VICE_BEEF.endStan)),{fans:Math.floor(fansOf(a)*.1),stanOf:a.name});
 }
 
 /** The week's Vice City posts and beefs. Classic's weekly apps step calls this in place of the music feeds. */

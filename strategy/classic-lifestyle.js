@@ -42,18 +42,20 @@ export const luxuryItems=category=>STORE_ITEMS.filter(i=>i.type===category).sort
  * a typeset list. Flip a category here to move or hide it.
  */
 export const STORE_LAYOUT={
- 'Cars':'cars','Aircrafts':'sky','Ships':'yachts','Real Estate':'homes',
+ 'Cars':null,'Aircrafts':null,'Ships':'yachts','Real Estate':'homes',
  'Designer Fashion':'fashion','Jewelry':'fashion','Custom Clothing':'fashion','Custom Jewelry':'fashion',
  'Art':'fashion','Collectibles':'fashion','Personal Staff':'fashion','Philanthropy':'fashion',
 };
 export const STORE_DEPARTMENTS=[
- {id:'cars',name:'Cars'},{id:'sky',name:'Aircraft'},{id:'yachts',name:'Yachts'},{id:'homes',name:'Homes'},{id:'fashion',name:'Fashion'},
+ // Fantasy World names the departments; ids stay. Cars (cars.riv) and aircraft (jet paintings) are off the shelves:
+ // the Realms have no cars or jets, and they come back only with mount and flying-beast art.
+ {id:'cars',name:'Cars'},{id:'sky',name:'Brooms & Wings'},{id:'yachts',name:'Ships'},{id:'homes',name:'Homes'},{id:'fashion',name:'Finery'},
 ].map(d=>({...d,categories:LUXURY_CATEGORIES.filter(c=>STORE_LAYOUT[c]===d.id)})).filter(d=>d.categories.length);
 export const departmentOf=type=>STORE_LAYOUT[type]||null;
 /** Buy from the store. A home is bought in a city (`cityId`, the city you're in if left out): you can live in it there. */
 export function buyLuxury(s,name,cityId){
- I.active(s);const item=STORE_ITEMS.find(i=>i.name===name&&departmentOf(i.type))||I.fail('That item is not in the store.');
- const where=item.type==='Real Estate'?(cityId?CITIES.find(c=>c.id===cityId)||I.fail('That city is not on the map.'):cityOf(s)).id:null;
+ I.active(s);const item=STORE_ITEMS.find(i=>i.name===name&&departmentOf(i.type))||I.fail('That is not for sale in the market.');
+ const where=item.type==='Real Estate'?(cityId?CITIES.find(c=>c.id===cityId)||I.fail('That place is not on the map of the Realms.'):cityOf(s)).id:null;
  I.spendMoney(s,item.price);
  const p={...item,year:date(s).getUTCFullYear(),id:`lx${s.nextId++}`,...(where?{city:where}:{})};s.player.properties.push(p);return p;
 }
@@ -65,7 +67,7 @@ export const SELL_ENERGY=40;
 export function sellChance(tier,value){if(value<=.2)return 1;return Math.min(TIER_PROBABILITY[tier]*(value<=1?3-value*2:1/(value*.8)),.98);}
 export function sellLuxury(s,propertyId,value){
  I.active(s);const p=s.player.properties.find(x=>x.id===propertyId)||I.fail('You do not own that.');
- if(!sellOptions(p.tier).some(o=>o.value===value))I.fail('Pick an asking price.');
+ if(!sellOptions(p.tier).some(o=>o.value===value))I.fail('Name your asking price.');
  // EP1 checked for 1 energy and then took 40; Classic asks for the 40 it takes.
  I.spendEnergy(s,SELL_ENERGY,'sell');
  const amount=Math.round(p.price*value);
@@ -358,11 +360,11 @@ export function labelPricing(type,design){
  const unitPrice=Math.max(5,Math.round(base*(.55+.45*d.costMultiplier)));
  return {unitPrice,unitCost:Math.round(unitPrice*.25*100)/100,appeal:d.demand};
 }
-const getLabel=(s,id)=>(s.lifestyle.labels||[]).find(b=>b.id===id)||I.fail('That brand is gone.');
+const getLabel=(s,id)=>(s.lifestyle.labels||[]).find(b=>b.id===id)||I.fail('Those wares are gone.');
 export function createLabel(s,name,type){
  I.active(s);ensureLifestyle(s);const n=String(name||'').trim().slice(0,60);
- if(!n)I.fail('Name your brand.');if(!BRAND_TYPES.includes(type))I.fail('Pick what your brand makes.');
- if(s.lifestyle.labels.some(b=>b.name.toLowerCase()===n.toLowerCase()))I.fail('You already have a brand with that name.');
+ if(!n)I.fail('Name your wares.');if(!BRAND_TYPES.includes(type))I.fail('Pick what your wares are.');
+ if(s.lifestyle.labels.some(b=>b.name.toLowerCase()===n.toLowerCase()))I.fail('You already sell wares under that name.');
  const label={id:`lb${s.nextId++}`,name:n,type,collections:[],totalRevenue:0};
  s.lifestyle.labels.push(label);return label;
 }
@@ -373,7 +375,7 @@ export function collectionForecast(s,labelId,draft={}){
  const label=(s.lifestyle.labels||[]).find(b=>b.id===labelId),batch=LABEL_BATCHES[draft.batch],price=labelPricing(label?.type,draft.design);
  const cost=Math.round((batch?.units||0)*price.unitCost*(batch?.discount||1));
  const units=Math.min(batch?.units||0,weeklyBuyers(s,price.appeal,7,liveCollections(s)+1)*COLLECTION_SALE_WEEKS),revenue=units*price.unitPrice;
- const error=!label?'Choose a brand.':liveCollections(s)>=MAX_LIVE_COLLECTIONS?`You already have ${MAX_LIVE_COLLECTIONS} collections in the shops. Wait for one to finish selling.`:!String(draft.name||'').trim()?'Name your collection.':!batch?'Choose how many to make.':s.player.money<cost?`You need ${I.money(cost)} to make this collection.`:null;
+ const error=!label?'Choose your wares.':liveCollections(s)>=MAX_LIVE_COLLECTIONS?`You already have ${MAX_LIVE_COLLECTIONS} collections on the market stalls. Wait for one to sell through.`:!String(draft.name||'').trim()?'Name your collection.':!batch?'Choose how many to make.':s.player.money<cost?`You need ${I.money(cost)} to make this collection.`:null;
  return {error,cost,unitPrice:price.unitPrice,unitCost:price.unitCost,productionCost:Math.round(price.unitCost*(batch?.units||LABEL_BATCHES.small.units)*(batch?.discount||1)),weeks:batch?.weeks||1,units,revenue,profit:revenue-cost};
 }
 export function launchCollection(s,labelId,draft){
@@ -384,20 +386,20 @@ export function launchCollection(s,labelId,draft){
  label.collections.push(c);return c;
 }
 export function cancelCollection(s,labelId,id){
- const c=getLabel(s,labelId).collections.find(x=>x.id===id&&x.status==='preparing')||I.fail('Only a collection still in production can be cancelled.');
+ const c=getLabel(s,labelId).collections.find(x=>x.id===id&&x.status==='preparing')||I.fail('You can only call off a collection the craftsmen are still making.');
  c.status='cancelled';return c;
 }
 function labelWeek(s,result){
  const labels=s.lifestyle.labels||[];let total=0;
  for(const b of labels)for(const c of b.collections){
-  if(c.status==='preparing'&&s.week>=c.readyWeek){c.status='selling';c.launchedWeek=s.week;c.rating=Math.round((6.4+I.rng(s)*1.8+(c.design?.monogram?.2:0))*10)/10;I.note(s,`${b.name}: “${c.name}” is in the shops. Reviews ${c.rating}/10.`);}
+  if(c.status==='preparing'&&s.week>=c.readyWeek){c.status='selling';c.launchedWeek=s.week;c.rating=Math.round((6.4+I.rng(s)*1.8+(c.design?.monogram?.2:0))*10)/10;I.note(s,`${b.name}: “${c.name}” is on the market stalls. The town criers give it ${c.rating}/10.`);}
  }
  const competition=labels.reduce((n,b)=>n+b.collections.filter(c=>c.status==='selling').length,0);
  for(const b of labels)for(const c of b.collections){
   if(c.status!=='selling')continue;
   const units=Math.min(c.stock-c.sold,Math.round(weeklyBuyers(s,c.appeal,c.rating,competition)*(.85+I.rng(s)*.3))),revenue=units*c.unitPrice;
   c.sold+=units;c.revenue+=revenue;c.sales.push({week:s.week,units,revenue});b.totalRevenue=(b.totalRevenue||0)+revenue;total+=revenue;
-  if(c.sold>=c.stock||s.week>=c.launchedWeek+COLLECTION_SALE_WEEKS-1){c.status=c.sold>=c.stock?'sold out':'closed';I.note(s,`${b.name}: “${c.name}” ${c.status==='sold out'?'sold out':'has finished selling'}. ${c.sold.toLocaleString('en-US')} sold.`);}
+  if(c.sold>=c.stock||s.week>=c.launchedWeek+COLLECTION_SALE_WEEKS-1){c.status=c.sold>=c.stock?'sold out':'closed';I.note(s,`${b.name}: “${c.name}” ${c.status==='sold out'?'sold out':'is off the stalls'}. ${c.sold.toLocaleString('en-US')} sold.`);}
  }
  if(total>0){s.player.money+=total;result.brand=(result.brand||0)+total;}
 }

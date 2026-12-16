@@ -97,7 +97,7 @@ test('home moves need the right home from the Shopping app',()=>{
  const s=game();s.star.city='vicecity';S.ensureStar(s);// homes and moving in work the same in Vice City
  assert.equal(S.homeOf(s).id,'starter');
  assert.match(S.moveInfo(s,S.move('home.pool-party')).locked,/mansion/i);
- s.player.properties.push({name:'Beverly Hills Mansion',type:'Real Estate',price:45000000,tier:'S',year:2026,id:'x',city:'vicecity'});
+ s.player.properties.push({name:"Marble Mansion in King's Landing",type:'Real Estate',price:45000000,tier:'S',year:2026,id:'x',city:'vicecity'});
  assert.equal(S.homeOf(s).id,'starter','you have to move in first');
  T.moveHome(s,'owned:x');
  assert.equal(S.homeOf(s).id,'mansion');
@@ -182,7 +182,7 @@ test('someone known only by their job gets a first name, the same one on every c
  for(const o of [offer(2,{inPerson:true}),offer(3,{medium:'instagram'}),offer(40)])assert.equal(S.callerOf(o).first,who.first);
  assert.match(S.offerFrom(offer(5)),new RegExp(`^${who.first}, the playlist curator, called\\.$`));
  // Your own team keeps one name whatever they call about.
- for(const about of ['residency','collab-offer','drama'])assert.equal(firstNameFor('your manager',about),'Leo');
+ for(const about of ['residency','collab-offer','drama'])assert.equal(firstNameFor('your manager',about),'Garrick');
  assert.equal(firstNameFor('your agent','residency'),firstNameFor('your agent','drama'));
 });
 

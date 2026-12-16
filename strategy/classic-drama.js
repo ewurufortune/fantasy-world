@@ -31,11 +31,12 @@ export const CONTACT_WEEKS=4;
 // Random events: their odds are scaled down so they stay a surprise; at most one from what you do each week, plus one that comes on its own.
 export const EVENT_RATE=.4;
 
-const MESSY={'backlot.storm-off':'storming off set','studio.meltdown':'that studio meltdown clip','label.contract-drama':'leaking your contract drama'};
-const PARTY={'yacht.hot-tub':'the hot tub party','club.bottle-parade':'the bottle parade','home.party':'your house party','club.release-party':'your release party','studio.listening-party':'the listening party'};
+const MESSY={'backlot.storm-off':'storming off the players\' stage','studio.meltdown':'that tantrum in the Hall of Fire','label.contract-drama':'leaking your quarrel with your patron'};
+const PARTY={'yacht.hot-tub':'the feast on your ship','club.bottle-parade':'the night you bought every barrel at The Chameleon','home.party':'the revel in your room at the Pony','club.release-party':'the feast for your new song','studio.listening-party':'the song night in the Hall of Fire'};
 const CHEATING=['backlot.flirt-costar','club.dance-celeb'];
-const BYSTANDERS=['a guy at the bar','a paparazzo','a rival’s bodyguard','a party crasher'];
-const SONG_CLAIMS=[['The estate of soul singer Marvin Hale','Got to Feel It',1973],['Songwriter Dana Whitlock','Paper Hearts',2009],['Garage band The Static Hum','Parking Lot Summer',2014],['Gospel choir director Ruth Okoro','Lift Me Higher',1998],['One-hit wonder Kenny Valance','Neon Heartbreak',1986],['Indie singer Mira Solberg','Blue Hour',2017],['Producer DJ Halcyon','Midnight Run',2011],['Country songwriter Wade Calloway','Dirt Road Gospel',2004]];
+const BYSTANDERS=['Bill Ferny at the bar','a drunk sellsword from the Street of Steel','a rival’s sworn shield','a wildling who crashed the feast'];
+// [who claims it, their song, when they first sang it]
+const SONG_CLAIMS=[['Dandelion of Oxenfurt','The Wolven Storm','three summers ago'],['The choir of the Night’s Watch at Castle Black','The Long Night Is Coming','twenty winters ago'],['Hob Ferny, the Bree tanner’s boy','The Pony’s Last Barrel','last harvest'],['Fíli Stonehand, a dwarf harper from the Blue Mountains','Gold Under The Mountain','a hundred years ago'],['The Weird Sisters','Do The Hippogriff','before the war'],['Odda Brightwater, a fiddler from Hobbiton','The Party Tree Reel','the summer of the Long-expected Party'],['The minstrels of Cair Paravel','Four Thrones By The Sea','the Golden Age'],['Priscilla of The Chameleon','The Wolf’s Lullaby','last winter']];
 
 const MOVES=new Map(DRAMA.npcMoves.map(m=>[m.id,m]));
 const KINDS=new Map(DRAMA.clapKinds.map(k=>[k.id,k]));
@@ -253,7 +254,7 @@ const offerTitle=o=>offerName(o);
 /** What stops you making clapback `c`, or ''. Classic has no team to hire, so a publicist's receipts and a lawyer's case cost a fee instead. */
 export function clapLocked(s,c){
  const need=clapKind(c.kind)?.needs;
- if(need==='music')return [...s.packages.released,...s.packages.unreleased].some(p=>p.type==='Studio Recording')?'':'Record a song first.';
+ if(need==='music')return [...s.packages.released,...s.packages.unreleased].some(p=>p.type==='Studio Recording')?'':'Write a song first.';
  return '';
 }
 export const clapFee=(s,c)=>{const need=clapKind(c.kind)?.needs;return need==='publicist'||need==='lawyer'?LAWYER[artistTier(s)]:0;};
@@ -300,7 +301,7 @@ export function fireBack(s,clapId,at,rivalId,title){
   const cel=(k.loss||[]).filter(x=>x.stat==='celebrity').reduce((t,x)=>t+x.amount,0);
   const b=buzz(s,cel*BACKFIRE_GAIN,shiftHits(k.loss,k.creative?'starQuality':'fame'));xp=b.lost;got=b.got;
   // Leaked receipts that don't land: they sue.
-  if(k.sue)consequence(s,'lawsuit',{who:{id,name:f.name},trigger:'feud',why:'of the texts you leaked'});
+  if(k.sue)consequence(s,'lawsuit',{who:{id,name:f.name},trigger:'feud',why:'of the letters you leaked'});
  }
  const power=Math.round(landed?k.power*PUNCH*scale:k.miss);
  warm(f,s.week,k.hasHeat?k.heat:SHOT_HEAT);f.score=clamp(f.score+power,-100,100);f.mine=c.kind;f.pending=null;f.rounds++;
@@ -315,7 +316,7 @@ export function fireBack(s,clapId,at,rivalId,title){
 export function tryTruce(s,id,at){
  I.active(s);ensureDrama(s);
  const f=feudWith(s,id)||I.fail('You\'re not feuding with them.');
- if(f.npc)I.fail(`${f.name} isn't interested in making up. Beat them from the 🔥 beef strip.`);
+ if(f.npc)I.fail(`${f.name} isn't interested in making peace. Beat them from the 🔥 beef strip.`);
  if(at&&!presentAt(s,at).some(c=>c.id===id))I.fail(`${f.name} isn't here this week.`);
  if(f.truceWeek>s.week)I.fail(`${f.name} isn't ready to hear it yet. Give it a week.`);
  I.spendEnergy(s,5,'talk');
@@ -338,17 +339,17 @@ export function backChance(s,friend){
 /** Up to three friends (your closest) are asked to back you. Whoever says yes hits them with their own platform. */
 export function rally(s,rivalId,at='home'){
  I.active(s);ensureDrama(s);
- if(at!=='home')I.fail('Call your friends from home.');
+ if(at!=='home')I.fail('Send for your friends from your room.');
  const id=target(s,rivalId),f=feudWith(s,id)||I.fail('You\'re not feuding with them.');
  const asked=Object.entries(circle(s)).filter(([cid,c])=>cid!==id&&c.tie!=='feud'&&celebrity(cid)&&(f.allies?.[cid]||0)<=s.week)
   .sort(([a,x],[b,y])=>(b===s.star.partner)-(a===s.star.partner)||(y.bond||0)-(x.bond||0)).slice(0,RALLY_MAX).map(([cid])=>cid);
- if(!asked.length)I.fail('You don\'t have any celebrity friends to call. Make some around the city first.');
- I.spendEnergy(s,10,'make those calls');
+ if(!asked.length)I.fail('You don\'t have any famous friends to send for. Make some around the Realms first.');
+ I.spendEnergy(s,10,'send those ravens');
  const answers=asked.map(cid=>{
   const c=celebrity(cid);
   if(R.rng(s)>=backChance(s,cid))return {id:cid,name:c.name,yes:false,line:R.pick(s,DRAMA.feudNoLines).replaceAll('{them}',f.name)};
   const move=R.pick(s,movesFor(null,false,cid));
-  return {id:cid,name:c.name,yes:true,move:move.id,power:Math.round(move.power*PUNCH*.8*POWER_BY_GRADE[gradeIdx(c.grade)]),line:(DRAMA.feudVows.find(v=>v.id===move.id)?.text||'I got you. Watch this.').replaceAll('{them}',f.name)};
+  return {id:cid,name:c.name,yes:true,move:move.id,power:Math.round(move.power*PUNCH*.8*POWER_BY_GRADE[gradeIdx(c.grade)]),line:(DRAMA.feudVows.find(v=>v.id===move.id)?.text||'I have your back. Watch this.').replaceAll('{them}',f.name)};
  });
  const power=answers.reduce((t,a)=>t+(a.power||0),0);
  warm(f,s.week,answers.some(a=>a.yes)?SHOT_HEAT:0);f.score=clamp(f.score+power,-100,100);
@@ -363,7 +364,7 @@ export function pickFight(s,id,at){
  const c=celebrity(id)||I.fail('They are not here.');
  if(at&&!presentAt(s,at).some(x=>x.id===id))I.fail(`${c.name} isn't here this week.`);
  if(isFeuding(s,id))I.fail(`You're already feuding with ${c.name}.`);
- if(isPartner(s,id))I.fail(`${c.name} is your partner. Break up with them first if you want a fight.`);
+ if(isPartner(s,id))I.fail(`${c.name} is your sweetheart. End it with them first if you want a fight.`);
  I.spendEnergy(s,5,'do that');
  const f=startFeud(s,{id,name:c.name});
  const xp=help(s,[{stat:'fame',amount:.6}]);
@@ -375,7 +376,7 @@ export function pickFight(s,id,at){
 export function releaseSong(s,title,hype=40){
  const p={id:`p${s.nextId++}`,type:'Studio Recording',name:title,isPlayerPackage:true,isReleased:false,salesMultiplier:1.2,priceMultiplier:.02,totalFutureSales:Math.floor(R.rng(s)*10000),collaborators:[],royalties:{},hype:0,hypeIds:[],isSingle:true,playerPercentage:100,currentPosition:500,lastPosition:null,peakPosition:500,weeksAtPeak:0,weeksOnChart:0,movement:'new',possibleWeeklySales:0,weeklySales:[],totalSales:0,weeksOut:0,childPackageIds:[],genre:s.genre.last,releaseDate:null,setList:[],venues:[],isFinished:false};
  Object.assign(p,{hype},I.metacriticScores(s,[],0));
- I.releasePackage(s,p);I.note(s,`“${title}” is out now.`);
+ I.releasePackage(s,p);I.note(s,`The bards are singing “${title}” now.`);
  return p;
 }
 /** A push behind your latest song. */
@@ -391,7 +392,7 @@ export function moveTrouble(s,id,withName){
  if(MESSY[id])return {trigger:'messy',chance:.35,ctx:{what:MESSY[id]}};
  if(PARTY[id])return {trigger:'partying',chance:.25,ctx:{what:PARTY[id]}};
  const partner=s.star.partner&&circle(s)[s.star.partner];
- if(CHEATING.includes(id)&&partner)return {trigger:'cheating',chance:.5,ctx:{what:id==='club.dance-celeb'?`dancing with ${withName||'someone'}`:'flirting with your co-star',partner:{id:s.star.partner,name:partner.name}}};
+ if(CHEATING.includes(id)&&partner)return {trigger:'cheating',chance:.5,ctx:{what:id==='club.dance-celeb'?`dancing with ${withName||'a stranger at The Chameleon'}`:'flirting with your fellow player',partner:{id:s.star.partner,name:partner.name}}};
  return null;
 }
 const headline=(trigger,s)=>{const h=DRAMA.headlines.find(x=>x.trigger===trigger)||DRAMA.headlines.find(x=>x.trigger==='missed');return R.pick(s,h.lines);};
@@ -406,8 +407,8 @@ const VICE_TRIGGERS={
  missed:[{id:'fight',weight:3,needs:'who'},{id:'word',weight:3,needs:'who'},{id:'cancelled',weight:2,needs:'booked'},{id:'fameLoss',weight:1}],
  messy:[{id:'scandal',weight:3},{id:'fight',weight:2},{id:'cancelled',weight:2,needs:'booked'},{id:'fameLoss',weight:2},{id:'ban',weight:1}],
 };
-const LACKEYS=['a big guy called Tiny','Knuckles','a kid named Rico','Two-Tone','Moose','Lefty','a man with a bat','two guys in a van'];
-const VICE_CHARGES=['possession with intent','receiving stolen goods','conspiracy','running an unlicensed game'];
+const LACKEYS=['a big sellsword called Tiny','Hob the Hammer','a Flea Bottom boy called Rat','Two-Swords','Moose of the Street of Steel','Lefty','a man with a cudgel','two men in a hay wagon'];
+const VICE_CHARGES=['poaching the king\'s deer in the kingswood','brawling on the Street of Steel','smuggling Dornish red past the Mud Gate','receiving stolen silver in Flea Bottom'];
 const MARKER_SHARE=[.08,.18],MARKER_WEEKS=2;
 const settingUp=s=>(s.ops?.list||[]).find(o=>o.status==='setup')||null;
 /** The big names don't come themselves: they send someone. */
@@ -446,7 +447,7 @@ export function consequence(s,id,ctx={}){
    return addNotice(s,{kind:'fight',trigger:ctx.trigger,why:ctx.why,who:{id:them.id||null,name:them.name},...(lackey?{sentBy:boss.name}:{}),won,energy:lost,rounds,xp:b.lost,got:b.got});
   }
   case 'marker':return owe(s,ctx);
-  case 'collect':return consequence(s,'fight',{...ctx,who:{id:null,name:'The loan shark'},sent:true});
+  case 'collect':return consequence(s,'fight',{...ctx,who:{id:null,name:'A Flea Bottom moneylender'},sent:true});
   case 'word':{
    const who=ctx.who,c=who?.id?celebrity(who.id):null;if(!c)return consequence(s,'fameLoss',ctx);
    const crowd=(c.roles||[]).find(r=>r!=='vice');
@@ -455,7 +456,7 @@ export function consequence(s,id,ctx={}){
    const r=loseXp(s,'fame',tierXp(s,'fame',1));
    return addNotice(s,{kind:'word',trigger:ctx.trigger,why:ctx.why,who:{id:c.id,name:c.name},crowd:crew.length,until:w+2,xp:[{stat:'fame',amount:r.lost}],levelDown:r.levelDown});
   }
-  case 'tipoff':return consequence(s,'charges',{...ctx,why:'somebody tipped off the police about you',charge:R.pick(s,VICE_CHARGES),tipBy:ctx.who?.name||null});
+  case 'tipoff':return consequence(s,'charges',{...ctx,why:'somebody tipped off the Gold Cloaks about you',charge:R.pick(s,VICE_CHARGES),tipBy:ctx.who?.name||null});
   case 'setback':{
    const op=settingUp(s);if(!op)return consequence(s,'fameLoss',ctx);
    const weeks=between([1,2],R.rng(s));op.readyWeek+=weeks;op.odds=Math.max(5,op.odds-8);
@@ -464,11 +465,11 @@ export function consequence(s,id,ctx={}){
   case 'lawsuit':{
    const share=LAWSUIT_SHARE[0]+(LAWSUIT_SHARE[1]-LAWSUIT_SHARE[0])*R.rng(s),cash=s.player.money;
    const claim=ctx.trigger==='debt'?round50(-cash*.25)+LAWSUIT_FLOOR[tier]:Math.max(LAWSUIT_FLOOR[tier],round50(Math.max(0,cash)*share));
-   const plaintiff=ctx.trigger==='debt'?'Your creditors':ctx.who?.name||ctx.plaintiff||'The promoter';
+   const plaintiff=ctx.trigger==='debt'?'Your moneylenders':ctx.who?.name||ctx.plaintiff||'The master of the Tourney Grounds';
    const b=QUIET_SUITS.has(ctx.trigger)?null:troubleBuzz(s,'lawsuit',ctx.trigger==='song'?'starQuality':null);
    return openCase(s,{kind:'civil',claim,plaintiff,reason:ctx.why,trigger:ctx.trigger},b);
   }
-  case 'charges':return openCase(s,{kind:'criminal',plaintiff:'The State',reason:ctx.why,trigger:ctx.trigger,charge:ctx.charge||(ctx.trigger==='reckless'?'reckless driving':ctx.trigger==='partying'?'disorderly conduct':'misconduct')},troubleBuzz(s,'charges'));
+  case 'charges':return openCase(s,{kind:'criminal',plaintiff:'The Crown',reason:ctx.why,trigger:ctx.trigger,charge:ctx.charge||(ctx.trigger==='reckless'?'reckless riding':ctx.trigger==='partying'?'disturbing the king\'s peace':'conduct unbecoming')},troubleBuzz(s,'charges'));
   case 'fine':{const amount=FINE[tier];s.player.money-=amount;return addNotice(s,{kind:'fine',trigger:ctx.trigger,why:ctx.why,amount,what:ctx.trigger==='reckless'?'speeding ticket':'noise complaint'});}
   case 'arrest':return jail(s,ctx,troubleBuzz(s,'arrest'));
   case 'service':{const hours=between(SERVICE_HOURS,R.rng(s));d.service={hours,done:0,by:w+2,reason:ctx.why};return addNotice(s,{kind:'service',trigger:ctx.trigger,why:ctx.why,hours,by:w+2});}
@@ -542,10 +543,10 @@ export function tidy(s){
 /** Why you can't go to a place right now, or ''. */
 export function barredFrom(s,pl){
  const d=D(s);
- if(d.jail&&pl!=='police')return `You're in a cell at ${place('police')?.name||'the police station'}. Post bail or serve your time first.`;
+ if(d.jail&&pl!=='police')return `You're in a cell at ${place('police')?.name||'the Gold Cloaks’ Barracks'}. Pay your bail or serve your time first.`;
  if((d.bans[pl]||0)>s.week)return `You're banned from ${place(pl)?.name||'there'} until next week.`;
  const order=d.restraining.find(r=>r.until>s.week&&presentAt(s,pl).some(c=>c.id===r.id));
- return order?`${order.name} is there, and a restraining order keeps you away from them.`:'';
+ return order?`${order.name} is there, and a writ from the Small Council keeps you away from them.`:'';
 }
 export function barredCheck(s,pl){const why=barredFrom(s,pl);if(why)I.fail(why);}
 /** Is a call from this person blocked (they, or their circle, are blacklisting you)? */
@@ -592,7 +593,7 @@ function happen(s,e,c){
  if(eff.xpStat||n.cash||n.energy)addNotice(s,n);
  if(eff.then){
   const ctx={why:e.why||`of ${e.name.toLowerCase()}`,trigger:eff.trigger||'messy',place:c.place};
-  if(e.id==='song-lawsuit'){const [who,theirs,year]=R.pick(s,SONG_CLAIMS);ctx.plaintiff=who;ctx.why=`your song “${c.song}” sounds a lot like their ${year} hit “${theirs}”`;}
+  if(e.id==='song-lawsuit'){const [who,theirs,year]=R.pick(s,SONG_CLAIMS);ctx.plaintiff=who;ctx.why=`your song “${c.song}” sounds a lot like “${theirs}”, which they first sang ${year}`;}
   consequence(s,eff.then,ctx);
  }
  return n;
@@ -639,18 +640,18 @@ export function arrive(s,pl){
  barredCheck(s,pl);
  if(pl!=='home'){
   const car=(s.player.properties||[]).filter(p=>p.type==='Cars').sort((a,b)=>b.price-a.price)[0];
-  if(car&&car.price>=250000&&R.rng(s)<(car.price>=2000000?.25:.15)*.5)trigger(s,'reckless',{why:`of how you drove your ${car.name}`,what:car.name,place:pl});
+  if(car&&car.price>=250000&&R.rng(s)<(car.price>=2000000?.25:.15)*.5)trigger(s,'reckless',{why:`of how you rode your ${car.name}`,what:car.name,place:pl});
   else rollEvents(s,'arrive',{place:pl});
  }
  return {arrested:false};
 }
-// ---- court mail: a reminder the week your case is in session, and word the week after if you never went ----
-const courtName=()=>place('court')?.name||'the courthouse';
-const clerk=()=>`${courtName()} Clerk`;
-const attorney=()=>`${here(DRAMA.staff.lawyer.name)}, Attorney`;
-const caseTitle=c=>`${c.kind==='civil'?c.plaintiff:'The State'} v. you`;
+// ---- court mail: a letter the week your hearing is, and word the week after if you never went ----
+const courtName=()=>place('court')?.name||'the Small Council Chamber';
+const clerk=()=>'Maester Tybalt, clerk of the Small Council';
+const attorney=()=>`${here(DRAMA.staff.lawyer.name)}, your advocate`;
+const caseTitle=c=>`${c.kind==='civil'?c.plaintiff:'The Crown'} v. you`;
 const weekOf=s=>new Date(s.date).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
-/** The court-week reminder, once per case. Runs at Next Week and when you go out, so a save already in its court
+/** The hearing-week letter, once per case. Runs at Next Week and when you go out, so a save already in its court
  * week still gets one. */
 export function courtMail(s){
  const d=D(s);
@@ -660,23 +661,23 @@ export function courtMail(s){
   const court=courtName(),because=c.reason?` because ${c.reason}`:'',lawyer=here(DRAMA.staff.lawyer.name);
   if(c.kind==='civil'){
    const settle=money(round50(c.claim*SETTLE_SHARE));
-   if(c.lawyer)mail(s,attorney(),'Your court date is this week',`Quick reminder: ${caseTitle(c)} is in session this week, the week of ${weekOf(s)}, at ${court}. They're claiming ${money(c.claim)}${because}.\n\nI'll be there, and I like our chances better with me in the room. Come to ${court} and we'll face the judge together, or we can settle in the conference room for ${settle}.\n\nPlease don't skip it. If you don't turn up, the judge rules for them and the full ${money(c.claim)} comes out of your account.\n\n${lawyer}`);
-   else mail(s,clerk(),'Your court date is this week',`This is a reminder that your case, ${caseTitle(c)}, is in session this week, the week of ${weekOf(s)}, at ${court}.\n\nClaim: ${money(c.claim)}${because}.\n\nAppear in person to face the judge, or settle for ${settle} at the courthouse before your hearing. You can still hire an attorney there (${money(LAWYER[artistTier(s)])}).\n\nIf you do not appear, the court will rule against you and the full ${money(c.claim)} will be taken from your account.`);
+   if(c.lawyer)mail(s,attorney(),'Your hearing before the Small Council is this week',`A quick word: ${caseTitle(c)} is heard this week, the week of ${weekOf(s)}, at ${court}. They are claiming ${money(c.claim)}${because}.\n\nI'll be there, and I like our chances better with me standing beside you. Come to ${court} and we'll face the Small Council together, or we can settle in the antechamber for ${settle}.\n\nPlease don't skip it. If you don't come, the Small Council rules for them and the full ${money(c.claim)} comes out of your purse.\n\n${lawyer}`);
+   else mail(s,clerk(),'Your hearing before the Small Council is this week',`This letter is to remind you that the claim ${caseTitle(c)} is heard this week, the week of ${weekOf(s)}, at ${court}.\n\nClaim: ${money(c.claim)}${because}.\n\nCome in person to face the Small Council, or settle for ${settle} in the antechamber before your hearing. You can still hire an advocate there (${money(LAWYER[artistTier(s)])}).\n\nIf you do not come, the Small Council will rule against you and the full ${money(c.claim)} will be taken from your purse.`);
   } else {
-   if(c.lawyer)mail(s,attorney(),'Your court date is this week',`Quick reminder: ${caseTitle(c)} is this week, the week of ${weekOf(s)}, at ${court}. The charge is ${c.charge}${because}.\n\nI'll be there with you. Come to ${court} and face the judge. With me on it, the odds of walking out with a not-guilty are a lot better.\n\nWhatever you do, don't skip it. If you're not there, the judge puts out a warrant and the police pick you up the next time you go out.\n\n${lawyer}`);
-   else mail(s,clerk(),'Your court date is this week',`This is a reminder that your hearing, ${caseTitle(c)}, is this week, the week of ${weekOf(s)}, at ${court}.\n\nCharge: ${c.charge}${because}.\n\nAppear in person to face the judge. Possible outcomes include a fine, community service or time in a cell. You can still hire an attorney at the courthouse (${money(LAWYER[artistTier(s)])}).\n\nIf you do not appear, a warrant will be issued for your arrest.`);
+   if(c.lawyer)mail(s,attorney(),'Your hearing before the Small Council is this week',`A quick word: ${caseTitle(c)} is heard this week, the week of ${weekOf(s)}, at ${court}. The charge is ${c.charge}${because}.\n\nI'll be there with you. Come to ${court} and face the Small Council. With me speaking for you, your chances of walking out innocent are a lot better.\n\nWhatever you do, don't skip it. If you're not there, the Hand puts out a warrant and the Gold Cloaks drag you in the next time you go out.\n\n${lawyer}`);
+   else mail(s,clerk(),'Your hearing before the Small Council is this week',`This letter is to remind you that your hearing, ${caseTitle(c)}, is this week, the week of ${weekOf(s)}, at ${court}.\n\nCharge: ${c.charge}${because}.\n\nCome in person to face the Small Council. It may fine you, sentence you to penance work in Flea Bottom or send you to the cells. You can still hire an advocate in the antechamber (${money(LAWYER[artistTier(s)])}).\n\nIf you do not come, the Hand will put out a warrant for your arrest.`);
   }
  }
 }
-/** Word that you missed your court date, with what it cost you (dramaWeek has already done it). */
+/** Word that you missed your hearing, with what it cost you (dramaWeek has already done it). */
 function missedCourtMail(s,c){
  const court=courtName(),lawyer=here(DRAMA.staff.lawyer.name);
  if(c.kind==='civil'){
-  if(c.lawyer)mail(s,attorney(),'You missed your court date last week',`You missed your court date last week. I was at ${court} for ${caseTitle(c)}, but without you there the judge ruled for ${c.plaintiff}.\n\n${money(c.claim)} has been taken from your account. There's nothing left to appeal.\n\nNext time, call me if you can't make it.\n\n${lawyer}`);
-  else mail(s,clerk(),'You missed your court date last week',`You did not appear for your court date last week in ${caseTitle(c)} at ${court}.\n\nThe court has ruled for ${c.plaintiff} by default, and the full claim of ${money(c.claim)} has been taken from your account.\n\nThis case is now closed.`);
+  if(c.lawyer)mail(s,attorney(),'You missed your hearing last week',`You missed your hearing last week. I stood in ${court} for ${caseTitle(c)}, but without you there the Small Council ruled for ${c.plaintiff}.\n\n${money(c.claim)} has been taken from your purse, and there is no one left to appeal to.\n\nNext time, send me a raven if you can't come.\n\n${lawyer}`);
+  else mail(s,clerk(),'You missed your hearing last week',`You did not come to your hearing last week in ${caseTitle(c)} at ${court}.\n\nThe Small Council has ruled for ${c.plaintiff} in your absence, and the full claim of ${money(c.claim)} has been taken from your purse.\n\nThis claim is now closed.`);
  } else {
-  if(c.lawyer)mail(s,attorney(),'You missed your court date last week',`You missed your court date last week. I waited at ${court}, but the judge wasn't going to hold ${caseTitle(c)} for you, and there's a warrant out for your arrest now over the ${c.charge} charge.\n\nThe next time you leave home, the police will pick you up. Post bail at the station or serve your time, and it's behind you.\n\n${lawyer}`);
-  else mail(s,clerk(),'You missed your court date last week',`You did not appear for your hearing last week in ${caseTitle(c)} (${c.charge}) at ${court}.\n\nA warrant has been issued for your arrest. The police will pick you up the next time you leave home. Once you are in custody, you can post bail at the police station or serve your time.`);
+  if(c.lawyer)mail(s,attorney(),'You missed your hearing last week',`You missed your hearing last week. I waited at ${court}, but the Small Council wasn't going to hold ${caseTitle(c)} for you, and now there's a warrant out for your arrest over the charge of ${c.charge}.\n\nThe next time you leave your room, the Gold Cloaks will drag you in. Pay your bail at the barracks or serve your time, and it's behind you.\n\n${lawyer}`);
+  else mail(s,clerk(),'You missed your hearing last week',`You did not come to your hearing last week in ${caseTitle(c)} (${c.charge}) at ${court}.\n\nThe Hand has put out a warrant for your arrest. The Gold Cloaks will take you the next time you leave your room. Once you are in a cell, you can pay your bail at the barracks or serve your time.`);
  }
 }
 
@@ -689,9 +690,9 @@ export const cases=s=>D(s).cases.map(c=>caseInfo(s,c));
 /** Your day in court: the verdict (Marcus Bell helps). */
 export function hearing(s,key,at){
  I.active(s);ensureDrama(s);const d=D(s),c=d.cases.find(x=>x.key===key)||I.fail('That case is closed.');
- if(at!=='court')I.fail(`Your hearing is at ${place('court')?.name||'the courthouse'}.`);
- if(s.week<c.at)I.fail('Court isn\'t in session for your case until next week.');
- I.spendEnergy(s,HEARING_ENERGY,'face the judge');
+ if(at!=='court')I.fail(`Your hearing is at ${place('court')?.name||'the Small Council Chamber'}.`);
+ if(s.week<c.at)I.fail('The Small Council won\'t hear your case until next week.');
+ I.spendEnergy(s,HEARING_ENERGY,'face the Small Council');
  d.cases=d.cases.filter(x=>x!==c);const odds=c.lawyer?.25:0,roll=R.rng(s),tier=artistTier(s);let verdict,amount=0,paid=false;
  if(c.kind==='civil'){
   paid=c.trigger==='debt'&&s.player.money>=0;
@@ -710,8 +711,8 @@ export function hearing(s,key,at){
  return {kind:'court',verdict,amount,energy:HEARING_ENERGY};
 }
 export function settleCase(s,key,at){
- I.active(s);const d=D(s),c=d.cases.find(x=>x.key===key&&x.kind==='civil')||I.fail('There is no lawsuit to settle.');
- if(at!=='court')I.fail('Settle it at the courthouse.');
+ I.active(s);const d=D(s),c=d.cases.find(x=>x.key===key&&x.kind==='civil')||I.fail('There is no claim to settle.');
+ if(at!=='court')I.fail(`Settle it at ${place('court')?.name||'the Small Council Chamber'}.`);
  const amount=round50(c.claim*SETTLE_SHARE);if(s.player.money<amount)I.fail(`You need ${money(amount)}.`);
  s.player.money-=amount;d.cases=d.cases.filter(x=>x!==c);
  addNotice(s,{kind:'settled',case:{...c},amount});
@@ -719,15 +720,15 @@ export function settleCase(s,key,at){
 }
 export function hireLawyer(s,key,at){
  I.active(s);const c=D(s).cases.find(x=>x.key===key)||I.fail('That case is closed.');
- if(c.lawyer)I.fail(`You've already got ${DRAMA.staff.lawyer.name} on it.`);
- if(at!=='court')I.fail('Lawyers are at the courthouse.');
+ if(c.lawyer)I.fail(`You've already got ${DRAMA.staff.lawyer.name} speaking for you.`);
+ if(at!=='court')I.fail(`Advocates wait at ${place('court')?.name||'the Small Council Chamber'}.`);
  const fee=LAWYER[artistTier(s)];if(s.player.money<fee)I.fail(`You need ${money(fee)}.`);
  s.player.money-=fee;c.lawyer=true;count(s,'lawyer');
  return {amount:fee};
 }
 export function postBail(s,at){
  I.active(s);const d=D(s);if(!d.jail)I.fail('You\'re not locked up.');
- if(at!=='police')I.fail('Bail is posted at the police station.');
+ if(at!=='police')I.fail(`Bail is paid at ${place('police')?.name||'the Gold Cloaks’ Barracks'}.`);
  const bail=d.jail.bail;if(s.player.money<bail)I.fail(`Bail is ${money(bail)}, and you don't have it. Serve your time instead.`);
  s.player.money-=bail;d.jail=null;return {amount:bail};
 }
@@ -738,8 +739,8 @@ export function serveTime(s,at){
  const energy=s.energy.current;s.energy.current=0;d.jail=null;return {energy};
 }
 export function doService(s,at){
- I.active(s);const d=D(s),v=d.service||I.fail('You don\'t have any community service to do.');
- if(at!=='police')I.fail('Community service starts at the police station.');
+ I.active(s);const d=D(s),v=d.service||I.fail('You don\'t have any penance work to do.');
+ if(at!=='police')I.fail(`Penance work starts at ${place('police')?.name||'the Gold Cloaks’ Barracks'}.`);
  if(d.jail)I.fail('You\'re in a cell.');
  I.spendEnergy(s,SERVICE_ENERGY,'do a shift');
  const hours=Math.min(SERVICE_SHIFT,v.hours-v.done);v.done+=hours;
@@ -748,15 +749,15 @@ export function doService(s,at){
 }
 /** What's hanging over you, in words (the chip's explanation). */
 export function troubleStatus(s){
- const d=D(s),lines=[],court=place('court')?.name||'the courthouse',police=place('police')?.name||'the police station';
- if(d.jail)lines.push(`You're in a cell at ${police}. Post bail there (${money(d.jail.bail)}) or serve your time.`);
- if(d.warrant)lines.push(`There's a warrant out for you (${d.warrant}). The police will pick you up the next time you go out.`);
- for(const c of d.cases)lines.push(`${c.kind==='civil'?`${c.plaintiff} v. you (${money(c.claim)})`:`The State v. you (${c.charge})`}: court ${c.at>s.week?'next week':'this week'} at ${court}.`);
- if(d.service)lines.push(`${d.service.hours-d.service.done} hours of community service left at ${police}, due ${d.service.by-s.week<=1?'this week':'by the end of next week'}.`);
+ const d=D(s),lines=[],court=place('court')?.name||'the Small Council Chamber',police=place('police')?.name||'the Gold Cloaks’ Barracks';
+ if(d.jail)lines.push(`You're in a cell at ${police}. Pay your bail there (${money(d.jail.bail)}) or serve your time.`);
+ if(d.warrant)lines.push(`There's a warrant out for you (${d.warrant}). The Gold Cloaks will drag you in the next time you go out.`);
+ for(const c of d.cases)lines.push(`${c.kind==='civil'?`${c.plaintiff} v. you (${money(c.claim)})`:`The Crown v. you (${c.charge})`}: heard ${c.at>s.week?'next week':'this week'} at ${court}.`);
+ if(d.service)lines.push(`${d.service.hours-d.service.done} hours of penance work in Flea Bottom left, starting at ${police}, due ${d.service.by-s.week<=1?'this week':'by the end of next week'}.`);
  for(const [pl,until] of Object.entries(d.bans))if(until>s.week)lines.push(`Banned from ${place(pl)?.name||pl} this week.`);
- for(const b of d.blacklist)lines.push(`${b.name}'s circle won't work with you for ${b.until-s.week>1?'two weeks':'a week'}.`);
- for(const r of d.restraining)lines.push(`A restraining order keeps you away from ${r.name}.`);
- const chip=d.jail?'🔒 In a cell':d.warrant?'🚨 Wanted':d.cases.length?'⚖️ Court date':d.service?'🧹 Community service':'';
+ for(const b of d.blacklist)lines.push(`${b.name}'s household won't deal with you for ${b.until-s.week>1?'two weeks':'a week'}.`);
+ for(const r of d.restraining)lines.push(`A writ from the Small Council keeps you away from ${r.name}.`);
+ const chip=d.jail?'🔒 In a cell':d.warrant?'🚨 Wanted':d.cases.length?'⚖️ A hearing':d.service?'🧹 Penance work':'';
  return {chip,lines,feuds:d.feuds.map(f=>{const left=Math.max(1,FEUD_WEEKS-(s.week-(f.started??s.week)));return {...f,heat:heatAt(f,s.week),left,say:`${scoreText(f.score)} · ${left<=1?'last week':`${left} weeks left`}`};})};
 }
 
@@ -814,13 +815,13 @@ export function fixersFor(s,n){
 }
 export function callContact(s,id,key){
  I.active(s);const d=D(s),r=DRAMA.relations.find(x=>x.id===id)||I.fail('You don\'t know anyone like that.');
- if(!hasContact(s,id))I.fail(`You don't have ${r.name.toLowerCase()} yet: ${r.how.toLowerCase()}.`);
- if(usedRecently(s,id))I.fail(`You called ${r.name.toLowerCase()} not long ago. Give it a few weeks.`);
+ if(!hasContact(s,id))I.fail(`You don't have ${r.name.replace(/^Your /,'your ')} yet: ${r.how.replace(/^./,ch=>ch.toLowerCase())}.`);
+ if(usedRecently(s,id))I.fail(`You sent for ${r.name.replace(/^Your /,'your ')} not long ago. Give it a few weeks.`);
  const n=d.notices.find(x=>x.key===key);
  if(!n||n.fixed||!fixes(id,n))I.fail('There\'s nothing they can do about that.');
  const cost=contactCost(s,id,n);
  if(cost.cash&&s.player.money<cost.cash)I.fail(`That takes ${money(cost.cash)}.`);
- if(cost.energy)I.spendEnergy(s,cost.energy,'make that call');
+ if(cost.energy)I.spendEnergy(s,cost.energy,'send for them');
  s.player.money-=cost.cash||0;
  let backXp=0,backCash=0;
  for(const x of n.xp||[]){const b=Math.round(x.amount*r.share);if(b>0){s.star.xp[x.stat]=(s.star.xp[x.stat]||0)+b;backXp+=b;}}
@@ -851,11 +852,11 @@ export function dramaWeek(s,result){
  for(const c of d.cases.filter(c=>c.at<s.week)){
   d.cases=d.cases.filter(x=>x!==c);missedCourtMail(s,c);
   if(c.kind==='civil'){s.player.money-=c.claim;addNotice(s,{kind:'judgment',why:c.reason,case:{...c},amount:c.claim});}
-  else{d.warrant=`skipping your court date for ${c.charge}`;addNotice(s,{kind:'warrant',why:`you skipped your court date for ${c.charge}`,case:{...c}});}
+  else{d.warrant=`skipping your hearing for ${c.charge}`;addNotice(s,{kind:'warrant',why:`you skipped your hearing for ${c.charge}`,case:{...c}});}
  }
  collectMarkers(s);
  courtMail(s);
- if(d.service&&d.service.by<=s.week){d.service=null;d.warrant='not doing your community service';addNotice(s,{kind:'warrant',why:'you never finished your community service'});}
+ if(d.service&&d.service.by<=s.week){d.service=null;d.warrant='not doing your penance work';addNotice(s,{kind:'warrant',why:'you never finished your penance work'});}
  // Debt: two weeks in the red and your creditors sue.
  if(s.player.money>=0)d.debtWeeks=0;
  else if(++d.debtWeeks>=2&&!d.cases.some(c=>c.trigger==='debt')){d.debtWeeks=0;trigger(s,'debt',{why:`you owe ${money(-s.player.money)} and haven't paid it back`});}

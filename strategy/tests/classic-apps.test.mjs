@@ -41,7 +41,7 @@ test('DM replies get warmer as the relationship grows',()=>{
  const s=game(),n=s.npcs[2];
  A.sendMessage(s,n.id,'hey');
  const cold=s.x.messages.at(-1);assert.equal(cold.from,'npc');
- assert.ok(['Moving forward.','Stay focused.','Maintaining momentum.','Noted.','Received.','Acknowledged.','Understood.'].includes(cold.content));
+ assert.ok(['Noted.','Received.','I have no time for letters.','Hm.','Understood.','Don’t write again unless it matters.','Very well.'].includes(cold.content));
  n.relationship=Array.from({length:8},()=>({text:'x',change:'positive'}));
  A.sendMessage(s,n.id,'hey again');
  assert.ok(s.x.messages.filter(m=>m.from==='npc').length>=2);

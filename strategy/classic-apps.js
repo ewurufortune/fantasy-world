@@ -5,7 +5,8 @@
 import {internals as I,findNPC,VENUES} from './classic.js';
 import {score} from './classic-social.js';
 import {BEEF_TWEETS} from './classic-data/tweets.js';
-import {generateSocialMediaCaption} from './classic-data/names.js';
+import {generateSocialMediaCaption,generateViceCaption} from './classic-data/names.js';
+import {VICE_PEOPLE} from './classic-data/vice-city.js';
 import {audience,addBuzz,PLAYS_PER_LISTENER,pushEffect} from './classic-market.js';
 import * as MC from './classic-metacritic.js';
 import {reviewOut,weeksUntilReview} from './classic-review-dates.js';
@@ -30,9 +31,11 @@ export function ensureApps(s){
 
 /** The Instagram profile a new career starts with: your artist name as the username, display name and a short bio. */
 export function defaultInstagram(s){
- const name=String(s.player?.name||'').trim()||'Popstar';
- const username=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9._]/g,'')||'popstar';
- return {username,name,bio:'Miami 🎥',picture:null,followingIds:[]};
+ // In the Realms you're a sellsword out of Bree, not a popstar in Miami.
+ const vice=inVice(s),fallback=vice?'Wanderer':'Popstar';
+ const name=String(s.player?.name||'').trim()||fallback;
+ const username=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9._]/g,'')||fallback.toLowerCase();
+ return {username,name,bio:vice?'Sellsword out of Bree ⚔️':'Miami 🎥',picture:null,followingIds:[]};
 }
 
 // ---- X (store/twitterSlice.tsx, app/package/TwitterComponent.tsx) ----
@@ -73,8 +76,19 @@ export function commentOnTweet(s,id,text){
 const COMMENTS=['no thoughts just vibes fr fr 🌊','living for this aesthetic bestie ✨','this hit different ngl 😮‍💨','slay queen/king! we love to see it 👑',"main character energy and i'm here for it 💅",'me rn: 👁👄👁','this made me ascend fr fr ⬆️','absolutely mothered this 💅💁‍♀️','the way i just screamed- 😭','ok but why did you eat this up tho? 🍽️','zero misses detected bestie 🎯',"it's giving everything it needs to give 💫","i'm obsessed actually 😩",'this cleared my skin and watered my crops 🌱','real ones know the impact 😤','POV: me watching this on repeat 🔄','the talent jumped OUT 🎨',"it's the slay for me 💅✨",'currently ascending to another dimension rn ⚡️','this is so based ngl 📈','why did this go so hard tho? 🔥',"caught me in my villain era and i'm living 😈",'period ahh period uhh 💅','okay go offff 💃',"this hit harder than my dad's flip flop fr 😭",'lowkey ate and left no crumbs 🍽️','respectfully, you SLAYED this 👑','insert keyboard smash ASDFGHJKL- 😩','the way i fell to my knees in walmart 😭','this is giving what needed to be gave 💁‍♀️','material gworl things 💅✨','literally screaming and crying rn 😭','no because why is this so iconic? 🤌','rent was due and you paid in FULL 💰','this cured my depression fr fr 🌈','living my best life through this post rn 🎉','the way i just dropped my hydroflask- oop 🤭','this is my roman empire fr fr ⚔️',"i'm literally shaking and crying rn bestie 😩",'this is the moment of all time 🏆'];
 const REACTIONS=['💅','✨','😭','👑','🔥','💫','🤌','😩','🥵','💕','👁️👄👁️','✋😭','💅💅💅','🫶','🤪','😌','👏','🥺'];
 function seeded(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296;};}
+// In the Realms the replies come from the people who heard the tale: Bree farmers, Novigrad dockhands, Hogsmeade
+// shopkeepers (made-up locals), and once you're famous enough the Realms' heroes too (classic-data/vice-city.js).
+const VICE_COMMENTERS=['Hob Ferny','Tansy Underhill','Old Mags of Bree','Willem the Cooper','Bessa from Flea Bottom','Tam Sandyman','Rosie Goodbody','Ned Thornapple','Marta of Novigrad','Jory the stable boy','Fenna Brightwater','Pell the lamplighter','Ilsa Greenhand','Dobbin Proudfoot','Cass of Hogsmeade','Bram Hayward','Gerd the Novigrad docker','Lotte Applewood','Wat the Winterfell stableman','Ysolde of the Lantern Waste'];
+const VICE_COMMENTS=['They’ll sing about this one in Bree for a month 🍺','Told my whole village. Even the miller came out to hear it.','Riding with you to the end ⚔️','My grandmother says she hasn’t seen the like since the Battle of Five Armies','The Green Dragon went quiet when the tale got to this part','Hal on the Street of Steel should forge you a statue 🗡️','I’d follow you to the Wall and back ❄️','Saw it from the back of the crowd. Worth the walk from Hobbiton.','Bannerman for life 🛡️','This is going in my letter home','The bards are going to run out of rhymes','I dropped my ale. Twice. 🍺','Every inn on the East Road is talking about this','Somebody tell Dandelion. He needs a new verse 🎶','Took my little brother to watch. Now he wants a sword.','Not even a dragon could stop you 🐉','Barliman says you drink free forever. He won’t remember saying it.','Raising a cup in Novigrad tonight 🍷','My horse would ride for you too 🐎','All of Hogsmeade heard about it by supper','I’ve told this tale six times today and I’ll tell it again','A legend. No other word for it 👑','Honest work, honest sword. Respect.','Waited three days at the gate to see this. Worth it.','This made the long winter feel short ❄️'];
+const VICE_REACTIONS=['⚔️','🛡️','🍺','👑','🔥','🐉','🏰','🎶','🐎','🌙','✨','🗡️'];
+function viceComments(s,key,total){
+ const r=seeded(key),famous=audience(s)>=1e7,heroes=famous?VICE_PEOPLE.filter(p=>p.crowd!=='locals').map(p=>p.name):[];
+ const pool=[...VICE_COMMENTERS,...heroes],count=Math.floor(r()*8)+5;
+ return Array.from({length:count},(_,i)=>{const name=pool[Math.floor(r()*pool.length)];return {id:`${key}-${i}`,name,handle:handle(name.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).replace(/[^@a-z0-9]/g,''),content:VICE_COMMENTS[Math.floor(r()*VICE_COMMENTS.length)]+(r()>.5?` ${VICE_REACTIONS[Math.floor(r()*VICE_REACTIONS.length)]}`:''),likes:Math.floor(total*(r()*.019+.001))};});
+}
 // generateMockComments: 5–12 replies from people in your league (anyone once you pass 10M reach).
 export function fanComments(s,key,total=1000){
+ if(inVice(s))return viceComments(s,key,total);
  const r=seeded(key),pool=s.npcs.filter(n=>audience(s)>=1e7||n.fans<=3e6),count=Math.floor(r()*8)+5;
  return Array.from({length:count},(_,i)=>{const n=pool[Math.floor(r()*pool.length)];return {id:`${key}-${i}`,name:n?.name||'Anonymous',handle:handle(n?.name||'anonymous'),content:COMMENTS[Math.floor(r()*COMMENTS.length)]+(r()>.5?` ${REACTIONS[Math.floor(r()*REACTIONS.length)]}`:''),likes:Math.floor(total*(r()*.019+.001)),npcId:n?.id};});
 }
@@ -82,13 +96,16 @@ export function follow(s,npcId){const n=findNPC(s,npcId)||I.fail('They left.');i
 export function unfollow(s,npcId){s.x.following=s.x.following.filter(id=>id!==npcId);}
 // generateResponse: how warmly they answer depends on how close you are.
 const REPLIES={high:['Vibing with some epic plans ✨','Feeling those creative energy waves today! 🌟','Dropping hints about something big coming soon 💫','Behind-the-scenes magic in progress 🔥',"Behind-the-scenes magic, and you're part of it 🔥"],medium:['Exploring new creative directions.','Reflecting on recent industry developments.','Working on some exciting projects.','Appreciating the current moment.','Appreciate your message, {player}.','Caught up with your recent update.','Interesting perspective you shared.','Thanks for reaching out.'],low:['Moving forward.','Stay focused.','Maintaining momentum.','Noted.','Received.','Acknowledged.','Understood.']};
+// In the Realms a message is a letter by raven, and the answer comes back the same way.
+const VICE_REPLIES={high:['Your raven made me laugh out loud in the taproom. Write again soon.','Ride out with me when the snow clears, {player}. I mean it.','I kept your letter. Don’t tell anyone.','Already planning our next quest. You’re in it.','Come to supper when you’re next in town. I’ll set a place.'],medium:['Got your raven, {player}. Thank you.','Busy week on the road. I’ll write properly soon.','Good to hear from you.','I heard about your last deed. Well done.','Thanks for the letter.','Safe roads, {player}.','Interesting news. I’ll think on it.','My squire read me your letter. Kind words.'],low:['Noted.','Received.','I have no time for letters.','Hm.','Understood.','Don’t write again unless it matters.','Very well.']};
 export function sendMessage(s,npcId,text){
  const n=findNPC(s,npcId)||I.fail('They left.'),c=String(text||'').trim();if(!c)I.fail('Write a message first.');
  const add=(from,content)=>s.x.messages.push({id:`m${s.nextId++}`,npcId:n.id,from,content,week:s.week,read:from==='player'});
  add('player',c);
  const sc=score(n),tier=sc>=75?'high':sc>=25?'medium':'low';
- add('npc',I.pick(s,REPLIES[tier]).replace('{player}',s.player.name));
- if(sc>=85&&I.rng(s)<.2)add('npc',`${n.isLoveInterest?'Would you like to':'How about we'} catch up properly sometime?`);
+ const vice=inVice(s);
+ add('npc',I.pick(s,(vice?VICE_REPLIES:REPLIES)[tier]).replace('{player}',s.player.name));
+ if(sc>=85&&I.rng(s)<.2)add('npc',vice?`${n.isLoveInterest?'Would you like to':'How about we'} share a cup at The Prancing Pony sometime?`:`${n.isLoveInterest?'Would you like to':'How about we'} catch up properly sometime?`);
 }
 export function readChat(s,npcId){for(const m of s.x.messages)if(m.npcId===npcId)m.read=true;}
 export function chats(s){
@@ -175,13 +192,13 @@ export function deleteTikTok(s,id){s.tiktok.posts=s.tiktok.posts.filter(p=>p.id!
 export const POST_ENERGY=5;
 export function createPost(s,caption,collaboratorIds=[],{energy=POST_ENERGY}={}){
  I.active(s);if(s.energy.current<energy)I.fail(`You need ${energy} energy to post.`);
- const name=String(caption||'').trim()||I.withNames(s,()=>generateSocialMediaCaption());
+ const name=String(caption||'').trim()||I.withNames(s,()=>inVice(s)?generateViceCaption():generateSocialMediaCaption());
  const collaborators=collaboratorIds.map(id=>findNPC(s,id)).filter(Boolean).map(n=>({id:n.id,name:n.name,role:n.role,fans:n.fans,quality:n.quality,genre:n.genre}));
  const p={id:`p${s.nextId++}`,type:'Content Creation',name,isPlayerPackage:true,isReleased:false,salesMultiplier:.06,priceMultiplier:.008,totalFutureSales:0,collaborators,royalties:{},hype:0,hypeIds:[],isSingle:false,playerPercentage:100,currentPosition:500,lastPosition:null,peakPosition:500,weeksAtPeak:0,weeksOnChart:0,movement:'new',possibleWeeklySales:0,weeklySales:[],totalSales:0,weeksOut:0,childPackageIds:[],genre:'social',releaseDate:null,setList:[],venues:[],isFinished:false};
  s.energy.current-=energy;s.packages.unreleased.push(p);I.releasePackage(s,p);
  return p;
 }
-export const suggestCaption=s=>I.withNames(s,()=>generateSocialMediaCaption());
+export const suggestCaption=s=>I.withNames(s,()=>inVice(s)?generateViceCaption():generateSocialMediaCaption());
 export function deletePost(s,id){const p=s.packages.released.find(x=>x.id===id&&x.type==='Content Creation')||I.fail('That post is gone.');s.packages.released=s.packages.released.filter(x=>x!==p);}
 // npcSlice: each week up to 3 artists (8% each, not in the last 4 weeks) post on Instagram.
 function npcPosts(s){

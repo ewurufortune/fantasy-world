@@ -37,7 +37,7 @@ export const HOME_GAP=2,HOME_CHANCE=.7;
 export const SIZES={small:.01,medium:.05,big:.15},MIN_ASK=1000;
 export const FRIENDS_AT=3;
 // Who posts the gossip.
-const GOSSIP={author:'PopTea Daily',handle:'@popteadaily',fans:24000000,verified:true};
+const GOSSIP={author:'The Daily Prophet',handle:'@dailyprophet',fans:24000000,verified:true};
 
 const M=n=>I.money(n);
 const fail=m=>I.fail(m);
@@ -114,15 +114,15 @@ function context(s,th,scene,req,lines){
   else if(x<0){const h=hurt(s,[{stat,amount:-x}]);if(h.lost[0])lines.push(`${name} −${h.lost[0].amount} XP`);}
  };
  const c={
-  me,first:String(them).split(' ')[0],name:them,amount:req?.amount||0,song:latestSong(s),label:s.recordLabel?.contract?.label||'the label',
+  me,first:String(them).split(' ')[0],name:them,amount:req?.amount||0,song:latestSong(s),label:s.recordLabel?.contract?.label||'your patron house',
   small:askAmount(s,'small'),fee:Stories.usualFee(s),roll:()=>rand(s),
   cost(n,why){n=Math.round(n);s.player.money-=n;lines.push(`−${M(n)}${why?` for ${why}`:''}`);},
   earn(n,why){n=Math.round(n);s.player.money+=n;lines.push(`+${M(n)}${why?` ${why}`:''}`);},
   fame:x=>xp('fame',x),celeb:x=>xp('celebrity',x),sq:x=>xp('starQuality',x),
-  fans(x){const a=Math.max(1,audience(s));if(x>0){boostAudience(s,a*x,`${them} talked you up`);lines.push(x>=.1?'Your fans like you a lot more':'Your fans like you more');}
-   else if(x<0){coolAudience(s,a*-x,`${them} talked you down`);lines.push(x<=-.08?'Your fans like you a lot less':'Your fans like you a little less');}},
-  gossip(headline){if(s.social)tweet(s,GOSSIP.author,headline,GOSSIP);lines.push(`On the gossip pages: “${headline}”`);},
-  post(text){if(s.social)tweet(s,them,text,{fans:th.fans||Math.round(2000+rand(s)*40000)});lines.push(`${them} posted about you on X`);},
+  fans(x){const a=Math.max(1,audience(s));if(x>0){boostAudience(s,a*x,`${them} talked you up`);lines.push(x>=.1?'Your bannermen like you a lot more':'Your bannermen like you more');}
+   else if(x<0){coolAudience(s,a*-x,`${them} talked you down`);lines.push(x<=-.08?'Your bannermen like you a lot less':'Your bannermen like you a little less');}},
+  gossip(headline){if(s.social)tweet(s,GOSSIP.author,headline,GOSSIP);lines.push(`In the Daily Prophet: “${headline}”`);},
+  post(text){if(s.social)tweet(s,them,text,{fans:th.fans||Math.round(2000+rand(s)*40000)});lines.push(`${them} sent ravens about you across the Realms`);},
   bond(n){
    const e=known(s,th.celebId);if(!e||e.tie==='feud')return;
    const before=e.tie;e.bond=Math.max(0,(e.bond||0)+n);
@@ -142,7 +142,7 @@ function context(s,th,scene,req,lines){
  };
  return c;
 }
-const latestSong=s=>[...(s.packages?.released||[])].filter(p=>p.type==='Studio Recording').sort((a,b)=>(b.releaseWeek??0)-(a.releaseWeek??0))[0]?.name||'your new song';
+const latestSong=s=>[...(s.packages?.released||[])].filter(p=>p.type==='Studio Recording').sort((a,b)=>(b.releaseWeek??0)-(a.releaseWeek??0))[0]?.name||'your new ballad';
 const sceneOf=id=>SCENES.find(x=>x.id===id)||HOME_SCENES.find(x=>x.id===id);
 
 // ---- the people from your backstory (classic-data/hometown.js) ----
@@ -273,8 +273,8 @@ function ask(s,sc,who,key,during){
 
 // ---- answering ----
 function find(s,threadId,msgId){
- const th=MS(s).threads.find(t=>t.id===threadId)||fail('That conversation is gone.');
- const msg=th.msgs.find(x=>x.id===msgId)||fail('That message is gone.');
+ const th=MS(s).threads.find(t=>t.id===threadId)||fail('Those letters are gone.');
+ const msg=th.msgs.find(x=>x.id===msgId)||fail('That letter is gone.');
  if(!msg.request)fail('There is nothing to answer.');
  if(msg.request.status!=='pending')fail('You already answered that.');
  return {th,msg,req:msg.request};
@@ -311,12 +311,12 @@ export function declineRequest(s,threadId,msgId){
 // No answer in time: it counts as a no. They react, and the refusal's consequence happens (or the scene's own).
 function expire(s,th,msg){
  const req=msg.request;req.status='ignored';
- if(req.story){add(s,th,'them',req.ignored||'Fine. Everybody is about to hear my side.',{},true);add(s,th,'system','',{result:[`You left ${th.name} on read, so it counts as a no.`,`${th.name} is going public. It's a feud now: beat them at the fire pins on the map.`]},true);return;}
+ if(req.story){add(s,th,'them',req.ignored||'Fine. Everybody is about to hear my side.',{},true);add(s,th,'system','',{result:[`You never answered ${th.name}'s letter, so it counts as a no.`,`${th.name} is telling every tavern their side. It's a feud now: find them by the 🔥 on the map and beat them.`]},true);return;}
  const sc=sceneOf(req.scene);if(!sc)return;
  const lines=[],c=context(s,th,sc,req,lines),ig=sc.ignored||{};
  for(const t of (ig.reply||sc.no.reply)?.(c)||[])add(s,th,'them',t,{},true);
  const fx=ig.fx===undefined?sc.no.fx:ig.fx;fx?.(c);
- lines.unshift(`You left ${th.name} on read, so it counts as a no.`);
+ lines.unshift(`You never answered ${th.name}'s letter, so it counts as a no.`);
  if(lines.length===1)lines.push('Nothing else happens.');
  add(s,th,'system','',{result:lines},true,true);
 }
@@ -340,7 +340,7 @@ function answerStory(s,th,msg,req,choice){
  }else{
   Stories.answer(s,req.story,'deny');req.status='declined';
   add(s,th,'me',req.no);add(s,th,'them','You are going to regret saying that.');
-  lines.push(`${th.name} is going public. It's a feud now: beat them at the fire pins on the map.`);
+  lines.push(`${th.name} is telling every tavern their side. It's a feud now: find them by the 🔥 on the map and beat them.`);
  }
  th.unread=0;add(s,th,'system','',{result:lines});
  return {lines};
@@ -365,7 +365,7 @@ export function messagesWeek(s,result){
   // A storyline answered or settled some other way is over here too.
   if(req.story&&!Stories.activeStories(s).some(x=>x.key===req.story&&x.stage==='asked')){expire(s,th,msg);continue;}
   if(s.week>=req.due){if(!req.story)expire(s,th,msg);continue;}
-  if(!req.nudged&&s.week-msg.week>=NUDGE_WEEKS){req.nudged=true;add(s,th,'them',sceneOf(req.scene)?.nudge||'Hello?? I know you saw my message.',{},true);}
+  if(!req.nudged&&s.week-msg.week>=NUDGE_WEEKS){req.nudged=true;add(s,th,'them',sceneOf(req.scene)?.nudge||'Did my letter reach you? I know it did.',{},true);}
  }
  const triggers=moments(s,result);
  homeWeek(s,triggers);
@@ -386,7 +386,7 @@ export const unread=s=>MS(s).threads.reduce((n,t)=>n+(t.unread||0),0);
 export function readThread(s,id){const th=MS(s).threads.find(t=>t.id===id);if(th)th.unread=0;}
 export function deleteThread(s,id){
  const m=MS(s),th=m.threads.find(t=>t.id===id);if(!th)return;
- if(th.msgs.some(x=>x.request?.status==='pending'))fail('Answer their request before you delete this conversation.');
+ if(th.msgs.some(x=>x.request?.status==='pending'))fail('Answer their letter before you burn these.');
  m.threads=m.threads.filter(t=>t.id!==id);
 }
 /** Weeks left before a pending request counts as a no. */

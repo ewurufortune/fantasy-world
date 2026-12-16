@@ -62,8 +62,8 @@ test('checking in clears your bookings, empties your energy and finishes at Next
  s.star.offers.push({key:'b2',id:'magazine-cover',tier:0,place:'backlot'});
  Wl.ensureWellness(s).burnout=80;
  const r=S.doMove(s,'wellness.rehab','wellness');
- assert.match(r.note,/Ruth Calloway takes your phone/);
- assert.match(r.note,/1 booking is cancelled/);
+ assert.match(r.note,/Mother Hesta takes your sword/);
+ assert.match(r.note,/1 booking is called off/);
  assert.equal(s.energy.current,0);
  assert.equal(Wl.inRehab(s),true);
  assert.ok(!s.star.offers.some(o=>o.key==='b1'));assert.ok(s.star.offers.some(o=>o.key==='b2'));

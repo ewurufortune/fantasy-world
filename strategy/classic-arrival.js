@@ -37,6 +37,6 @@ export const ownsPlane=s=>(s.player?.properties||[]).some(isPlane);
 /** Makes one of your cars, or the helicopter, the ride every entrance shows you arriving in. */
 export function setPrimaryRide(s,id){
  const ride=ridesOf(s).find(r=>r.id===id);
- if(!ride)throw new Error('That isn’t one of your vehicles.');
+ if(!ride)throw new Error('That isn’t one of your rides.');
  s.player.primaryRide=id;return ride;
 }

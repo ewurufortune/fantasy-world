@@ -1194,7 +1194,7 @@ export function socialOptions(s,celebId){
  ensureStar(s);
  const c=CELEBS.get(celebId),e=circleOf(s,celebId),tie=isPartner(s,celebId)?'dating':e?.tie||'';
  if(tie==='feud')return [{id:'makeup',icon:'🕊️',name:'Offer a truce',energy:5,xp:0,wait:0}];
- return [...STAR.social.filter(x=>x.id==='chat'||x.id==='photo'||(x.id==='date'&&tie==='friends')||(x.id==='breakup'&&tie==='dating')).map(x=>({...x,energy:SOCIAL_ENERGY[x.id],xp:Math.round(x.xp*gradeXp(c.grade)),wait:x.id==='chat'||x.id==='photo'?cooldownLeft(s,`social:${x.id}:${celebId}`):0})),
+ return [...STAR.social.filter(x=>x.id==='chat'||x.id==='photo'||(x.id==='date'&&tie==='friends'&&Love.canRomance(c))||(x.id==='breakup'&&tie==='dating')).map(x=>({...x,energy:SOCIAL_ENERGY[x.id],xp:Math.round(x.xp*gradeXp(c.grade)),wait:x.id==='chat'||x.id==='photo'?cooldownLeft(s,`social:${x.id}:${celebId}`):0})),
   ...(tie!=='dating'&&e?[{id:'feud',icon:'😤',name:'Start a public feud',energy:5,xp:0,wait:0}]:[])];
 }
 /** Talk, a photo together, asking them out or breaking up with someone at the place you're at. */
@@ -1211,6 +1211,7 @@ export function social(s,kind,celebId,at){
  if(act.needs.length&&!act.needs.includes(tie))I.fail(kind==='date'?`You and ${c.name} aren't friends yet.`:`You and ${c.name} aren't together.`);
  // Who's within your reach: nobody more than two grades above you talks to you until you've been introduced.
  if(gap>2&&!e)I.fail(`${c.name}'s people step in: "Not right now." You need someone to introduce you first.`);
+ if(kind==='date'&&!Love.canRomance(c))I.fail(`${c.name} is sworn to the road ahead, not to romance. Keep them as a friend.`);
  if(kind==='date'&&gap>1)I.fail(`${c.name} only dates people at their level. Climb a grade first.`);
  const key=`social:${kind}:${celebId}`;
  if((kind==='chat'||kind==='photo')&&cooldownLeft(s,key))I.fail(`You've already done that with ${c.name} this week.`);
