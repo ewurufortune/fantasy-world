@@ -4,7 +4,7 @@
 //
 // tex: linen | wool | velvet | leather | brocade. trimKind: plain | brocade | embroidery | fur | leather.
 // neck: laced | v | buttoned. capelet: a hood down with a short cape over the shoulders (the gugel), dag = dagged edge.
-// sleeve (forearm, past the arm's outline): full | trumpet | wide | angel | bag. upper: puff (slashed) | tippet.
+// sleeve (forearm, past the arm's outline): full | trumpet | wide | angel | bag. upper: puff (slashed).
 // belt: rope | leather | gold | sash, hang: pouch, knife, scroll, keys. hem: skirt length (560 knee, 566 longest).
 const wool=(base,light,dark)=>({tex:'wool',base,light,dark,fold:'rgba(0,0,0,.22)'});
 export const GARMENTS=[
@@ -26,7 +26,7 @@ export const GARMENTS=[
   trim:'#2e1d12',trimKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#2a1a10',hang:[{kind:'pouch',at:.25},{kind:'knife',at:.8}],hem:520,cuffKind:'leather'},
  {id:'dornish-kaftan',sleeve:'wide',lining:'#b4521e',name:'Dornish Sand Kaftan',tex:'linen',base:'#d9b77a',light:'rgba(255,245,215,.9)',dark:'rgba(120,80,30,.8)',fold:'rgba(110,70,20,.2)',
   trim:'#b4521e',trimKind:'embroidery',thread:'gold',neck:'v',under:'#f2e7cf',belt:'sash',sash:'#c4561f',hem:566},
- {id:'highgarden-kirtle',upper:'tippet',tippet:'#7a2338',name:'Highgarden Rose Kirtle',...wool('#b2475e','rgba(255,190,200,.6)','rgba(60,10,20,.7)'),trim:'#5f1a2a',trimKind:'embroidery',thread:'gold',
+ {id:'highgarden-kirtle',name:'Highgarden Rose Kirtle',...wool('#b2475e','rgba(255,190,200,.6)','rgba(60,10,20,.7)'),trim:'#5f1a2a',trimKind:'embroidery',thread:'gold',
   neck:'laced',chest:'lacedbodice',lace:'#f0dca0',belt:'gold',tail:true,hem:566,flare:10},
  {id:'braavosi-houppelande',sleeve:'bag',name:'Braavosi Merchant Houppelande',tex:'brocade',base:'#1f5b5a',light:'rgba(160,230,220,.8)',dark:'rgba(0,20,20,.7)',fold:'rgba(0,0,0,.28)',
   trim:'#7a5a2a',trimKind:'fur',fur:'#8a6a48',neck:'buttoned',belt:'gold',hang:[{kind:'keys',at:.78},{kind:'pouch',at:.24}],hem:566,cuffKind:'fur'},

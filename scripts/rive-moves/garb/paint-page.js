@@ -271,7 +271,7 @@ function drawBoot(g,b,W,H,part,B){if(/Boot$/.test(part))b=wholeFoot(b,W,H);const
 // ---------- Sleeve styles beyond the arm's own outline ----------
 // Fitted sleeves are the limb pieces above. These are separate pictures fixed to the forearm (sleeve) or upper arm
 // (upper) and drawn past the outline: trumpet and wide bell sleeves, the long hanging angel sleeve, the houppelande's
-// bagpipe sleeve, full sleeves gathered into a cuff, the doublet's slashed puff and the cotehardie's elbow tippet.
+// bagpipe sleeve, full sleeves gathered into a cuff, and the doublet's slashed puff.
 // Shapes are laid out in the limb's own frame (h across, t along, from its measured outline), so they suit both arms.
 function drawStyledSleeve(g,box,refImg,part,G){const W=box[2]*S,H=box[3]*S;const [rc,rg]=mk(W,H);inRef(rg,box);rg.drawImage(refImg,0,0);
  const F=limbFrame(rc,W,H);const L=F.t1-F.t0;const upper=/Upper/.test(part),kind=upper?G.upper:G.sleeve;
@@ -315,16 +315,7 @@ function drawStyledSleeve(g,box,refImg,part,G){const W=box[2]*S,H=box[3]*S;const
    after=()=>{q.save();outline();q.clip();for(const f of [-.95,-.45,.05,.55,1.0]){const x=cm+f*wm*.95,wd=wm*.2;q.fillStyle=G.slash||'#e8c56a';q.beginPath();q.moveTo(x,F.t0+L*.04);q.quadraticCurveTo(x+wd,F.t0+L*.25,x,tb-L*.04);q.quadraticCurveTo(x-wd,F.t0+L*.25,x,F.t0+L*.04);q.fill();
      q.strokeStyle='rgba(0,0,0,.35)';q.lineWidth=.8*S;q.stroke();}
     q.beginPath();q.rect(cm-wm*1.2,tb-L*.05,wm*2.4,L*.05);q.clip();trim(q,cm-wm*1.3,tb-L*.05,cm+wm*1.3,tb,G,G.trimKind);q.restore();};
-   for(const f of [-.7,-.2,.3,.8])folds.push([[cm+f*wm*.6,F.t0],[cm+f*wm*1.2,tb]]);}
-  else if(kind==='tippet'){const [,,ce,we]=row(F.t1-L*.06);const tipC=G.tippet||G.trim;
-   // The band round the elbow, and the long tippet hanging from the back of it, straight down whatever the arm's angle.
-   const band=()=>{q.beginPath();q.rect(ce-we*1.12,F.t1-L*.13,we*2.24,L*.12);};
-   const P=(h,t)=>[F.mx+h*F.nx+t*F.ex,F.my+h*F.ny+t*F.ey];const [ax,ay]=P(ce-we*.7,F.t1-L*.06),len=L*1.3,tw2=we*.85;
-   outline=band;
-   after=()=>{q.setTransform(1,0,0,1,0,0);q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=3*S;q.shadowOffsetX=1.5*S;
-    q.beginPath();q.moveTo(ax-tw2,ay);q.bezierCurveTo(ax-tw2*1.2,ay+len*.4,ax-tw2*.9,ay+len*.8,ax-tw2*.2,ay+len);q.bezierCurveTo(ax+tw2*.4,ay+len*.8,ax+tw2*.8,ay+len*.4,ax+tw2,ay);q.closePath();
-    const gr=q.createLinearGradient(ax-tw2,0,ax+tw2,0);gr.addColorStop(0,shade(tipC,-.5));gr.addColorStop(.55,shade(tipC,.15));gr.addColorStop(1,shade(tipC,-.35));q.fillStyle=gr;q.fill();q.restore();
-    F.local(q);q.save();band();q.clip();trim(q,ce-we*1.3,F.t1-L*.13,ce+we*1.3,F.t1-L*.01,G,G.trimKind);q.restore();};}}
+   for(const f of [-.7,-.2,.3,.8])folds.push([[cm+f*wm*.6,F.t0],[cm+f*wm*1.2,tb]]);}}
  if(!outline)return c;
  // Cloth, weave and folds in the limb's frame, then the trims, then light it row by row.
  q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=3*S;q.shadowOffsetY=1.5*S;outline();q.fillStyle=G.base;q.fill();q.restore();
