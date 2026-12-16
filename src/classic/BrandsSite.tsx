@@ -145,7 +145,7 @@ function Moodboard({game,type}:{game:any;type:Type}){
  return <View style={st.board}>
   <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
    <View style={[st.dot,{backgroundColor:live?CLAY:MUTE}]}/>
-   <Text style={[st.boardEyebrow,type.script]}>{live?`${live} BATCH${live===1?'':'ES'} IN THE SHOPS`:`WEEK ${game.week} · NOTHING IN THE SHOPS`}</Text>
+   <Text style={[st.boardEyebrow,type.script]}>{live?`${live} BATCH${live===1?'':'ES'} IN THE SHOPS`:'NOTHING IN THE SHOPS YET'}</Text>
   </View>
   <Text style={[st.boardLine1,type.serif]}>{pieces.length?'Your latest batches':'Your bannermen are your first buyers'}</Text>
   <Text style={st.boardLine2}>{pieces.length?'What the shops are selling for you right now.':'Put your sigil on something and sell it to the folk who sing of your deeds.'}</Text>
@@ -277,7 +277,7 @@ function Studio({game,act,setToast,open,type,onClose,onMade}:{game:any;act:P['ac
     {!label?<>
      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={st.roomBody}>
       <Text style={[st.roomLabel,type.script]}>NAME THE LINE</Text>
-      <TextInput accessibilityLabel="Line name" placeholder="Butterbur's Best, Wolfsbane Mead…" placeholderTextColor={V.dim} selectionColor={CLAY_DEEP} value={name} maxLength={60} onChangeText={setName} returnKeyType="done" style={[st.nameInput,type.serif]}/>
+      <TextInput accessibilityLabel="Line name" placeholder="Wolfsbane Mead" placeholderTextColor={V.dim} selectionColor={CLAY_DEEP} value={name} maxLength={60} onChangeText={setName} returnKeyType="done" style={[st.nameInput,type.serif]}/>
       <Text style={[st.roomLabel,type.script,{marginTop:8}]}>WHAT WILL YOU MAKE?</Text>
       <View style={st.grid}>{L.BRAND_TYPES.map((t:string)=><Pressable key={t} accessibilityRole="radio" accessibilityState={{checked:kind===t}} onPress={()=>{tapHaptic('selection');setKind(t);}} style={[st.typeTile,kind===t&&st.typeOn]}><ProductPreview type={t} name={name} height={84}/><Text style={[st.typeName,type.display]}>{wareName(t).toUpperCase()}</Text></Pressable>)}</View>
      </ScrollView>

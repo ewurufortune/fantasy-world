@@ -69,8 +69,8 @@ export function SigilWare({type,design,name,height=120,style}:{type:string;desig
  if(isFlask(type)){
   const ci=Math.max(0,COLORS.indexOf(d.color)),cap=Math.min(5,Math.max(0,d.capShape||0)),capI=Math.max(0,CAPS.indexOf(d.capColor));
   art=<View style={{width:height*.83,height}}>
-   <Image accessible={false} source={bottleArt[shape][ci]} resizeMode="contain" style={StyleSheet.absoluteFill as any}/>
-   <Image accessible={false} source={capArt[cap][capI]} resizeMode="contain" style={StyleSheet.absoluteFill as any}/>
+   <Image accessible={false} source={bottleArt[shape][ci]} resizeMode="contain" style={{position:'absolute',left:0,top:0,width:height*.83,height}}/>
+   <Image accessible={false} source={capArt[cap][capI]} resizeMode="contain" style={{position:'absolute',left:0,top:0,width:height*.83,height}}/>
    <View style={{position:'absolute',left:'32%',right:'32%',top:'52%',height:height*.15,borderRadius:d.labelStyle===2?height:2,backgroundColor:d.labelStyle===1?'transparent':d.labelStyle===2?'#251a2bee':'#fffcf1f2',borderWidth:d.labelStyle===1?0:1,borderColor:d.accent,alignItems:'center',justifyContent:'center'}}>
     <Text numberOfLines={1} adjustsFontSizeToFit style={{fontFamily:F.display,fontSize:9*S,color:ink}}>{d.monogram?mark:label||'Your sigil'}</Text>
    </View>

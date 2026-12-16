@@ -1,4 +1,4 @@
-import {Image,Pressable,ScrollView,StyleSheet,View} from 'react-native';
+import {Image,Pressable,ScrollView,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {LinearGradient} from '../../RoundedLinearGradient';
 import Text from '../../CampaignText';
 import {tapHaptic} from '../../haptics';
@@ -85,14 +85,16 @@ function Purse({game,worth,hall,onPress}:{game:any;worth:any;hall?:any;onPress:(
  const ledger:[string,string][]=rows.map(r=>[r.label,goldShort(r.value)]);
  if(fees)ledger.push(['Upkeep a week',`-${goldShort(fees)}`]);
  const art=hall?(fantasyLook(hall) as any).source:FRONTS.home.img;
+ // The painting is 3:2; show its middle band (the building's front and sign) across the card.
+ const {width}=useWindowDimensions(),artW=Math.min(width,520)-8-38,artH=artW/1.5;
  return <Pressable accessibilityRole="button" accessibilityLabel={`Your purse, ${goldShort(worth.total)}. Open what you own`} onPress={onPress} style={({pressed})=>[s.purse,pressed&&{backgroundColor:V.plush}]}>
   <View style={{alignItems:'center',gap:4}}>
    <Kicker color={V.chrome}>Your purse</Kicker>
    <Text style={s.money}>{goldShort(worth.total)}</Text>
    <Kicker color={V.mute}>Gold in hand and all you own, at what you paid</Kicker>
   </View>
-  <View style={s.hero}>
-   <Image accessible={false} source={art} resizeMode="cover" style={{position:'absolute',left:0,right:0,top:-24,aspectRatio:1.5}}/>
+  <View style={[s.hero,{height:Math.round(artH*.78)}]}>
+   <Image accessible={false} source={art} resizeMode="cover" style={{position:'absolute',left:0,top:-artH*.08,width:artW,height:artH}}/>
    <LinearGradient colors={['rgba(20,12,6,0)','rgba(20,12,6,.72)']} style={StyleSheet.absoluteFill as any}/>
    <Text numberOfLines={2} style={s.heroCaption}>{hall?`${hall.name} · your hall`:'A room above The Prancing Pony, Bree. Rented by the week.'}</Text>
   </View>
