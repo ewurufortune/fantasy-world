@@ -40,7 +40,7 @@ const AGE_NOTE:[number,string][]=[
  [19,'Barely old enough to swear an oath. Nobody in Bree knows your name yet, and every road is still open.'],
  [23,'The age most sellswords take their first contract. Old enough to be trusted with a blade, young enough to be underestimated.'],
  [27,'A few hard winters behind you, and a much clearer idea of which songs you want sung about you.'],
- [31,'Later than most. The young squires will call you old, right up until you pass them in the Hall of Heroes.'],
+ [31,'Later than most. The young squires will call you old, right up until you pass them in the lists.'],
  [35,'Setting out when others hang up their swords. You know exactly who you are, and so will the bards.'],
 ];
 const ageNote=(a:number)=>(AGE_NOTE.find(([max])=>a<=max)||AGE_NOTE[AGE_NOTE.length-1])[1];

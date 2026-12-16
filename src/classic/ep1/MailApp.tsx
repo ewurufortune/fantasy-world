@@ -177,7 +177,7 @@ export function MailSheet({game,act,visible,onClose}:{game:any;act:P['act'];visi
       {shown.length===0?<View style={r.empty}>
        <WaxSeal name={unreadOnly&&emails.length?'Opened':'Letters'} size={84} broken={!!(unreadOnly&&emails.length)}/>
        <Text style={r.emptyTitle}>{unreadOnly&&emails.length?'Every seal is broken':'No letters yet'}</Text>
-       <Text style={r.emptySub}>{unreadOnly&&emails.length?'You have read every letter that came.':'Word from the great houses, the Tourney heralds at King’s Landing and the bards of the Hall of Heroes comes here, sealed in wax.'}</Text>
+       <Text style={r.emptySub}>{unreadOnly&&emails.length?'You have read every letter that came.':'Word from the great houses, the Tourney heralds at King’s Landing and the bards comes here, sealed in wax.'}</Text>
        {unreadOnly&&emails.length?<Pressable accessibilityRole="button" onPress={()=>setUnreadOnly(false)} style={r.emptyButton}><Text style={r.emptyButtonText}>Show every letter</Text></Pressable>:null}
       </View>:groups.map(g=><View key={g.title}>
        <Text style={r.section}>{g.title}</Text>

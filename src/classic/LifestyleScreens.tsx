@@ -5,16 +5,10 @@ import {GameButton} from '../GameUI';
 import * as Lifestyle from '../../strategy/classic-lifestyle.js';
 import {BackArrow,num,usd,dateLabel,s,Chip,Chips,Section,Card,Empty,type P} from './ui';
 
-// Classic phase 5 screens. Shopping, Your Brands and IMDb are apps on the Apps tab; the Lifestyle tab is a dashboard of them (./LifestyleDashboard.tsx).
+// Classic phase 5 screens. Shopping and Your Brands were removed (Fortune, December 2026); IMDb is an app on the Apps tab.
 // This file keeps the tour sponsor and documentary panels and the award-show outfit fitting.
 const L:any=Lifestyle;
 const pct=(n:number)=>`${Math.round(n*100)}%`;
-
-// ---------- Shopping app (the Aurelle luxury house): ./LuxuryStore.tsx ----------
-export {LuxuryStore} from './LuxuryStore';
-
-// ---------- Your Brands app (the player's own labels): ./BrandsSite.tsx ----------
-export {BrandsSite} from './BrandsSite';
 
 // IMDb lives in ./ep1/ImdbApp.tsx, drawn like the real site.
 
