@@ -11,7 +11,6 @@ import {cachedPose,requestPose,PoseRenderer,type Pose} from '../PortraitCache';
 import {Stage} from './frames/Stage';
 import {poseAt} from './places/snap';
 import {DealBox} from './CityScreens';
-import {F,V} from './vice/theme';
 import type {LocationId} from '../location-assets';
 import type {Appearance} from '../character-types';
 
@@ -19,15 +18,12 @@ import type {Appearance} from '../character-types';
 // left, you below it on the right, turned to face each other. Plain gradients behind you both, no rooms.
 // The two people are still pictures (cached poses, PortraitCache), not live characters: a live character is its own
 // WebView holding the 57 MB character file, while a picture is one small PNG that's on disk after the first call.
-// Fantasy World: there are no phones in the Realms. A "call" is a sending: the caller's likeness shimmering in a
-// megascope glass, so you see each other across the miles. No phone poses either (src/character.mjs story actions):
-// 23 'Suspicious look around' while the glass shimmers, 22 'Whisper / lean closer' for the caller and 1 'Listening
-// idle' for you once you answer.
-const CHECKING_PHONE=23,ON_A_CALL=22,LISTENING=1;
+// Story actions (src/character.mjs): 24 'Checking phone' while it rings, 37 'On a call' once it's answered.
+const CHECKING_PHONE=24,ON_A_CALL=37;
 // The slash runs from this far down the left edge to this far down the right edge. The caller's panel is the wedge
 // above it (tall on the left, where they stand); yours is the wedge below it (tall on the right, where you stand).
 const LEFT_Y=.6,RIGHT_Y=.3;
-const CALLER_BG=['#7FA7D9','#3A4F8F','#1B1F45'] as const,YOU_BG=['#F0C77A','#B4743A','#4A2814'] as const;
+const CALLER_BG=['#ff8fb8','#b04a9a','#5a2470'] as const,YOU_BG=['#7fd8ff','#3d74c9','#26265e'] as const;
 
 export type CallSide={name:string;look:Appearance;
  /** Where they are (kept for callers; the picture no longer paints the room). */room?:LocationId;seated?:boolean};
@@ -76,12 +72,12 @@ function Caption({text,sub,style,tone}:{text:string;sub?:string;style:any;tone:'
  </View>;
 }
 
-/** "A SENDING!" lettering that shivers while the glass shimmers. */
+/** "RING! RING!" lettering that shakes while the phone rings. */
 function Ring({style}:{style:any}){
  const shake=useRef(new Animated.Value(0)).current;
  useEffect(()=>{const loop=Animated.loop(Animated.sequence([...[1,-1,1,-1,0].map(v=>Animated.timing(shake,{toValue:v,duration:60,useNativeDriver:true})),Animated.delay(520)]));loop.start();return ()=>loop.stop();},[shake]);
  return <Animated.View pointerEvents="none" style={[style,{transform:[{rotate:'-12deg'},{translateX:shake.interpolate({inputRange:[-1,1],outputRange:[-4,4]})}]}]}>
-  <Text style={cs.ring}>A SENDING!</Text><Text style={[cs.ring,{fontSize:20,marginLeft:26,marginTop:-2}]}>the glass shimmers</Text>
+  <Text style={cs.ring}>RING!</Text><Text style={[cs.ring,{fontSize:26,marginLeft:26,marginTop:-6}]}>RING!</Text>
  </Animated.View>;
 }
 
@@ -100,10 +96,9 @@ export function PhoneCall({caller,you,beats,deal,tier,count,onYes,onNo,onDecline
  const insets=useSafeAreaInsets();
  // Ask for all three pictures up front (yours answering comes right after the ring), caller first.
  const callerPose=useMemo(()=>poseFor(ON_A_CALL),[]),ringPose=useMemo(()=>poseFor(CHECKING_PHONE),[]);
- const listenPose=useMemo(()=>poseFor(LISTENING),[]);
- const callerUri=usePose(caller.look,callerPose),ringUri=usePose(you.look,ringPose),talkUri=usePose(you.look,listenPose);
+ const callerUri=usePose(caller.look,callerPose),ringUri=usePose(you.look,ringPose),talkUri=usePose(you.look,callerPose);
  const youUri=answered?talkUri:ringUri;
- const callerAction={id:ON_A_CALL,sequence:0},youAction={id:answered?LISTENING:CHECKING_PHONE,sequence:0};
+ const callerAction={id:ON_A_CALL,sequence:0},youAction={id:answered?ON_A_CALL:CHECKING_PHONE,sequence:0};
  const nameTop=insets.top+64;
  return <View style={{flex:1,backgroundColor:'#14101c'}} onLayout={e=>{const {width,height}=e.nativeEvent.layout;setSize({w:width,h:height});}}>
   {w?<>
@@ -129,13 +124,13 @@ export function PhoneCall({caller,you,beats,deal,tier,count,onYes,onNo,onDecline
   </>:null}
   <PoseRenderer/>
   <InsetView edges={['top']} pointerEvents="box-none" style={cs.top}>
-   <View style={cs.pill}><Text style={cs.pillText}>🔮 {answered?'In the glass':'A sending'}{count?` · ${count}`:''}</Text></View>
+   <View style={cs.pill}><Text style={cs.pillText}>📞 {answered?'On the line':'Incoming call'}{count?` · ${count}`:''}</Text></View>
    {onLater?<Pressable accessibilityRole="button" onPress={onLater} style={({pressed})=>[cs.pill,{opacity:pressed?.8:1}]}><Text style={cs.pillText}>Later ›</Text></Pressable>:null}
   </InsetView>
   <InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
    {!answered?<View style={cs.ringBar}>
-    <CallButton label="Cover the glass" color="#8E1F17" glyph="✕" onPress={onDecline}/>
-    <CallButton label="Look in" color="#2D4F94" glyph="🔮" onPress={()=>setAnswered(true)}/>
+    <CallButton label="Decline" color="#e8434f" glyph="✕" onPress={onDecline}/>
+    <CallButton label="Answer" color="#36c46b" glyph="📞" onPress={()=>setAnswered(true)}/>
    </View>:<>
     {last?<DealBox deal={deal}/>:null}
     <GameDialog side={.22} speaker={caller.name} character={{celebrityTier:tier}} message={beats[beat]} label="Continue" onContinue={()=>setBeat(Math.min(beat+1,beats.length-1))}
@@ -154,14 +149,14 @@ function CallButton({label,color,glyph,onPress}:{label:string;color:string;glyph
 
 const cs=StyleSheet.create({
  top:{position:'absolute',top:0,left:0,right:0,flexDirection:'row',justifyContent:'space-between',paddingHorizontal:12,paddingTop:10},
- pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:16,backgroundColor:'#1E140Ccc',borderWidth:1,borderColor:'#C9A14A88'},
- pillText:{fontFamily:F.caps,color:'#F6E3C4',fontSize:12.5,letterSpacing:.4},
- caption:{position:'absolute',maxWidth:'62%',paddingHorizontal:10,paddingVertical:5,backgroundColor:V.plush,borderWidth:2,borderColor:'#C9A14A',borderRadius:4,transform:[{rotate:'-2deg'}],shadowColor:'#000',shadowOpacity:.4,shadowRadius:0,shadowOffset:{width:3,height:3}},
- captionYou:{backgroundColor:V.paper,transform:[{rotate:'2deg'}]},
- captionText:{fontFamily:F.display,color:V.ink,fontSize:15,letterSpacing:.5},
- captionSub:{fontFamily:F.semi,color:V.inkSoft,fontSize:11.5,marginTop:1},
- ring:{fontFamily:F.display,color:'#F3D27A',fontSize:30,textShadowColor:'#1E140C',textShadowRadius:0,textShadowOffset:{width:3,height:3}},
- ringBar:{flexDirection:'row',justifyContent:'space-around',paddingHorizontal:30,paddingBottom:28,paddingTop:16},
- callBtn:{width:72,height:72,borderRadius:36,alignItems:'center',justifyContent:'center',borderWidth:3,borderColor:'#C9A14A',shadowColor:'#000',shadowOpacity:.45,shadowRadius:0,shadowOffset:{width:3,height:4}},
- callLabel:{fontFamily:F.caps,color:'#F6E3C4',fontSize:13.5,textShadowColor:'#000',textShadowRadius:3,textShadowOffset:{width:0,height:1}},
+ pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:16,backgroundColor:'#1b1426cc',borderWidth:1,borderColor:'#ffffff33'},
+ pillText:{color:'#fff',fontSize:12,fontWeight:'900'},
+ caption:{position:'absolute',maxWidth:'62%',paddingHorizontal:10,paddingVertical:5,backgroundColor:'#ffe45c',borderWidth:2.5,borderColor:'#14101c',transform:[{rotate:'-2deg'}],shadowColor:'#000',shadowOpacity:.5,shadowRadius:0,shadowOffset:{width:3,height:3}},
+ captionYou:{backgroundColor:'#fff',transform:[{rotate:'2deg'}]},
+ captionText:{color:'#14101c',fontSize:15,fontWeight:'900',textTransform:'uppercase',letterSpacing:.5},
+ captionSub:{color:'#4a3b58',fontSize:11,fontWeight:'800',marginTop:1},
+ ring:{color:'#ffd23a',fontSize:34,fontWeight:'900',fontStyle:'italic',textShadowColor:'#14101c',textShadowRadius:0,textShadowOffset:{width:3,height:3}},
+ ringBar:{flexDirection:'row',justifyContent:'space-around',paddingHorizontal:40,paddingBottom:28,paddingTop:16},
+ callBtn:{width:72,height:72,borderRadius:36,alignItems:'center',justifyContent:'center',borderWidth:3,borderColor:'#14101c',shadowColor:'#000',shadowOpacity:.45,shadowRadius:0,shadowOffset:{width:3,height:4}},
+ callLabel:{color:'#fff',fontSize:13,fontWeight:'900',textShadowColor:'#000',textShadowRadius:3,textShadowOffset:{width:0,height:1}},
 });
