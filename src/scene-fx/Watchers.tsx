@@ -3,7 +3,7 @@ import {Animated,Easing,View} from 'react-native';
 import {peopleLayers} from '../classic/places/props';
 import {watcherPoses} from './moods.mjs';
 
-// People stopping to watch you: the black silhouettes cut from the arrival crowd sheet (classic/places/props.ts),
+// People stopping to watch you: the black medieval silhouettes in classic/places/props.ts (scripts/medieval-crowd),
 // standing a little behind you in the room's 1920 × 1080 world pixels: in front of its furniture (as in the frames' Stage)
 // and behind you.
 // How many is watcherCount() in moods.mjs. Cheering and clapping ones bounce a little; the rest stand and film.

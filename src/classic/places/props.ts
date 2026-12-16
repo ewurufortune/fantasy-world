@@ -12,20 +12,21 @@ type PropArt={source:any;width:number;height:number;
 export const PROPS:Record<string,PropArt>={
 };
 
-// Background people: black silhouettes (cut from the arrival crowd sheet) so you're not alone in every room.
+// Background people: black silhouettes in medieval garb, rendered from the game's own Rive characters
+// (scripts/medieval-crowd), so you're not alone in every room.
 // [art, its width and height in px, where its feet are (x, y) in the art]
 const PEOPLE:Record<string,[any,number,number,number,number]>={
- 'stand-0':[require('../../../assets/scene/props/people/stand-0.webp'),117,306,61.5,305.7],
- 'stand-1':[require('../../../assets/scene/props/people/stand-1.webp'),114,318,55.5,313.2],
- 'stand-2':[require('../../../assets/scene/props/people/stand-2.webp'),114,306,57,305.7],
- 'stand-3':[require('../../../assets/scene/props/people/stand-3.webp'),114,306,55.5,302.7],
- 'stand-4':[require('../../../assets/scene/props/people/stand-4.webp'),114,312,55.5,308.7],
- 'clap-0':[require('../../../assets/scene/props/people/clap-0.webp'),129,312,73.5,308.7],
- 'clap-1':[require('../../../assets/scene/props/people/clap-1.webp'),129,312,55.5,308.7],
- 'film-0':[require('../../../assets/scene/props/people/film-0.webp'),96,312,55.5,307.2],
- 'film-1':[require('../../../assets/scene/props/people/film-1.webp'),93,315,55.5,313.2],
- 'cheer-0':[require('../../../assets/scene/props/people/cheer-0.webp'),102,354,57,350.7],
- 'cheer-1':[require('../../../assets/scene/props/people/cheer-1.webp'),96,348,57,347.7],
+ 'stand-0':[require('../../../assets/scene/props/people/stand-0.webp'),125,303,78.0,302.7],
+ 'stand-1':[require('../../../assets/scene/props/people/stand-1.webp'),122,312,73.5,311.7],
+ 'stand-2':[require('../../../assets/scene/props/people/stand-2.webp'),89,306,52.0,305.7],
+ 'stand-3':[require('../../../assets/scene/props/people/stand-3.webp'),157,312,94.0,311.7],
+ 'stand-4':[require('../../../assets/scene/props/people/stand-4.webp'),124,298,70.5,297.7],
+ 'clap-0':[require('../../../assets/scene/props/people/clap-0.webp'),114,314,55.5,313.7],
+ 'clap-1':[require('../../../assets/scene/props/people/clap-1.webp'),115,309,57.5,308.7],
+ 'film-0':[require('../../../assets/scene/props/people/film-0.webp'),117,294,40.0,293.7],
+ 'film-1':[require('../../../assets/scene/props/people/film-1.webp'),87,328,45.5,327.7],
+ 'cheer-0':[require('../../../assets/scene/props/people/cheer-0.webp'),217,306,128.5,305.7],
+ 'cheer-1':[require('../../../assets/scene/props/people/cheer-1.webp'),156,325,118.5,324.7],
 };
 export const PEOPLE_NAMES=Object.keys(PEOPLE);
 /** One background person: which silhouette (or a Vice City NPC in colour, 'npc:<id>:hip|hips'), x px across, d metres from the camera (5-9 reads as background), flipped. */

@@ -1,0 +1,25 @@
+<!doctype html><html><body style="margin:0;background:transparent"><div id=out style="display:flex;flex-wrap:wrap"></div>
+<script type=module>
+// Draws one figure from the game's own Rive character (episodes.riv's Main artboard) at a story action's pose;
+// render.mjs screenshots the canvas (this runtime draws with WebGL, so toDataURL comes back empty).
+import Rive from './canvas_advanced.mjs';
+const r=await Rive({locateFile:()=>'./adv.wasm'});
+const file=await r.load(new Uint8Array(await (await fetch('episodes.riv')).arrayBuffer()));
+window.figure=function({appearance,action=0,time=0.5,w=600,h=624}){
+  const art=file.artboardByName('Main');const vm=file.defaultArtboardViewModel(art).defaultInstance();
+  const sm=new r.StateMachineInstance(art.stateMachineByIndex(0),art);sm.bindViewModelInstance(vm);
+  for(const [k,v] of Object.entries(appearance)){const p=vm.number(k);if(p)p.value=v;}
+  vm.number('postureMode').value=0;
+  sm.advanceAndApply(0.05);art.advance(0.05);
+  vm.number('storyAction').value=action;vm.trigger('playStoryAction').trigger();
+  let el=0;const dt=1/60;sm.advanceAndApply(0);while(el<time){sm.advanceAndApply(dt);el+=dt;}
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.id='fig';document.getElementById('out').replaceChildren(c);
+  const rd=r.makeRenderer(c);rd.clear();rd.save();
+  const b={minX:0,minY:0,maxX:art.bounds.maxX,maxY:art.bounds.maxY};
+  rd.align(r.Fit.contain,r.Alignment.center,{minX:0,minY:0,maxX:w,maxY:h},b);
+  art.draw(rd);rd.restore();rd.flush();r.resolveAnimationFrame?.();
+  sm.delete();art.delete();
+};
+window.ready=true;
+</script></body></html>
