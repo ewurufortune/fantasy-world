@@ -5,7 +5,7 @@ import {F,V} from './theme';
 import {ArtSlot,GhostButton,Kicker,Money,Title} from './kit';
 import {tapHaptic} from '../../haptics';
 
-// The morning after Next Week: what the operations paid, as a day-side invoice. By daylight it's just paperwork.
+// The morning after Next Week: what your ventures paid, as a note from the Iron Bank of Braavos.
 // Flat print on Sun Paper, no glow. Only the money is here; stats and the rest wait in each operation's summary.
 const NOUN:Record<string,string>={drugs:'product',club:'door',racket:'collection',cars:'cars',gambling:'house',heist:'job',laundering:'wash'};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -25,25 +25,25 @@ export default function MorningInvoice({report,game,onBank,onGrow}:{report:any;g
  const one=lines.length===1?lines[0]:null;
  const rows:[string,string,boolean?][]=lines.flatMap((l:any)=>[[`${l.name} income`,usd(l.gross)],...l.crew.map((c:any)=>[`   ${c.name}`,`−${usd(c.amount)}`,true])]);
  return <ScrollView style={{flex:1,backgroundColor:V.paper}} contentContainerStyle={st.page}>
-  <Kicker color={V.roof}>{day} · 6:12 AM</Kicker>
-  <Title size={40} color={V.ink} style={{fontFamily:F.display,letterSpacing:0}}>{one?`Last night’s ${NOUN[one.kind]||'job'}`:'Last night'} <Text style={{fontFamily:F.displayItalic}}>came in clean.</Text></Title>
-  <Text style={st.sub}>By daylight it’s just paperwork. That’s the point.</Text>
+  <Kicker color={V.roof}>{day} · first light</Kicker>
+  <Title size={40} color={V.ink} style={{fontFamily:F.display,letterSpacing:0}}>{one?`Last night’s ${NOUN[one.kind]||'job'}`:'Last night'} <Text style={{fontFamily:F.displayItalic}}>came in.</Text></Title>
+  <Text style={st.sub}>By first light it is only ink in a steward’s ledger.</Text>
   <ArtSlot optional paper name={one?`day.${one.kind}`:'day.invoice'} style={{height:120,marginTop:4}}/>
   <View style={st.slip}>
-   <Text style={st.slipHead}>Vice City Holdings</Text>
-   <Text style={st.slipSub}>Week {game.week} · Invoice {String(game.week*37+611).padStart(4,'0')} · Paid</Text>
+   <Text style={st.slipHead}>The Iron Bank of Braavos</Text>
+   <Text style={st.slipSub}>Week {game.week} · Note {String(game.week*37+611).padStart(4,'0')} · Paid</Text>
    <View style={{gap:8,marginTop:16}}>{rows.map(([k,val,minus],i)=><View key={i} style={st.row}>
     <Text numberOfLines={1} style={[st.cell,{flex:1},minus&&{color:V.inkSoft}]}>{k}</Text>
     <Text style={[st.cell,minus&&{color:V.inkSoft}]}>{val}</Text>
    </View>)}</View>
    <View style={st.rule}/>
    <View style={[st.row,{alignItems:'flex-end'}]}>
-    <View style={{gap:10}}><View style={st.stamp}><Text style={st.stampText}>Paid in full</Text></View><Text style={st.keep}>You keep</Text></View>
+    <View style={{gap:10}}><View style={st.stamp}><Text style={st.stampText}>Paid in gold</Text></View><Text style={st.keep}>Your share</Text></View>
     <Money size={46} color={V.ink}>{usd(total)}</Money>
    </View>
   </View>
   <View style={{flexDirection:'row',gap:12,marginTop:8}}>
-   <GhostButton paper label="Grow it" onPress={onGrow} style={{flex:1}}/>
+   <GhostButton paper label="Ride out again" onPress={onGrow} style={{flex:1}}/>
    <Pressable accessibilityRole="button" accessibilityLabel="Bank it" onPress={()=>{tapHaptic();onBank();}} style={({pressed})=>[st.bank,{opacity:pressed?.8:1}]}><Text style={st.bankText}>Bank it</Text></Pressable>
   </View>
  </ScrollView>;

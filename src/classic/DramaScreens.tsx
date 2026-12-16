@@ -7,7 +7,9 @@ import {tapHaptic} from '../haptics';
 import * as Drama from '../../strategy/classic-drama.js';
 import * as Stories from '../../strategy/classic-stories.js';
 import * as Cards from '../../strategy/classic-drama-cards.js';
-import {usd,s,Section,type Act} from './ui';
+import {usd,type Act} from './ui';
+import {s,Section} from './parchment-ui';
+import {F,V} from './vice/theme';
 
 // Classic mode: feuds, trouble and storylines on screen (Essential Popstar 2.5's notice cards, 🔥 pins, the courthouse
 // and the police station). classic-drama and classic-stories decide what happens; classic-drama-cards says it.
@@ -83,23 +85,23 @@ export function PlaceDrama({game,act,pl,setToast}:{game:any;act:Act;pl:string;se
    <Text style={d.section}>⚖️ Your cases</Text>
    {cases.length?cases.map((c:any)=><View key={c.key} style={d.card}>
     <Text style={s.cardTitle}>{c.kind==='civil'?`${c.plaintiff} v. you`:`The State v. you`}</Text>
-    <Text style={s.caption}>{c.kind==='civil'?`Claim ${usd(c.claim)}`:c.charge} · {c.live?'in session this week':'court next week'}{c.lawyer?` · your lawyer is on it`:''}</Text>
+    <Text style={s.caption}>{c.kind==='civil'?`Claim ${usd(c.claim)}`:c.charge} · {c.live?'in session this week':'court next week'}{c.lawyer?` · your advocate is on it`:''}</Text>
     <View style={[s.row,{flexWrap:'wrap',gap:6}]}>
      <GameButton compact selected disabled={!c.live||!!barred} label="Face the judge ⚡15" onPress={()=>act(g=>D.hearing(g,c.key,'court'))}/>
-     {!c.lawyer?<GameButton compact label={`Hire a lawyer (${usd(c.lawyerFee)})`} onPress={()=>act(g=>D.hireLawyer(g,c.key,'court'),'Your lawyer is on the case.')}/>:null}
+     {!c.lawyer?<GameButton compact label={`Hire an advocate (${usd(c.lawyerFee)})`} onPress={()=>act(g=>D.hireLawyer(g,c.key,'court'),'Your lawyer is on the case.')}/>:null}
      {c.kind==='civil'?<GameButton compact label={`Settle (${usd(c.settle)})`} onPress={()=>act(g=>D.settleCase(g,c.key,'court'))}/>:null}
     </View>
-   </View>):<Text style={s.caption}>No cases against you. Keep it that way.</Text>}
+   </View>):<Text style={s.caption}>No charges before the Small Council. Keep it that way.</Text>}
   </View>:null}
   {pl==='police'&&(dr.jail||dr.service)?<View style={{gap:6}}>
    <Text style={d.section}>🚓 The station</Text>
    {dr.jail?<View style={d.card}>
-    <Text style={s.cardTitle}>🔒 You're in a cell</Text>
-    <Text style={s.caption}>Post bail, or sit it out: that takes the rest of the week's energy.</Text>
+    <Text style={s.cardTitle}>🔒 You're in the Gold Cloaks’ cells</Text>
+    <Text style={s.caption}>Pay the Gold Cloaks your bail, or sit it out: that takes the rest of the week's energy.</Text>
     <View style={s.row}><GameButton compact selected label={`Post bail (${usd(dr.jail.bail)})`} onPress={()=>act(g=>D.postBail(g,'police'),'You walk out. Bail posted.')}/><GameButton compact label="Serve your time" onPress={()=>act(g=>D.serveTime(g,'police'),'Time served. You\'re out.')}/></View>
    </View>:null}
    {dr.service?<View style={d.card}>
-    <Text style={s.cardTitle}>🧹 Community service</Text>
+    <Text style={s.cardTitle}>🧹 Penance labour</Text>
     <Text style={s.caption}>{dr.service.hours-dr.service.done} of {dr.service.hours} hours left.</Text>
     <GameButton compact selected disabled={!!dr.jail} label="Do a 4-hour shift ⚡20" onPress={()=>{const r=act(g=>D.doService(g,'police'));if(r&&r.left)setToast(`${r.hours} hours done. ${r.left} to go.`);}}/>
    </View>:null}
@@ -108,21 +110,21 @@ export function PlaceDrama({game,act,pl,setToast}:{game:any;act:Act;pl:string;se
 }
 
 const d=StyleSheet.create({
- card:{padding:12,gap:6,borderRadius:16,backgroundColor:'#fffaff',borderWidth:1.5,borderColor:'#dcc6e8'},
- head:{fontSize:11,fontWeight:'900',color:'#8a6aa3',letterSpacing:.6},
- grade:{fontSize:11,fontWeight:'900',color:'#fff',backgroundColor:'#8a5aa8',borderRadius:6,paddingHorizontal:6,paddingVertical:2,overflow:'hidden'},
- deal:{padding:10,borderRadius:12,borderWidth:2,borderStyle:'dashed',borderColor:'#d9cdea',backgroundColor:'#fffaffee'},
- dealTitle:{fontSize:15,fontWeight:'900',color:'#3d2c48',marginTop:2},
- dealSmall:{fontSize:12,fontWeight:'800',color:'#4f8a5a',marginTop:2},
- section:{fontSize:13,fontWeight:'900',color:'#6a477c',letterSpacing:.3},
- barred:{padding:10,borderRadius:12,backgroundColor:'#fdecea',color:'#8a2a1e',fontWeight:'800'},
- bar:{height:8,borderRadius:4,backgroundColor:'#f1e4ef',overflow:'hidden'},
- fill:{height:8,borderRadius:4,backgroundColor:'#e2558f'},
+ card:{padding:12,gap:6,borderRadius:16,backgroundColor:V.velvet,borderWidth:1.5,borderColor:V.paperEdge},
+ head:{fontSize:11,fontFamily:F.heavy,color:V.chrome,letterSpacing:.6},
+ grade:{fontSize:11,fontFamily:F.heavy,color:'#fff',backgroundColor:V.chrome,borderRadius:6,paddingHorizontal:6,paddingVertical:2,overflow:'hidden'},
+ deal:{padding:10,borderRadius:12,borderWidth:2,borderStyle:'dashed',borderColor:V.paperEdge,backgroundColor:V.plush},
+ dealTitle:{fontSize:15,fontFamily:F.heavy,color:V.moon,marginTop:2},
+ dealSmall:{fontSize:12,fontFamily:F.caps,color:'#4f8a5a',marginTop:2},
+ section:{fontSize:13,fontFamily:F.heavy,color:V.moon,letterSpacing:.3},
+ barred:{padding:10,borderRadius:12,backgroundColor:'#fdecea',color:'#8a2a1e',fontFamily:F.caps},
+ bar:{height:8,borderRadius:4,backgroundColor:V.water,overflow:'hidden'},
+ fill:{height:8,borderRadius:4,backgroundColor:V.pink},
 });
 
 /** The notice card's own scroll area, for long storyline scenes. */
 export function NoticeSheet(props:{game:any;act:Act;n:any;setToast:(t:string)=>void}){
- return <View style={{margin:10,padding:12,borderRadius:22,backgroundColor:'#fffaff',borderWidth:1.5,borderColor:'#c5a4d4',maxHeight:'86%'}}>
+ return <View style={{margin:10,padding:12,borderRadius:22,backgroundColor:V.velvet,borderWidth:1.5,borderColor:V.paperEdge,maxHeight:'86%'}}>
   <ScrollView contentContainerStyle={{gap:8}}><NoticeCard key={props.n.key} {...props}/></ScrollView>
  </View>;
 }
