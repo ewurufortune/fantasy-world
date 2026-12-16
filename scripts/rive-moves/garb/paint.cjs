@@ -4,7 +4,7 @@
 // ONLY=<regex> repaints just the matching pictures. Needs Playwright and Python with Pillow (WebP in and out).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const os=require('os');const {execFileSync}=require('child_process');
 const repo=path.resolve(__dirname,'../../..');const out=path.join(repo,'assets/character/garb');
-const BOX={torso:[-30,-10,270,430],skirt:[-50,4,262,300],pelvis:[-6,-6,176,147]};
+const BOX={torso:[-30,-10,270,430],torsoF:[-30,-10,270,430],skirt:[-50,4,262,300],pelvis:[-6,-6,176,147]};
 // WebP <-> PNG through Pillow: lossy colour at quality 90 with exact, lossless alpha so outlines stay crisp.
 const webp=(src,dst)=>execFileSync('python3',['-I','-c','import sys;from PIL import Image;i=Image.open(sys.argv[1]);i.save(sys.argv[2],"WEBP",quality=90,method=6,exact=True,alpha_quality=100) if sys.argv[2].endswith(".webp") else i.save(sys.argv[2])',src,dst]);
 (async()=>{
@@ -31,7 +31,7 @@ const webp=(src,dst)=>execFileSync('python3',['-I','-c','import sys;from PIL imp
  const corner=(id,ref)=>{const r=c=>{const o=F.r.objects[comp[c]],a=assetOf(c);return {m:R.world(c),w:F.P(a,208),h:F.P(a,207),ox:F.P(o,380)??.5,oy:F.P(o,381)??.5};};
   const a=r(id),b=r(ref);const p=ap(inv(b.m),ap(a.m,[-a.ox*a.w,-a.oy*a.h]));return [p[0]+b.ox*b.w,p[1]+b.oy*b.h];};
  const pelvisAt=corner(findImg('Pelvis',164),findImg('Torso',209));
- const refs={torso:src('Torso',209),buff:src(PIC.buff.asset),pelvis:src('Pelvis',164)};
+ const refs={torso:src('Torso',209),torsoF:src('Torso Female'),buff:src(PIC.buff.asset),pelvis:src('Pelvis',164)};
  const garment=Object.fromEntries(GARMENTS.map(g=>[g.id,g])),boot=Object.fromEntries(BOOTS.map(b=>[b.id,b]));
  const b=await chromium.launch();const p=await b.newPage();
  await p.setContent('<html><body></body></html>');await p.addScriptTag({path:path.join(__dirname,'paint-page.js')});await p.evaluate(at=>window.setup(at),pelvisAt);
@@ -47,6 +47,9 @@ const webp=(src,dst)=>execFileSync('python3',['-I','-c','import sys;from PIL imp
   // Feet are plain pictures (no mesh), drawn at their pixel size, so they are saved at the base picture's size.
   if(kind==='boots'){save(art,await p.evaluate(a=>window.paintBoot(...a),[src(PIC[part].asset),part,boot[id]]),/Boot$/.test(part));n++;continue;}
   if(it.kind==='limb'){save(art,await p.evaluate(a=>window.paintLimb(...a),[src(PIC[part].asset),part,garment[id]]));n++;continue;}
+  // Styled sleeves: painted in the forearm's or upper arm's own picture pixels.
+  if(/Sleeve$|Upper$/.test(part)){const [data,box]=await p.evaluate(a=>window.paintSleeve(...a),[part,garment[id],src(PIC[it.ref].asset)]);
+   save(art,data);layout[art]={x0:box[0],y0:box[1],w:box[2],h:box[3],S:2};n++;continue;}
   const box=BOX[part];save(art,await p.evaluate(a=>window.paintProp(...a),[box,part,garment[id],refs]));layout[art]={x0:box[0],y0:box[1],w:box[2],h:box[3],S:2};n++;}
  fs.writeFileSync(lf,JSON.stringify(layout,null,1)+'\n');
  await b.close();console.log(`Painted ${n} garb pictures into ${out}.`);

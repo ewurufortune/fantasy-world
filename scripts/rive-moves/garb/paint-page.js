@@ -45,7 +45,7 @@ function trim(g,x0,y0,x1,y1,G,kind=G.trimKind){const h=y1-y0;
   g.beginPath();g.moveTo(x0,y0+h*.14);g.lineTo(x1,y0+h*.14);g.moveTo(x0,y1-h*.14);g.lineTo(x1,y1-h*.14);g.stroke();
   g.beginPath();for(let x=x0;x<x1;x+=h*1.1){g.moveTo(x,y0+h/2);g.quadraticCurveTo(x+h*.27,y0+h*.28,x+h*.55,y0+h/2);g.quadraticCurveTo(x+h*.82,y0+h*.72,x+h*1.1,y0+h/2);}g.stroke();return;}
  if(kind==='fur'){g.fillStyle=G.fur||'#efe9dc';g.fillRect(x0,y0,x1-x0,h);for(let i=0;i<(x1-x0)*h/2.5;i++){g.strokeStyle=rnd()>.5?'rgba(255,255,255,.55)':'rgba(60,50,40,.3)';g.lineWidth=.6;const x=x0+rnd()*(x1-x0),y=y0+rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*2.4,y+2+rnd()*2.5);g.stroke();}
-  if(G.ermine){g.fillStyle='#15120f';for(let x=x0+h*.4,r=0;x<x1;x+=h*.9,r++){const y=y0+h*(r%2?.32:.66);g.beginPath();g.moveTo(x,y-h*.16);g.quadraticCurveTo(x+h*.1,y,x,y+h*.18);g.quadraticCurveTo(x-h*.1,y,x,y-h*.16);g.fill();}}return;}
+  if(G.ermine){g.fillStyle='#15120f';const e=Math.min(h,26);for(let y=y0+e*.5,r=0;y<y1;y+=e*.9,r++)for(let x=x0+e*(.4+(r%2)*.45);x<x1;x+=e*.9){g.beginPath();g.moveTo(x,y-e*.16);g.quadraticCurveTo(x+e*.1,y,x,y+e*.18);g.quadraticCurveTo(x-e*.1,y,x,y-e*.16);g.fill();}}return;}
  if(kind==='leather'){g.fillStyle=G.trim;g.fillRect(x0,y0,x1-x0,h);g.setLineDash([1.6,1.6]);g.strokeStyle='rgba(255,230,190,.4)';g.lineWidth=.7;g.beginPath();g.moveTo(x0,y0+h*.25);g.lineTo(x1,y0+h*.25);g.moveTo(x0,y1-h*.25);g.lineTo(x1,y1-h*.25);g.stroke();g.setLineDash([]);return;}
  g.fillStyle=G.trim;g.fillRect(x0,y0,x1-x0,h);}
 
@@ -98,27 +98,65 @@ function drawSleeve(g,b,W,H,part,G){const F=limbFrame(b,W,H);const arm=/Arm/.tes
  g.globalCompositeOperation='multiply';g.globalAlpha=.18;g.drawImage(b,0,0,W,H);g.globalAlpha=1;
  g.globalCompositeOperation='destination-in';g.drawImage(b,0,0,W,H);g.globalCompositeOperation='source-over';}
 
-// ---------- Torso, pelvis, skirt ----------
-function inRef(g,box){g.setTransform(S,0,0,S,-box[0]*S,-box[1]*S);}
-function bodyMask(refs,box,grow=0){const [c,g]=mk(box[2]*S,box[3]*S);inRef(g,box);
- g.drawImage(refs.torso,0,0);g.globalCompositeOperation='destination-in';g.drawImage(refs.buff,0,0);
+// ---------- Contour shading for the torso, waist and skirt ----------
+// Every row of a garment layer is treated as a slice of a cylinder from its own left edge to its right edge, with the
+// front of the body (the sternum line) as its middle. wrapShade remaps the flat painting onto that cylinder, so folds,
+// laces, panels and emblems bunch up as they turn away round the sides and horizontal bands curve, then lights it
+// row by row and adds the body's own relief (chest, ribs, waist) measured from the rig's torso picture.
+function rowEdges(d,W,H){const L=new Float32Array(H).fill(-1),R=new Float32Array(H).fill(-1);
+ for(let y=0;y<H;y++){const o=y*W;for(let x=0;x<W;x++)if(d[(o+x)*4+3]>60){if(L[y]<0)L[y]=x;R[y]=x;}}
+ // Smoothed over a few rows so a notch (the neck, an armhole) doesn't kink the light.
+ const sm=A=>{const B=new Float32Array(H);for(let y=0;y<H;y++){if(A[y]<0){B[y]=-1;continue;}let t=0,n=0;for(let k=-9;k<=9;k++){const v=A[y+k];if(v!==undefined&&v>=0){t+=v;n++;}}B[y]=t/n;}return B;};
+ return [sm(L),sm(R)];}
+function wrapShade(c,{edges=null,center=null,warp=1,bow=0,hi=.16,lo=-.55,at=.12,relief=null,amt=0}={}){
+ const W=c.width,H=c.height,g=c.getContext('2d');const img=g.getImageData(0,0,W,H),d=img.data,src=warp?new Uint8ClampedArray(d):null;
+ const [L,R]=rowEdges(edges?edges.getContext('2d').getImageData(0,0,W,H).data:d,W,H);
+ for(let y=0;y<H;y++){const l=L[y],r=R[y];if(l<0||r-l<4)continue;let cx=center==null?(l+r)/2:center;cx=Math.max(l+(r-l)*.3,Math.min(r-(r-l)*.3,cx));const hl=cx-l,hr=r-cx;
+  for(let x=0;x<W;x++){const i=(y*W+x)*4;if(!d[i+3])continue;const s=Math.max(-1,Math.min(1,x<cx?(x-cx)/hl:(x-cx)/hr));
+   if(warp){const a=Math.asin(s)*2/Math.PI;const tx=Math.round(x+warp*(cx+a*(a<0?hl:hr)-x)),ty=Math.round(y-bow*Math.sqrt(1-s*s));
+    if(tx>=0&&ty>=0&&tx<W&&ty<H){const j=(ty*W+tx)*4;if(src[j+3]>0){d[i]=src[j];d[i+1]=src[j+1];d[i+2]=src[j+2];}}}
+   let k=hi*Math.exp(-(((s-at)/.55)**2))+lo*(Math.abs(s)**2.4);if(relief)k+=amt*relief[y*W+x];k=Math.max(-.85,Math.min(.6,k));
+   for(let q=0;q<3;q++){const v=d[i+q];d[i+q]=k>0?v+(255-v)*k:v*(1+k);}}}
+ g.putImageData(img,0,0);}
+// The body's relief from the torso picture's own shading: fine detail (pecs, ribs, the bust) minus the broad shape,
+// so the cloth lifts over the chest and sinks under it. The feminine torso adds the bust the shirts are cut for.
+function reliefOf(refs,box,female){const W=box[2]*S,H=box[3]*S;const lum=blur=>{const [c,g]=mk(W,H);g.filter=`blur(${blur}px)`;inRef(g,box);
+  g.drawImage(female?refs.torsoF:refs.torso,0,0);
+  if(female){g.globalCompositeOperation='source-atop';for(const [x,y,r] of [[150,170,36],[96,174,28]]){const gr=g.createRadialGradient(x+4,y-10,2,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.26)');gr.addColorStop(.7,'rgba(255,255,255,.07)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);}
+   // Soft shade under each breast, no hard line.
+   for(const [x,y,r] of [[152,200,34],[98,202,28]]){const gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,'rgba(50,20,10,.28)');gr.addColorStop(1,'rgba(50,20,10,0)');g.fillStyle=gr;g.save();g.translate(x,y);g.scale(1,.45);g.translate(-x,-y);g.fillRect(x-r,y-r,2*r,2*r);g.restore();}}
+  const d=g.getImageData(0,0,W,H).data;const o=new Float32Array(W*H);for(let i=0;i<W*H;i++)o[i]=d[i*4+3]>20?(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11):NaN;return o;};
+ const a=lum(3),b=lum(30),o=new Float32Array(W*H);for(let i=0;i<W*H;i++){const v=(a[i]-b[i])/30;o[i]=isNaN(v)?0:Math.max(-1,Math.min(1,v));}return o;}
+// Folds that hang from the body: pulls from the armpits to the waist and the cloth blousing over the belt.
+function drape(g,G){g.save();g.filter=`blur(${2.2*S}px)`;g.lineCap='round';const dk=rgba(shade(G.base,-.75),.42),lt=rgba(shade(G.base,.5),.26);
+ const st=(p,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(...p[0]);g.bezierCurveTo(...p[1],...p[2],...p[3]);g.stroke();};
+ const pulls=[[[34,120],[50,170],[66,220],[88,280]],[[198,114],[190,168],[178,222],[160,280]],[[52,206],[70,236],[86,262],[104,288]],[[186,206],[172,236],[160,262],[146,288]]];
+ for(const p of pulls){st(p,dk,5);st(p.map(([x,y])=>[x+(x<124?7:-7),y]),lt,3.5);}
+ for(const x of [84,106,128,150,170]){const p=[[x,252],[x+3,268],[x-2,282],[x+1,300]];st(p,dk,3.5);st(p.map(([a,b2])=>[a+5,b2]),lt,2.5);}
+ g.restore();}
+function bodyMask(refs,box,grow=0,female=false){const [c,g]=mk(box[2]*S,box[3]*S);inRef(g,box);
+ if(female)g.drawImage(refs.torsoF,0,0);else{g.drawImage(refs.torso,0,0);g.globalCompositeOperation='destination-in';g.drawImage(refs.buff,0,0);}
  if(grow){const [c2,g2]=mk(c.width,c.height);for(let a=0;a<16;a++)g2.drawImage(c,Math.cos(a/16*6.283)*grow*S,Math.sin(a/16*6.283)*grow*S);g2.drawImage(c,0,0);return c2;}return c;}
+function inRef(g,box){g.setTransform(S,0,0,S,-box[0]*S,-box[1]*S);}
 let PELVIS_AT=[0,0];
-function belt(g,x0,x1,y,G){const k=G.belt;if(!k)return;
- if(k==='rope'){g.save();g.lineWidth=6;g.strokeStyle='#b89a66';g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+4,x1,y);g.stroke();
-  g.lineWidth=1.1;g.strokeStyle='rgba(90,66,30,.7)';for(let x=x0;x<x1;x+=4){g.beginPath();g.moveTo(x,y-3);g.lineTo(x+3,y+3);g.stroke();}
-  const kx=x0+(x1-x0)*.6;g.fillStyle='#a8874f';g.beginPath();g.arc(kx,y+2,4.5,0,7);g.fill();g.lineWidth=3.6;g.strokeStyle='#b89a66';g.beginPath();g.moveTo(kx,y+4);g.quadraticCurveTo(kx-3,y+30,kx+1,y+50);g.moveTo(kx+2,y+4);g.quadraticCurveTo(kx+7,y+26,kx+6,y+42);g.stroke();
+const STERNUM=124;
+function belt(g,x0,x1,y0,G){const k=G.belt;if(!k)return;const SAG=5;
+ // Height of the belt line at x: it sags towards the front, so studs, knots and the buckle sit on the curve.
+ const Y=x=>{const t=(x-x0)/(x1-x0);return y0+4*SAG*t*(1-t);};let y=y0;
+ if(k==='rope'){g.save();g.lineWidth=6;g.strokeStyle='#b89a66';g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+SAG*2,x1,y);g.stroke();
+  g.lineWidth=1.1;g.strokeStyle='rgba(90,66,30,.7)';for(let x=x0;x<x1;x+=4){const y=Y(x);g.beginPath();g.moveTo(x,y-3);g.lineTo(x+3,y+3);g.stroke();}
+  const kx=x0+(x1-x0)*.6;y=Y(kx);g.fillStyle='#a8874f';g.beginPath();g.arc(kx,y+2,4.5,0,7);g.fill();g.lineWidth=3.6;g.strokeStyle='#b89a66';g.beginPath();g.moveTo(kx,y+4);g.quadraticCurveTo(kx-3,y+30,kx+1,y+50);g.moveTo(kx+2,y+4);g.quadraticCurveTo(kx+7,y+26,kx+6,y+42);g.stroke();
   g.fillStyle='#8a6c3a';for(const [x,yy] of [[kx+1,y+52],[kx+6,y+44]]){g.beginPath();g.ellipse(x,yy,2.4,3.4,0,0,7);g.fill();}g.restore();return;}
- if(k==='sash'){g.save();g.lineWidth=12;g.strokeStyle=G.sash;g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+4,x1,y);g.stroke();
-  g.lineWidth=1;g.strokeStyle='rgba(0,0,0,.25)';for(const d of [-3,1,4]){g.beginPath();g.moveTo(x0,y+d);g.quadraticCurveTo((x0+x1)/2,y+4+d,x1,y+d);g.stroke();}
-  const kx=x0+(x1-x0)*.3;g.fillStyle=G.sash;shadowOn(g,2,1);g.beginPath();g.moveTo(kx-5,y);g.lineTo(kx+5,y);g.lineTo(kx+9,y+58);g.lineTo(kx-1,y+56);g.closePath();g.fill();g.beginPath();g.moveTo(kx-3,y);g.lineTo(kx+6,y);g.lineTo(kx-2,y+48);g.lineTo(kx-10,y+46);g.closePath();g.fill();shadowOff(g);g.restore();return;}
- const col=G.beltColor||(k==='gold'?'#5a1f14':'#4a2e1a'),w=9;g.save();shadowOn(g,2,1);g.lineWidth=w;g.strokeStyle=col;g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+4,x1,y);g.stroke();shadowOff(g);
- g.lineWidth=.7;g.setLineDash([1.6,1.4]);g.strokeStyle='rgba(255,230,190,.35)';for(const d of [-w*.32,w*.32]){g.beginPath();g.moveTo(x0,y+d);g.quadraticCurveTo((x0+x1)/2,y+4+d,x1,y+d);g.stroke();}g.setLineDash([]);
- if(k==='gold')for(let x=x0+8;x<x1;x+=15){g.fillStyle=gold(g,x-4,y-4,x+4,y+4);g.beginPath();g.roundRect(x-3.5,y-3.5,7,7,1.5);g.fill();}
- const bx=x0+(x1-x0)*.6;g.fillStyle=k==='gold'?gold(g,bx-8,y-8,bx+8,y+8):silver(g,bx-8,y-8,bx+8,y+8);g.beginPath();g.roundRect(bx-7,y-7,14,14,3);g.fill();g.fillStyle=col;g.fillRect(bx-3.5,y-3.5,7,7);
+ if(k==='sash'){g.save();g.lineWidth=12;g.strokeStyle=G.sash;g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+SAG*2,x1,y);g.stroke();
+  g.lineWidth=1;g.strokeStyle='rgba(0,0,0,.25)';for(const d of [-3,1,4]){g.beginPath();g.moveTo(x0,y+d);g.quadraticCurveTo((x0+x1)/2,y+SAG*2+d,x1,y+d);g.stroke();}
+  const kx=x0+(x1-x0)*.3;y=Y(kx);g.fillStyle=G.sash;shadowOn(g,2,1);g.beginPath();g.moveTo(kx-5,y);g.lineTo(kx+5,y);g.lineTo(kx+9,y+58);g.lineTo(kx-1,y+56);g.closePath();g.fill();g.beginPath();g.moveTo(kx-3,y);g.lineTo(kx+6,y);g.lineTo(kx-2,y+48);g.lineTo(kx-10,y+46);g.closePath();g.fill();shadowOff(g);g.restore();return;}
+ const col=G.beltColor||(k==='gold'?'#5a1f14':'#4a2e1a'),w=9;g.save();shadowOn(g,2,1);g.lineWidth=w;g.strokeStyle=col;g.beginPath();g.moveTo(x0,y);g.quadraticCurveTo((x0+x1)/2,y+SAG*2,x1,y);g.stroke();shadowOff(g);
+ g.lineWidth=.7;g.setLineDash([1.6,1.4]);g.strokeStyle='rgba(255,230,190,.35)';for(const d of [-w*.32,w*.32]){g.beginPath();g.moveTo(x0,y+d);g.quadraticCurveTo((x0+x1)/2,y+SAG*2+d,x1,y+d);g.stroke();}g.setLineDash([]);
+ if(k==='gold')for(let x=x0+8;x<x1;x+=15){const y=Y(x);g.fillStyle=gold(g,x-4,y-4,x+4,y+4);g.beginPath();g.roundRect(x-3.5,y-3.5,7,7,1.5);g.fill();}
+ const bx=x0+(x1-x0)*.6;y=Y(bx);g.fillStyle=k==='gold'?gold(g,bx-8,y-8,bx+8,y+8):silver(g,bx-8,y-8,bx+8,y+8);g.beginPath();g.roundRect(bx-7,y-7,14,14,3);g.fill();g.fillStyle=col;g.fillRect(bx-3.5,y-3.5,7,7);
  // The belt's long tail, hanging from the buckle (a 14th-century fashion).
  if(G.tail){g.fillStyle=col;g.beginPath();g.moveTo(bx+2,y+3);g.lineTo(bx+9,y+3);g.lineTo(bx+8,y+62);g.lineTo(bx+3,y+62);g.closePath();g.fill();g.fillStyle=k==='gold'?gold(g,bx,y+56,bx+10,y+66):silver(g,bx,y+56,bx+10,y+66);g.fillRect(bx+2,y+58,8,8);}
- for(const p of G.hang||[]){const x=x0+(x1-x0)*p.at;shadowOn(g,2,1.5);
+ for(const p of G.hang||[]){const x=x0+(x1-x0)*p.at;y=Y(x);shadowOn(g,2,1.5);
   if(p.kind==='pouch'){g.fillStyle='#5b3a22';g.beginPath();g.moveTo(x-10,y+4);g.lineTo(x+10,y+4);g.quadraticCurveTo(x+13,y+30,x,y+32);g.quadraticCurveTo(x-13,y+30,x-10,y+4);g.fill();shadowOff(g);
    g.fillStyle='#46291a';g.beginPath();g.moveTo(x-11,y+3);g.lineTo(x+11,y+3);g.quadraticCurveTo(x+8,y+16,x,y+18);g.quadraticCurveTo(x-8,y+16,x-11,y+3);g.fill();g.fillStyle=silver(g,x-2,y+13,x+2,y+17);g.beginPath();g.arc(x,y+15,2,0,7);g.fill();}
   if(p.kind==='scroll'){g.fillStyle='#e8dcc0';g.save();g.translate(x,y+20);g.rotate(.25);g.fillRect(-4,-16,8,32);g.fillStyle='#b39c74';g.fillRect(-5,-17,10,3);g.fillRect(-5,14,10,3);g.fillStyle='#8c1d1d';g.fillRect(-4.5,-2,9,3);g.restore();}
@@ -126,58 +164,93 @@ function belt(g,x0,x1,y,G){const k=G.belt;if(!k)return;
   if(p.kind==='keys'){g.strokeStyle=silver(g,x-6,y,x+6,y+30);g.lineWidth=1.6;g.beginPath();g.arc(x,y+10,5,0,7);g.stroke();for(const [dx,len] of [[-4,20],[1,24],[5,17]]){g.beginPath();g.moveTo(x+dx,y+14);g.lineTo(x+dx,y+14+len);g.lineTo(x+dx+3,y+14+len);g.stroke();}}
   shadowOff(g);}
  g.restore();}
-function skirtCloth(g,G){const flare=G.flare??0;seed=7;g.fillStyle=cloth(g,16-flare,240+flare,G.base,{hi:.16,lo:-.55,at:.55});g.fillRect(-40,240,340,400);
- weave(g,-20,240,300,380,G);folds(g,0,240,260,380,G,[.22,.4,.6,.8]);if(G.panel){g.fillStyle=G.panel;g.fillRect(96,240,58,380);}}
+// Everything below the belt is one layer in torso pixels (pelvis outline plus the skirt), wrapped and lit once; the
+// pelvis and skirt pictures each show their part of it, so no seam shows between them.
+const LOWBOX=[-70,230,390,440];
+function skirtPath(g,G){const hem=G.hem||560,flare=G.flare??0;g.beginPath();g.moveTo(44,300);g.bezierCurveTo(90,292,170,292,208,300);g.bezierCurveTo(222,380,232+flare,hem-90,236+flare,hem);g.quadraticCurveTo(130,hem+24,20-flare,hem);g.bezierCurveTo(24-flare,hem-90,32,380,44,300);g.closePath();}
+function lowerLayer(refs,G){const box=LOWBOX,hem=G.hem||560,flare=G.flare??0;const [c,g]=mk(box[2]*S,box[3]*S);inRef(g,box);seed=7;
+ g.save();g.translate(...PELVIS_AT);for(let a=0;a<12;a++)g.drawImage(refs.pelvis,Math.cos(a/12*6.283)*3,Math.sin(a/12*6.283)*3);g.restore();
+ skirtPath(g,G);g.fillStyle='#000';g.fill();
+ g.globalCompositeOperation='source-in';g.fillStyle=G.base;g.fillRect(box[0],box[1],box[2],box[3]);g.globalCompositeOperation='source-atop';
+ weave(g,box[0],box[1],box[2],box[3],G);
+ if(G.panel){g.fillStyle=G.panel;g.fillRect(96,240,58,440);}
+ // Folds fan out from the belt to the hem, wider and deeper towards the hem.
+ g.save();g.filter=`blur(${2.5*S}px)`;for(const f of [.08,.22,.36,.5,.64,.78,.92]){const xt=50+f*150,xb=20-flare+f*(216+2*flare),w=5+8*Math.abs(f-.5)+flare*.3;
+  g.fillStyle=rgba(shade(G.base,-.8),.4);g.beginPath();g.moveTo(xt-1,312);g.lineTo(xt+1,312);g.lineTo(xb+w*.3,hem+24);g.lineTo(xb-w,hem+24);g.closePath();g.fill();
+  g.fillStyle=rgba(shade(G.base,.5),.24);g.beginPath();g.moveTo(xt+2,312);g.lineTo(xt+3,312);g.lineTo(xb+w*1.3,hem+24);g.lineTo(xb+w*.5,hem+24);g.closePath();g.fill();}g.restore();
+ if(G.split){g.fillStyle=shade(G.base,-.7);g.beginPath();g.moveTo(130,hem-120);g.lineTo(137,hem+24);g.lineTo(123,hem+24);g.closePath();g.fill();}
+ g.globalCompositeOperation='source-over';
+ wrapShade(c,{center:(STERNUM+2-box[0])*S,bow:3*S,hi:.16,lo:-.6});
+ // The hem band, drawn on the curved hem after the wrap and lit with the same rows.
+ const [t,tg]=mk(c.width,c.height);inRef(tg,box);tg.save();skirtPath(tg,G);tg.clip();tg.beginPath();tg.moveTo(-60,hem-15);tg.quadraticCurveTo(130,hem+10,320,hem-15);tg.lineTo(320,hem+40);tg.lineTo(-60,hem+40);tg.closePath();tg.clip();
+ trim(tg,-60,hem-20,320,hem+30,G,G.hemKind||G.trimKind);tg.restore();wrapShade(t,{edges:c,warp:0,hi:.22,lo:-.6});g.setTransform(1,0,0,1,0,0);g.drawImage(t,0,0);
+ return c;}
 const PROP={
- torso:(g,box,refs,G)=>{inRef(g,box);
-  const body=bodyMask(refs,box,3);const [c,gc]=mk(body.width,body.height);gc.drawImage(body,0,0);gc.globalCompositeOperation='source-in';inRef(gc,box);
-  gc.fillStyle=cloth(gc,-2,212,G.base,{hi:.16,lo:-.5,at:.55});gc.fillRect(-40,-40,300,500);gc.globalCompositeOperation='source-atop';
-  weave(gc,-30,-10,270,430,G);folds(gc,-30,-10,270,430,G,[.38,.72]);
+ torso:(g,box,refs,G,female=false)=>{inRef(g,box);const W=box[2]*S,H=box[3]*S;
+  const body=bodyMask(refs,box,3,female);const [c,gc]=mk(W,H);gc.drawImage(body,0,0);gc.globalCompositeOperation='source-in';inRef(gc,box);
+  gc.fillStyle=G.base;gc.fillRect(-40,-40,300,500);gc.globalCompositeOperation='source-atop';
+  weave(gc,-30,-10,270,430,G);drape(gc,G);
   if(G.panel){gc.fillStyle=G.panel;gc.fillRect(96,60,58,400);gc.fillStyle='rgba(0,0,0,.25)';gc.fillRect(94,60,2,400);gc.fillRect(154,60,2,400);}
   if(G.neck==='v'){gc.globalCompositeOperation='destination-out';gc.beginPath();gc.moveTo(98,58);gc.lineTo(146,58);gc.lineTo(124,170);gc.closePath();gc.fill();gc.globalCompositeOperation='source-atop';
    for(const side of [[[98,58],[124,170],[116,174],[88,62]],[[146,58],[124,170],[132,174],[156,62]]]){gc.beginPath();gc.moveTo(...side[0]);for(const q of side.slice(1))gc.lineTo(...q);gc.closePath();gc.save();gc.clip();trim(gc,80,50,170,180,G,G.trimKind==='embroidery'?'embroidery':'plain');gc.restore();}
    // The undershirt showing in the V.
-   gc.globalCompositeOperation='destination-over';gc.fillStyle=G.under||'#e9e1cf';gc.beginPath();gc.moveTo(98,58);gc.lineTo(146,58);gc.lineTo(124,170);gc.closePath();gc.fill();}
-  else if(G.neck==='laced'){gc.save();gc.beginPath();gc.moveTo(86,60);gc.bezierCurveTo(104,80,140,80,156,58);gc.lineTo(158,50);gc.bezierCurveTo(140,70,104,70,84,50);gc.closePath();gc.clip();trim(gc,70,40,170,90,G);gc.restore();
-   gc.fillStyle=shade(G.base,-.6);gc.beginPath();gc.moveTo(118,74);gc.lineTo(124,74);gc.lineTo(121,126);gc.closePath();gc.fill();
-   gc.strokeStyle=G.lace||'#3b2615';gc.lineWidth=1.3;for(let y=82;y<122;y+=8){gc.beginPath();gc.moveTo(114,y);gc.lineTo(128,y+6);gc.moveTo(128,y);gc.lineTo(114,y+6);gc.stroke();}}
-  else if(G.neck==='buttoned'){gc.save();gc.beginPath();gc.moveTo(86,60);gc.bezierCurveTo(104,80,140,80,156,58);gc.lineTo(158,50);gc.bezierCurveTo(140,70,104,70,84,50);gc.closePath();gc.clip();trim(gc,70,40,170,90,G);gc.restore();
-   gc.fillStyle='rgba(0,0,0,.3)';gc.fillRect(120,72,2,330);for(let y=84;y<300;y+=16){gc.fillStyle=G.trimKind==='brocade'?gold(gc,117,y-3,125,y+3):'#3a2a1a';gc.beginPath();gc.arc(124,y,3.2,0,7);gc.fill();}}
+   gc.globalCompositeOperation='destination-over';gc.fillStyle=G.under||'#e9e1cf';gc.beginPath();gc.moveTo(98,58);gc.lineTo(146,58);gc.lineTo(124,170);gc.closePath();gc.fill();gc.globalCompositeOperation='source-atop';}
+  else if(G.neck==='laced'||G.neck==='buttoned'){gc.save();gc.beginPath();gc.moveTo(86,60);gc.bezierCurveTo(104,80,140,80,156,58);gc.lineTo(158,50);gc.bezierCurveTo(140,70,104,70,84,50);gc.closePath();gc.clip();trim(gc,70,40,170,90,G);gc.restore();
+   if(G.neck==='laced'){gc.fillStyle=shade(G.base,-.6);gc.beginPath();gc.moveTo(118,74);gc.lineTo(124,74);gc.lineTo(121,126);gc.closePath();gc.fill();
+    gc.strokeStyle=G.lace||'#3b2615';gc.lineWidth=1.3;for(let y=82;y<122;y+=8){gc.beginPath();gc.moveTo(114,y);gc.lineTo(128,y+6);gc.moveTo(128,y);gc.lineTo(114,y+6);gc.stroke();}}
+   else{gc.fillStyle='rgba(0,0,0,.3)';gc.fillRect(120,72,2,330);for(let y=84;y<300;y+=16){gc.fillStyle=G.trimKind==='brocade'?gold(gc,117,y-3,125,y+3):'#3a2a1a';gc.beginPath();gc.arc(124,y,3.2,0,7);gc.fill();}}}
   if(G.chest==='lacedbodice'){gc.fillStyle=shade(G.base,-.45);gc.beginPath();gc.moveTo(112,120);gc.lineTo(132,120);gc.lineTo(128,290);gc.lineTo(116,290);gc.closePath();gc.fill();gc.strokeStyle=G.lace||'#e8d9b0';gc.lineWidth=1.4;for(let y=128;y<284;y+=11){gc.beginPath();gc.moveTo(112,y);gc.lineTo(132,y+7);gc.moveTo(132,y);gc.lineTo(112,y+7);gc.stroke();}}
   if(G.emblem==='cross'){gc.fillStyle=G.emblemColor;const [x,y]=[124,190];gc.fillRect(x-7,y-34,14,68);gc.fillRect(x-30,y-7,60,14);}
-  if(G.emblem==='wolf'){gc.fillStyle=G.emblemColor;gc.save();gc.translate(124,190);gc.beginPath();gc.moveTo(-18,-26);gc.lineTo(-8,-12);gc.lineTo(8,-12);gc.lineTo(18,-26);gc.lineTo(16,0);gc.quadraticCurveTo(10,20,0,30);gc.quadraticCurveTo(-10,20,-16,0);gc.closePath();gc.fill();gc.fillStyle=G.base;for(const s of [-1,1]){gc.beginPath();gc.ellipse(s*7,-2,3,1.6,s*.4,0,7);gc.fill();}gc.restore();}
-  gc.globalCompositeOperation='source-over';g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);inRef(g,box);
+  if(G.emblem==='wolf'){gc.fillStyle=G.emblemColor;gc.save();gc.translate(124,190);gc.beginPath();gc.moveTo(-18,-26);gc.lineTo(-8,-12);gc.lineTo(8,-12);gc.lineTo(18,-26);gc.lineTo(16,0);gc.quadraticCurveTo(10,20,0,30);gc.quadraticCurveTo(-10,20,-16,0);gc.closePath();gc.fill();gc.fillStyle=G.base;for(const s2 of [-1,1]){gc.beginPath();gc.ellipse(s2*7,-2,3,1.6,s2*.4,0,7);gc.fill();}gc.restore();}
+  gc.globalCompositeOperation='source-over';
+  wrapShade(c,{center:(STERNUM-box[0])*S,bow:2*S,relief:reliefOf(refs,box,female),amt:female?.6:.85,hi:.16,lo:-.58});
+  g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);inRef(g,box);
+  const layer=(draw,opt)=>{const [lc,lg]=mk(W,H);inRef(lg,box);draw(lg);wrapShade(lc,opt);g.setTransform(1,0,0,1,0,0);g.drawImage(lc,0,0);inRef(g,box);};
   if(G.capelet){const C={...G,...G.capelet};
    // The capelet: a short cape from the neck over the shoulders, longest at the chest, with the hood lying in folds
    // round the back of the neck. Its edges run out to the torso's sides, where the shoulder pieces carry it on.
-   const hem=C.hem||150,pt=C.point||176;const path=()=>{g.beginPath();g.moveTo(-6,96);g.bezierCurveTo(10,62,60,46,96,40);g.lineTo(150,40);g.bezierCurveTo(182,46,220,62,226,100);
-    if(C.dag){const xs=[226,200,174,148,122,96,70,44,18,-6];for(let i=1;i<xs.length;i++){const x=xs[i],px=xs[i-1];const yb=hem+(pt-hem)*Math.max(0,1-Math.abs((x+px)/2-122)/110);g.quadraticCurveTo((x+px)/2,yb+16,x,yb-4);}}
-    else{g.bezierCurveTo(214,hem-10,170,pt-6,122,pt);g.bezierCurveTo(76,pt-6,22,hem-10,-6,96);}g.closePath();};
-   g.save();shadowOn(g,5,4,.45);path();g.fillStyle=C.base;g.fill();shadowOff(g);path();g.clip();
-   g.fillStyle=cloth(g,-6,226,C.base,{hi:.18,lo:-.48,at:.55});g.fillRect(-40,0,300,220);weave(g,-30,20,270,200,C);folds(g,-30,20,270,200,C,[.25,.5,.75]);
-   if(C.trimKind){g.lineWidth=7;g.strokeStyle=C.trim;path();g.stroke();}g.restore();
+   const hem=C.hem||150,pt=C.point||176;const path=q=>{q.beginPath();q.moveTo(-6,96);q.bezierCurveTo(10,62,60,46,96,40);q.lineTo(150,40);q.bezierCurveTo(182,46,220,62,226,100);
+    if(C.dag){const xs=[226,200,174,148,122,96,70,44,18,-6];for(let i=1;i<xs.length;i++){const x=xs[i],px=xs[i-1];const yb=hem+(pt-hem)*Math.max(0,1-Math.abs((x+px)/2-122)/110);q.quadraticCurveTo((x+px)/2,yb+16,x,yb-4);}}
+    else{q.bezierCurveTo(214,hem-10,170,pt-6,122,pt);q.bezierCurveTo(76,pt-6,22,hem-10,-6,96);}q.closePath();};
+   g.save();shadowOn(g,5,4,.45);path(g);g.fillStyle='rgba(0,0,0,.6)';g.fill();shadowOff(g);g.restore();
+   layer(q=>{path(q);q.save();q.clip();q.fillStyle=C.base;q.fillRect(-40,0,300,220);weave(q,-30,20,270,200,C);
+    // Folds radiate from the neck over the shoulders.
+    q.filter=`blur(${2*S}px)`;for(const f of [-.9,-.6,-.3,0,.3,.6,.9]){const x=122+f*112;q.strokeStyle=rgba(shade(C.base,-.8),.4);q.lineWidth=5;q.beginPath();q.moveTo(122+f*30,56);q.quadraticCurveTo(122+f*80,90,x,hem+(pt-hem)*(1-Math.abs(f))+6);q.stroke();}q.filter='none';
+    if(C.trimKind){q.lineWidth=7;q.strokeStyle=C.trim;path(q);q.stroke();}q.restore();},{center:(STERNUM-box[0])*S,bow:4*S,hi:.2,lo:-.55});
    // The hood, down: a soft heap of cloth round the back of the neck that rests on the capelet.
-   g.save();shadowOn(g,4,3,.4);g.beginPath();g.moveTo(52,74);g.bezierCurveTo(50,30,90,6,122,6);g.bezierCurveTo(156,6,194,30,192,74);g.bezierCurveTo(184,92,160,92,150,72);g.bezierCurveTo(144,58,100,58,94,72);g.bezierCurveTo(84,92,60,92,52,74);g.closePath();
-   g.fillStyle=C.base;g.fill();shadowOff(g);g.clip();g.fillStyle=cloth(g,50,194,C.base,{hi:.22,lo:-.5});g.fillRect(40,0,170,100);weave(g,40,0,170,100,C);
-   g.strokeStyle=rgba(shade(C.base,-.6),.6);g.lineWidth=2;for(const [a,b2] of [[[70,40],[86,78]],[[96,24],[104,60]],[[150,24],[142,60]],[[176,40],[160,78]]]){g.beginPath();g.moveTo(...a);g.quadraticCurveTo((a[0]+b2[0])/2+4,(a[1]+b2[1])/2,...b2);g.stroke();}
-   g.beginPath();g.moveTo(92,70);g.bezierCurveTo(100,52,144,52,152,70);g.lineWidth=5;g.strokeStyle=shade(C.lining||C.base,-.35);g.stroke();g.restore();}
+   const hood=q=>{q.beginPath();q.moveTo(52,74);q.bezierCurveTo(50,30,90,6,122,6);q.bezierCurveTo(156,6,194,30,192,74);q.bezierCurveTo(184,92,160,92,150,72);q.bezierCurveTo(144,58,100,58,94,72);q.bezierCurveTo(84,92,60,92,52,74);q.closePath();};
+   g.save();shadowOn(g,4,3,.4);hood(g);g.fillStyle='rgba(0,0,0,.5)';g.fill();shadowOff(g);g.restore();
+   layer(q=>{hood(q);q.save();q.clip();q.fillStyle=C.base;q.fillRect(40,0,170,100);weave(q,40,0,170,100,C);
+    q.strokeStyle=rgba(shade(C.base,-.6),.6);q.lineWidth=2;for(const [a,b2] of [[[70,40],[86,78]],[[96,24],[104,60]],[[150,24],[142,60]],[[176,40],[160,78]]]){q.beginPath();q.moveTo(...a);q.quadraticCurveTo((a[0]+b2[0])/2+4,(a[1]+b2[1])/2,...b2);q.stroke();}
+    q.beginPath();q.moveTo(92,70);q.bezierCurveTo(100,52,144,52,152,70);q.lineWidth=5;q.strokeStyle=shade(C.lining||C.base,-.35);q.stroke();q.restore();},{center:(STERNUM-box[0])*S,warp:0,hi:.24,lo:-.5});}
   if(G.mantle){// A fur collar or mantle over the shoulders.
-   g.save();shadowOn(g,3,2);g.beginPath();g.moveTo(30,92);g.bezierCurveTo(40,48,84,40,122,40);g.bezierCurveTo(160,40,204,48,214,92);g.bezierCurveTo(196,110,162,100,150,84);g.bezierCurveTo(140,66,104,66,94,84);g.bezierCurveTo(82,100,48,110,30,92);g.closePath();
-   g.fillStyle='#000';g.fill();shadowOff(g);g.clip();trim(g,20,30,230,120,{...G,fur:G.mantleFur},'fur');g.restore();}},
- // The skirt's cloth in torso pixels; the pelvis piece paints the very same pixels, so no seam shows between them.
- skirt:(g,box,refs,G)=>{inRef(g,box);g.translate(-PELVIS_AT[0],-PELVIS_AT[1]);
-  const hem=G.hem||560,flare=G.flare??0;const path=()=>{g.beginPath();g.moveTo(44,300);g.bezierCurveTo(90,292,170,292,208,300);g.bezierCurveTo(222,380,232+flare,hem-90,236+flare,hem);g.quadraticCurveTo(130,hem+24,20-flare,hem);g.bezierCurveTo(24-flare,hem-90,32,380,44,300);g.closePath();};
-  g.save();path();g.clip();skirtCloth(g,G);
-  if(G.split){g.fillStyle=shade(G.base,-.7);g.beginPath();g.moveTo(130,hem-120);g.lineTo(137,hem+24);g.lineTo(123,hem+24);g.closePath();g.fill();}
-  g.save();g.beginPath();g.moveTo(-40,hem-15);g.quadraticCurveTo(130,hem+10,300,hem-15);g.lineTo(300,hem+40);g.lineTo(-40,hem+40);g.closePath();g.clip();trim(g,-40,hem-20,300,hem+30,G,G.hemKind||G.trimKind);g.restore();
-  g.restore();},
+   const m=q=>{q.beginPath();q.moveTo(30,92);q.bezierCurveTo(40,48,84,40,122,40);q.bezierCurveTo(160,40,204,48,214,92);q.bezierCurveTo(196,110,162,100,150,84);q.bezierCurveTo(140,66,104,66,94,84);q.bezierCurveTo(82,100,48,110,30,92);q.closePath();};
+   g.save();shadowOn(g,3,2);m(g);g.fillStyle='rgba(0,0,0,.5)';g.fill();shadowOff(g);g.restore();
+   layer(q=>{m(q);q.save();q.clip();trim(q,20,30,230,120,{...G,fur:G.mantleFur},'fur');q.restore();},{center:(STERNUM-box[0])*S,warp:0,hi:.2,lo:-.5});}},
+ torsoF:(g,box,refs,G)=>PROP.torso(g,box,refs,G,true),
+ skirt:(g,box,refs,G)=>{inRef(g,box);g.translate(-PELVIS_AT[0],-PELVIS_AT[1]);const L=lowerLayer(refs,G);
+  g.save();skirtPath(g,G);g.clip();g.drawImage(L,LOWBOX[0],LOWBOX[1],LOWBOX[2],LOWBOX[3]);g.restore();},
  pelvis:(g,box,refs,G)=>{inRef(g,box);
   g.drawImage(refs.pelvis,0,0);for(let a=0;a<12;a++)g.drawImage(refs.pelvis,Math.cos(a/12*6.283)*3,Math.sin(a/12*6.283)*3);
-  g.globalCompositeOperation='source-atop';g.save();g.translate(-PELVIS_AT[0],-PELVIS_AT[1]);skirtCloth(g,G);g.restore();
-  g.globalCompositeOperation='source-over';belt(g,-4,170,G.beltY??14,G);},
+  g.globalCompositeOperation='source-atop';g.save();g.translate(-PELVIS_AT[0],-PELVIS_AT[1]);g.drawImage(lowerLayer(refs,G),LOWBOX[0],LOWBOX[1],LOWBOX[2],LOWBOX[3]);g.restore();
+  // Nothing above the belt: the torso piece covers the waist, so the pelvis piece's top edge never shows.
+  if(!G.belt){const by=G.beltY??14;g.globalCompositeOperation='destination-out';const gr=g.createLinearGradient(0,by-12,0,by+10);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-20,-20,210,by+30);}
+  else{const by=G.beltY??14,x0=-4,x1=170;g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(-20,-20);g.lineTo(190,-20);g.lineTo(190,by-3);g.quadraticCurveTo((x0+x1)/2,by+10-3,-20,by-3);g.closePath();g.fill();}
+  g.globalCompositeOperation='source-over';
+  // The belt goes round the waist: it sags in front and is lit with the waist's rows, darker as it turns away.
+  const [bc,bg]=mk(g.canvas.width,g.canvas.height);inRef(bg,box);belt(bg,-4,170,G.beltY??14,G);wrapShade(bc,{edges:g.canvas,warp:0,hi:.26,lo:-.6,center:(STERNUM+2-PELVIS_AT[0]-box[0])*S});
+  g.setTransform(1,0,0,1,0,0);g.drawImage(bc,0,0);},
 };
 // Boots: soft leather riding boots on the shin and foot pictures, with a turned-down cuff and no laces.
-function drawBoot(g,b,W,H,part,B){const F=limbFrame(b,W,H);const foot=/Foot|Boot/.test(part);F.local(g);
+// A whole foot from the formal shoe's outline: the dip at its collar is filled up to the outline's upper hull, so the
+// top of the foot runs in one rounded line from the toe to the ankle.
+function wholeFoot(b,W,H){const [,g]=mk(W,H);g.drawImage(b,0,0,W,H);const d=g.getImageData(0,0,W,H).data;const top=[];
+ for(let x=0;x<W;x++){let y=0;while(y<H&&d[(y*W+x)*4+3]<128)y++;if(y<H)top.push([x,y]);}
+ const hull=[];for(const p of top){while(hull.length>1){const [a,b2]=hull.slice(-2);if((b2[0]-a[0])*(p[1]-a[1])-(b2[1]-a[1])*(p[0]-a[0])<=0)hull.pop();else break;}hull.push(p);}
+ // Only fill above the shoe's own pixels in each column (between hull and outline), never below the sole.
+ const [f,fg]=mk(W,H);fg.fillStyle='#000';fg.beginPath();fg.moveTo(hull[0][0],hull[0][1]);for(const p of hull)fg.lineTo(p[0],p[1]);for(let i=top.length-1;i>=0;i--)fg.lineTo(top[i][0],top[i][1]+2);fg.closePath();fg.fill();
+ fg.drawImage(b,0,0,W,H);return f;}
+function drawBoot(g,b,W,H,part,B){if(/Boot$/.test(part))b=wholeFoot(b,W,H);const F=limbFrame(b,W,H);const foot=/Foot|Boot/.test(part);F.local(g);
  const ta=foot?vt(F,0)-6:vt(F,B.top??.12);g.setTransform(1,0,0,1,0,0);shadeLimb(g,F,W,H,B.base,foot?-1e9:ta,1e9,u=>cyl(u,{hi:.34,lo:-.5,at:.55}));F.local(g);
  const L=Math.max(W,H)*1.5;g.save();g.globalCompositeOperation='source-atop';weave(g,-L/2,ta,L,F.t1-ta+4,{tex:'leather',light:'rgba(255,240,220,.6)',dark:'rgba(20,10,0,.7)'});g.restore();
  if(foot){// A dark sole along the bottom edge: the outline minus itself moved up.
@@ -191,6 +264,74 @@ function drawBoot(g,b,W,H,part,B){const F=limbFrame(b,W,H);const foot=/Foot|Boot
  if(!foot){// Cut the shaft to start below the knee.
   g.globalCompositeOperation='destination-out';F.local(g);g.fillRect(-400,F.t0-50,800,ta-F.t0+50);g.setTransform(1,0,0,1,0,0);}
  g.globalCompositeOperation='source-over';}
+// ---------- Sleeve styles beyond the arm's own outline ----------
+// Fitted sleeves are the limb pieces above. These are separate pictures fixed to the forearm (sleeve) or upper arm
+// (upper) and drawn past the outline: trumpet and wide bell sleeves, the long hanging angel sleeve, the houppelande's
+// bagpipe sleeve, full sleeves gathered into a cuff, the doublet's slashed puff and the cotehardie's elbow tippet.
+// Shapes are laid out in the limb's own frame (h across, t along, from its measured outline), so they suit both arms.
+function drawStyledSleeve(g,box,refImg,part,G){const W=box[2]*S,H=box[3]*S;const [rc,rg]=mk(W,H);inRef(rg,box);rg.drawImage(refImg,0,0);
+ const F=limbFrame(rc,W,H);const L=F.t1-F.t0;const upper=/Upper/.test(part),kind=upper?G.upper:G.sleeve;
+ const row=t=>{const [,l,r]=edgeAt(F,t);return [l,r,(l+r)/2,(r-l)/2];};
+ const lining=G.lining||shade(G.base,-.45);
+ const [c,q]=mk(W,H);F.local(q);seed=17;
+ let outline,folds=[],after=()=>{};
+ if(!upper){const [,,cw,w]=row(F.t1-L*.08);const [le,re]=row(F.t0+L*.3);const ts=F.t0+L*.26,tw=F.t1;
+  const cuff=(t0,t1,k=1.08)=>{q.save();q.beginPath();q.rect(cw-w*k,t0,2*w*k,t1-t0);q.clip();trim(q,cw-w*k-2,t0,cw+w*k+2,t1,G,G.cuffKind||G.trimKind);q.restore();
+   q.strokeStyle='rgba(0,0,0,.35)';q.lineWidth=S;q.beginPath();q.moveTo(cw-w*k,t0);q.lineTo(cw+w*k,t0);q.stroke();};
+  if(kind==='trumpet'||kind==='wide'){const wide=kind==='wide',fw=wide?2.7:1.9,tb=tw+L*(wide?.12:.05),sl=wide?L*.12:L*.04,tm=wide?F.t0+L*.3:F.t0+L*.55,t1=tm-L*.14;
+   const [lm,rm]=row(tm);const [le,re]=row(t1);
+   // Fitted down to tm, then the bell opens to the wrist; its rim dips lower at the back.
+   const rim=(d=0)=>q.bezierCurveTo(cw-w*fw*.4,tb+sl+w*.7-d,cw+w*fw*.4,tb-sl+w*.7-d,cw+w*fw,tb-sl-d);
+   outline=()=>{q.beginPath();q.moveTo(le-S,t1);q.lineTo(lm-S,tm);q.bezierCurveTo(lm-w*.4,tm+L*.2,cw-w*fw*.85,tb-L*.18,cw-w*fw,tb+sl);rim();
+    q.bezierCurveTo(cw+w*fw*.85,tb-L*.18,rm+w*.4,tm+L*.2,rm+S,tm);q.lineTo(re+S,t1);q.closePath();};
+   for(const f of [-.6,-.15,.3,.7])folds.push([[cw+f*(rm-lm)/2,tm],[cw+f*w*fw*.9,tb+w*.3]]);
+   // The opening: the lining shows inside the rim where the bell turns in.
+   after=()=>{q.save();outline();q.clip();q.lineWidth=(wide?7:4)*S;q.strokeStyle=lining;q.beginPath();q.moveTo(cw-w*fw,tb+sl);rim();q.stroke();
+    const d=(wide?3.4:2)*S;q.lineWidth=1.6*S;q.strokeStyle=G.trim;q.beginPath();q.moveTo(cw-w*fw,tb+sl-d);rim(d);q.stroke();q.restore();};}
+  else if(kind==='angel'){const tp=tw+L*.95;
+   outline=()=>{q.beginPath();q.moveTo(re+S,ts);q.bezierCurveTo(re+w*.3,ts+L*.4,cw+w*1.4,tw-L*.1,cw+w*1.35,tw+L*.04);q.bezierCurveTo(cw+w*.6,tw+L*.4,cw-w*.2,tp-L*.05,cw-w*1.3,tp);
+    q.bezierCurveTo(cw-w*2.6,tp+L*.04,cw-w*3.1,tp-L*.25,cw-w*2.9,tp-L*.5);q.bezierCurveTo(cw-w*2.6,tw,le-w*.9,ts+L*.4,le-S,ts);q.closePath();};
+   for(const f of [.2,.45,.7])folds.push([[le+(re-le)*f,ts+L*.1],[cw+w*1.2-f*w*3.4,tp-L*.35*f]]);
+   // The sleeve's lining turns out along its long front edge.
+   after=()=>{q.save();outline();q.clip();q.lineWidth=4*S;q.strokeStyle=lining;q.beginPath();q.moveTo(cw+w*1.35,tw+L*.04);q.bezierCurveTo(cw+w*.6,tw+L*.4,cw-w*.2,tp-L*.05,cw-w*1.3,tp);q.stroke();
+    q.lineWidth=1.6*S;q.strokeStyle=G.trim;q.beginPath();q.moveTo(cw+w*1.35-3*S,tw+L*.04);q.bezierCurveTo(cw+w*.6-3*S,tw+L*.4,cw-w*.2-3*S,tp-L*.05,cw-w*1.3-2*S,tp-3*S);q.stroke();q.restore();};}
+  else if(kind==='bag'){const tc=tw-L*.12;
+   outline=()=>{q.beginPath();q.moveTo(re+S,ts);q.bezierCurveTo(re+w*.5,ts+L*.3,cw+w*1.5,tc-L*.2,cw+w*1.08,tc+S);q.lineTo(cw-w*1.08,tc+S);
+    q.bezierCurveTo(cw-w*1.2,tc+L*.3,cw-w*3.2,tc+L*.5,cw-w*3.3,tc+L*.05);q.bezierCurveTo(cw-w*3.4,ts+L*.2,le-w*.6,ts,le-S,ts);q.closePath();};
+   for(const f of [.15,.4,.65])folds.push([[le+(re-le)*f,ts+L*.05],[cw-w*(.6+f*3),tc+L*(.15+f*.2)]]);
+   after=()=>cuff(tc,tw+L*.02,1.12);}
+  else if(kind==='full'){const tc=tw-L*.12;
+   outline=()=>{q.beginPath();q.moveTo(re+S,ts);q.bezierCurveTo(re+w*.7,ts+L*.25,cw+w*1.75,tc-L*.15,cw+w*1.1,tc+2*S);q.lineTo(cw-w*1.1,tc+2*S);q.bezierCurveTo(cw-w*1.8,tc-L*.15,le-w*.7,ts+L*.25,le-S,ts);q.closePath();};
+   for(const f of [-.5,.05,.55])folds.push([[cw+f*(re-le)/2,ts+L*.12],[cw+f*w*1.05,tc-L*.02]]);
+   after=()=>cuff(tc,tw+L*.03,1.05);}}
+ else{const [,,cm,wm]=row(F.t0+L*.3);const [lt,rt]=row(F.t0+L*.08);
+  if(kind==='puff'){const tb=F.t0+L*.5;
+   outline=()=>{q.beginPath();q.moveTo(lt,F.t0-L*.02);q.bezierCurveTo(cm-wm*1.6,F.t0+L*.05,cm-wm*1.55,tb-L*.12,cm-wm*1.05,tb);q.lineTo(cm+wm*1.05,tb);q.bezierCurveTo(cm+wm*1.55,tb-L*.12,cm+wm*1.6,F.t0+L*.05,rt,F.t0-L*.02);q.closePath();};
+   // Slashes: the lining puffs out through cuts in the outer cloth, edged in gold.
+   after=()=>{q.save();outline();q.clip();for(const f of [-.95,-.45,.05,.55,1.0]){const x=cm+f*wm*.95,wd=wm*.2;q.fillStyle=G.slash||'#e8c56a';q.beginPath();q.moveTo(x,F.t0+L*.04);q.quadraticCurveTo(x+wd,F.t0+L*.25,x,tb-L*.04);q.quadraticCurveTo(x-wd,F.t0+L*.25,x,F.t0+L*.04);q.fill();
+     q.strokeStyle='rgba(0,0,0,.35)';q.lineWidth=.8*S;q.stroke();}
+    q.beginPath();q.rect(cm-wm*1.2,tb-L*.05,wm*2.4,L*.05);q.clip();trim(q,cm-wm*1.3,tb-L*.05,cm+wm*1.3,tb,G,G.trimKind);q.restore();};
+   for(const f of [-.7,-.2,.3,.8])folds.push([[cm+f*wm*.6,F.t0],[cm+f*wm*1.2,tb]]);}
+  else if(kind==='tippet'){const [,,ce,we]=row(F.t1-L*.06);const tipC=G.tippet||G.trim;
+   // The band round the elbow, and the long tippet hanging from the back of it, straight down whatever the arm's angle.
+   const band=()=>{q.beginPath();q.rect(ce-we*1.12,F.t1-L*.13,we*2.24,L*.12);};
+   const P=(h,t)=>[F.mx+h*F.nx+t*F.ex,F.my+h*F.ny+t*F.ey];const [ax,ay]=P(ce-we*.7,F.t1-L*.06),len=L*1.3,tw2=we*.85;
+   outline=band;
+   after=()=>{q.setTransform(1,0,0,1,0,0);q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=3*S;q.shadowOffsetX=1.5*S;
+    q.beginPath();q.moveTo(ax-tw2,ay);q.bezierCurveTo(ax-tw2*1.2,ay+len*.4,ax-tw2*.9,ay+len*.8,ax-tw2*.2,ay+len);q.bezierCurveTo(ax+tw2*.4,ay+len*.8,ax+tw2*.8,ay+len*.4,ax+tw2,ay);q.closePath();
+    const gr=q.createLinearGradient(ax-tw2,0,ax+tw2,0);gr.addColorStop(0,shade(tipC,-.5));gr.addColorStop(.55,shade(tipC,.15));gr.addColorStop(1,shade(tipC,-.35));q.fillStyle=gr;q.fill();q.restore();
+    F.local(q);q.save();band();q.clip();trim(q,ce-we*1.3,F.t1-L*.13,ce+we*1.3,F.t1-L*.01,G,G.trimKind);q.restore();};}}
+ if(!outline)return c;
+ // Cloth, weave and folds in the limb's frame, then the trims, then light it row by row.
+ q.save();q.shadowColor='rgba(0,0,0,.35)';q.shadowBlur=3*S;q.shadowOffsetY=1.5*S;outline();q.fillStyle=G.base;q.fill();q.restore();
+ q.save();outline();q.clip();weave(q,-W,-H,2*W,2*H,G);q.filter=`blur(${1.6*S}px)`;q.lineCap='round';
+ for(const [a,b] of folds){q.strokeStyle=rgba(shade(G.base,-.8),.3);q.lineWidth=3.5*S;q.beginPath();q.moveTo(...a);q.lineTo(...b);q.stroke();q.strokeStyle=rgba(shade(G.base,.5),.25);q.lineWidth=2*S;q.beginPath();q.moveTo(a[0]+3*S,a[1]);q.lineTo(b[0]+3*S,b[1]);q.stroke();}
+ q.restore();after();F.local(q);
+ // Fade the top of a forearm sleeve into the fitted sleeve under it, so no seam shows at the elbow.
+ if(!upper&&kind!=='angel'&&kind!=='bag'){q.globalCompositeOperation='destination-out';const t0=kind==='trumpet'||kind==='wide'?F.t0+L*(kind==='wide'?.16:.41):F.t0+L*.08,t1=kind==='trumpet'||kind==='wide'?t0+L*.12:F.t0+L*.34;const gr=q.createLinearGradient(0,t0,0,t1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(-W,-H,2*W,t1+H);q.globalCompositeOperation='source-over';}
+ q.setTransform(1,0,0,1,0,0);
+ wrapShade(c,{warp:0,hi:.2,lo:-.55,at:.15});return c;}
+window.paintSleeve=async(part,G,refSrc)=>{const r=await load(refSrc);const box=[-80,-40,r.width+160,r.height+300];const c=drawStyledSleeve(null,box,r,part,G);return [c.toDataURL('image/png'),box];};
 window.setup=async pelvisAt=>{PELVIS_AT=pelvisAt;};
 window.paintLimb=async(baseSrc,part,G)=>{const b=await load(baseSrc);const W=b.width*S,H=b.height*S;const [c,g]=mk(W,H);seed=7;drawSleeve(g,b,W,H,part,G);return c.toDataURL('image/png');};
 window.paintBoot=async(baseSrc,part,B)=>{const b=await load(baseSrc);const W=b.width*S,H=b.height*S;const [c,g]=mk(W,H);seed=11;drawBoot(g,b,W,H,part,B);return c.toDataURL('image/png');};

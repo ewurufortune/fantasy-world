@@ -250,5 +250,201 @@
   "w": 262,
   "h": 300,
   "S": 2
+ },
+ "garb-casterly-doublet-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-ranger-gugel-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-winterfell-surcoat-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-highgarden-kirtle-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-shire-linen-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-shire-linen-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-shire-linen-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-casterly-doublet-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-casterly-doublet-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-rivendell-robe-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-rivendell-robe-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-rivendell-robe-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-nights-watch-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-kaer-morhen-jerkin-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-dornish-kaftan-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-dornish-kaftan-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-dornish-kaftan-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-highgarden-kirtle-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-highgarden-kirtle-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-braavosi-houppelande-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-braavosi-houppelande-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-braavosi-houppelande-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-hogwarts-robe-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-hogwarts-robe-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-hogwarts-robe-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-lorien-tunic-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-lorien-tunic-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-lorien-tunic-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
  }
 }
