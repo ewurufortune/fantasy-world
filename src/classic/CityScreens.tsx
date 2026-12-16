@@ -49,11 +49,11 @@ import {MapEdgeHints,type MapHint} from './MapEdgeHints';
 
 // Classic's home: the city map. Pins are the places from Essential Popstar 2.5; tap one for what you can do there.
 const ST:any=Star;
-export const PLACE_ICON:Record<string,string>={label:'💿',arena:'🏟️',studio:'🎙️',club:'🪩',events:'✨',backlot:'🎬',yacht:'🛥️',jet:'🛩️',police:'🚓',court:'⚖️',home:'🏠'};
+export const PLACE_ICON:Record<string,string>={label:'💿',arena:'🏟️',studio:'🎙️',club:'🎻',events:'🏇',backlot:'🎬',yacht:'⛵',jet:'🛩️',police:'🛡️',court:'⚖️',home:'🛏️'};
 const PLACE_COLOR:Record<string,string>={label:'#e2558f',arena:'#7a4fd6',studio:'#2f8ce0',club:'#c23fd1',events:'#d8a028',backlot:'#e0722f',yacht:'#1aa6b7',jet:'#5872a8',police:'#3557a8',court:'#8a6a4a',home:'#3fa36b'};
 // A city's own places carry their own icon and colour.
 const iconOf=(p:any)=>p?.icon||PLACE_ICON[p?.id]||'📍',colorOf=(p:any)=>p?.color||PLACE_COLOR[p?.id]||'#7a6a8a';
-export const STAT_ICON:Record<string,string>={fame:'📣',celebrity:'📸',starQuality:'✨'};
+export const STAT_ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
 const W=ST.STAR.map.width,H=ST.STAR.map.height;
 export {celebLook};
@@ -211,7 +211,7 @@ export function CityHome({game,act,go,setToast,appearance,name,extra,hold,onMapS
   {k?<MapEdgeHints hints={stableHints} k={k} w={size.w} h={size.h} view={view} subscribe={subscribe} still={still} onGo={goTo}/>:null}
   <View pointerEvents="box-none" style={m.overlayTop}>{extra}</View>
   <View pointerEvents="box-none" style={m.overlayBottom}>
-   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();setOffers(true);}} style={({pressed})=>[m.fab,list.length||show?.live?m.fabHot:null,{opacity:pressed?.85:1}]}><Text style={m.fabText}>☎  Opportunities{list.length+(show?.live?1:0)?`  ·  ${list.length+(show?.live?1:0)}`:''}</Text></Pressable>
+   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();setOffers(true);}} style={({pressed})=>[m.fab,list.length||show?.live?m.fabHot:null,{opacity:pressed?.85:1}]}><Text style={m.fabText}>📜  Opportunities{list.length+(show?.live?1:0)?`  ·  ${list.length+(show?.live?1:0)}`:''}</Text></Pressable>
   </View>
   <View pointerEvents="box-none" style={m.zoomColumn}>
     <Pressable accessibilityRole="button" accessibilityLabel="Zoom out" disabled={zoom<=1} onPress={()=>zoomTo(zoom-.5)} style={[m.zoom,zoom<=1&&{opacity:.45}]}><Text style={m.zoomText}>−</Text></Pressable>
@@ -418,7 +418,7 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
   return {event:own||ST.happeningAt(game,state.place)||null,venue};
  },[r,plan,state.place]);
  if(plan&&!framed)return <ShowContext.Provider value={show}><FramePlayer game={game} plan={plan} result={r} name={name} appearance={look} withName={r.with} onDone={()=>{if(beats.length)setFramed(true);else onClose();}}/></ShowContext.Provider>;
- return <ShowContext.Provider value={show}><View style={{flex:1,backgroundColor:'#21182e'}}>
+ return <ShowContext.Provider value={show}><View style={{flex:1,backgroundColor:'#1A120B'}}>
   {!talk&&sc.concert?<ConcertScene playerAppearance={look} performing hidePerformanceControls onBack={onClose} onReady={loaded} sceneActions={<></>}/>:<LocationScene key={sceneKey} initialLocation={live.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onClose} player={{name,appearance:look}} scripted={scripted}/>}
   {!ready?<View style={m.loading}><Text style={{color:'#fff'}}>{talk?`${talk.who.name} wants a word…`:`Heading to ${ST.place(state.place)?.name}…`}</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
   {ready&&beat?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>

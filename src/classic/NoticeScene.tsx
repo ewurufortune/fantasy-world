@@ -18,10 +18,12 @@ import {DealBox} from './CityScreens';
 import {XReaction} from './ep1/XReaction';
 import * as Reactions from '../../strategy/classic-reaction-tweets.js';
 import type {Act} from './ui';
+import {F,V} from './vice/theme';
 
 // A storyline, a rival's move or some trouble, played as a scene instead of a card: the person behind it stands in a
 // fitting room and talks to you line by line, you answer on the last line, they react, and then you see what happened.
 // classic-drama-cards decides the room and the words; classic-stories and classic-drama decide what happens.
+const FEED_ON_X=false;
 const ST:any=Star,D:any=Drama,SS:any=Stories,K:any=Cards,RX:any=Reactions;
 function seededRandom(text:string){let v=0;for(const ch of text)v=(v*31+ch.charCodeAt(0))%2147483647;v=v||7;return ()=>(v=v*16807%2147483647)/2147483647;}
 // Choice labels lose their leading emoji in a scene: the buttons read as things you say.
@@ -43,8 +45,9 @@ export function NoticeScene({game,act,n,name,appearance,onDone}:{game:any;act:Ac
  const sc=useMemo(()=>K.noticeScene(game,n),[]);// eslint-disable-line react-hooks/exhaustive-deps
  const choices=useMemo(()=>n.kind==='story'&&D.waitsForAnswer(game,n)?(sc?.card?.choices||[]):[],[]);// eslint-disable-line react-hooks/exhaustive-deps
  const fixers=useMemo(()=>sc?.card?.fixers||[],[]);// eslint-disable-line react-hooks/exhaustive-deps
- // How the public took it plays on X instead: the feed opens on the conversation, no one has to read it out to you.
- const feed=useMemo(()=>!!sc&&!choices.length&&!!RX.reactionFeed(game,n),[]);// eslint-disable-line react-hooks/exhaustive-deps
+ // Fantasy World: there's no X feed in the Realms, so how the public took it plays as the scene itself, the person
+ // behind it telling you to your face. (The template opened XReaction here.)
+ const feed=useMemo(()=>FEED_ON_X&&!!sc&&!choices.length&&!!RX.reactionFeed(game,n),[]);// eslint-disable-line react-hooks/exhaustive-deps
  const face=useMemo<Appearance>(()=>{const c=sc?.who?.id?ST.celebrity(sc.who.id):null;return c?.look&&Object.keys(c.look).length?celebLook(c.look):generateRandomCharacter(seededRandom(`notice:${sc?.who?.name||n.key}`)) as Appearance;},[]);// eslint-disable-line react-hooks/exhaustive-deps
  const [beat,setBeat]=useState(0),[tail,setTail]=useState<Beat[]|null>(null),[asking,setAsking]=useState<any>(null),[title,setTitle]=useState('');
  const [ready,setReady]=useState(false),[side,setSide]=useState(.75);
@@ -78,18 +81,18 @@ export function NoticeScene({game,act,n,name,appearance,onDone}:{game:any;act:Ac
  const options=asked&&!asking?(choices.length?choices.map((ch:any)=>({id:ch.pick,label:plain(ch.label),onPress:()=>pick(ch)})):fixers.length?[...fixers.map((f:any)=>({id:f.id,label:plain(f.label),onPress:()=>call(f)})),{id:'ok',label:sc.card.ok||'OK',onPress:finish}]:undefined):undefined;
  const scripted={...(swing?{reactions:swing.reactions}:{}),npc:face,remote:false,focus:(speaking?'maya':'jordan') as 'maya'|'jordan',focusTarget:(speaking?'jordan':'maya') as 'maya'|'jordan',speaker:(speaking?'player':'npc') as 'player'|'npc',target:(speaking?'npc':'player') as 'npc'|'player',seated,talking:ready&&!b.narration,musicMode:0,action:speaking?4:5,sequence:swing?1000+round!:(tail?100:0)+beat,keepScene:true,onReady:loaded,onSpeakerPosition:setSide};
  const tier=ST.TIERS?.[ST.artistTier(game)]||'D';
- return <View style={{flex:1,backgroundColor:'#21182e'}}>
+ return <View style={{flex:1,backgroundColor:'#1A120C'}}>
   <LocationScene key={location} initialLocation={location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={()=>{}} player={{name,appearance:look}} scripted={scripted}/>
   <InsetView edges={['top']} pointerEvents="box-none" style={st.top}>
    <View style={st.pill}><Text style={st.pillText}>{plain(sc.card.deal?.head||'')}</Text></View>
   </InsetView>
-  {!ready?<View style={st.loading}><Text style={{color:'#fff',fontWeight:'800'}}>{sc.who.name} wants a word…</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
+  {!ready?<View style={st.loading}><Text style={{color:'#F6E7C1',fontFamily:F.caps}}>{sc.who.name} wants a word…</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
   {ready?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
    {asked&&sc.card.deal?<DealBox deal={{...sc.card.deal,head:plain(sc.card.deal.head)}}/>:null}
    {asking?<View style={st.ask}>
     <Text style={st.askTitle}>{asking.prompt.title}</Text>
     <Text style={st.askText}>{asking.prompt.text}</Text>
-    <TextInput accessibilityLabel={asking.prompt.title} placeholder={asking.prompt.placeholder} placeholderTextColor="#9a83a4" value={title} maxLength={40} onChangeText={setTitle} style={st.input}/>
+    <TextInput accessibilityLabel={asking.prompt.title} placeholder={asking.prompt.placeholder} placeholderTextColor="#9a8a70" value={title} maxLength={40} onChangeText={setTitle} style={st.input}/>
     <View style={{flexDirection:'row',gap:8}}><GameButton compact selected label="Go" onPress={()=>pick(asking,title.trim()||asking.prompt.placeholder)}/><GameButton compact label="Back" onPress={()=>setAsking(null)}/></View>
    </View>
    :swing?<GameDialog side={side} narration speaker={sc.who.name} character={{celebrityTier:sc.who.grade}} message={swing.text} label="Skip" onContinue={skipFight}/>
@@ -101,11 +104,11 @@ export function NoticeScene({game,act,n,name,appearance,onDone}:{game:any;act:Ac
 const st=StyleSheet.create({
  // Centred, so the scene's home button in the top-left corner never covers it.
  top:{position:'absolute',top:0,left:0,right:0,flexDirection:'row',justifyContent:'center',paddingHorizontal:72,paddingTop:10},
- pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:16,backgroundColor:'#1b1426cc',borderWidth:1,borderColor:'#ffffff33'},
- pillText:{color:'#fff',fontSize:12,fontWeight:'900'},
+ pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:6,backgroundColor:'#1A120Ccc',borderWidth:1,borderColor:'#C9A24A'},
+ pillText:{color:'#F6E7C1',fontSize:12,fontFamily:F.caps},
  loading:{position:'absolute',top:'42%',alignSelf:'center',alignItems:'center',gap:10},
- ask:{margin:16,padding:14,gap:8,borderRadius:18,backgroundColor:'#fffaff',borderWidth:2,borderColor:'#c5a4d4'},
- askTitle:{fontSize:15,fontWeight:'900',color:'#3d2c48'},
- askText:{fontSize:13,color:'#5b4a66'},
- input:{borderWidth:1.5,borderColor:'#dcc6e8',borderRadius:12,paddingHorizontal:12,paddingVertical:8,fontSize:15,color:'#3d2c48',backgroundColor:'#fff'},
+ ask:{margin:16,padding:14,gap:8,borderRadius:12,backgroundColor:V.velvet,borderWidth:2,borderColor:'#C9A24A'},
+ askTitle:{fontSize:16,fontFamily:F.display,color:V.moon},
+ askText:{fontSize:13,fontFamily:F.body,color:V.chrome},
+ input:{borderWidth:1.5,borderColor:'#CDBB95',borderRadius:8,paddingHorizontal:12,paddingVertical:8,fontSize:15,fontFamily:F.body,color:V.moon,backgroundColor:V.plush},
 });

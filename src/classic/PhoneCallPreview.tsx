@@ -44,10 +44,10 @@ export default function PhoneCallPreview({state}:{state:string}){
  const go=()=>{},back=()=>{};
  const caller=generateRandomCharacter(seeded('label-exec-7')) as Appearance,you=generateRandomCharacter(seeded('player-3')) as Appearance;
  if(state==='ring'||state==='talk'||state==='deal'){
-  const beats=["Word's been going round our floor all week. Two of my interns played your single in the elevator, and now the whole building's humming it.","So here's what I've got for you: a meeting upstairs with the label. It's at Universal Records, this week only. Are you in?"];
+  const beats=["Word's been going round my common room all week. Two Rangers were telling your tale by the fire, and now half of Bree is asking after you.","So here's what I've got for you: a night of your own at The Prancing Pony, this week only. Are you in?"];
   return <View style={{flex:1}}>
-   <PhoneCall start={{answered:state!=='ring',beat:state==='deal'?1:0}} caller={{name:'Label A&R',role:'Universal Records',look:caller,room:'office'}} you={{name:'You',look:you,room:'bedroom'}} tier="B" beats={beats}
-    deal={{head:'B tier · National · 🎤 Music',title:'A meeting with Universal Records',small:'a term sheet to sign or turn down',when:'Fri, 3rd week of March'}}
+   <PhoneCall start={{answered:state!=='ring',beat:state==='deal'?1:0}} caller={{name:'Barliman Butterbur',role:'The Prancing Pony',look:caller,room:'office'}} you={{name:'You',look:you,room:'bedroom'}} tier="B" beats={beats}
+    deal={{head:'B tier · Bree',title:'A night of your own at The Prancing Pony',small:'the common room is yours',when:'Fri, 3rd week of March'}}
     onYes={()=>{}} onNo={()=>{}} onDecline={()=>{}} onLater={()=>{}}/>
   </View>;
  }

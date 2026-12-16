@@ -1236,6 +1236,8 @@ export function deliveryFor(s,offer){
  const o=OPPS.get(offer.id),tt=s.tiktok?.profile?.username;
  // Something a post brought comes back through the same app's DMs.
  const app=offer.viaApp||o?.app;
+ // Fantasy World has no Instagram or TikTok: offers come in person or by messenger (the 'call' scene).
+ if(isVice(HERE))return Word.mediumFor(offer,{role:o?.caller||'',fame:level(s,'fame'),plan:o?.call==='plan',accounts:{instagram:false,tiktok:false}});
  if(app==='instagram'&&s.instagram?.username)return 'instagram';
  if(app==='tiktok'&&tt&&tt!=='@your_username')return 'tiktok';
  return Word.mediumFor(offer,{role:o?.caller||'',fame:level(s,'fame'),plan:o?.call==='plan',accounts:{instagram:!!s.instagram?.username,tiktok:!!tt&&tt!=='@your_username'}});

@@ -21,6 +21,7 @@ import {buildingName,type FrontWords} from './entrance-signs';
 import {ShowContext} from './show-context';
 import {planEntrance} from './entrance-plan';
 import {STAT_NAME,shade,type PlaceTheme} from './theme';
+import {F} from '../vice/theme';
 
 // The building blocks every place screen is made from: the hero header, who's here, action tiles and tickets.
 export const ST:any=Star,LV:any=Love,DR:any=Drama,TR:any=Travel;
@@ -35,7 +36,14 @@ export type PlaceProps={
 };
 
 const press=()=>{tapHaptic();sound('ui-click');};
-const HUD_INK='#3a1426';
+/** Someone without a baked face: their initials on a wax seal in the place's colour (never a bright app-style disc). */
+export function Seal({name,size,theme}:{name:string;size:number;theme:PlaceTheme}){
+ const ini=String(name||'?').split(/\s+/).filter(w=>/^[A-ZÀ-Þ]/.test(w)).map(w=>w[0]).slice(0,2).join('')||'·';
+ return <View accessible accessibilityLabel={name} style={{width:size,height:size,borderRadius:size/2,backgroundColor:theme.accent,borderWidth:2,borderColor:'#C9A24A',alignItems:'center',justifyContent:'center'}}>
+  <Text style={{fontFamily:F.display,fontSize:size*.34,color:theme.accentInk}}>{ini}</Text>
+ </View>;
+}
+const HUD_INK='#24180F';
 const scale=(pressed:boolean)=>({transform:[{scale:pressed?.97:1}]});
 
 
@@ -117,7 +125,7 @@ export function WhosHere({theme,game,people,pl,run,title}:{theme:PlaceTheme;game
  return <Section theme={t} title={title||t.peopleTitle} right={open?<Pressable accessibilityRole="button" onPress={()=>{setOpen(false);setPicked(null);}}><Text style={[k.link,{color:t.accent}]}>Hide</Text></Pressable>:null}>
   {!open?<Pressable accessibilityRole="button" accessibilityLabel={`${people.length} people here: ${people.map(c=>c.name).join(', ')}. Tap to see them.`} onPress={()=>{press();setOpen(true);}} style={({pressed})=>[k.crowd,{backgroundColor:t.card,borderColor:t.cardEdge},scale(pressed)]}>
    <View style={{flexDirection:'row'}}>
-    {stack.map((c,i)=><View key={c.id} style={[k.stackFace,{marginLeft:i?-14:0,borderColor:t.card,zIndex:10-i}]}><Avatar name={c.name} celebId={c.id} size={46}/></View>)}
+    {stack.map((c,i)=><View key={c.id} style={[k.stackFace,{marginLeft:i?-14:0,borderColor:t.card,zIndex:10-i}]}><Avatar name={c.name} celebId={c.id} size={46} fallback={<Seal name={c.name} size={46} theme={t}/>}/></View>)}
     {more>0?<View style={[k.stackFace,k.more,{marginLeft:-14,borderColor:t.card,backgroundColor:t.accent}]}><Text style={[k.moreText,{color:t.accentInk}]}>+{more}</Text></View>:null}
    </View>
    <View style={{flex:1}}>
@@ -128,7 +136,7 @@ export function WhosHere({theme,game,people,pl,run,title}:{theme:PlaceTheme;game
   </Pressable>
   :<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:12,paddingVertical:4,paddingHorizontal:2}}>
    {people.map(c=>{const on=picked===c.id,mark=tieMark(game,c.id);return <Pressable key={c.id} accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${c.name}, ${c.grade}-list`} onPress={()=>{press();setPicked(on?null:c.id);}} style={({pressed})=>[{width:76,alignItems:'center',gap:4},scale(pressed)]}>
-    <View style={[k.ring,{borderColor:on?t.accent:t.cardEdge}]}><Avatar name={c.name} celebId={c.id} size={62}/></View>
+    <View style={[k.ring,{borderColor:on?t.accent:t.cardEdge}]}><Avatar name={c.name} celebId={c.id} size={62} fallback={<Seal name={c.name} size={62} theme={t}/>}/></View>
     <View style={[k.grade,{backgroundColor:t.accent}]}><Text style={[k.gradeText,{color:t.accentInk}]}>{c.grade}</Text></View>
     {mark?<View style={[k.mark,{backgroundColor:t.card}]}><Ionicons name={mark[0]} size={13} color={mark[1]}/></View>:null}
     <Text numberOfLines={2} style={[k.personName,{color:on?t.accent:t.ink}]}>{c.name}</Text>
@@ -142,11 +150,11 @@ function PersonCard({theme,game,c,pl,run}:{theme:PlaceTheme;game:any;c:any;pl:st
  const tie=game.star.partner===c.id?'Dating':({friends:'Friends',feud:'Feud',acquainted:'You’ve met'} as any)[game.star.circle[c.id]?.tie]||'Haven’t met';
  return <View style={[k.person,{backgroundColor:t.card,borderColor:t.accent}]}>
   <View style={[cs.row,{gap:12}]}>
-   <Avatar name={c.name} celebId={c.id} size={58}/>
+   <Avatar name={c.name} celebId={c.id} size={58} fallback={<Seal name={c.name} size={58} theme={t}/>}/>
    <View style={{flex:1,gap:2}}>
     <Text style={[k.tileTitle,{color:t.ink,fontSize:16}]}>{c.name}</Text>
     <Text style={[k.small,{color:t.soft}]}>{c.grade}-list · {(c.roles||[]).slice(0,3).join(', ')}</Text>
-    <Text style={[k.small,{color:t.accent,fontWeight:'900'}]}>{tie}</Text>
+    <Text style={[k.small,{color:t.accent,fontFamily:F.caps}]}>{tie}</Text>
    </View>
   </View>
   <View style={k.miniGrid}>
@@ -159,7 +167,7 @@ function MiniTile({theme,label,x,onPress}:{theme:PlaceTheme;label:string;x:{wait
  const t=theme,disabled=!!x.wait;
  return <Pressable accessibilityRole="button" accessibilityState={{disabled}} accessibilityLabel={`${label}${x.wait?`, again in ${x.wait} weeks`:`${x.energy?`, ${x.energy} energy`:''}${x.cost?`, ${usd(x.cost)}`:''}`}`} disabled={disabled} onPress={()=>{press();onPress();}} style={({pressed})=>[k.mini,{backgroundColor:t.dark?'#ffffff10':t.bg,borderColor:t.cardEdge,opacity:disabled?.45:1},scale(pressed)]}>
   <Text numberOfLines={2} style={[k.miniLabel,{color:t.ink}]}>{label}</Text>
-  {x.wait?<Text style={[k.small,{color:t.soft,fontWeight:'800'}]}>In {x.wait}w</Text>:<Cost theme={t} x={{energy:x.energy,cost:x.cost}} plain/>}
+  {x.wait?<Text style={[k.small,{color:t.soft,fontFamily:F.caps}]}>In {x.wait}w</Text>:<Cost theme={t} x={{energy:x.energy,cost:x.cost}} plain/>}
  </Pressable>;
 }
 
@@ -183,8 +191,8 @@ export function ActionTile({theme,x,shot,onPress,wide,width}:{theme:PlaceTheme;x
   <LinearGradient pointerEvents="none" colors={['#00000000','#00000000','#000000e0']} locations={[0,.38,1]} style={StyleSheet.absoluteFill}/>
   <View style={k.tileFoot}>
    <Text numberOfLines={wide?2:3} style={[k.tileTitle,wide&&k.tileTitleWide]}>{x.title}</Text>
-   {x.note&&!off?<Text numberOfLines={1} style={[k.small,k.tileNote,{color:'#ffd08a',fontWeight:'900'}]}>{x.note}</Text>:null}
-   {x.promo&&!off?<Text numberOfLines={2} style={[k.small,k.tileNote,{color:x.promo.spent?'#ffffffa0':'#ffe08a',fontWeight:'800'}]}>📣 {x.promo.spent?x.promo.effect:`${x.promo.effect} · “${x.promo.name}”`}</Text>:null}
+   {x.note&&!off?<Text numberOfLines={1} style={[k.small,k.tileNote,{color:'#ffd08a',fontFamily:F.caps}]}>{x.note}</Text>:null}
+   {x.promo&&!off?<Text numberOfLines={2} style={[k.small,k.tileNote,{color:x.promo.spent?'#ffffffa0':'#ffe08a',fontFamily:F.caps}]}>📜 {x.promo.spent?x.promo.effect:`${x.promo.effect} · “${x.promo.name}”`}</Text>:null}
    {x.locked?<View style={k.costRow}><Ionicons name="lock-closed" size={11} color="#ffffffb3"/><Text numberOfLines={2} style={[k.small,k.tileNote]}>{x.locked}</Text></View>
     :x.wait?<View style={k.costRow}><Ionicons name="time-outline" size={12} color="#ffffffb3"/><Text style={[k.small,k.tileNote]}>Again {x.wait===1?'next week':`in ${x.wait} weeks`}</Text></View>
     :<Cost theme={t} x={x} plain light/>}
@@ -225,7 +233,7 @@ export function OfferTicket({theme,o,onGo,onPass}:{theme:PlaceTheme;o:any;onGo?:
  return <View style={[k.ticket,o.clashed?{opacity:.65}:null]}>
   <LinearGradient colors={['#fff4c9','#ffd978']} start={{x:0,y:0}} end={{x:1,y:1}} style={k.ticketBody}>
    <View style={[cs.row,{gap:10}]}>
-    <Avatar name={o.caller?.name||o.who?.name||o.from||'?'} celebId={o.caller?.id||o.who?.id} size={44}/>
+    <Avatar name={o.caller?.name||o.who?.name||o.from||'?'} celebId={o.caller?.id||o.who?.id} size={44} fallback={<Seal name={o.caller?.name||o.who?.name||o.from||'?'} size={44} theme={t}/>}/>
     <View style={{flex:1}}>
      <Text style={k.ticketHead}>{o.grade?`${o.grade}-TIER · `:''}{String(o.soon||'').toUpperCase()}{o.cityName?` · ${String(o.cityName).toUpperCase()}`:''}</Text>
      <Text style={k.ticketTitle}>{o.title}</Text>
@@ -279,13 +287,13 @@ export function StayList({game,cityId,spend=0,label,onPick}:{game:any;cityId:str
    <View style={{flex:1,gap:2}}>
     <Text style={cs.cardTitle}>{o.name}</Text>
     <Text style={cs.caption}>{o.blurb}</Text>
-    <Text style={[cs.caption,{fontWeight:'800',color:'#7b5a8e'}]}>{price(o)}</Text>
-    {o.current?<Text style={[cs.caption,{fontWeight:'800',color:'#3f7a64'}]}>Where you live now</Text>:null}
+    <Text style={[cs.caption,{fontFamily:F.caps,color:'#7b5a8e'}]}>{price(o)}</Text>
+    {o.current?<Text style={[cs.caption,{fontFamily:F.caps,color:'#3f7a64'}]}>Where you live now</Text>:null}
     {o.blocked?<Text style={[cs.caption,{color:'#b0303f'}]}>{o.blocked}</Text>:null}
    </View>
-   {off?null:<Text style={[cs.caption,{fontWeight:'800',color:'#7b5a8e'}]}>{label} ›</Text>}
+   {off?null:<Text style={[cs.caption,{fontFamily:F.caps,color:'#7b5a8e'}]}>{label} ›</Text>}
   </Pressable>;})}
-  {!list.some((o:any)=>o.kind==='owned')?<Text style={cs.caption}>🔑 Buy a home in {ST.city(cityId).name} (Apps → Shopping → Homes) to live here rent-free.</Text>:null}
+  {!list.some((o:any)=>o.kind==='owned')?<Text style={cs.caption}>🔑 Buy a house of your own in {ST.city(cityId).name} to live here without paying for a room.</Text>:null}
   {game.travel?.owed?<Text style={[cs.caption,{color:'#b0303f'}]}>You owe {usd(game.travel.owed)} in back rent. It's taken at Next Week once you have it.</Text>:null}
  </View>;
 }
@@ -310,63 +318,63 @@ export const k=StyleSheet.create({
  heroWords:{position:'absolute',left:18,right:18,gap:4},
  sheet:{padding:14,paddingTop:4,gap:20},
  bar:{position:'absolute',left:0,right:0,top:0,alignItems:'center',justifyContent:'center',borderBottomWidth:StyleSheet.hairlineWidth},
- barText:{fontSize:16,fontWeight:'900',maxWidth:'60%'},
- name:{fontSize:30,lineHeight:34,fontWeight:'900',color:'#fff',textShadowColor:'#0009',textShadowRadius:10,textShadowOffset:{width:0,height:2}},
- tagline:{fontSize:13,lineHeight:18,fontWeight:'700',color:'#ffffffe0'},
+ barText:{fontSize:16,fontFamily:F.display,maxWidth:'60%'},
+ name:{fontSize:30,lineHeight:36,fontFamily:F.display,color:'#fff',textShadowColor:'#0009',textShadowRadius:10,textShadowOffset:{width:0,height:2}},
+ tagline:{fontSize:13,lineHeight:18,fontFamily:F.semi,color:'#ffffffe0'},
  hud:{position:'absolute',right:12,alignItems:'flex-end',gap:6},
- hudPill:{flexDirection:'row',alignItems:'center',gap:6,paddingHorizontal:11,paddingVertical:6,borderRadius:14,backgroundColor:'#ffffffeb',shadowColor:'#000',shadowOpacity:.15,shadowRadius:4,shadowOffset:{width:0,height:2},elevation:2},
- hudText:{fontSize:12,fontWeight:'900',color:HUD_INK},
+ hudPill:{flexDirection:'row',alignItems:'center',gap:6,paddingHorizontal:11,paddingVertical:6,borderRadius:14,backgroundColor:'#FBF5E6eb',borderWidth:1,borderColor:'#C9A24A',shadowColor:'#000',shadowOpacity:.15,shadowRadius:4,shadowOffset:{width:0,height:2},elevation:2},
+ hudText:{fontSize:12,fontFamily:F.caps,color:HUD_INK},
  meter:{width:44,height:5,borderRadius:3,backgroundColor:'#00000018',overflow:'hidden'},
  meterFill:{height:5,borderRadius:3},
  ribbon:{alignSelf:'flex-start',paddingHorizontal:11,paddingVertical:6,borderRadius:10,maxWidth:'100%'},
- ribbonText:{fontSize:11,fontWeight:'900',letterSpacing:.4},
+ ribbonText:{fontSize:11,fontFamily:F.caps,letterSpacing:.4},
  back:{position:'absolute',left:12,flexDirection:'row',alignItems:'center',gap:2,paddingLeft:8,paddingRight:13,paddingVertical:8,borderRadius:18,backgroundColor:'#00000059',borderWidth:1,borderColor:'#ffffff40'},
- backText:{color:'#fff',fontWeight:'900',fontSize:13},
- section:{fontSize:12,fontWeight:'900',letterSpacing:1.1,opacity:.9},
- link:{fontSize:12,fontWeight:'900'},
- small:{fontSize:11,lineHeight:15},
+ backText:{color:'#fff',fontFamily:F.caps,fontSize:13},
+ section:{fontSize:12,fontFamily:F.caps,letterSpacing:1.1,opacity:.9},
+ link:{fontSize:12,fontFamily:F.caps},
+ small:{fontSize:11.5,lineHeight:15,fontFamily:F.body},
  crowd:{flexDirection:'row',alignItems:'center',gap:14,padding:12,borderRadius:20,borderWidth:1.5},
  stackFace:{width:52,height:52,borderRadius:26,borderWidth:3,overflow:'hidden',alignItems:'center',justifyContent:'center'},
- more:{},moreText:{fontSize:15,fontWeight:'900'},
- count:{fontSize:26,lineHeight:28,fontWeight:'900'},
+ more:{},moreText:{fontSize:15,fontFamily:F.caps},
+ count:{fontSize:26,lineHeight:30,fontFamily:F.display},
  ring:{width:70,height:70,borderRadius:35,borderWidth:3,alignItems:'center',justifyContent:'center',overflow:'hidden'},
  grade:{position:'absolute',top:52,minWidth:26,paddingHorizontal:6,paddingVertical:1,borderRadius:8,alignItems:'center'},
- gradeText:{fontSize:10,fontWeight:'900'},
+ gradeText:{fontSize:10,fontFamily:F.caps},
  mark:{position:'absolute',top:-2,right:2,width:22,height:22,borderRadius:11,alignItems:'center',justifyContent:'center'},
- personName:{fontSize:11,lineHeight:13,fontWeight:'800',textAlign:'center',marginTop:6},
+ personName:{fontSize:11,lineHeight:13,fontFamily:F.semi,textAlign:'center',marginTop:6},
  person:{padding:12,gap:12,borderRadius:20,borderWidth:2},
  miniGrid:{flexDirection:'row',flexWrap:'wrap',gap:8},
  mini:{width:'31%',flexGrow:1,minWidth:92,alignItems:'center',gap:4,paddingVertical:10,paddingHorizontal:6,borderRadius:14,borderWidth:1},
- miniLabel:{fontSize:11,lineHeight:13,fontWeight:'900',textAlign:'center'},
+ miniLabel:{fontSize:11,lineHeight:13,fontFamily:F.caps,textAlign:'center'},
  grid:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:10},
  rail:{marginHorizontal:-14},
  railInner:{paddingHorizontal:14,gap:12},
  tile:{width:'48.4%',aspectRatio:.84,borderRadius:22,borderWidth:1,overflow:'hidden',justifyContent:'flex-end'},
  tileWide:{width:'100%',aspectRatio:1.6},
  tileFoot:{padding:12,gap:6},
- tileTitle:{fontSize:16,lineHeight:20,fontWeight:'900',color:'#fff',textShadowColor:'#0008',textShadowRadius:4,textShadowOffset:{width:0,height:1}},
+ tileTitle:{fontSize:16,lineHeight:20,fontFamily:F.caps,color:'#fff',textShadowColor:'#0008',textShadowRadius:4,textShadowOffset:{width:0,height:1}},
  tileTitleWide:{fontSize:19,lineHeight:23},
- tileNote:{color:'#ffffffb3',fontWeight:'800',flexShrink:1},
+ tileNote:{color:'#ffffffb3',fontFamily:F.semi,flexShrink:1},
  costs:{flexDirection:'row',flexWrap:'wrap',alignItems:'center',gap:8},
  cost:{paddingHorizontal:7,paddingVertical:3,borderRadius:8},
  costPlain:{},
  costRow:{flexDirection:'row',alignItems:'center',gap:3},
- costText:{fontSize:11,fontWeight:'900'},
+ costText:{fontSize:11,fontFamily:F.caps},
  ticket:{flexDirection:'row',borderRadius:18,overflow:'hidden',shadowColor:'#000',shadowOpacity:.18,shadowRadius:6,shadowOffset:{width:0,height:3},elevation:3},
  ticketBody:{flex:1,padding:12},
- ticketHead:{fontSize:10,fontWeight:'900',color:'#8a5a00',letterSpacing:.6},
- ticketTitle:{fontSize:15,fontWeight:'900',color:'#3d2600',marginTop:1},
- ticketFrom:{fontSize:11,color:'#7a5a20',marginTop:1},
- ticketWarn:{fontSize:11,fontWeight:'800',color:'#b0303f',marginTop:6},
+ ticketHead:{fontSize:10,fontFamily:F.caps,color:'#8a5a00',letterSpacing:.6},
+ ticketTitle:{fontSize:15,fontFamily:F.caps,color:'#3d2600',marginTop:1},
+ ticketFrom:{fontSize:11,fontFamily:F.body,color:'#7a5a20',marginTop:1},
+ ticketWarn:{fontSize:11,fontFamily:F.semi,color:'#b0303f',marginTop:6},
  ticketStub:{width:88,padding:8,gap:6,justifyContent:'center',backgroundColor:'#fff8e2',borderLeftWidth:2,borderStyle:'dashed',borderLeftColor:'#e2b95c'},
  stubBtn:{paddingVertical:9,borderRadius:12,alignItems:'center'},
- stubText:{fontSize:12,fontWeight:'900'},
- paper:{padding:12,gap:8,borderRadius:18,backgroundColor:'#fffaff',borderWidth:1.5},
+ stubText:{fontSize:12,fontFamily:F.caps},
+ paper:{padding:12,gap:8,borderRadius:18,backgroundColor:'#FBF5E6',borderWidth:1.5},
  poster:{height:132,borderRadius:20,overflow:'hidden'},
  posterArt:{position:'absolute',top:0,bottom:0,right:0,width:'58%'},
  posterWords:{flex:1,justifyContent:'center',gap:4,padding:16,paddingRight:'40%'},
- posterTitle:{fontSize:18,fontWeight:'900',color:'#fff'},
- posterDetail:{fontSize:12,lineHeight:16,fontWeight:'700',color:'#ffffffcc'},
+ posterTitle:{fontSize:18,fontFamily:F.caps,color:'#fff'},
+ posterDetail:{fontSize:12,lineHeight:16,fontFamily:F.semi,color:'#ffffffcc'},
  posterCta:{alignSelf:'flex-start',flexDirection:'row',alignItems:'center',gap:2,marginTop:4,paddingLeft:10,paddingRight:7,paddingVertical:5,borderRadius:12,backgroundColor:'#ffffff33'},
- posterCtaText:{fontSize:12,fontWeight:'900',color:'#fff'},
+ posterCtaText:{fontSize:12,fontFamily:F.caps,color:'#fff'},
 });

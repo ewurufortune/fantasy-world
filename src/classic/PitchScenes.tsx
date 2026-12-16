@@ -13,10 +13,11 @@ import {sceneFor} from './star-scenes';
 import {celebLook,DealBox} from './CityScreens';
 import type {P} from './ui';
 import {PhoneCall} from './PhoneCall';
+import {F} from './vice/theme';
 
-// The calls that came in at Next Week, played one after another as someone at the place asking you in person.
+// The offers that came in at Next Week, played one after another as someone at the place asking you in person.
 // Pitches in the same room share one scene: the background stays and only the person talking changes.
-// A pitch that came in as a phone call (offer.medium 'call') plays as the comic split screen instead (PhoneCall).
+// One that came from far away (offer.medium 'call') arrives by messenger with a sealed letter instead (PhoneCall).
 const ST:any=Star;
 function seededRandom(text:string){let v=0;for(const ch of text)v=(v*31+ch.charCodeAt(0))%2147483647;v=v||7;return ()=>(v=v*16807%2147483647)/2147483647;}
 type Pitched={offer:any;who:any;look:Appearance;beats:string[];deal:{head:string;title:string;small:string;when?:string};location:any;seated:boolean;call:boolean;
@@ -46,7 +47,7 @@ export function PitchScenes({game,act,calls,name,appearance,onDone}:{game:any;ac
  const nudgeReplies=(q:Pitched)=>q.nudge?q.nudge.replies.slice(0,1).map(r=>({id:'warm',label:r,onPress:()=>{act(g=>ST.answerFollowup(g,q.offer.key,q.nudge!.kind,r));next();}})):undefined;
  const next=()=>{if(at>=list.length-1){onDone();return;}const moving=list[at+1].location!==p.location||list[at+1].call||p.call;if(moving)setReady(false);setAt(at+1);setBeat(0);};
  if(p.call){
-  // On the phone: they're in the room the offer is at, you're at home. Declining leaves it on your list, like Later.
+  // By messenger: they're in the room the offer is at, you're at home. Sending it away leaves it on your list, like Later.
   const you=sceneFor('home','deal',home,undefined,game.star?.city);
   return <PhoneCall key={p.offer.key} caller={{name:p.who.name,role:p.who.star?undefined:ST.place(p.offer.place)?.name,look:p.look,room:p.location,seated:false}} you={{name,look,room:you.location,seated:false}}
    tier={p.who.grade} beats={p.beats} deal={p.deal} count={list.length>1?`${at+1} of ${list.length}`:undefined}
@@ -55,13 +56,13 @@ export function PitchScenes({game,act,calls,name,appearance,onDone}:{game:any;ac
  }
  const advance=()=>{if(!lastBeat){setBeat(beat+1);return;}next();};
  const scripted={npc:p.look,remote:false,focus:'jordan' as const,focusTarget:'maya' as const,speaker:'npc' as const,target:'player' as const,seated:p.seated,talking:ready,musicMode:0,action:5,sequence:at*10+beat,keepScene:true,onReady:loaded,onSpeakerPosition:setSide};
- return <View style={{flex:1,backgroundColor:'#21182e'}}>
+ return <View style={{flex:1,backgroundColor:'#1A120C'}}>
   <LocationScene key={p.location} initialLocation={p.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onDone} player={{name,appearance:look}} scripted={scripted}/>
   <InsetView edges={['top']} pointerEvents="box-none" style={st.top}>
-   <View style={st.pill}><Text style={st.pillText}>📞 {list.length>1?`${at+1} of ${list.length} · `:''}{ST.place(p.offer.place)?.name}</Text></View>
+   <View style={st.pill}><Text style={st.pillText}>⚑ {list.length>1?`${at+1} of ${list.length} · `:''}{ST.place(p.offer.place)?.name}</Text></View>
    <Pressable accessibilityRole="button" onPress={onDone} style={({pressed})=>[st.pill,{opacity:pressed?.8:1}]}><Text style={st.pillText}>Later ›</Text></Pressable>
   </InsetView>
-  {!ready?<View style={st.loading}><Text style={{color:'#fff',fontWeight:'800'}}>{p.who.name} wants a word…</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
+  {!ready?<View style={st.loading}><Text style={{color:'#F6E7C1',fontFamily:F.caps}}>{p.who.name} wants a word…</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
   {ready?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
    {lastBeat?<DealBox deal={p.deal}/>:null}
    <GameDialog side={side} speaker={p.who.name} character={{celebrityTier:p.who.grade}} message={p.beats[beat]} label="Continue" onContinue={advance}
@@ -72,7 +73,7 @@ export function PitchScenes({game,act,calls,name,appearance,onDone}:{game:any;ac
 
 const st=StyleSheet.create({
  top:{position:'absolute',top:0,left:0,right:0,flexDirection:'row',justifyContent:'space-between',paddingHorizontal:12,paddingTop:10},
- pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:16,backgroundColor:'#1b1426cc',borderWidth:1,borderColor:'#ffffff33'},
- pillText:{color:'#fff',fontSize:12,fontWeight:'900'},
+ pill:{marginTop:8,paddingHorizontal:12,paddingVertical:7,borderRadius:6,backgroundColor:'#1A120Ccc',borderWidth:1,borderColor:'#C9A24A'},
+ pillText:{color:'#F6E7C1',fontSize:12,fontFamily:F.caps},
  loading:{position:'absolute',top:'42%',alignSelf:'center',alignItems:'center',gap:10,...(Platform.OS==='web'?{}:{})},
 });

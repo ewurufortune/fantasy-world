@@ -1,4 +1,4 @@
-// Streamer Life: what the player is visibly doing during each place action, instead of standing in the listening idle.
+// Fantasy World: what the player is visibly doing during each deed, instead of standing in the listening idle.
 // Each activity is a short loop of existing character moves (src/character.mjs `actions`) that the action's scene cycles
 // through while its lines are on screen (StarSceneView in src/classic/CityScreens.tsx), plus the move its picture on the
 // place screen freezes on (`still`, default the first move). Fantasy World: the lists hold the Realms' deeds (the unique
@@ -12,6 +12,7 @@
 const IDLE=1,NOD=2,SHRUG=4,POINT=6,POINT_AT=7,FIDGET=9,LAUGH=10,WIPE_TEARS=13,WAVE=14,APPLAUSE=16,FACEPALM=17,
  SHY=18,POSE=19,PLEAD=21,LOOK_AROUND=23,PHONE=24,HOLD=25,SHOW=26,WALK=29,RUN=30,GROOVE=31,STEP_TOUCH=32,BODY_ROLL=33,
  OVERHEAD_WAVE=34,SHUFFLE=35,HAND_ON_HIP=38,ARMS_FOLDED=40,THINK=41,ARMS_OUT=42,LOOK_AT_ME=43,PRAISE_ME=44,BOW=45,
+ // No phones in the Realms: PHONE, SELFIE, VLOG and GAME are kept by number only and no activity plays them.
  SELFIE=46,TOAST=47,FASHION=48,JAB=49,OVERHAND=50,TAKE_BODY_HIT=52,
  // Scene moves made for these activities (scripts/rive-moves/scene.mjs).
  EAT=55,VLOG=56,KICK=57,CHEER=58,SCREAM=59,GAME=60,BALANCE=61,SWIM=62,PAINT=63;
@@ -22,9 +23,9 @@ export const ACTIVITIES={
   'winterfell.yard','winterfell.wolf-bounty','castleblack.drill','kaermorhen.spar','kaermorhen.contract','lanternwaste.stone-table','novigrad.fistfight','novigrad.notice-board','bree.notice-board','castleblack.range','castleblack.mess-hall','kingslanding.street-of-steel','vc.events.melee']},
  dancing:{combo:[GROOVE,BODY_ROLL,SHUFFLE],moves:[
   'hobbiton.green-dragon','hobbiton.party-with','vc.club.dance','vc.club.dance-with','vc.cairparavel.faun-dance']},
- clubbing:{combo:[STEP_TOUCH,SELFIE,OVERHEAD_WAVE],moves:[]},
- vlogWalk:{combo:[VLOG,POINT_AT,VLOG,WAVE],still:VLOG,talking:true,moves:[]},
- tour:{combo:[SELFIE,POINT_AT,THINK,POINT_AT],still:POINT_AT,talking:true,moves:[]},
+ clubbing:{combo:[STEP_TOUCH,TOAST,OVERHEAD_WAVE],moves:[]},
+ vlogWalk:{combo:[WALK,POINT_AT,WALK,WAVE],still:POINT_AT,talking:true,moves:[]},
+ tour:{combo:[LOOK_AROUND,POINT_AT,THINK,POINT_AT],still:POINT_AT,talking:true,moves:[]},
  running:{combo:[RUN],moves:[
   'minastirith.climb','kaermorhen.gauntlet']},
  hiking:{combo:[WALK,POINT_AT,WALK],still:WALK,moves:[
@@ -42,7 +43,7 @@ export const ACTIVITIES={
   'vc.hogwarts.final-stands','vc.club.wolven-storm']},
  ballSport:{combo:[RUN,KICK,PRAISE_ME,KICK],still:KICK,moves:[
   'lanternwaste.snowball']},
- gaming:{combo:[GAME,FIDGET,GAME,PRAISE_ME],still:GAME,talking:true,moves:[]},
+ gaming:{combo:[THINK,FIDGET,THINK,PRAISE_ME],still:THINK,talking:true,moves:[]},
  thrill:{combo:[SCREAM,LOOK_AROUND,SCREAM,PRAISE_ME],still:SCREAM,moves:[
   'hogwarts.broom','vc.hobbiton.fireworks','vc.hogwarts.pitch-invasion','vc.minastirith.light-beacon']},
  spooky:{combo:[LOOK_AROUND,FIDGET,LOOK_AROUND,SHY],still:LOOK_AROUND,moves:[
@@ -58,7 +59,7 @@ export const ACTIVITIES={
  busking:{combo:[IDLE],musicMode:7,talking:true,moves:[]},
  drumming:{combo:[IDLE],musicMode:5,moves:[]},
  djing:{combo:[IDLE],musicMode:4,moves:[]},
- meetup:{combo:[WAVE,LOOK_AT_ME,SELFIE,PRAISE_ME],still:LOOK_AT_ME,moves:[
+ meetup:{combo:[WAVE,LOOK_AT_ME,OVERHEAD_WAVE,PRAISE_ME],still:LOOK_AT_ME,moves:[
   'vc.home.vigil','vc.home.window','vc.events.procession']},
  moveIn:{combo:[ARMS_OUT,LOOK_AT_ME,PRAISE_ME],moves:[
   'kingslanding.throne-room','vc.cairparavel.knighted','vc.rivendell.volunteer','vc.events.crown-of-beauty','minastirith.pelennor','vc.minastirith.ride-west']},
@@ -69,8 +70,8 @@ export const ACTIVITIES={
  animals:{combo:[HOLD,LAUGH,SHOW],still:HOLD,moves:[
   'hogwarts.hagrid']},
  koala:{combo:[HOLD,WIPE_TEARS,HOLD],still:HOLD,moves:[]},
- planeSpot:{combo:[POINT_AT,PHONE,POINT_AT],still:POINT_AT,moves:[]},
- sunset:{combo:[SELFIE,ARMS_FOLDED],still:SELFIE,moves:[]},
+ planeSpot:{combo:[POINT_AT,LOOK_AROUND,POINT_AT],still:POINT_AT,moves:[]},
+ sunset:{combo:[LOOK_AROUND,ARMS_FOLDED],still:ARMS_FOLDED,moves:[]},
  subathon:{combo:[PRAISE_ME,OVERHEAD_WAVE,APPLAUSE],still:PRAISE_ME,moves:[]},
  puzzle:{combo:[THINK,SHRUG,PRAISE_ME],still:THINK,talking:true,moves:[
   'vc.club.gwent','vc.home.maps','minastirith.archives','rivendell.library']},

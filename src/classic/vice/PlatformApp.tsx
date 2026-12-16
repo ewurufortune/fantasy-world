@@ -22,9 +22,9 @@ type Tab='rankings'|'top'|'partners'|'events';
 
 /** Each platform's own colours: the page, cards, text and its accent. */
 const LOOK:Record<Id,{bg:string;card:string;line:string;text:string;soft:string;accent:string;onAccent:string;icon:any;tagline:string}>={
- twitch:{bg:'#1A1414',card:'#261D1C',line:'#3A2C2A',text:'#F3E9DC',soft:'#BBA99A',accent:'#C0392B',onAccent:'#FFFFFF',icon:require('../../../assets/apps/twitch.webp'),tagline:'Hall of Heroes · Westeros'},
- youtube:{bg:'#F4EEDC',card:'#FBF7EA',line:'#E2D8BE',text:'#22301E',soft:'#5E6B55',accent:'#3A6B35',onAccent:'#FFFFFF',icon:require('../../../assets/apps/youtube.png'),tagline:'Hall of Heroes · Middle-earth'},
- kick:{bg:'#10141C',card:'#1A2030',line:'#273049',text:'#EEF1F8',soft:'#9BA6BE',accent:'#5B7FD0',onAccent:'#FFFFFF',icon:require('../../../assets/apps/kick.webp'),tagline:'Hall of Heroes · The Continent'},
+ twitch:{bg:'#1A1414',card:'#261D1C',line:'#3A2C2A',text:'#F3E9DC',soft:'#BBA99A',accent:'#C0392B',onAccent:'#FFFFFF',icon:require('../../../assets/apps/twitch.webp'),tagline:'Hall of Heroes'},
+ youtube:{bg:'#F4EEDC',card:'#FBF7EA',line:'#E2D8BE',text:'#22301E',soft:'#5E6B55',accent:'#3A6B35',onAccent:'#FFFFFF',icon:require('../../../assets/apps/youtube.png'),tagline:'Hall of Heroes'},
+ kick:{bg:'#10141C',card:'#1A2030',line:'#273049',text:'#EEF1F8',soft:'#9BA6BE',accent:'#5B7FD0',onAccent:'#FFFFFF',icon:require('../../../assets/apps/kick.webp'),tagline:'Hall of Heroes'},
 };
 /** What each realm says about itself on your page. */
 const PITCH:Record<Id,string>={
@@ -53,7 +53,7 @@ export function PlatformApp({game,id}:P&{id:Id}){
   <View style={a.brand}>
    <Image source={L.icon} style={a.brandIcon}/>
    <View style={{flex:1}}><Text style={[a.brandName,t(L.text)]}>{plat.name}</Text><Text style={[a.brandTag,t(L.soft)]}>{L.tagline}</Text></View>
-   {main?<View style={[a.livePill,{backgroundColor:banned?'#555':'#EB0400'}]}><Text style={a.livePillText}>{banned?'BANISHED':'⚑ YOUR BANNER'}</Text></View>:null}
+   {main?<View style={[a.livePill,{backgroundColor:banned?'#555':L.accent,borderColor:'#C9A24A'}]}><Text style={a.livePillText}>{banned?'BANISHED':'⚑ YOUR BANNER'}</Text></View>:null}
   </View>
 
   <View style={[a.channel,{backgroundColor:L.card,borderColor:main?L.accent:L.line}]}>
@@ -72,7 +72,7 @@ export function PlatformApp({game,id}:P&{id:Id}){
    <Text style={[a.pitch,t(L.soft)]}>{PITCH[id]}</Text>
    {banned?<Text style={[a.pitch,{color:'#FF6B6B'}]}>{`${plat.name} has banished you until next week. Your deeds are sung in ${SR.PLATFORMS[SR.backupOf(game)].name} until then.`}</Text>:null}
    <View style={[a.status,{borderColor:main?L.accent:L.line}]}>
-    <Ionicons name={main?'radio':id==='youtube'?'film':'lock-closed'} size={16} color={main?L.accent:L.soft}/>
+    <Ionicons name={main?'flag':id==='youtube'?'musical-notes':'lock-closed'} size={16} color={main?L.accent:L.soft}/>
     <Text style={[a.statusText,t(main?L.text:L.soft)]}>{status}</Text>
    </View>
   </View>
@@ -101,7 +101,7 @@ function Rankings({L,game,board,unit}:{L:Look;game:any;board:any;unit:string}){
  const row=(r:any)=>{const mv=MOVE[moveOf(r)];return <View key={r.id} style={[a.row,{borderColor:L.line},r.you&&{backgroundColor:L.accent+'22',borderRadius:12,paddingHorizontal:8,borderBottomWidth:0}]}>
   <Text style={[a.rank,{color:L.text}]}>{r.rank}</Text>
   <Text style={[a.move,{color:mv.up?'#2BD36B':mv.down?'#FF5C5C':L.soft}]}>{mv.glyph}</Text>
-  <Avatar name={r.you?game.player?.name||r.name:r.name} celebId={r.you?null:r.id} size={36}/>
+  <Avatar name={r.you?game.player?.name||r.name:r.name} celebId={r.you?null:r.id} size={36} fallback={<Seal L={L} name={r.name} size={36}/>}/>
   <Text style={[a.name,{color:L.text}]} numberOfLines={1}>{r.name}</Text>
   <Text style={[a.num,{color:L.soft}]}>{fmt(r.followers)}</Text>
  </View>;};
@@ -115,7 +115,7 @@ function TopStreams({L,game,id}:{L:Look;game:any;id:Id}){
  const c=BG.watchChart(game,game.week-1,id);
  const row=(r:any)=><View key={r.id} style={[a.row,{borderColor:L.line},r.you&&{backgroundColor:L.accent+'22',borderRadius:12,paddingHorizontal:8,borderBottomWidth:0}]}>
   <Text style={[a.rank,{color:L.text}]}>{r.rank}</Text>
-  <Avatar name={r.you?game.player?.name||r.name:r.name} celebId={r.you?null:r.id} size={40}/>
+  <Avatar name={r.you?game.player?.name||r.name:r.name} celebId={r.you?null:r.id} size={40} fallback={<Seal L={L} name={r.name} size={40}/>}/>
   <View style={{flex:1,minWidth:0}}><Text style={[a.name,{color:L.text,flex:0}]} numberOfLines={1}>{r.you?'You':r.name}</Text><Text style={[a.what,{color:L.soft}]} numberOfLines={1}>{r.what}</Text></View>
   <View style={{alignItems:'flex-end'}}><Text style={[a.num,{color:L.text}]}>{fmt(r.viewers)}</Text><Text style={[a.what,{color:L.soft}]}>onlookers</Text></View>
  </View>;
@@ -152,10 +152,17 @@ function Events({L,game}:{L:Look;game:any}){
  </View>;
  return <View>
   {ev.on.map((e:any)=>row(e.id,e.name,e.weeksLeft?`${e.weeksLeft} wk left`:'Now',e.edition>1?`Year ${e.edition} · on now`:'On now',true))}
-  {ev.next?row('next',ev.next.name,`${fmt(ev.next.at)}`,'Opens when you reach'):null}
+  {ev.next?row('next',ev.next.name,`${fmt(ev.next.at)}`,'Opens at this many bannermen'):null}
   {ev.yearly?.length?<Text style={[a.section,{color:L.soft,marginTop:16}]}>EVERY YEAR</Text>:null}
   {(ev.yearly||[]).map((e:any)=>row(e.id,e.name,e.month,`Back for year ${e.edition}`))}
   {!ev.on.length&&!ev.next&&!ev.yearly?.length?<Text style={[a.note,{color:L.soft}]}>Nothing on right now.</Text>:null}
+ </View>;
+}
+/** A hero without a baked face: their initials on a wax-sealed shield in the realm's colours. */
+function Seal({L,name,size}:{L:Look;name:string;size:number}){
+ const ini=name.replace(/^(Ser|Lady|Lord|Maester|Master) /,'').split(/\s+/).filter(w=>/^[A-ZÀ-Þ]/.test(w)).map(w=>w[0]).slice(0,2).join('');
+ return <View accessible accessibilityLabel={name} style={{width:size,height:size,borderRadius:size/2,backgroundColor:L.accent,borderWidth:2,borderColor:'#C9A24A',alignItems:'center',justifyContent:'center'}}>
+  <Text style={{fontFamily:F.display,fontSize:size*.36,color:'#F6E7C1'}}>{ini||'·'}</Text>
  </View>;
 }
 const cap=(x:string)=>x?x[0].toUpperCase()+x.slice(1):x;
@@ -163,10 +170,10 @@ const cap=(x:string)=>x?x[0].toUpperCase()+x.slice(1):x;
 const a=StyleSheet.create({
  page:{padding:16,paddingBottom:48,gap:14},
  brand:{flexDirection:'row',alignItems:'center',gap:12},
- brandIcon:{width:44,height:44,borderRadius:10},
+ brandIcon:{width:48,height:56,borderRadius:6},
  brandName:{fontFamily:F.heavy,fontSize:26,letterSpacing:-.6},
  brandTag:{fontFamily:F.mono,fontSize:11,letterSpacing:1,textTransform:'uppercase'},
- livePill:{borderRadius:8,paddingHorizontal:8,paddingVertical:5},
+ livePill:{borderRadius:4,borderWidth:1,paddingHorizontal:8,paddingVertical:5},
  livePillText:{fontFamily:F.mono,fontSize:10,letterSpacing:.8,color:'#fff'},
  channel:{borderRadius:18,borderWidth:1.5,padding:14,gap:12},
  chName:{fontFamily:F.heavy,fontSize:20},
@@ -192,5 +199,5 @@ const a=StyleSheet.create({
  deal:{borderRadius:14,borderWidth:1,padding:12,gap:4},
  dealTitle:{flex:1,fontFamily:F.caps,fontSize:15},
  bar:{height:4,borderRadius:2,marginTop:6,overflow:'hidden'},
- dot:{width:8,height:8,borderRadius:4,backgroundColor:'#EB0400'},
+ dot:{width:8,height:8,borderRadius:4,backgroundColor:'#C9A24A'},
 });

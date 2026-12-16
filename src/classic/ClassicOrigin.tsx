@@ -13,35 +13,35 @@ const CROWN=require('../../assets/ui/social/crown.png');
 
 // The step after the character customizer for a new Classic game (docs/career-paths.md): where you came from and how
 // old you are when the career starts. Old saves open the same picker once from Career Paths, without the age.
-// Each backstory still uses a Vice City street scene (scripts/vice-origins.py) with your own character standing in it.
-// Streamer Life backstory art is still to be made.
+// Each backstory stands your character in front of the place it starts from (the Realms' rendered place fronts,
+// assets/arrivals/vicecity): Bree, the Lantern Waste, King's Landing, Hogwarts, Hobbiton, Castle Black, Kaer Morhen, Novigrad.
 const PT:any=Paths;
 const SCENES:Record<string,any>={
- 'small-town':require('../../assets/scene/origins/small-town.webp'),
- 'child-actor':require('../../assets/scene/origins/child-actor.webp'),
- 'famous-parent':require('../../assets/scene/origins/famous-parent.webp'),
- 'bedroom-producer':require('../../assets/scene/origins/bedroom-producer.webp'),
- 'the-block':require('../../assets/scene/origins/the-block.webp'),
- 'quiet-loner':require('../../assets/scene/origins/quiet-loner.webp'),
- 'garage-band':require('../../assets/scene/origins/garage-band.webp'),
- 'always-online':require('../../assets/scene/origins/always-online.webp'),
+ 'small-town':require('../../assets/scene/origins/fantasy/small-town.webp'),
+ 'child-actor':require('../../assets/scene/origins/fantasy/child-actor.webp'),
+ 'famous-parent':require('../../assets/scene/origins/fantasy/famous-parent.webp'),
+ 'bedroom-producer':require('../../assets/scene/origins/fantasy/bedroom-producer.webp'),
+ 'the-block':require('../../assets/scene/origins/fantasy/the-block.webp'),
+ 'quiet-loner':require('../../assets/scene/origins/fantasy/quiet-loner.webp'),
+ 'garage-band':require('../../assets/scene/origins/fantasy/garage-band.webp'),
+ 'always-online':require('../../assets/scene/origins/fantasy/always-online.webp'),
 };
 const THUMBS:Record<string,any>={
- 'small-town':require('../../assets/scene/origins/thumbs/small-town.webp'),
- 'child-actor':require('../../assets/scene/origins/thumbs/child-actor.webp'),
- 'famous-parent':require('../../assets/scene/origins/thumbs/famous-parent.webp'),
- 'bedroom-producer':require('../../assets/scene/origins/thumbs/bedroom-producer.webp'),
- 'the-block':require('../../assets/scene/origins/thumbs/the-block.webp'),
- 'quiet-loner':require('../../assets/scene/origins/thumbs/quiet-loner.webp'),
- 'garage-band':require('../../assets/scene/origins/thumbs/garage-band.webp'),
- 'always-online':require('../../assets/scene/origins/thumbs/always-online.webp'),
+ 'small-town':require('../../assets/scene/origins/fantasy/thumbs/small-town.webp'),
+ 'child-actor':require('../../assets/scene/origins/fantasy/thumbs/child-actor.webp'),
+ 'famous-parent':require('../../assets/scene/origins/fantasy/thumbs/famous-parent.webp'),
+ 'bedroom-producer':require('../../assets/scene/origins/fantasy/thumbs/bedroom-producer.webp'),
+ 'the-block':require('../../assets/scene/origins/fantasy/thumbs/the-block.webp'),
+ 'quiet-loner':require('../../assets/scene/origins/fantasy/thumbs/quiet-loner.webp'),
+ 'garage-band':require('../../assets/scene/origins/fantasy/thumbs/garage-band.webp'),
+ 'always-online':require('../../assets/scene/origins/fantasy/thumbs/always-online.webp'),
 };
 const AGE_NOTE:[number,string][]=[
- [19,'Barely out of school. Every trend is still yours to catch, and nobody is watching you yet.'],
- [23,'The age most streamers get their start. Old enough to be taken seriously, young enough to be underestimated.'],
- [27,'A few years of a normal job behind you, and a much clearer idea of what you want to make.'],
- [31,'Later than most. Chat will say you are too old, right up until you pass them in the rankings.'],
- [35,'Starting when others are burning out. You know exactly who you are, and so will chat.'],
+ [19,'Barely old enough to swear an oath. Nobody in Bree knows your name yet, and every road is still open.'],
+ [23,'The age most sellswords take their first contract. Old enough to be trusted with a blade, young enough to be underestimated.'],
+ [27,'A few hard winters behind you, and a much clearer idea of which songs you want sung about you.'],
+ [31,'Later than most. The young squires will call you old, right up until you pass them in the Hall of Heroes.'],
+ [35,'Setting out when others hang up their swords. You know exactly who you are, and so will the bards.'],
 ];
 const ageNote=(a:number)=>(AGE_NOTE.find(([max])=>a<=max)||AGE_NOTE[AGE_NOTE.length-1])[1];
 const SERIF=Platform.select({ios:'Georgia',android:'serif',default:'Georgia, "Times New Roman", serif'});
@@ -91,7 +91,7 @@ export function OriginPicker({name,appearance,existing=false,initial,onBack,onCh
    <View style={[s.topBar,{paddingTop:Math.max(insets.top,14)}]}>
     <Pressable accessibilityRole="button" accessibilityLabel={existing?'Not now':'Back'} onPress={()=>{tapHaptic();onBack();}} hitSlop={10} style={({pressed})=>[s.back,pressed&&{opacity:.7}]}><Text style={s.backText}>‹</Text></Pressable>
     <View style={s.titleBlock}>
-     <Text style={s.kicker} numberOfLines={1}>{existing?'YOUR BACKSTORY':'BEFORE THE FIRST STREAM'}</Text>
+     <Text style={s.kicker} numberOfLines={1}>{existing?'YOUR BACKSTORY':'BEFORE THE FIRST DEED'}</Text>
      <Text style={s.name} numberOfLines={1} adjustsFontSizeToFit>{name||'You'}</Text>
     </View>
     {!existing?<View style={s.age} accessible accessibilityRole="adjustable" accessibilityLabel={`Starting age ${age}`} accessibilityHint={ageNote(age)} accessibilityActions={[{name:'increment'},{name:'decrement'}]} onAccessibilityAction={e=>step(e.nativeEvent.actionName==='increment'?1:-1)}>

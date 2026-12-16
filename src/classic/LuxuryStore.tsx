@@ -1,40 +1,45 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Animated,Easing,Image,Pressable,ScrollView,StyleSheet,View} from 'react-native';
-import {LinearGradient} from '../RoundedLinearGradient';
+import {Animated,Image,Pressable,ScrollView,StyleSheet,View} from 'react-native';
 import Text from '../CampaignText';
 import {sound} from '../audio';
 import {tapHaptic} from '../haptics';
-import Car from './Car';
 import * as Lifestyle from '../../strategy/classic-lifestyle.js';
 import {isPlane,rideOf,ridesOf,setPrimaryRide} from '../../strategy/classic-arrival.js';
-import {ArrivalPreview} from './places/ArrivalPreview';
 import {CITIES,cityOf} from '../../strategy/classic-star.js';
+import {isVice} from '../../strategy/classic-vice.js';
 import * as Travel from '../../strategy/classic-travel.js';
-import {lookOf,categoryName,type Look} from './luxury-look';
+import {fantasyLook,fantasyCategory,type FantasyLook} from './luxury-look';
 import {usd,type P} from './ui';
-import {F} from './vice/theme';
+import {F,V} from './vice/theme';
+import {RoundButton} from './vice/kit';
+import {Crest} from './vice/heraldry';
 
-// Going Live's Shopping app: Bayfront, a Miami marketplace for the things streamers flex on stream (cars, jets, yachts,
-// houses, fits). Drawn in the studio look: graphite pages, warm white type in DM Sans, DM Mono for prices and labels,
-// green for money and what you own, red only for the ✕. Shown full screen: the ✕ in the browser bar closes it and the
-// arrow beside it goes back a page. Your own brands live in ./BrandsSite.tsx. Departments come from STORE_LAYOUT in
-// classic-lifestyle.js; 2.5's cars are drawn from cars.riv, and a new one pulls up the way it does in 2.5.
+// Fantasy World's Market: the Street of Steel in King's Landing, where a hero spends what the deeds brought in.
+// Mounts from the stables at the Mud Gate, ships from Círdan's shipwrights at the Grey Havens, halls deeded by the Red
+// Keep's clerks, and finery from the smiths, tailors and goldsmiths of the street. Parchment pages and leather cards
+// (vice/theme.ts), a plain header with ‹ and ✕, no browser bar. Departments and items come from STORE_LAYOUT and the
+// luxury data in classic-lifestyle.js; whatever the data holds is drawn as a painted place or a heraldic crest
+// (luxury-look.ts fantasyLook), never a car, jet, yacht, house or handbag.
 const L:any=Lifestyle,T:any=Travel;
-const HOUSE='Bayfront';
-const HEROES:Record<string,{eyebrow:string;line:string;feature?:string}>={
- cars:{eyebrow:'CARS',line:'Pull up on stream in something chat will clip.',feature:'Red hypercar'},
- sky:{eyebrow:'AIRCRAFT',line:'Fly out for the collab. Land where they are waiting.',feature:'Private jet'},
- yachts:{eyebrow:'YACHTS',line:'The yacht stream is the one everyone remembers.'},
- homes:{eyebrow:'HOMES',line:'A house big enough for the content, and the crew.'},
- fashion:{eyebrow:'FITS AND MORE',line:'Fits for the thumbnail, jewelry, art, and the staff who keep it running.'},
+const HOUSE='The Street of Steel';
+// The world's cities you can own a hall in (the template's other cities stay hidden).
+const REALM_CITIES=(CITIES as any[]).filter(c=>isVice(c.id));
+const cityName=(id:string)=>REALM_CITIES.find(c=>c.id===id)?.name||'The Realms';
+const DEPTS:Record<string,{name:string;eyebrow:string;line:string;maker:string}>={
+ cars:{name:'Stable',eyebrow:'THE STABLE',line:'A mount of your own, so you ride in where others walk.',maker:'Tamsin’s stables at the Mud Gate'},
+ sky:{name:'Eyrie',eyebrow:'THE EYRIE',line:'For the few who would rather fly over the mountains than ride around them.',maker:'The eyrie-keepers above the Bloody Gate'},
+ yachts:{name:'Harbour',eyebrow:'THE GREY HAVENS',line:'A swan-prowed ship at Círdan’s harbour, waiting for you.',maker:'Círdan’s shipwrights at the Grey Havens'},
+ homes:{name:'Halls',eyebrow:'HALLS AND KEEPS',line:'Inns, manors and keeps. A door with your own bar across it.',maker:'Deeded by the clerks of the Red Keep'},
+ fashion:{name:'Finery',eyebrow:'FINERY AND CURIOS',line:'Tailored garb, jewels, tapestries and the retainers who keep a household running.',maker:'Hal’s forge and the silk-sellers of the street'},
 };
+const deptOf=(id:string,fallback='')=>DEPTS[id]||{name:fallback,eyebrow:fallback.toUpperCase(),line:'',maker:''};
 const LIKELY=(c:number)=>c>=.95?'A buyer is all but certain':c>=.7?'A buyer is likely':c>=.45?'It could go either way':c>=.25?'A buyer is unlikely':'A long shot';
 const ASKING=(v:number)=>v<1?`${Math.round((1-v)*100)}% below what you paid`:v>1?`${Math.round((v-1)*100)}% above what you paid`:'What you paid';
+const isMount=(t:string)=>t==='Cars'||t==='Mounts'||t==='Aircrafts';
 
 type View_={name:'department';id:string}|{name:'item';item:any;from:string}|{name:'collection'};
 
 export function LuxuryStore({game,act,setToast,onClose,start}:P&{onClose:()=>void;start?:'collection'}){
- const serif={fontFamily:F.heavy};
  const departments:any[]=L.STORE_DEPARTMENTS;
  const [history,setHistory]=useState<View_[]>(start==='collection'?[{name:'department',id:departments[0]?.id},{name:'collection'}]:[{name:'department',id:departments[0]?.id}]);
  const scroll=useRef<any>(null);
@@ -42,273 +47,233 @@ export function LuxuryStore({game,act,setToast,onClose,start}:P&{onClose:()=>voi
  const open=(v:View_,replace=false)=>{tapHaptic('selection');setHistory(h=>replace?[v]:[...h,v].slice(-12));scroll.current?.scrollTo({y:0,animated:false});};
  const back=()=>{tapHaptic('selection');setHistory(h=>h.length>1?h.slice(0,-1):h);scroll.current?.scrollTo({y:0,animated:false});};
  const owned:any[]=game.player.properties;
- const path=view.name==='collection'?'collection':view.name==='item'?`${view.from}/${view.item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`:view.id;
  const active=view.name==='department'?view.id:view.name==='item'?view.from:'';
  return <View style={st.window}>
-  <View style={st.browser}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Close the store" hitSlop={10} onPress={()=>{tapHaptic();onClose();}} style={({pressed})=>[st.close,pressed&&{transform:[{scale:.92}]}]}><Text style={st.closeX}>✕</Text></Pressable>
-   <Pressable accessibilityRole="button" accessibilityLabel="Back" accessibilityState={{disabled:history.length<2}} disabled={history.length<2} hitSlop={8} onPress={back} style={st.navArrow}><Text style={[st.navArrowText,history.length<2&&{opacity:.3}]}>‹</Text></Pressable>
-   <View style={st.address}><Text numberOfLines={1} style={st.url}>bayfront.shop/{path}</Text></View>
+  <View style={st.bar}>
+   {history.length>1?<RoundButton onPress={back}/>:<View style={{width:36}}/>}
+   <View style={{flex:1,alignItems:'center'}}>
+    <Text style={st.barKicker}>KING’S LANDING</Text>
+    <Text numberOfLines={1} style={st.barTitle}>{HOUSE}</Text>
+   </View>
+   <RoundButton glyph="✕" label="Leave the Market" onPress={onClose}/>
   </View>
   <ScrollView ref={scroll} style={{flex:1}} contentContainerStyle={{paddingBottom:28}} showsVerticalScrollIndicator={false}>
    <View style={st.masthead}>
-    <Text style={st.tagline}>MIAMI · DELIVERED TODAY</Text>
-    <Text style={[st.wordmark,serif]}>{HOUSE}</Text>
-    <Pressable accessibilityRole="link" onPress={()=>open({name:'collection'})} style={st.bag}><Text style={[st.bagText,view.name==='collection'&&{color:GOLD}]}>YOU OWN · {owned.length}</Text></Pressable>
+    <Text style={st.tagline}>THE MARKET · CARTED TO YOUR DOOR</Text>
+    <Pressable accessibilityRole="link" onPress={()=>open({name:'collection'})} style={[st.bag,view.name==='collection'&&{borderColor:V.cyan}]}><Text style={[st.bagText,view.name==='collection'&&{color:V.cyan}]}>WHAT YOU OWN · {owned.length}</Text></Pressable>
    </View>
    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.navBar} contentContainerStyle={st.nav}>
-    {departments.map(d=><Pressable key={d.id} accessibilityRole="tab" accessibilityState={{selected:active===d.id}} onPress={()=>open({name:'department',id:d.id},true)} style={st.navItem}>
-     <Text style={[st.navText,active===d.id&&st.navOn]}>{d.name}</Text>
-     <View style={[st.navRule,active===d.id&&{backgroundColor:INK}]}/>
+    {departments.map(d=><Pressable key={d.id} accessibilityRole="tab" accessibilityState={{selected:active===d.id}} onPress={()=>open({name:'department',id:d.id},true)} style={[st.navItem,active===d.id&&st.navOn]}>
+     <Text style={[st.navText,active===d.id&&{color:V.onArt}]}>{deptOf(d.id,d.name).name}</Text>
     </Pressable>)}
    </ScrollView>
-   {view.name==='department'?<Department game={game} id={view.id} serif={serif} onItem={item=>open({name:'item',item,from:view.id})}/>
-    :view.name==='item'?<ItemPage key={view.item.name} game={game} act={act} item={view.item} from={view.from} serif={serif} onBack={back}/>
-    :<Collection game={game} act={act} setToast={setToast} serif={serif} onShop={()=>open({name:'department',id:departments[0].id},true)}/>}
-   <View style={st.footer}><Text style={[st.footWord,serif]}>{HOUSE}</Text><Text style={st.footText}>Delivered anywhere in Miami · Running costs billed weekly</Text></View>
+   {view.name==='department'?<Department game={game} id={view.id} onItem={item=>open({name:'item',item,from:view.id})}/>
+    :view.name==='item'?<ItemPage key={view.item.name} game={game} act={act} item={view.item} from={view.from} onBack={back}/>
+    :<Collection game={game} act={act} setToast={setToast} onShop={()=>open({name:'department',id:departments[0].id},true)}/>}
+   <View style={st.footer}><Text style={st.footWord}>{HOUSE}</Text><Text style={st.footText}>Carted anywhere in the Realms · Upkeep paid each week</Text></View>
   </ScrollView>
  </View>;
 }
 
 // ---------- pictures ----------
-function Picture({look,height,dark,live}:{look:Look;height:number;dark?:boolean;live?:{driving:boolean;lightsOn:boolean}}){
- const lift=look.kind==='image'?height*.03:0;
- return <View style={{height,width:'100%',alignItems:'center',justifyContent:'flex-end'}}>
-  {look.kind==='rive'&&live?<Car vehicle={look.vehicle} driving={live.driving} lightsOn={live.lightsOn} style={{width:'100%',height:height*.94,marginBottom:lift}}/>
-   :look.kind==='rive'?<Image accessible={false} source={look.still} resizeMode="contain" style={{width:'100%',height:height*.94,marginBottom:lift}}/>
-   :look.kind==='image'?<Image accessible={false} source={look.source} resizeMode="contain" style={{width:'94%',height:height*.94,marginBottom:lift*.4}}/>
-   :<Monogram letter={look.letter} size={Math.min(height*.62,120)} dark={dark}/>}
- </View>;
-}
-function Monogram({letter,size,dark}:{letter:string;size:number;dark?:boolean}){
- return <View style={{width:size,height:size,marginBottom:'auto',marginTop:'auto',borderRadius:size/2,borderWidth:1,borderColor:'rgba(243,241,236,.25)',alignItems:'center',justifyContent:'center',backgroundColor:'#2C2D33'}}>
-  <Text style={{fontFamily:F.heavy,fontSize:size*.44,color:INK}}>{letter}</Text>
- </View>;
+function Picture({look,height}:{look:FantasyLook;height:number}){
+ return look.kind==='image'?<Image accessible={false} source={look.source} resizeMode="cover" style={{width:'100%',height}}/>
+  :<View style={{width:'100%',height,alignItems:'center',justifyContent:'center'}}><Crest glyph={look.glyph} field={look.field} size={Math.min(height*.62,110)}/></View>;
 }
 
 // ---------- a department ----------
-function Department({game,id,serif,onItem}:{game:any;id:string;serif:any;onItem:(item:any)=>void}){
- const dept=L.STORE_DEPARTMENTS.find((d:any)=>d.id===id),hero=HEROES[id]||{eyebrow:dept.name.toUpperCase(),line:''};
+function Department({game,id,onItem}:{game:any;id:string;onItem:(item:any)=>void}){
+ const dept=L.STORE_DEPARTMENTS.find((d:any)=>d.id===id),hero=deptOf(id,dept.name);
  const items:any[]=useMemo(()=>dept.categories.flatMap((c:string)=>L.luxuryItems(c)),[id]);
- const feature=items.find(i=>i.name===hero.feature)||items[items.length-1];
- const pictured=id!=='fashion';
- // a Fashion category whose every piece has a picture (designer bags) gets the picture grid too
- const gridded=(c:string)=>pictured||L.luxuryItems(c).every((i:any)=>lookOf(i).kind!=='monogram');
+ const feature=items[items.length-1];
+ const gridded=id!=='fashion';
  return <View>
-  <LinearGradient colors={['#24252A','#1C1D21']} style={st.hero}>
+  <View style={st.hero}>
    <Text style={st.heroEyebrow}>{hero.eyebrow}</Text>
-   <Text style={[st.heroLine,serif]}>{hero.line}</Text>
-   {pictured&&feature?<Pressable accessibilityRole="button" accessibilityLabel={`View the ${feature.name}`} onPress={()=>onItem(feature)}>
-    <Picture look={lookOf(feature)} height={150} dark/>
-    <View style={st.heroCaption}><Text style={[st.heroName,serif]}>{feature.name}</Text><Text style={st.heroLink}>DISCOVER  ›</Text></View>
-   </Pressable>:<View style={{alignItems:'center',paddingVertical:10}}><Monogram letter="B" size={86} dark/></View>}
-  </LinearGradient>
+   <Text style={st.heroLine}>{hero.line}</Text>
+   {hero.maker?<Text style={st.maker}>{hero.maker}</Text>:null}
+   {gridded&&feature?<Pressable accessibilityRole="button" accessibilityLabel={`View the ${feature.name}`} onPress={()=>onItem(feature)} style={st.heroArt}>
+    <Picture look={fantasyLook(feature)} height={150}/>
+    <View style={st.heroCaption}><Text numberOfLines={1} style={st.heroName}>{feature.name}</Text><Text style={st.heroLink}>SEE IT  ›</Text></View>
+   </Pressable>:null}
+  </View>
   <View style={st.intro}>
-   <Text style={st.introCount}>{items.length} {items.length===1?'ITEM':'ITEMS'} · FROM {usd(items[0]?.price||0)}</Text>
+   <Text style={st.introCount}>{items.length} {items.length===1?'PIECE':'PIECES'} · FROM {usd(items[0]?.price||0).toUpperCase()}</Text>
    <View style={st.rule}/>
   </View>
-  {dept.categories.map((c:string)=>{const list=L.luxuryItems(c);return gridded(c)?<View key={c} style={{paddingHorizontal:14,gap:12,marginBottom:pictured?0:14}}>
-   {dept.categories.length>1?<Text style={[st.sectionTitle,serif]}>{categoryName(c)}</Text>:null}
-   <View style={st.grid}>{list.map((item:any)=><Tile key={item.name} game={game} item={item} serif={serif} onPress={()=>onItem(item)}/>)}</View>
+  {dept.categories.map((c:string)=>{const list=L.luxuryItems(c);return gridded?<View key={c} style={{paddingHorizontal:14,gap:12}}>
+   {dept.categories.length>1?<Text style={st.sectionTitle}>{fantasyCategory(c)}</Text>:null}
+   <View style={st.grid}>{list.map((item:any)=><Tile key={item.name} game={game} item={item} onPress={()=>onItem(item)}/>)}</View>
   </View>
   :<View key={c} style={st.atelierSection}>
-   <View style={st.atelierHead}><Text style={[st.sectionTitle,serif]}>{categoryName(c)}</Text><Text style={st.introCount}>{list.length}</Text></View>
-   {list.map((item:any)=>{const n=ownedCount(game,item);return <Pressable key={item.name} accessibilityRole="button" onPress={()=>onItem(item)} style={({pressed})=>[st.atelierRow,pressed&&{backgroundColor:'#24252A'}]}>
-    <Monogram letter={(lookOf(item) as any).letter||'A'} size={34}/>
-    <View style={{flex:1}}><Text style={st.atelierName}>{item.name}</Text>{n?<Text style={st.ownedTag}>YOU OWN THIS</Text>:null}</View>
+   <View style={st.atelierHead}><Text style={st.sectionTitle}>{fantasyCategory(c)}</Text><Text style={st.introCount}>{list.length}</Text></View>
+   {list.map((item:any)=>{const n=ownedCount(game,item),look=fantasyLook(item);return <Pressable key={item.name} accessibilityRole="button" onPress={()=>onItem(item)} style={({pressed})=>[st.atelierRow,pressed&&{backgroundColor:V.plush}]}>
+    {look.kind==='crest'?<Crest glyph={look.glyph} field={look.field} size={30}/>:<View style={st.thumb}><Picture look={look} height={36}/></View>}
+    <View style={{flex:1}}><Text style={st.atelierName}>{item.name}</Text>{n?<Text style={st.ownedTag}>YOURS</Text>:null}</View>
     <Text style={st.atelierPrice}>{usd(item.price)}</Text>
    </Pressable>;})}
   </View>;})}
  </View>;
 }
 const ownedCount=(game:any,item:any)=>game.player.properties.filter((p:any)=>p.name===item.name).length;
-function Tile({game,item,serif,onPress}:{game:any;item:any;serif:any;onPress:()=>void}){
+function Tile({game,item,onPress}:{game:any;item:any;onPress:()=>void}){
  const n=ownedCount(game,item);
  return <Pressable accessibilityRole="button" accessibilityLabel={`${item.name}, ${usd(item.price)}`} onPress={onPress} style={({pressed})=>[st.tile,{transform:[{scale:pressed?.98:1}]}]}>
-  <LinearGradient colors={['#26272C','#1E1F23']} style={st.tileStage}><Picture look={lookOf(item)} height={92}/></LinearGradient>
+  <View style={st.tileStage}><Picture look={fantasyLook(item)} height={96}/></View>
   <View style={st.tileText}>
-   <Text numberOfLines={2} style={[st.tileName,serif]}>{item.name}</Text>
+   <Text numberOfLines={2} style={st.tileName}>{item.name}</Text>
    <Text style={st.tilePrice}>{usd(item.price)}</Text>
-   {n?<Text style={st.ownedTag}>{n>1?`YOU OWN ${n}`:'YOU OWN THIS'}</Text>:null}
+   {n?<Text style={st.ownedTag}>{n>1?`YOU OWN ${n}`:'YOURS'}</Text>:null}
   </View>
  </Pressable>;
 }
 
 // ---------- an item's page ----------
-function ItemPage({game,act,item,from,serif,onBack}:{game:any;act:P['act'];item:any;from:string;serif:any;onBack:()=>void}){
- const look=lookOf(item),dept=L.STORE_DEPARTMENTS.find((d:any)=>d.id===from);
- const [lights,setLights]=useState(true),[engine,setEngine]=useState(false),[arrival,setArrival]=useState<string|null>(null);
- const x=useRef(new Animated.Value(0)).current,caption=useRef(new Animated.Value(0)).current,[stageW,setStageW]=useState(340);
+function ItemPage({game,act,item,from,onBack}:{game:any;act:P['act'];item:any;from:string;onBack:()=>void}){
+ const look=fantasyLook(item),dept=L.STORE_DEPARTMENTS.find((d:any)=>d.id===from);
+ const [done,setDone]=useState<string|null>(null);
+ const caption=useRef(new Animated.Value(0)).current;
  const n=ownedCount(game,item),money=game.player.money,short=item.price-money;
  const fee=L.upkeep(game,{...item,year:new Date(game.date).getUTCFullYear()});
  const ride=rideOf(game);
- // A home is bought in a city you pick; you can live in it whenever you're there (classic-travel residences).
- const isHome=item.type==='Real Estate',here=(cityOf as any)(game).id as string;
+ // A hall is bought in a part of the Realms you pick; you can sleep there whenever you're there (classic-travel residences).
+ const isHall=item.type==='Real Estate',here=(cityOf as any)(game).id as string;
  const [city,setCity]=useState<string>(here),[bought,setBought]=useState<any>(null);
- const cityName=(CITIES as any[]).find(c=>c.id===city)?.name||'';
  const livesIn=bought&&T.residenceOf(game).propertyId===bought.id;
- // A new car drives in from the left, parks and waits with its lights on (2.5's car.js driveIn).
- useEffect(()=>{if(!arrival)return;x.setValue(-stageW*1.1);caption.setValue(0);setEngine(true);setLights(true);
-  Animated.sequence([Animated.timing(x,{toValue:0,duration:1500,easing:Easing.out(Easing.cubic),useNativeDriver:true}),Animated.timing(caption,{toValue:1,duration:400,useNativeDriver:true})]).start(()=>setEngine(false));
- },[arrival]);
+ useEffect(()=>{if(!done)return;caption.setValue(0);Animated.timing(caption,{toValue:1,duration:400,useNativeDriver:true}).start();},[done]);
  function buy(){
-  const r=act(g=>L.buyLuxury(g,item.name,isHome?city:undefined));if(!r)return;
+  const r=act(g=>L.buyLuxury(g,item.name,isHall?city:undefined));if(!r)return;
   sound('reward');tapHaptic('action');
-  if(isHome)setBought(r);
-  setArrival(look.kind==='rive'&&item.type==='Cars'?`Your new ${item.name} just pulled up`:isHome?`The ${item.name} in ${cityName} is yours.`:`The ${item.name} is yours.`);
-  if(look.kind!=='rive'||item.type!=='Cars'){caption.setValue(0);Animated.timing(caption,{toValue:1,duration:400,useNativeDriver:true}).start();}
+  if(isHall)setBought(r);
+  setDone(isMount(item.type)?`The ${item.name} is saddled and waiting for you.`:item.type==='Ships'?`The ${item.name} is moored at the Grey Havens.`:isHall?`The deed to the ${item.name} is yours.`:`The ${item.name} is yours.`);
  }
  const rows:[string,string][]=[
-  ['Running costs',`About ${usd(fee)} a week`],
-  ...(ride&&ride.name===item.name?[['Primary ride','You arrive in it everywhere'] as [string,string]]:[]),
-  ...(isHome?[['Living there',`Stay rent-free whenever you're in ${cityName}`] as [string,string]]:[]),
+  ['Upkeep',`About ${usd(fee)} a week`],
+  ...(ride&&ride.name===item.name?[['Your mount','You ride it wherever you go'] as [string,string]]:[]),
+  ...(isHall?[['Sleeping there','No more rent at The Prancing Pony'] as [string,string]]:[]),
   ...(n?[['You own',n>1?`${n} of these`:'One already'] as [string,string]]:[]),
  ];
  return <View>
-  <Pressable accessibilityRole="link" onPress={onBack} style={st.crumb}><Text style={st.crumbText}>‹  {dept?.name.toUpperCase()}</Text></Pressable>
-  <LinearGradient colors={['#26272C','#1A1B1E']} style={st.stage}>
-   <View onLayout={e=>setStageW(e.nativeEvent.layout.width)} style={{overflow:'hidden'}}>
-    <Animated.View style={{transform:[{translateX:x}]}}>
-     <Picture look={look} height={210} dark={look.kind==='monogram'} live={look.kind==='rive'?{driving:engine,lightsOn:lights}:undefined}/>
-    </Animated.View>
-   </View>
-   {arrival?<Animated.View style={[st.arrival,{opacity:caption}]}><Text style={st.arrivalText}>{arrival}</Text></Animated.View>:null}
-   {look.kind==='rive'?<View style={st.controls}>
-    <Toggle label="Lights" on={lights} onPress={()=>setLights(!lights)}/>
-    <Toggle label="Engine" on={engine} onPress={()=>setEngine(!engine)}/>
-   </View>:null}
-  </LinearGradient>
+  <Pressable accessibilityRole="link" onPress={onBack} style={st.crumb}><Text style={st.crumbText}>‹  {deptOf(from,dept?.name||'').name.toUpperCase()}</Text></Pressable>
+  <View style={st.stage}>
+   <Picture look={look} height={210}/>
+   {done?<Animated.View style={[st.arrival,{opacity:caption}]}><Text style={st.arrivalText}>{done}</Text></Animated.View>:null}
+  </View>
   <View style={st.itemBody}>
-   <Text style={st.heroEyebrowDark}>{categoryName(item.type).toUpperCase()}</Text>
-   <Text style={[st.itemName,serif]}>{item.name}</Text>
+   <Text style={st.heroEyebrow}>{fantasyCategory(item.type).toUpperCase()}</Text>
+   <Text style={st.itemName}>{item.name}</Text>
    <Text style={st.itemPrice}>{usd(item.price)}</Text>
    {item.description?<Text style={st.itemCopy}>{item.description}</Text>:null}
    <View style={st.rule}/>
-   {isHome?<View style={{gap:8,paddingTop:4}}>
-    <Text style={st.specKey}>LOCATION</Text>
-    <View style={st.asks}>{(CITIES as any[]).map(c=><Pressable key={c.id} accessibilityRole="radio" accessibilityState={{selected:city===c.id}} onPress={()=>{tapHaptic('selection');setCity(c.id);}} style={[st.ask,city===c.id&&st.askOn]}><Text style={[st.askText,city===c.id&&{color:'#101113'}]}>{c.name}{c.id===here?' ·  here':''}</Text></Pressable>)}</View>
+   {isHall&&REALM_CITIES.length>1?<View style={{gap:8,paddingTop:4}}>
+    <Text style={st.specKey}>WHERE</Text>
+    <View style={st.asks}>{REALM_CITIES.map(c=><Pressable key={c.id} accessibilityRole="radio" accessibilityState={{selected:city===c.id}} onPress={()=>{tapHaptic('selection');setCity(c.id);}} style={[st.ask,city===c.id&&st.askOn]}><Text style={[st.askText,city===c.id&&{color:V.onArt}]}>{c.name}{c.id===here?' ·  here':''}</Text></Pressable>)}</View>
    </View>:null}
    {rows.map(([k,v])=><View key={k} style={st.specRow}><Text style={st.specKey}>{k.toUpperCase()}</Text><Text style={st.specValue}>{v}</Text></View>)}
-   {bought&&bought.city===here&&!livesIn?<Pressable accessibilityRole="button" onPress={()=>{const r=act(g=>T.moveHome(g,`owned:${bought.id}`));if(r){tapHaptic('action');setArrival(`Welcome home. You live in the ${bought.name} now.`);}}} style={({pressed})=>[st.buy,{backgroundColor:GOLD,transform:[{scale:pressed?.98:1}]}]}><Text style={[st.buyText,{color:'#101113'}]}>Move in now · no more rent</Text></Pressable>:null}
-   {bought&&bought.city!==here?<Text style={st.fine}>It's waiting for you in {(CITIES as any[]).find(c=>c.id===bought.city)?.name}. Next time you fly there, pick it as where you stay.</Text>:null}
+   {bought&&bought.city===here&&!livesIn?<Pressable accessibilityRole="button" onPress={()=>{const r=act(g=>T.moveHome(g,`owned:${bought.id}`));if(r){tapHaptic('action');setDone(`Welcome home. You sleep at the ${bought.name} now.`);}}} style={({pressed})=>[st.buy,{backgroundColor:V.amber,transform:[{scale:pressed?.98:1}]}]}><Text style={st.buyText}>Move in now · no more rent</Text></Pressable>:null}
+   {bought&&bought.city!==here?<Text style={st.fine}>It's waiting for you in {cityName(bought.city)}. Next time you travel there, choose it as where you sleep.</Text>:null}
    <Pressable accessibilityRole="button" accessibilityState={{disabled:short>0}} disabled={short>0} onPress={buy} style={({pressed})=>[st.buy,short>0&&st.buyOff,{transform:[{scale:pressed?.98:1}]}]}>
-    <Text style={[st.buyText,short>0&&{color:MUTED}]}>{short>0?`You need ${usd(short)} more`:isHome?`Purchase in ${cityName} · ${usd(item.price)}`:n?`Purchase another · ${usd(item.price)}`:`Purchase · ${usd(item.price)}`}</Text>
+    <Text style={[st.buyText,short>0&&{color:V.mute}]}>{short>0?`You need ${usd(short)} more`:n?`Buy another · ${usd(item.price)}`:`Buy · ${usd(item.price)}`}</Text>
    </Pressable>
-   <Text style={st.fine}>Delivered today. Running costs are taken each week, and grow a little every year you own it.</Text>
+   <Text style={st.fine}>Carted to you today. Upkeep is paid each week, and grows a little every year you keep it.</Text>
   </View>
  </View>;
 }
-function Toggle({label,on,onPress}:{label:string;on:boolean;onPress:()=>void}){
- return <Pressable accessibilityRole="switch" accessibilityState={{checked:on}} onPress={()=>{tapHaptic('selection');onPress();}} style={[st.toggle,on&&st.toggleOn]}>
-  <View style={[st.toggleDot,on&&{backgroundColor:GOLD}]}/><Text style={[st.toggleText,on&&{color:GOLD}]}>{label.toUpperCase()}</Text>
- </Pressable>;
-}
 
-// ---------- your collection ----------
-function Collection({game,act,setToast,serif,onShop}:{game:any;act:P['act'];setToast:(t:string)=>void;serif:any;onShop:()=>void}){
+// ---------- what you own ----------
+function Collection({game,act,setToast,onShop}:{game:any;act:P['act'];setToast:(t:string)=>void;onShop:()=>void}){
  const owned:any[]=game.player.properties,[selling,setSelling]=useState<string|null>(null),[price,setPrice]=useState(1);
- // Your primary ride is the one every entrance shows you arriving in; any car of yours, or the helicopter, can be it.
+ // The mount you ride is the one every arrival is yours; any mount of yours can be it.
  const ride=rideOf(game),canRide=new Set(ridesOf(game).map((r:any)=>r.id));
  const livingIn=T.residenceOf(game).propertyId,here=(cityOf as any)(game).id as string;
- const cityName=(id:string)=>(CITIES as any[]).find(c=>c.id===id)?.name||'';
  const groups=L.LUXURY_CATEGORIES.map((c:string)=>({c,list:owned.filter(p=>p.type===c)})).filter((g:any)=>g.list.length);
  const total=owned.reduce((t,p)=>t+p.price,0);
  return <View style={{paddingHorizontal:14,gap:14,paddingTop:16}}>
   <View style={{alignItems:'center',gap:6}}>
-   <Text style={st.heroEyebrowDark}>WHAT YOU OWN</Text>
-   <Text style={[st.itemName,serif,{textAlign:'center'}]}>{owned.length?`${owned.length} ${owned.length===1?'thing':'things'}`:'Nothing yet'}</Text>
-   {owned.length?<Text style={st.fine}>Worth {usd(total)} at purchase · running costs {usd(L.weeklyUpkeep(game))} a week</Text>:null}
+   <Text style={st.heroEyebrow}>WHAT YOU OWN</Text>
+   <Text style={[st.itemName,{textAlign:'center'}]}>{owned.length?`${owned.length} ${owned.length===1?'holding':'holdings'}`:'Nothing yet'}</Text>
+   {owned.length?<Text style={[st.fine,{textAlign:'center'}]}>Worth {usd(total)} when bought · upkeep {usd(L.weeklyUpkeep(game))} a week</Text>:null}
   </View>
-  {!owned.length?<Pressable accessibilityRole="button" onPress={onShop} style={st.buy}><Text style={st.buyText}>Visit the garage</Text></Pressable>:null}
-  {owned.length?<View style={{gap:6}}>
-   <ArrivalPreview game={game}/>
-   <Text style={[st.fine,{textAlign:'center'}]}>{ride?(canRide.size>1?'Your primary ride is how you arrive everywhere. Pick another below.':'Your primary ride is how you arrive everywhere.'):'No car or helicopter yet, so you arrive on foot.'}</Text>
-  </View>:null}
+  {!owned.length?<Pressable accessibilityRole="button" onPress={onShop} style={st.buy}><Text style={st.buyText}>Walk the Street of Steel</Text></Pressable>:null}
+  {owned.length?<Text style={[st.fine,{textAlign:'center'}]}>{ride?`You ride the ${ride.name} wherever you go.${canRide.size>1?' Choose another mount below.':''}`:'No mount yet, so you go everywhere on foot.'}</Text>:null}
   {groups.map(({c,list}:any)=><View key={c} style={{gap:8}}>
-   <Text style={[st.sectionTitle,serif]}>{categoryName(c)}</Text>
-   {list.map((p:any)=>{const look=lookOf(p),rideKey=p.id??`name:${p.name}`,badge=ride?.id===rideKey?'★  PRIMARY RIDE':livingIn===p.id?'YOUR HOME':isPlane(p)?'✈  YOU STEP OUT OF IT AT THE AIRPORT':'';const canPick=canRide.has(rideKey)&&ride?.id!==rideKey;const canMove=p.type==='Real Estate'&&T.homeCity(p)===here&&livingIn!==p.id;const open=selling===p.id;
+   <Text style={st.sectionTitle}>{fantasyCategory(c)}</Text>
+   {list.map((p:any)=>{const look=fantasyLook(p),rideKey=p.id??`name:${p.name}`,badge=ride?.id===rideKey?'★  YOUR MOUNT':livingIn===p.id?'WHERE YOU SLEEP':isPlane(p)?'KEPT AT THE EYRIE':'';const canPick=canRide.has(rideKey)&&ride?.id!==rideKey;const canMove=p.type==='Real Estate'&&T.homeCity(p)===here&&livingIn!==p.id;const open=selling===p.id;
     const options=L.sellOptions(p.tier);
     return <View key={p.id} style={st.ownedCard}>
      <Pressable accessibilityRole="button" accessibilityLabel={`${p.name}. Sell`} onPress={()=>{tapHaptic();if(open){setSelling(null);return;}setPrice(options.find((o:any)=>o.value>=1)?.value??options[options.length-1].value);setSelling(p.id);}} style={st.ownedRow}>
-      <View style={st.thumb}>{look.kind==='monogram'?<Monogram letter={look.letter} size={34}/>:<Picture look={look} height={44}/>}</View>
+      <View style={st.thumb}><Picture look={look} height={48}/></View>
       <View style={{flex:1,gap:2}}>
        <Text numberOfLines={1} style={st.ownedName}>{p.name}</Text>
-       <Text style={st.fine}>{p.type==='Real Estate'?`${cityName(T.homeCity(p))} · `:''}Bought {p.year} for {usd(p.price)} · {usd(L.upkeep(game,p))} a week</Text>
+       <Text style={st.fine}>{p.type==='Real Estate'&&REALM_CITIES.length>1?`${cityName(T.homeCity(p))} · `:''}Bought {p.year} for {usd(p.price)} · {usd(L.upkeep(game,p))} a week</Text>
        {badge?<Text style={st.ownedTag}>{badge}</Text>:null}
       </View>
       <Text style={st.sellLink}>{open?'CLOSE':'SELL'}</Text>
      </Pressable>
-     {canPick?<Pressable accessibilityRole="button" accessibilityLabel={`Make the ${p.name} your primary ride`} onPress={()=>{const r=act(g=>setPrimaryRide(g,rideKey));if(r){tapHaptic('action');setToast(`You'll arrive in your ${p.name} from now on.`);}}} style={st.moveIn}><Text style={st.sellLink}>MAKE PRIMARY RIDE</Text></Pressable>:null}
+     {canPick?<Pressable accessibilityRole="button" accessibilityLabel={`Ride the ${p.name} from now on`} onPress={()=>{const r=act(g=>setPrimaryRide(g,rideKey));if(r){tapHaptic('action');setToast(`You'll ride the ${p.name} from now on.`);}}} style={st.moveIn}><Text style={st.sellLink}>RIDE THIS ONE</Text></Pressable>:null}
      {canMove?<Pressable accessibilityRole="button" accessibilityLabel={`Move into the ${p.name}`} onPress={()=>{const r=act(g=>T.moveHome(g,`owned:${p.id}`));if(r){tapHaptic('action');setToast(T.moveSummary(r));}}} style={st.moveIn}><Text style={st.sellLink}>MOVE IN · NO RENT</Text></Pressable>:null}
      {open?<View style={st.sell}>
       <Text style={st.specKey}>ASKING PRICE</Text>
-      <View style={st.asks}>{options.map((o:any)=><Pressable key={o.label} accessibilityRole="radio" accessibilityState={{selected:price===o.value}} onPress={()=>{tapHaptic('selection');setPrice(o.value);}} style={[st.ask,price===o.value&&st.askOn]}><Text style={[st.askText,price===o.value&&{color:'#101113'}]}>{usd(p.price*o.value)}</Text></Pressable>)}</View>
+      <View style={st.asks}>{options.map((o:any)=><Pressable key={o.label} accessibilityRole="radio" accessibilityState={{selected:price===o.value}} onPress={()=>{tapHaptic('selection');setPrice(o.value);}} style={[st.ask,price===o.value&&st.askOn]}><Text style={[st.askText,price===o.value&&{color:V.onArt}]}>{usd(p.price*o.value)}</Text></Pressable>)}</View>
       <Text style={st.fine}>{ASKING(price)} · {LIKELY(L.sellChance(p.tier,price))}. Showing it to buyers takes {L.SELL_ENERGY} energy, sale or not.</Text>
-      <Pressable accessibilityRole="button" onPress={()=>{const r=act(g=>L.sellLuxury(g,p.id,price));if(r){setSelling(null);setToast(r.sold?`Sold ${r.name} for ${usd(r.amount)}.${r.movedOut?` You've moved out: choose where to live from the 🏠 pin on the map.`:''}`:`No buyer for ${r.name} at that price.`);}}} style={st.buy}><Text style={st.buyText}>Offer it for {usd(p.price*price)}</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={()=>{const r=act(g=>L.sellLuxury(g,p.id,price));if(r){setSelling(null);setToast(r.sold?`Sold the ${r.name} for ${usd(r.amount)}.${r.movedOut?' You have moved out: choose where to sleep from your room pin on the map.':''}`:`Nobody would pay that for the ${r.name}.`);}}} style={st.buy}><Text style={st.buyText}>Offer it for {usd(p.price*price)}</Text></Pressable>
      </View>:null}
     </View>;})}
   </View>)}
  </View>;
 }
 
-// Graphite marketplace: INK = warm white text, GOLD = green (money, owned, chosen), MUTED = secondary, RULE = hairlines.
-const INK='#F3F1EC',GOLD='#3DDC97',MUTED='#A9A6A0',RULE='rgba(243,241,236,.10)',PAGE='#101113',CARD='#191A1D';
-const label={fontFamily:F.mono,letterSpacing:1.2} as const;
+const label={fontFamily:F.caps,letterSpacing:1.3} as const;
 const st=StyleSheet.create({
- window:{flex:1,backgroundColor:PAGE},
- browser:{flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:12,paddingVertical:8,backgroundColor:'#0B0C0E',borderBottomWidth:1,borderColor:RULE},
- close:{width:28,height:28,borderRadius:14,backgroundColor:'#FF4B3A',alignItems:'center',justifyContent:'center'},
- closeX:{color:'#fff',fontSize:13,fontWeight:'900',lineHeight:15},
- navArrow:{width:24,alignItems:'center'},navArrowText:{fontSize:28,lineHeight:30,color:INK,fontWeight:'300'},
- address:{flex:1,backgroundColor:CARD,paddingVertical:6,paddingHorizontal:10,borderRadius:9},url:{fontFamily:F.mono,fontSize:11,color:MUTED,textAlign:'center'},
- masthead:{alignItems:'center',paddingTop:18,paddingBottom:12,gap:3},
- tagline:{...label,fontSize:10,color:GOLD},
- wordmark:{fontSize:32,color:INK},
- bag:{marginTop:4,paddingVertical:5,paddingHorizontal:10,borderRadius:999,borderWidth:1,borderColor:RULE},bagText:{...label,fontSize:10,color:MUTED},
- navBar:{flexGrow:0,borderTopWidth:1,borderBottomWidth:1,borderColor:RULE},nav:{paddingHorizontal:8,gap:4,minWidth:'100%',justifyContent:'center'},
- navItem:{paddingHorizontal:8,paddingTop:12,alignItems:'center'},navText:{fontFamily:F.caps,fontSize:14,color:MUTED},navOn:{color:INK},
- navRule:{height:2,width:'100%',marginTop:10,borderRadius:1,backgroundColor:'transparent'},
- hero:{margin:14,marginBottom:0,borderRadius:18,padding:18,paddingBottom:14,gap:8,borderWidth:1,borderColor:RULE},
- heroEyebrow:{...label,fontSize:10,color:GOLD},
- heroEyebrowDark:{...label,fontSize:10,color:GOLD},
- heroLine:{fontSize:24,lineHeight:30,color:INK},
- heroCaption:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderTopWidth:1,borderColor:RULE,paddingTop:10},
- heroName:{fontSize:16,color:INK},heroLink:{fontFamily:F.caps,fontSize:13,color:GOLD},
- intro:{alignItems:'center',paddingTop:16,paddingBottom:6,gap:10,paddingHorizontal:14},introCount:{...label,fontSize:10,color:MUTED},
- rule:{height:1,backgroundColor:RULE,alignSelf:'stretch'},
- sectionTitle:{fontSize:19,color:INK,marginTop:6},
+ window:{flex:1,backgroundColor:V.midnight},
+ bar:{flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:12,paddingVertical:8,borderBottomWidth:1,borderColor:V.hair,backgroundColor:V.water},
+ barKicker:{...label,fontSize:9.5,color:V.mute},
+ barTitle:{fontFamily:F.display,fontSize:20,lineHeight:26,color:V.moon},
+ masthead:{alignItems:'center',paddingTop:14,paddingBottom:12,gap:8},
+ tagline:{...label,fontSize:10,color:V.amber},
+ bag:{paddingVertical:5,paddingHorizontal:12,borderRadius:999,borderWidth:1,borderColor:V.hair,backgroundColor:V.velvet},bagText:{...label,fontSize:10,color:V.chrome},
+ navBar:{flexGrow:0},nav:{paddingHorizontal:12,gap:6,minWidth:'100%',justifyContent:'center'},
+ navItem:{paddingHorizontal:14,paddingVertical:8,borderRadius:999,borderWidth:1,borderColor:V.hair,backgroundColor:V.velvet},
+ navOn:{backgroundColor:V.cyan,borderColor:V.cyan},
+ navText:{fontFamily:F.caps,fontSize:14,color:V.chrome},
+ hero:{margin:14,marginBottom:0,borderRadius:18,padding:18,paddingBottom:14,gap:8,borderWidth:1,borderColor:V.hair,backgroundColor:V.velvet},
+ heroEyebrow:{...label,fontSize:10,color:V.amber},
+ heroLine:{fontFamily:F.display,fontSize:20,lineHeight:27,color:V.moon},
+ maker:{fontFamily:F.body,fontSize:13,color:V.chrome,fontStyle:'italic'},
+ heroArt:{borderRadius:12,overflow:'hidden',backgroundColor:V.water,marginTop:4},
+ heroCaption:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,padding:10,backgroundColor:V.plush},
+ heroName:{flex:1,fontFamily:F.caps,fontSize:15,color:V.moon},heroLink:{fontFamily:F.caps,fontSize:12,color:V.cyan},
+ intro:{alignItems:'center',paddingTop:16,paddingBottom:6,gap:10,paddingHorizontal:14},introCount:{...label,fontSize:10,color:V.mute},
+ rule:{height:1,backgroundColor:V.hair,alignSelf:'stretch'},
+ sectionTitle:{fontFamily:F.display,fontSize:18,lineHeight:24,color:V.moon,marginTop:6},
  grid:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:12,marginBottom:10},
- tile:{width:'48.5%',backgroundColor:CARD,borderRadius:14,borderWidth:1,borderColor:RULE,overflow:'hidden'},
- tileStage:{paddingHorizontal:6,paddingTop:10},tileText:{padding:10,paddingTop:8,gap:4},
- tileName:{fontSize:14,lineHeight:18,color:INK},tilePrice:{fontFamily:F.mono,fontSize:12,color:GOLD},
- ownedTag:{...label,fontSize:9,color:GOLD},
- atelierSection:{paddingHorizontal:14,marginBottom:6},atelierHead:{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',borderBottomWidth:1,borderColor:RULE,paddingBottom:6,marginBottom:2},
- atelierRow:{flexDirection:'row',alignItems:'center',gap:12,paddingVertical:10,paddingHorizontal:4,borderBottomWidth:1,borderColor:RULE},
- atelierName:{fontFamily:F.semi,fontSize:14,color:INK},atelierPrice:{fontFamily:F.mono,fontSize:12,color:GOLD},
- crumb:{paddingHorizontal:16,paddingTop:12},crumbText:{fontFamily:F.caps,fontSize:13,color:MUTED},
- stage:{margin:14,marginTop:10,borderRadius:18,paddingTop:16,paddingBottom:10,borderWidth:1,borderColor:RULE},
+ tile:{width:'48.5%',backgroundColor:V.velvet,borderRadius:14,borderWidth:1,borderColor:V.hair,overflow:'hidden'},
+ tileStage:{backgroundColor:V.water},tileText:{padding:10,paddingTop:8,gap:4},
+ tileName:{fontFamily:F.caps,fontSize:14,lineHeight:18,color:V.moon},tilePrice:{fontFamily:F.semi,fontSize:12,color:V.amber},
+ ownedTag:{...label,fontSize:9,color:V.cyan},
+ atelierSection:{paddingHorizontal:14,marginBottom:6},atelierHead:{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',borderBottomWidth:1,borderColor:V.hair,paddingBottom:6,marginBottom:2},
+ atelierRow:{flexDirection:'row',alignItems:'center',gap:12,paddingVertical:9,paddingHorizontal:4,borderBottomWidth:1,borderColor:V.hair},
+ atelierName:{fontFamily:F.semi,fontSize:14,color:V.moon},atelierPrice:{fontFamily:F.semi,fontSize:12,color:V.amber},
+ crumb:{paddingHorizontal:16,paddingTop:12},crumbText:{fontFamily:F.caps,fontSize:13,color:V.chrome},
+ stage:{margin:14,marginTop:10,borderRadius:18,overflow:'hidden',borderWidth:1,borderColor:V.hair,backgroundColor:V.water},
  arrival:{position:'absolute',top:12,left:12,right:12,alignItems:'center'},
- arrivalText:{backgroundColor:'rgba(16,17,19,.9)',color:GOLD,fontFamily:F.caps,fontSize:12,paddingVertical:7,paddingHorizontal:14,borderRadius:999,overflow:'hidden'},
- controls:{flexDirection:'row',justifyContent:'center',gap:8,marginTop:6},
- toggle:{flexDirection:'row',alignItems:'center',gap:6,paddingVertical:6,paddingHorizontal:11,borderRadius:999,borderWidth:1,borderColor:RULE,backgroundColor:CARD},
- toggleOn:{backgroundColor:'rgba(61,220,151,.14)',borderColor:GOLD},toggleDot:{width:6,height:6,borderRadius:3,backgroundColor:MUTED},
- toggleText:{...label,fontSize:9.5,color:MUTED},
+ arrivalText:{backgroundColor:'rgba(36,24,15,.88)',color:V.onArt,fontFamily:F.caps,fontSize:12,paddingVertical:7,paddingHorizontal:14,borderRadius:999,overflow:'hidden',textAlign:'center'},
  itemBody:{paddingHorizontal:18,gap:9},
- itemName:{fontSize:28,lineHeight:34,color:INK},itemPrice:{fontFamily:F.mono,fontSize:15,color:GOLD},
- itemCopy:{fontFamily:F.body,fontSize:14,lineHeight:21,color:MUTED},
- specRow:{flexDirection:'row',justifyContent:'space-between',gap:12,paddingVertical:9,borderBottomWidth:1,borderColor:RULE},
- specKey:{...label,fontSize:9.5,color:MUTED,paddingTop:2},specValue:{fontFamily:F.semi,fontSize:13,color:INK,flexShrink:1,textAlign:'right'},
- buy:{marginTop:8,backgroundColor:INK,paddingVertical:15,alignItems:'center',borderRadius:12},buyOff:{backgroundColor:'#24252A'},
- buyText:{color:'#101113',fontFamily:F.caps,fontSize:15},
- fine:{fontFamily:F.body,fontSize:12,lineHeight:17,color:MUTED},
- ownedCard:{backgroundColor:CARD,borderRadius:14,borderWidth:1,borderColor:RULE,overflow:'hidden'},
+ itemName:{fontFamily:F.display,fontSize:26,lineHeight:34,color:V.moon},itemPrice:{fontFamily:F.heavy,fontSize:16,color:V.amber},
+ itemCopy:{fontFamily:F.body,fontSize:14,lineHeight:21,color:V.chrome},
+ specRow:{flexDirection:'row',justifyContent:'space-between',gap:12,paddingVertical:9,borderBottomWidth:1,borderColor:V.hair},
+ specKey:{...label,fontSize:9.5,color:V.mute,paddingTop:2},specValue:{fontFamily:F.semi,fontSize:13,color:V.moon,flexShrink:1,textAlign:'right'},
+ buy:{marginTop:8,backgroundColor:V.cyan,paddingVertical:15,alignItems:'center',borderRadius:12,borderBottomWidth:3,borderColor:V.accentDeep},buyOff:{backgroundColor:V.dim,borderColor:V.lip},
+ buyText:{color:V.onArt,fontFamily:F.caps,fontSize:15},
+ fine:{fontFamily:F.body,fontSize:12,lineHeight:17,color:V.mute},
+ ownedCard:{backgroundColor:V.velvet,borderRadius:14,borderWidth:1,borderColor:V.hair,overflow:'hidden'},
  ownedRow:{flexDirection:'row',alignItems:'center',gap:10,padding:10},
- thumb:{width:74,height:48,borderRadius:8,alignItems:'center',justifyContent:'center',backgroundColor:'#24252A'},
- ownedName:{fontFamily:F.caps,fontSize:14,color:INK},sellLink:{fontFamily:F.caps,fontSize:12,color:GOLD},
- moveIn:{paddingHorizontal:10,paddingVertical:9,borderTopWidth:1,borderColor:RULE,alignItems:'flex-end'},
- sell:{padding:12,paddingTop:4,gap:9,borderTopWidth:1,borderColor:RULE},
- asks:{flexDirection:'row',flexWrap:'wrap',gap:6},ask:{paddingVertical:7,paddingHorizontal:10,borderWidth:1,borderColor:RULE,borderRadius:8},askOn:{backgroundColor:GOLD,borderColor:GOLD},
- askText:{fontFamily:F.mono,fontSize:12,color:INK},
- footer:{alignItems:'center',gap:4,marginTop:22,paddingTop:16,borderTopWidth:1,borderColor:RULE,marginHorizontal:14},
- footWord:{fontSize:17,color:INK},footText:{fontFamily:F.body,fontSize:11,color:MUTED,textAlign:'center'},
+ thumb:{width:74,height:48,borderRadius:8,overflow:'hidden',alignItems:'center',justifyContent:'center',backgroundColor:V.water},
+ ownedName:{fontFamily:F.caps,fontSize:14,color:V.moon},sellLink:{fontFamily:F.caps,fontSize:12,color:V.cyan},
+ moveIn:{paddingHorizontal:10,paddingVertical:9,borderTopWidth:1,borderColor:V.hair,alignItems:'flex-end'},
+ sell:{padding:12,paddingTop:4,gap:9,borderTopWidth:1,borderColor:V.hair},
+ asks:{flexDirection:'row',flexWrap:'wrap',gap:6},ask:{paddingVertical:7,paddingHorizontal:10,borderWidth:1,borderColor:V.hair,borderRadius:8,backgroundColor:V.velvet},askOn:{backgroundColor:V.cyan,borderColor:V.cyan},
+ askText:{fontFamily:F.semi,fontSize:12,color:V.moon},
+ footer:{alignItems:'center',gap:4,marginTop:22,paddingTop:16,borderTopWidth:1,borderColor:V.hair,marginHorizontal:14},
+ footWord:{fontFamily:F.display,fontSize:17,color:V.moon},footText:{fontFamily:F.body,fontSize:11,color:V.mute,textAlign:'center'},
 });

@@ -8,12 +8,13 @@ import {sound} from '../audio';
 import {Confetti,useReducedMotion} from './charts/fx';
 import {usd} from './ui';
 
-// How a stream went, as a moment instead of a sentence: the viewer count rolls up beside a little audience
-// graph, a NEW PEAK stamp lands when it's your best yet, then a tile each for followers, clips and tips
-// counts up and throws a few hearts or coins. Light card, layout A (theme.ts): white, cobalt Continue, red for live.
+// How a deed went, as a moment instead of a sentence: the onlookers roll up beside a little crowd of heads that
+// fills in, a BIGGEST CROWD stamp lands when it's your best yet, then a tile each for bannermen, tales carried to
+// another realm and the tribute thrown, each counting up and throwing a few banners or coins. Vellum card, lapis Continue.
 
 type StreamRec={platform:string;platformName:string;viewers:number;followers:number;clips:number;clipsOn:string;tips:number;peak:boolean;banned?:string|null};
-const BRAND:Record<string,{color:string;icon:any}>={twitch:{color:'#9146FF',icon:'logo-twitch'},youtube:{color:'#FF3B3B',icon:'logo-youtube'}};
+// Each realm's banner colour and mark (internal ids twitch/youtube/kick = Westeros, Middle-earth, the Continent).
+const BRAND:Record<string,{color:string;icon:any}>={twitch:{color:'#A8261C',icon:'shield'},youtube:{color:'#3A6B35',icon:'leaf'},kick:{color:'#2D4F94',icon:'compass'}};
 const fmt=(n:number)=>Math.round(n).toLocaleString('en-US');
 /** Short enough for a tile: 12,840 → 12.8K, 1,250,000 → 1.25M. Full digits below `from`. */
 const short=(n:number,from=10000)=>{const v=Math.round(n);if(v<from)return fmt(v);
@@ -63,21 +64,23 @@ function Tile({value,prefix,label,icon,color,pop,delay,skip}:{value:number;prefi
  useEffect(()=>{if(skip){enter.setValue(1);return;}const a=Animated.spring(enter,{toValue:1,delay,friction:7,tension:90,useNativeDriver:true});a.start();return()=>a.stop();},[skip]);// eslint-disable-line react-hooks/exhaustive-deps
  return <Animated.View accessibilityLabel={`${prefix}${fmt(value)} ${label}`} style={[s.tile,{opacity:enter,transform:[{translateY:enter.interpolate({inputRange:[0,1],outputRange:[18,0]})},{scale:bump.interpolate({inputRange:[0,1],outputRange:[1,1.08]})}]}]}>
   <View style={[s.tileIcon,{backgroundColor:color+'1A'}]}><Ionicons name={icon} size={17} color={color}/></View>
-  <Text style={[s.tileValue,prefix==='$'&&{color:V.amber}]} numberOfLines={1} adjustsFontSizeToFit>{prefix}{short(n,prefix==='$'?1000:10000)}</Text>
+  <Text style={[s.tileValue,!prefix&&{color:V.amber}]} numberOfLines={1} adjustsFontSizeToFit>{prefix}{short(n,!prefix?1000:10000)}</Text>
   <Text style={s.tileLabel} numberOfLines={1}>{label}</Text>
   <Pops fire={skip?0:fire} icon={pop} color={color}/>
  </Animated.View>;
 }
 
-/** The little audience graph: bars rise with the count, the last one is tonight. */
+/** The crowd: a row of heads that rise in, nearest last; tonight's onlookers stand in the realm's colour. */
 function Crowd({peak,progress,color}:{peak:boolean;progress:Animated.Value;color:string}){
  // Tonight is the tallest bar on a new peak; otherwise an earlier night beat it.
  const bars=useMemo(()=>{const out=Array.from({length:11},(_,i)=>.28+.42*Math.sin(i*.9+1.3)**2*(.55+i/22)+Math.random()*.08);
   const top=Math.max(...out);if(peak)out.push(1);else{out[4+Math.floor(Math.random()*4)]=1;out.push(Math.min(.82,top));}return out;},[peak]);
  return <View style={s.crowd}>
   {bars.map((h,i)=>{const last=i===bars.length-1,at=i/bars.length;
-   return <Animated.View key={i} style={[s.bar,{height:`${Math.round(h*100)}%`,backgroundColor:last?color:V.dim,opacity:last?1:.55,
-    transform:[{scaleY:progress.interpolate({inputRange:[0,at*.85+.001,Math.min(1,at*.85+.25)],outputRange:[0,0,1],extrapolate:'clamp'})}]}]}/>;
+   return <Animated.View key={i} style={[s.head1,{opacity:last?1:.6,
+    transform:[{translateY:progress.interpolate({inputRange:[0,at*.85+.001,Math.min(1,at*.85+.25)],outputRange:[30,30,0],extrapolate:'clamp'})}]}]}>
+    <Ionicons name="person" size={Math.round(18+h*22)} color={last?color:V.dim}/>
+   </Animated.View>;
   })}
  </View>;
 }
@@ -86,11 +89,12 @@ export function StreamResult({rec,label='Continue',onContinue}:{rec:StreamRec;la
  const reduced=useReducedMotion(),[skip,setSkip]=useState(false),[peakIn,setPeakIn]=useState(0);
  const done=skip||reduced;
  const brand=BRAND[rec.platform]||BRAND.twitch,clipBrand=BRAND[rec.platform==='twitch'?'youtube':'twitch'];
- const rise=useRef(new Animated.Value(0)).current,crowd=useRef(new Animated.Value(0)).current,stamp=useRef(new Animated.Value(0)).current,ring=useRef(new Animated.Value(0)).current,cta=useRef(new Animated.Value(0)).current,dot=useRef(new Animated.Value(0)).current;
+ // Tales: the bards carry the deed to another realm.
+ const rise=useRef(new Animated.Value(0)).current,crowd=useRef(new Animated.Value(0)).current,stamp=useRef(new Animated.Value(0)).current,ring=useRef(new Animated.Value(0)).current,cta=useRef(new Animated.Value(0)).current;
  const tiles=[
-  {value:rec.followers,prefix:'+',label:'bannermen',icon:'person-add',color:brand.color,pop:'heart'},
-  rec.clips?{value:rec.clips,prefix:'+',label:`on ${rec.clipsOn}`,icon:clipBrand.icon,color:clipBrand.color,pop:'play'}:null,
-  rec.tips?{value:rec.tips,prefix:'$',label:'tribute',icon:'cash',color:V.amber,pop:'logo-usd'}:null,
+  {value:rec.followers,prefix:'+',label:'bannermen',icon:'flag',color:brand.color,pop:'flag'},
+  rec.clips?{value:rec.clips,prefix:'+',label:`tales in ${rec.clipsOn}`,icon:'musical-notes',color:clipBrand.color,pop:'musical-note'}:null,
+  rec.tips?{value:rec.tips,prefix:'',label:'gold tribute',icon:'wallet',color:V.amber,pop:'ellipse'}:null,
  ];
  const shown=tiles.filter(Boolean) as NonNullable<typeof tiles[number]>[];
  const HERO=1100,TILES=HERO+380;
@@ -107,26 +111,25 @@ export function StreamResult({rec,label='Continue',onContinue}:{rec:StreamRec;la
    Animated.timing(cta,{toValue:1,delay:TILES+shown.length*380+300,duration:260,useNativeDriver:true}),
   ]);a.start();return()=>a.stop();
  },[done]);// eslint-disable-line react-hooks/exhaustive-deps
- useEffect(()=>{if(reduced)return;const l=Animated.loop(Animated.sequence([Animated.timing(dot,{toValue:1,duration:600,useNativeDriver:true}),Animated.timing(dot,{toValue:0,duration:600,useNativeDriver:true})]));l.start();return()=>l.stop();},[reduced]);// eslint-disable-line react-hooks/exhaustive-deps
  return <>
   <Animated.View style={[s.card,{opacity:rise,transform:[{translateY:rise.interpolate({inputRange:[0,1],outputRange:[40,0]})}]}]}>
    {/* A tap on the card skips straight to the totals. */}
    <Pressable accessibilityRole="summary" accessibilityLabel={`Sung across ${rec.platformName}. ${fmt(rec.viewers)} onlookers${rec.peak?', your biggest crowd yet':''}.`} onPress={()=>{if(!done)setSkip(true);}}>
     <View style={s.head}>
-     <View style={s.live}><Animated.View style={[s.liveDot,{opacity:dot.interpolate({inputRange:[0,1],outputRange:[1,.35]})}]}/><Text style={s.liveText}>THE DEED</Text></View>
+     <View style={s.live}><Text style={s.liveText}>⚔ THE DEED</Text></View>
      <View style={[s.platform,{backgroundColor:brand.color}]}><Ionicons name={brand.icon} size={12} color="#fff"/><Text style={s.platformText}>{rec.platformName}</Text></View>
-     {rec.banned?<Text style={s.banned} numberOfLines={1}>{rec.banned} has you suspended</Text>:null}
+     {rec.banned?<Text style={s.banned} numberOfLines={1}>{rec.banned} has banished you</Text>:null}
     </View>
     <View style={s.hero}>
      <View style={{flex:1}}>
       <View style={s.heroRow}>
-       <Ionicons name="eye" size={22} color={V.pink} style={{marginTop:6}}/>
+       <Ionicons name="people" size={22} color={V.amberDeep} style={{marginTop:6}}/>
        <Text style={s.heroValue} numberOfLines={1} adjustsFontSizeToFit>{short(viewers)}</Text>
       </View>
       <Text style={s.heroLabel}>onlookers</Text>
      </View>
      <View style={s.crowdWrap}>
-      <Crowd peak={rec.peak} progress={crowd} color={V.pink}/>
+      <Crowd peak={rec.peak} progress={crowd} color={brand.color}/>
       {rec.peak?<>
        <Animated.View pointerEvents="none" style={[s.ring,{opacity:ring.interpolate({inputRange:[0,.2,1],outputRange:[0,.8,0]}),transform:[{scale:ring.interpolate({inputRange:[0,1],outputRange:[.3,2.4]})}]}]}/>
        <Animated.View style={[s.stamp,{opacity:stamp,transform:[{scale:stamp.interpolate({inputRange:[0,1],outputRange:[2.2,1]})},{rotate:stamp.interpolate({inputRange:[0,1],outputRange:['-24deg','-8deg']})}]}]}>
@@ -153,10 +156,10 @@ const s=StyleSheet.create({
  card:{marginHorizontal:12,marginBottom:10,padding:16,paddingTop:14,borderRadius:24,backgroundColor:V.velvet,borderWidth:1,borderColor:V.hair,
   shadowColor:'#101828',shadowOpacity:.22,shadowRadius:18,shadowOffset:{width:0,height:8},elevation:10,gap:14},
  head:{flexDirection:'row',alignItems:'center',gap:6},
- live:{flexDirection:'row',alignItems:'center',gap:5,backgroundColor:V.pink,borderRadius:8,paddingHorizontal:8,height:22},
+ live:{flexDirection:'row',alignItems:'center',gap:5,backgroundColor:V.moon,borderRadius:4,borderWidth:1,borderColor:'#C9A24A',paddingHorizontal:8,height:22},
  liveDot:{width:7,height:7,borderRadius:4,backgroundColor:'#fff'},
- liveText:{fontFamily:F.mono,fontSize:11,letterSpacing:1.2,color:'#fff'},
- platform:{flexDirection:'row',alignItems:'center',gap:4,borderRadius:8,paddingHorizontal:8,height:22},
+ liveText:{fontFamily:F.display,fontSize:11,letterSpacing:1.2,color:'#E9C46A'},
+ platform:{flexDirection:'row',alignItems:'center',gap:4,borderRadius:4,paddingHorizontal:8,height:22},
  platformText:{fontFamily:F.caps,fontSize:11.5,color:'#fff'},
  banned:{flex:1,textAlign:'right',fontFamily:F.semi,fontSize:11.5,color:V.mute},
  hero:{flexDirection:'row',alignItems:'flex-end',gap:12,marginBottom:4},
@@ -164,9 +167,9 @@ const s=StyleSheet.create({
  heroValue:{flexShrink:1,fontFamily:F.mono,fontSize:50,lineHeight:54,letterSpacing:-1.5,color:V.moon},
  heroLabel:{fontFamily:F.semi,fontSize:13,color:V.chrome,marginLeft:30,marginTop:-2},
  crowdWrap:{width:'40%',height:62,justifyContent:'flex-end'},
- crowd:{flexDirection:'row',alignItems:'flex-end',gap:3,height:'100%'},
- bar:{flex:1,borderRadius:3,transformOrigin:'bottom'},
- ring:{position:'absolute',right:-6,bottom:24,width:30,height:30,borderRadius:15,borderWidth:2.5,borderColor:V.pink},
+ crowd:{flexDirection:'row',alignItems:'flex-end',gap:0,height:'100%',overflow:'hidden'},
+ head1:{flex:1,alignItems:'center',justifyContent:'flex-end',marginHorizontal:-3},
+ ring:{position:'absolute',right:-6,bottom:24,width:30,height:30,borderRadius:15,borderWidth:2.5,borderColor:V.amber},
  stamp:{position:'absolute',right:-8,top:-16,flexDirection:'row',alignItems:'center',gap:4,backgroundColor:V.moon,borderRadius:8,paddingHorizontal:8,paddingVertical:4,
   shadowColor:'#000',shadowOpacity:.25,shadowRadius:5,shadowOffset:{width:0,height:2},elevation:5},
  stampText:{fontFamily:F.mono,fontSize:10.5,letterSpacing:1,color:'#fff'},
