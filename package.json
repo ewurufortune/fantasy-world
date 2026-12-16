@@ -17,7 +17,7 @@
     "test:music": "node scripts/test-music.mjs",
     "test:seated": "node scripts/test-seated.mjs",
     "sync:rive-runtime": "node scripts/sync-rive-runtime.mjs",
-    "rive:moves": "node scripts/rive-moves/apply.mjs assets/character/episodes.riv && node scripts/rive-moves/apply-combat.mjs assets/character/episodes.riv && node scripts/rive-moves/apply-scene.mjs assets/character/episodes.riv",
+    "rive:moves": "node scripts/rive-moves/apply.mjs assets/character/episodes.riv && node scripts/rive-moves/apply-combat.mjs assets/character/episodes.riv && node scripts/rive-moves/apply-scene.mjs assets/character/episodes.riv && node scripts/rive-moves/apply-garb.mjs assets/character/episodes.riv",
     "start:dev-client": "expo start --dev-client",
     "start:lan": "expo start --go --lan",
     "build:strategy": "node scripts/build-strategy.cjs",

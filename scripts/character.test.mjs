@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import controls from '../src/controls.json' with {type:'json'};
 import {defaultAppearance, validateAppearance, playAction, actions, toRiveAppearance} from '../src/character.mjs';
-test('all appearance defaults are selectable',()=>{assert.equal(controls.length,64);validateAppearance(defaultAppearance);});
+import {medievalLook} from '../src/medieval-look.mjs';
+test('all appearance defaults are selectable',()=>{assert.equal(controls.length,68);validateAppearance(defaultAppearance);});
 test('rejects legacy and invalid controls',()=>{assert.throws(()=>validateAppearance({Hair:1}));assert.throws(()=>validateAppearance({bodyType:99}));});
 test('all actions select before firing, including repeated actions',()=>{const calls=[];const adapter={setNumber:(...args)=>calls.push(args),fireTrigger:name=>calls.push([name])};for(let i=0;i<actions.length;i++){playAction(adapter,i);assert.deepEqual(calls.splice(0),[['storyAction',i],['playStoryAction']]);}playAction(adapter,2);playAction(adapter,2);assert.equal(calls.length,4);assert.throws(()=>playAction(adapter,actions.length));});
 
@@ -80,9 +81,12 @@ test('long sleeve pairs compose with reversal while both short cuts retain their
   const pairs={14:13,12:2,11:7,10:5,9:1,8:9,7:10,6:3,5:6,4:11,3:4,2:8};
   for(const side of ['front','back']){
    for(const cut of ['Short','Extended'])assert.equal(output[side+cut+'SleeveVariant'],n?15-n:0);
-   for(const cut of ['Shoulder','Full'])assert.equal(output[side+cut+'SleeveVariant'],n?15-(pairs[n]??n):0);
+   assert.equal(output[side+'ShoulderSleeveVariant'],n?15-(pairs[n]??n):0);
+   // Fantasy World takes the full sleeves off with the rest of the modern clothes (src/medieval-look.mjs).
+   assert.equal(output[side+'FullSleeveVariant'],0);
   }
-  for(const name of Object.keys(input).filter(name=>!name.endsWith('SleeveVariant')))assert.equal(output[name],input[name]);
+  const medieval=medievalLook(input);
+  for(const name of Object.keys(input).filter(name=>!name.endsWith('SleeveVariant')))assert.equal(output[name],medieval[name]);
   assert.deepEqual(input,before);
  }
 });
@@ -105,3 +109,14 @@ test('long sleeve pairs compose with reversal while both short cuts retain their
  assert.equal(toRiveAppearance({femaleHairStyle:14}).sideFringe,0);
  assert.equal(toRiveAppearance({femaleHairStyle:14,sideFringe:1}).sideFringe,1);
  });
+
+test('every look is drawn in medieval garb: modern clothes off, a steady garment and boots, armour over all',()=>{
+ const modern={...defaultAppearance,shirtStyle:6,shirtVariant:9,vestStyle:4,frontShoe:3,backShoe:3,headwear:17,glasses:2,necklace:5,wristAccessory:1,frontThighStyle:2,frontThighShortsVariant:12};
+ const out=toRiveAppearance(modern);
+ for(const k of ['shirtStyle','femaleShirtStyle','vestStyle','frontShoe','backShoe','headwear','glasses','wristAccessory'])assert.equal(out[k],0,k);
+ assert.ok(out.garb>=1&&out.garb<=12);assert.ok(out.garbBoots>=1&&out.garbBoots<=3);assert.equal(out.necklace,1);
+ assert.equal(out.frontThighStyle,1);assert.ok([1,2,3,4,5].includes(out.frontThighPantsVariant));
+ assert.deepEqual(toRiveAppearance(modern),out);
+ assert.equal(toRiveAppearance({...modern,garb:4,garbBoots:2}).garb,4);
+ const knight=toRiveAppearance({...modern,armourStyle:2,armourHelmet:1});assert.equal(knight.garb,0);assert.equal(knight.garbBoots,0);assert.equal(knight.armourStyle,2);
+});
