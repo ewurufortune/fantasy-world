@@ -691,7 +691,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   <Text style={rf.kicker}>{game?WeekLabel(game,r.week-1):'This week'}</Text>
   <Text style={rf.heading}>{vice?'The Steward’s Ledger':'Financial report'}</Text>
   <View style={rf.rule}/>
-  {vice?<>{line('Tithes this week',usd(r.stream?.subPay||0))}{r.stream?line('Bannermen',`${num(r.stream.total)} (Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)})`):null}</>:line('Music & tour revenue',usd(r.income))}
+  {vice?<>{line('Tithes this week',usd(r.stream?.subPay||0))}{r.stream?line('Bannermen',num(r.stream.total)):null}{r.stream?<Text style={[rf.caption,{marginTop:-6}]}>{`Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)}`}</Text>:null}</>:line('Music & tour revenue',usd(r.income))}
   {/* Streamer Life: the week's big moments (your Big Stream's night, milestones, events opening, rivals) play as the
      weekly showcase before this report (WeeklyShowcase.tsx), so the report keeps to the money and the lines left over. */}
   {vice&&r.stream?.big&&!r.showcase?.big?<Text style={rf.caption}>{`⚔️ ${r.stream.big.name}: ${num(r.stream.big.viewers)} onlookers, +${num(r.stream.big.followers)} bannermen.`}</Text>:null}

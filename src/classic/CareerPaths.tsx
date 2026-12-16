@@ -9,6 +9,7 @@ import {Confetti,useReducedMotion} from './charts/fx';
 import * as Paths from '../../strategy/classic-paths.js';
 import {weekLabel} from '../../strategy/classic-dates.js';
 import {BackArrow,usd,num,type P,type Route} from './ui';
+import {F,V} from './vice/theme';
 import {OriginPicker} from './ClassicOrigin';
 import StoreScreen from '../purchases/StoreScreen';
 import {checkPremium} from '../purchases/premium-access';
@@ -17,11 +18,11 @@ import {checkPremium} from '../purchases/premium-access';
 // The list, one path's page, the focus card on the Star screen, and the chapter and path moments.
 const PT:any=Paths;
 const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
-const STAT_ICON:Record<string,string>={fame:'📣',celebrity:'📸',starQuality:'✨'};
+const STAT_ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 const plural=(n:number,w:string)=>`${n} ${w}${n===1?'':'s'}`;
 const rewardText=(r:any)=>`+${num(r.xp)} ${STAT_NAME[r.stat]} XP · ${usd(r.cash)}`;
 
-function Bar({pct,color,track='#efe3f4',height=8}:{pct:number;color:string;track?:string;height?:number}){
+function Bar({pct,color,track=V.velvet,height=8}:{pct:number;color:string;track?:string;height?:number}){
  return <View style={{height,borderRadius:height/2,backgroundColor:track,overflow:'hidden'}}><View style={{height,borderRadius:height/2,width:`${Math.round(Math.min(1,Math.max(0,pct))*100)}%`,backgroundColor:color}}/></View>;
 }
 function Badge({text,bg,fg}:{text:string;bg:string;fg:string}){return <View style={[c.badge,{backgroundColor:bg}]}><Text style={[c.badgeText,{color:fg}]}>{text}</Text></View>;}
@@ -42,8 +43,8 @@ export function PathTrophies({game,go}:{game:any;go:(r:Route)=>void}){
   {left.length?<View style={c.trophyGrid}>{left.map((p:any)=><Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name}, ${Math.round(p.pct*100)} percent`} onPress={()=>{tapHaptic();go({name:'path',id:p.id});}} style={({pressed})=>[c.trophy,c.trophyEmpty,pressed&&{opacity:.85}]}>
    <View style={c.trophyInner}>
     <View style={[c.trophyDisc,{borderColor:'#dccbe5',borderStyle:'dashed'}]}><Text style={[c.trophyIcon,{opacity:.35}]}>{p.open?p.icon:'🔒'}</Text></View>
-    <Text style={[c.trophyTitle,{color:'#a58bb2'}]} numberOfLines={2}>{p.name}</Text>
-    <Text style={[c.trophyWeek,{color:'#a58bb2'}]}>{p.open?`${Math.round(p.pct*100)}% there`:'Locked'}</Text>
+    <Text style={[c.trophyTitle,{color:V.chrome}]} numberOfLines={2}>{p.name}</Text>
+    <Text style={[c.trophyWeek,{color:V.chrome}]}>{p.open?`${Math.round(p.pct*100)}% there`:'Locked'}</Text>
    </View>
   </Pressable>)}</View>:null}
  </View>;
@@ -137,7 +138,7 @@ export function CareerPathScreen({game,act,back,id,setToast}:P&{id:string}){
    <Bar pct={p.pct} color={L.accent} track="rgba(255,255,255,.16)" height={7}/>
   </View>
   {!p.open?<View style={c.locked}><Text style={c.lockedText}>{p.locked}</Text></View>:<View style={c.actions}>
-   <Pressable accessibilityRole="button" accessibilityState={{selected:p.focus}} onPress={()=>{tapHaptic('selection');act(g=>PT.setFocus(g,p.focus?null:p.id),p.focus?`${p.name} is no longer your focus.`:`${p.name} is your focus. Its next goals are on your Star screen.`);}} style={({pressed})=>[c.action,p.focus&&{backgroundColor:'#553765',borderColor:'#553765'},pressed&&{opacity:.85}]}>
+   <Pressable accessibilityRole="button" accessibilityState={{selected:p.focus}} onPress={()=>{tapHaptic('selection');act(g=>PT.setFocus(g,p.focus?null:p.id),p.focus?`${p.name} is no longer your focus.`:`${p.name} is your focus. Its next goals are on your Star screen.`);}} style={({pressed})=>[c.action,p.focus&&{backgroundColor:V.moon,borderColor:V.moon},pressed&&{opacity:.85}]}>
     <Text style={[c.actionText,p.focus&&{color:'#fff4d2'}]}>{p.focus?'★ Your focus':'☆ Make this my focus'}</Text>
    </Pressable>
    {p.finished?<Pressable accessibilityRole="button" accessibilityState={{selected:p.wearing}} onPress={()=>{tapHaptic('selection');act(g=>PT.wearTitle(g,p.wearing?null:p.id),p.wearing?'Title taken off.':`You're known as ${p.title}.`);}} style={({pressed})=>[c.action,p.wearing&&{backgroundColor:L.accent,borderColor:L.accent},pressed&&{opacity:.85}]}>
@@ -245,91 +246,91 @@ function PathFinished({path,moment,onClose}:{path:any;moment:any;onClose:()=>voi
 const c=StyleSheet.create({
  page:{padding:14,paddingBottom:36,gap:14},
  topRow:{flexDirection:'row',alignItems:'center',gap:8},
- pageTitle:{fontSize:26,fontWeight:'900',color:'#3b1f48'},
- pageSub:{fontSize:13,lineHeight:18,fontWeight:'700',color:'#7b5a8e'},
- caption:{fontSize:12.5,lineHeight:17,fontWeight:'600',color:'#7b5a8e'},
- summary:{flexDirection:'row',alignItems:'center',padding:12,borderRadius:18,backgroundColor:'#fff',borderWidth:1,borderColor:'#ecdcf2'},
- summaryCell:{flex:1,alignItems:'center',gap:1},summaryRule:{width:1,alignSelf:'stretch',backgroundColor:'#efe3f4'},
- summaryNum:{fontSize:22,fontWeight:'900',color:'#3b1f48'},summaryTitle:{fontSize:16,fontWeight:'900',color:'#553765'},
- summaryLabel:{fontSize:11,fontWeight:'800',color:'#8a6a98'},
+ pageTitle:{fontSize:26,fontFamily:F.heavy,color:V.moon},
+ pageSub:{fontSize:13,lineHeight:18,fontFamily:F.semi,color:V.chrome},
+ caption:{fontSize:12.5,lineHeight:17,fontFamily:F.semi,color:V.chrome},
+ summary:{flexDirection:'row',alignItems:'center',padding:12,borderRadius:18,backgroundColor:'#fff',borderWidth:1,borderColor:V.velvet},
+ summaryCell:{flex:1,alignItems:'center',gap:1},summaryRule:{width:1,alignSelf:'stretch',backgroundColor:V.velvet},
+ summaryNum:{fontSize:22,fontFamily:F.heavy,color:V.moon},summaryTitle:{fontSize:16,fontFamily:F.heavy,color:V.moon},
+ summaryLabel:{fontSize:11,fontFamily:F.caps,color:V.chrome},
  origin:{flexDirection:'row',alignItems:'center',gap:10,padding:12,borderRadius:16,backgroundColor:'#fbf6ec',borderWidth:1,borderColor:'#eadcc0'},
  originAsk:{backgroundColor:'#fff8e8',borderColor:'#e9c97a',borderWidth:1.5},
- originIcon:{fontSize:26},originKicker:{fontSize:10.5,fontWeight:'900',letterSpacing:1.2,color:'#9a7a3a'},
- originName:{fontSize:15,fontWeight:'900',color:'#4a3412'},
+ originIcon:{fontSize:26},originKicker:{fontSize:10.5,fontFamily:F.heavy,letterSpacing:1.2,color:'#9a7a3a'},
+ originName:{fontSize:15,fontFamily:F.heavy,color:'#4a3412'},
  toggle:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,alignSelf:'center',paddingVertical:8,paddingHorizontal:14,borderRadius:14,borderWidth:1,borderColor:'#e2d0ec',backgroundColor:'#fff'},
- toggleText:{fontSize:13,fontWeight:'800',color:'#6a4a7a'},toggleChev:{fontSize:12,fontWeight:'900',color:'#9a80aa'},
- hint:{padding:12,borderRadius:14,backgroundColor:'#f7effa'},hintText:{fontSize:13,lineHeight:18,fontWeight:'700',color:'#6a4a7a'},
- card:{flexDirection:'row',alignItems:'center',gap:12,padding:12,borderRadius:20,backgroundColor:'#fff',borderWidth:1,borderColor:'#ecdcf2'},
+ toggleText:{fontSize:13,fontFamily:F.caps,color:V.chrome},toggleChev:{fontSize:12,fontFamily:F.heavy,color:'#9a80aa'},
+ hint:{padding:12,borderRadius:14,backgroundColor:'#f7effa'},hintText:{fontSize:13,lineHeight:18,fontFamily:F.semi,color:V.chrome},
+ card:{flexDirection:'row',alignItems:'center',gap:12,padding:12,borderRadius:20,backgroundColor:'#fff',borderWidth:1,borderColor:V.velvet},
  cardIconWrap:{width:54,height:54,borderRadius:16,alignItems:'center',justifyContent:'center'},cardIcon:{fontSize:28},
- cardHead:{flexDirection:'row',alignItems:'center',gap:6},cardName:{flexShrink:1,fontSize:16.5,fontWeight:'900',color:'#3b1f48'},
- cardTag:{fontSize:12.5,lineHeight:17,fontWeight:'600',color:'#7b5a8e'},cardMeta:{fontSize:11.5,fontWeight:'800',color:'#8a6a98'},
+ cardHead:{flexDirection:'row',alignItems:'center',gap:6},cardName:{flexShrink:1,fontSize:16.5,fontFamily:F.heavy,color:V.moon},
+ cardTag:{fontSize:12.5,lineHeight:17,fontFamily:F.semi,color:V.chrome},cardMeta:{fontSize:11.5,fontFamily:F.caps,color:V.chrome},
  chev:{fontSize:26,fontWeight:'300',color:'#b9a2c6'},
- badge:{paddingHorizontal:7,paddingVertical:3,borderRadius:7},badgeText:{fontSize:9.5,fontWeight:'900',letterSpacing:.8},
+ badge:{paddingHorizontal:7,paddingVertical:3,borderRadius:7},badgeText:{fontSize:9.5,fontFamily:F.heavy,letterSpacing:.8},
  focus:{borderRadius:20,overflow:'hidden',padding:14,gap:10},
  focusHead:{flexDirection:'row',alignItems:'center',gap:10},focusIcon:{fontSize:30},
- focusKicker:{fontSize:10.5,fontWeight:'900',letterSpacing:1.2},focusName:{fontSize:16.5,fontWeight:'900',color:'#fff'},
- focusPct:{fontSize:20,fontWeight:'900'},
+ focusKicker:{fontSize:10.5,fontFamily:F.heavy,letterSpacing:1.2},focusName:{fontSize:16.5,fontFamily:F.heavy,color:'#fff'},
+ focusPct:{fontSize:20,fontFamily:F.heavy},
  focusGoal:{flexDirection:'row',gap:10,alignItems:'flex-start'},focusDot:{width:14,height:14,borderRadius:7,borderWidth:2,marginTop:2},
- focusGoalName:{fontSize:14,fontWeight:'800',color:'#fff'},focusGoalHow:{fontSize:12.5,lineHeight:17,fontWeight:'600',color:'rgba(255,255,255,.75)'},
+ focusGoalName:{fontSize:14,fontFamily:F.caps,color:'#fff'},focusGoalHow:{fontSize:12.5,lineHeight:17,fontFamily:F.semi,color:'rgba(255,255,255,.75)'},
  hero:{borderRadius:24,overflow:'hidden',padding:16,gap:6},
  heroTop:{flexDirection:'row',alignItems:'center',marginBottom:2},
- heroIcon:{fontSize:46,lineHeight:54},heroName:{fontSize:28,lineHeight:32,fontWeight:'900',color:'#fff'},
- heroTag:{fontSize:14.5,lineHeight:19,fontWeight:'800'},heroStory:{fontSize:13.5,lineHeight:19,fontWeight:'600',color:'rgba(255,255,255,.82)'},
+ heroIcon:{fontSize:46,lineHeight:54},heroName:{fontSize:28,lineHeight:32,fontFamily:F.heavy,color:'#fff'},
+ heroTag:{fontSize:14.5,lineHeight:19,fontFamily:F.caps},heroStory:{fontSize:13.5,lineHeight:19,fontFamily:F.semi,color:'rgba(255,255,255,.82)'},
  heroStats:{flexDirection:'row',gap:8,marginTop:6,marginBottom:4},
  heroStat:{flex:1,paddingVertical:8,borderRadius:12,backgroundColor:'rgba(255,255,255,.1)',alignItems:'center'},
- heroStatNum:{fontSize:17,fontWeight:'900',color:'#fff'},heroStatLabel:{fontSize:10.5,fontWeight:'800',color:'rgba(255,255,255,.7)'},
- locked:{padding:12,borderRadius:14,backgroundColor:'#f4eef6',borderWidth:1,borderColor:'#e2d4ea'},lockedText:{fontSize:13.5,fontWeight:'800',color:'#6a4a7a'},
+ heroStatNum:{fontSize:17,fontFamily:F.heavy,color:'#fff'},heroStatLabel:{fontSize:10.5,fontFamily:F.caps,color:'rgba(255,255,255,.7)'},
+ locked:{padding:12,borderRadius:14,backgroundColor:'#f4eef6',borderWidth:1,borderColor:'#e2d4ea'},lockedText:{fontSize:13.5,fontFamily:F.caps,color:V.chrome},
  actions:{flexDirection:'row',flexWrap:'wrap',gap:8},
  action:{flexGrow:1,paddingVertical:11,paddingHorizontal:12,borderRadius:14,borderWidth:1.5,borderColor:'#d9c4e4',backgroundColor:'#fff',alignItems:'center'},
- actionText:{fontSize:14,fontWeight:'900',color:'#553765'},
+ actionText:{fontSize:14,fontFamily:F.heavy,color:V.moon},
  chapter:{flexDirection:'row',gap:10},
  rail:{width:30,alignItems:'center'},railDot:{width:30,height:30,borderRadius:15,borderWidth:2,alignItems:'center',justifyContent:'center'},
- railNum:{fontSize:13,fontWeight:'900'},railLine:{flex:1,width:3,borderRadius:2,marginVertical:3},
- chapterBody:{flex:1,marginBottom:12,padding:12,borderRadius:18,backgroundColor:'#fff',borderWidth:1,borderColor:'#ecdcf2',gap:3},
+ railNum:{fontSize:13,fontFamily:F.heavy},railLine:{flex:1,width:3,borderRadius:2,marginVertical:3},
+ chapterBody:{flex:1,marginBottom:12,padding:12,borderRadius:18,backgroundColor:'#fff',borderWidth:1,borderColor:V.velvet,gap:3},
  chapterHead:{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between'},
- chapterName:{fontSize:17,fontWeight:'900',color:'#3b1f48'},chapterCount:{fontSize:12,fontWeight:'900',color:'#8a6a98'},
- chapterLine:{fontSize:13,lineHeight:18,fontWeight:'600',fontStyle:'italic',color:'#7b5a8e'},
+ chapterName:{fontSize:17,fontFamily:F.heavy,color:V.moon},chapterCount:{fontSize:12,fontFamily:F.heavy,color:V.chrome},
+ chapterLine:{fontSize:13,lineHeight:18,fontFamily:F.semi,fontStyle:'italic',color:V.chrome},
  goal:{flexDirection:'row',gap:10,alignItems:'flex-start'},
  check:{width:22,height:22,borderRadius:11,borderWidth:2,borderColor:'#d4c0df',alignItems:'center',justifyContent:'center',marginTop:1},
- checkMark:{fontSize:12,fontWeight:'900',color:'#fff'},
- goalName:{fontSize:14.5,fontWeight:'800',color:'#3b1f48'},goalHow:{fontSize:12.5,lineHeight:17,fontWeight:'600',color:'#8a6a98'},
- reward:{marginTop:8,fontSize:12,fontWeight:'800',color:'#9a7a3a'},
+ checkMark:{fontSize:12,fontFamily:F.heavy,color:'#fff'},
+ goalName:{fontSize:14.5,fontFamily:F.caps,color:V.moon},goalHow:{fontSize:12.5,lineHeight:17,fontFamily:F.semi,color:V.chrome},
+ reward:{marginTop:8,fontSize:12,fontFamily:F.caps,color:'#9a7a3a'},
  scars:{padding:14,borderRadius:20,backgroundColor:'#f6f2f4',borderWidth:1,borderColor:'#e6dbe0',gap:8},
- scarsTitle:{fontSize:17,fontWeight:'900',color:'#4a3440'},
+ scarsTitle:{fontSize:17,fontFamily:F.heavy,color:V.moon},
  scar:{flexDirection:'row',gap:10,alignItems:'flex-start'},scarIcon:{width:22,textAlign:'center',fontSize:16},
- scarName:{fontSize:14,fontWeight:'800',color:'#4a3440'},scarLine:{fontSize:12.5,lineHeight:17,fontWeight:'600',color:'#7d6873'},
+ scarName:{fontSize:14,fontFamily:F.caps,color:V.moon},scarLine:{fontSize:12.5,lineHeight:17,fontFamily:F.semi,color:'#7d6873'},
  shade:{flex:1,backgroundColor:'rgba(12,6,24,.62)',alignItems:'center',justifyContent:'center',padding:24},
  momentCard:{width:'100%',maxWidth:390,borderRadius:26,overflow:'hidden',padding:22,gap:8,alignItems:'center'},
- momentKicker:{fontSize:11,fontWeight:'900',letterSpacing:2},momentIcon:{fontSize:52,lineHeight:60},
- momentPath:{fontSize:14,fontWeight:'800',color:'rgba(255,255,255,.75)'},momentChapter:{fontSize:28,fontWeight:'900',color:'#fff',textAlign:'center'},
- momentLine:{fontSize:14,lineHeight:20,fontWeight:'600',fontStyle:'italic',color:'rgba(255,255,255,.82)',textAlign:'center'},
+ momentKicker:{fontSize:11,fontFamily:F.heavy,letterSpacing:2},momentIcon:{fontSize:52,lineHeight:60},
+ momentPath:{fontSize:14,fontFamily:F.caps,color:'rgba(255,255,255,.75)'},momentChapter:{fontSize:28,fontFamily:F.heavy,color:'#fff',textAlign:'center'},
+ momentLine:{fontSize:14,lineHeight:20,fontFamily:F.semi,fontStyle:'italic',color:'rgba(255,255,255,.82)',textAlign:'center'},
  momentReward:{marginTop:4,paddingHorizontal:14,paddingVertical:8,borderRadius:14,backgroundColor:'rgba(255,255,255,.1)'},
- momentRewardText:{fontSize:15,fontWeight:'900'},
- momentNext:{fontSize:13,lineHeight:18,fontWeight:'700',color:'rgba(255,255,255,.7)',textAlign:'center'},
- momentButton:{marginTop:8,alignSelf:'stretch',borderRadius:18,paddingVertical:13,alignItems:'center'},momentButtonText:{fontSize:17,fontWeight:'900'},
+ momentRewardText:{fontSize:15,fontFamily:F.heavy},
+ momentNext:{fontSize:13,lineHeight:18,fontFamily:F.semi,color:'rgba(255,255,255,.7)',textAlign:'center'},
+ momentButton:{marginTop:8,alignSelf:'stretch',borderRadius:18,paddingVertical:13,alignItems:'center'},momentButtonText:{fontSize:17,fontFamily:F.heavy},
  finishWrap:{flex:1,alignItems:'center',gap:18,paddingHorizontal:26},
  finishKicker:{borderWidth:2,borderRadius:16,paddingHorizontal:14,paddingVertical:5,backgroundColor:'rgba(0,0,0,.25)'},
- finishKickerText:{fontSize:12,fontWeight:'900',letterSpacing:3},
+ finishKickerText:{fontSize:12,fontFamily:F.heavy,letterSpacing:3},
  finishBadge:{width:150,height:150,borderRadius:75,alignItems:'center',justifyContent:'center',borderWidth:4,borderColor:'rgba(255,255,255,.85)',shadowOpacity:.9,shadowRadius:28,shadowOffset:{width:0,height:0},elevation:14},
  finishBadgeIcon:{fontSize:72,lineHeight:84},
- finishPath:{fontSize:15,fontWeight:'800',color:'rgba(255,255,255,.78)',textAlign:'center'},
- finishKnown:{fontSize:20,fontWeight:'800',color:'#fff',textAlign:'center'},
- finishTitle:{fontSize:44,lineHeight:50,fontWeight:'900',textAlign:'center',textShadowRadius:18,textShadowOffset:{width:0,height:0}},
- finishStory:{fontSize:14,lineHeight:20,fontWeight:'600',color:'rgba(255,255,255,.8)',textAlign:'center',maxWidth:420},
+ finishPath:{fontSize:15,fontFamily:F.caps,color:'rgba(255,255,255,.78)',textAlign:'center'},
+ finishKnown:{fontSize:20,fontFamily:F.caps,color:'#fff',textAlign:'center'},
+ finishTitle:{fontSize:44,lineHeight:50,fontFamily:F.heavy,textAlign:'center',textShadowRadius:18,textShadowOffset:{width:0,height:0}},
+ finishStory:{fontSize:14,lineHeight:20,fontFamily:F.semi,color:'rgba(255,255,255,.8)',textAlign:'center',maxWidth:420},
  finishReward:{marginTop:6,padding:12,borderRadius:16,backgroundColor:'rgba(255,255,255,.08)',borderWidth:1,borderColor:'rgba(255,255,255,.16)',alignItems:'center',gap:3,maxWidth:420},
- finishRewardText:{fontSize:15,fontWeight:'900',color:'#fff'},finishRewardSub:{fontSize:12.5,fontWeight:'600',color:'rgba(255,255,255,.7)',textAlign:'center'},
+ finishRewardText:{fontSize:15,fontFamily:F.heavy,color:'#fff'},finishRewardSub:{fontSize:12.5,fontFamily:F.semi,color:'rgba(255,255,255,.7)',textAlign:'center'},
  finishFooter:{position:'absolute',left:24,right:24,alignItems:'center'},
  finishButton:{alignSelf:'stretch',maxWidth:420,width:'100%',borderRadius:22,paddingVertical:15,alignItems:'center',borderWidth:2,borderColor:'rgba(255,255,255,.75)'},
- finishButtonText:{fontSize:19,fontWeight:'900'},
+ finishButtonText:{fontSize:19,fontFamily:F.heavy},
  trophyHead:{flexDirection:'row',alignItems:'center',gap:12,padding:14,borderRadius:18,backgroundColor:'#fffaf0',borderWidth:1,borderColor:'#e2c27f'},
- trophyHeadNum:{flexShrink:0,fontSize:30,fontWeight:'900',color:'#7a5320'},trophyHeadOf:{fontSize:16,fontWeight:'800',color:'#b59a6a'},
+ trophyHeadNum:{flexShrink:0,fontSize:30,fontFamily:F.heavy,color:'#7a5320'},trophyHeadOf:{fontSize:16,fontFamily:F.caps,color:'#b59a6a'},
  trophyGrid:{flexDirection:'row',flexWrap:'wrap',gap:10},
  trophy:{width:'31%',flexGrow:1,minWidth:100,maxWidth:180,borderRadius:18,overflow:'hidden'},
- trophyEmpty:{backgroundColor:'#fbf6fd',borderWidth:1,borderColor:'#eadcf1'},
+ trophyEmpty:{backgroundColor:V.velvet,borderWidth:1,borderColor:'#eadcf1'},
  trophyInner:{padding:12,alignItems:'center',gap:5,minHeight:150},
  trophyDisc:{width:62,height:62,borderRadius:31,borderWidth:2.5,alignItems:'center',justifyContent:'center',backgroundColor:'rgba(255,255,255,.08)'},
  trophyIcon:{fontSize:30},
- trophyTitle:{fontSize:13.5,lineHeight:17,fontWeight:'900',textAlign:'center'},
- trophyPath:{fontSize:11,fontWeight:'700',color:'rgba(255,255,255,.75)',textAlign:'center'},
- trophyWeek:{fontSize:10,fontWeight:'800',color:'rgba(255,255,255,.6)',textAlign:'center'},
+ trophyTitle:{fontSize:13.5,lineHeight:17,fontFamily:F.heavy,textAlign:'center'},
+ trophyPath:{fontSize:11,fontFamily:F.semi,color:'rgba(255,255,255,.75)',textAlign:'center'},
+ trophyWeek:{fontSize:10,fontFamily:F.caps,color:'rgba(255,255,255,.6)',textAlign:'center'},
 });
