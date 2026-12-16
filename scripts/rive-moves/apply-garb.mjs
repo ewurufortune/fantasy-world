@@ -101,7 +101,7 @@ export function applyGarb(path,dirs){
    holder=id;});
   return holder;};
  const subtree=root=>{const out=[root];for(let i=0;i<out.length;i++)out.push(...(kids[out[i]]||[]));return out.sort((a,b)=>a-b);};
- let count=0;const patched=new Map();// (kept for the shared writer below; garb moves no existing picture)
+ const artId={};let count=0;const patched=new Map();// (kept for the shared writer below; garb moves no existing picture)
  for(const item of ITEMS){
   // copy: another copy of an existing picture (no new art) shown by its settings, e.g. the plate on the feminine torso.
   if(item.kind==='copy'){const src=pic(item.src);const holder=wrap(item,P(O[comp[src]],K.parentId),pic(item.over),item.place??0);
@@ -112,13 +112,18 @@ export function applyGarb(path,dirs){
   const file=`${dirs.garb}/${item.art}.webp`;
   if(item.kind==='limb'){
    const src=pic(item.src);const target=item.over?pic(item.over):limbTop(item.src);
-   const holder=wrap(item,P(O[comp[src]],K.parentId),target,item.over?item.place??0:0);
+   // lift: copy this many of the picture's parent nodes too, shown, when one of them is the picture's own off switch
+   // (the formal shoe's group is hidden unless that shoe is chosen).
+   let parent=P(O[comp[src]],K.parentId);const chain=[];for(let k=0;k<(item.lift||0);k++){chain.unshift(parent);parent=P(O[comp[parent]],K.parentId);}
+   let holder=wrap(item,parent,target,item.over?item.place??0:0);
+   for(const c of chain){const id=nextId++;newComps.push(reenc(f.ft,buf,O[comp[c]],{[K.parentId]:holder,[K.opacity]:1}));holder=id;}
    const asset=addAsset(file,`Garb - ${item.art}`);
    const ids=subtree(src);const map=new Map(ids.map(c=>[c,nextId++]));
    for(const c of ids){const o=O[comp[c]];const set={[K.parentId]:c===src?holder:map.get(P(o,K.parentId))};
     if(c===src){set[K.imageAsset]=asset;set[K.opacity]=1;}
     newComps.push(reenc(f.ft,buf,o,set));}
    if(!item.over)top[item.src]=map.get(src);
+   artId[item.art]=map.get(src);
   }else{
    const ref=pic(item.ref),L=layout[item.art];if(!L)throw Error(`No layout for ${item.art}; run garb/paint.cjs.`);
    const parent=item.parent?boneNamed(item.parent):P(O[comp[ref]],K.parentId);
@@ -127,7 +132,9 @@ export function applyGarb(path,dirs){
    const cx=L.x0+L.w/2-ox*rw,cy=L.y0+L.h/2-oy*rh,s=1/L.S;
    const m=mul(inv(R.world(parent)),mul(R.world(ref),[s,0,0,s,cx,cy]));
    const sx=Math.hypot(m[0],m[1]),rot=Math.atan2(m[1],m[0]),sy=(m[0]*m[3]-m[1]*m[2])/sx;
-   const holder=wrap(item,parent,pic(item.over),item.place??0);
+   // overArt: draw over a garb limb piece added earlier in this run (a sleeve over its own garment's arm).
+   const target=item.overArt?artId[item.overArt]:pic(item.over);if(target===undefined)throw Error(`${item.art}: ${item.overArt} must come first.`);
+   const holder=wrap(item,parent,target,item.place??0);
    const asset=addAsset(file,`Garb - ${item.art}`);
    nextId++;newComps.push(enc(f.ft,'Image',[[K.name,`Garb - ${item.art}`],[K.parentId,holder],[K.x,m[4]],[K.y,m[5]],[K.rotation,rot],[K.scaleX,sx],[K.scaleY,sy],[K.imageAsset,asset]]));
   }
