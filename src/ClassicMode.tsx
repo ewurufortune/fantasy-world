@@ -143,7 +143,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  const closeStore=()=>{setStoreOpen(false);void recheckPremium();};
  // Every change runs on a copy, so a rejected action never leaves half-applied state.
  const act:Act=(change,ok)=>{if(!game)return;const s=clone(game);try{const result=change(s);observeTier(s);const ticked=PT.observePaths(s);setError('');setGame(s);persist(s);const line=ticked.length&&!viceSave(s)?tickedLine(ticked):'';if(ok)setToast(typeof ok==='string'?(line?`${ok}\n${line}`:ok):line);else if(line)setToast(line);return result??true;}catch(e:any){setError(String(e?.message||e));setToast('');setNoticeTick(n=>n+1);sound('ui-click');return undefined;}};
- const route=stack[stack.length-1],go=(r:Route)=>{if(REMOVED_ROUTES.has(r.name))return;setError('');setToast('');setStack([...stack,r]);},back=()=>{setError('');setToast('');setStack(stack.length>1?stack.slice(0,-1):stack);},tab=(name:string)=>{setError('');setToast('');setStack([{name}]);};
+ const route=stack[stack.length-1],go=(r:Route)=>{if(REMOVED_ROUTES.has(r.name)||(SOCIAL_ROUTES.has(r.name)&&viceSave(game)))return;setError('');setToast('');setStack([...stack,r]);},back=()=>{setError('');setToast('');setStack(stack.length>1?stack.slice(0,-1):stack);},tab=(name:string)=>{setError('');setToast('');setStack([{name}]);};
  // Tabs: matte line icons on graphite. The open tab turns warm white with a red tally dot under it (vice/theme.ts).
  // One tab in the floating dock. The chosen one gets a soft blue box; the rest are grey icons with labels.
  const tabButton=(t:{id:string;label:string;icon:any})=>{const on=route.name===t.id;const unread=t.id==='apps'&&game?(Texts as any).unread(game):0;return <Pressable key={t.id} accessibilityRole="tab" accessibilityState={{selected:on}} accessibilityLabel={unread>0?`${t.label}, ${unread} unread`:t.label} onPress={()=>{if(!on)sound('ui-click');tapHaptic('selection');tab(t.id);}} style={({pressed})=>[vs.tab,on&&vs.tabOn,pressed&&!on&&{backgroundColor:V.water}]}><View><Image source={DOCK[t.id]} accessible={false} style={[vs.tabImg,!on&&vs.tabImgOff]}/>{unread>0?<View style={vs.badge}><Text style={vs.badgeText}>{unread}</Text></View>:null}</View><Text numberOfLines={1} style={[vs.tabText,on&&{color:V.cyan}]}>{t.label}</Text></Pressable>;};
@@ -177,7 +177,8 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  // Offers that came in as a DM drop down as that app's notification once the week's screens and calls are done.
  const [dmWeek,setDmWeek]=useState(-1),[dmLast,setDmLast]=useState<any>(null);
  useEffect(()=>{if(report?.star)setDmLast({week:game?.week,calls:[...(report.star.calls||[]),...(report.star.nudges||[])]});},[report]);// eslint-disable-line react-hooks/exhaustive-deps
- const dmBanner=game&&dmLast&&dmLast.week===game.week&&dmWeek!==game.week&&mapShown&&!busy&&!report&&!moment&&!pitches&&!tierOpen&&!held&&!banner?dmBannerFor(dmLast.calls):null;
+ // Fantasy World has no Instagram or TikTok, so no DM notification ever drops down in the Realms.
+ const dmBanner=game&&!viceSave(game)&&dmLast&&dmLast.week===game.week&&dmWeek!==game.week&&mapShown&&!busy&&!report&&!moment&&!pitches&&!tierOpen&&!held&&!banner?dmBannerFor(dmLast.calls):null;
  const bannerLayer=<>
   <DmBanner banner={dmBanner} onClose={()=>setDmWeek(game?.week??-1)} onOpen={(app,key)=>{setDmWeek(game.week);go({name:'dms',id:`${app}:${key}`});}}/>
   <MessageBanner banner={banner} onClose={()=>setBannerSeen(game?.week??-1)} onOpen={id=>{setBannerSeen(game.week);setTextsOpen(id);}}/>
@@ -194,7 +195,9 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  </>;
  if(!game)return <LinearGradient colors={[V.midnight,V.water]} style={s.loading}><ActivityIndicator color={V.pink}/><Text style={[s.body,{color:V.chrome,fontFamily:F.body}]}>{error||'Opening your channel…'}</Text><GameButton compact label="Home" onPress={onBack}/></LinearGradient>;
  const st=C.classicStatus(game),root=stack.length===1,star=(Star as any).starStatus(game);
- const page=(()=>{const p={game,act,go,back,setToast};switch(route.name){
+ // Fantasy World has no social media or phone apps: an old save or a stray link to one of them opens the Realms map.
+ const shut=viceSave(game)&&SOCIAL_ROUTES.has(route.name);
+ const page=(()=>{const p={game,act,go,back,setToast};switch(shut?'home':route.name){
   case 'home':return <CityHome {...p} onPremium={openStore} hold={busy||!!report||!!moment||!!pitches||tierOpen||!mapShown} onMapShown={showMap} appearance={appearance} name={st.name} extra={<HomeExtras game={game} act={act} setToast={setToast}/>}/>;
   case 'star':return <StarScreen {...p} appearance={appearance} name={st.name}/>;
   case 'apps':return <AppsHub {...p}/>;
@@ -338,6 +341,8 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
 const PT:any=Paths;
 // The challenges are music-career stories (Pop diva, Trap legend…): Vice City keeps them quiet, with no ticks and no chapter moments.
 const viceSave=(s:any)=>isVice(s?.star?.city||'vicecity');
+/** The template's social and phone apps. None of them exist in the Realms (Fantasy World). */
+const SOCIAL_ROUTES=new Set(['x','tiktok','instagram','dms','socialDeals','igProfile','igPost','travel','browser','youtube','videoPage','channel']);
 // Fortune removed the realms' Hall of Heroes, the Market (Street of Steel) and Sigil Wares (December 2026). Anything
 // left in the engine or an old save that still points at them goes nowhere instead of opening a blank screen.
 const REMOVED_ROUTES=new Set(['ledger','twitch','kick','ytchannel','luxury','brands','brand']);

@@ -77,7 +77,7 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
      <Text style={s.title}>Create your hero</Text>
     </View>
     {/* the character, in the castle courtyard */}
-    <StreamStage beat={beat} height={panelH} topLeft={<View style={s.handlePill}><View style={s.liveDot}/><Text numberOfLines={1} style={s.handleText}>{named?`${profile.name.trim()}${handle?` ${handle}`:''}`:'BREE'}</Text></View>}>
+    <StreamStage beat={beat} height={panelH} topLeft={<View style={s.handlePill}><Ionicons name="shield" size={12} color="#fff"/><Text numberOfLines={1} style={s.handleText}>{named?`${profile.name.trim()}${handle?` ${handle}`:''}`:'BREE'}</Text></View>}>
      <Character appearance={appearance} action={{id:1,sequence:0}} style={{position:'absolute',width:art,height:art,left:(panelW-6-art)/2-art*ART.lean,top:floor-art*ART.feet}}/>
     </StreamStage>
     {/* 1. look */}
@@ -118,6 +118,5 @@ const s=StyleSheet.create({
  segment:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#EFE5CF'},
  label:{fontFamily:F.caps,fontSize:14,color:C.ink},
  handlePill:{flexDirection:'row',alignItems:'center',gap:6,backgroundColor:C.live,paddingHorizontal:10,height:26,borderRadius:9,maxWidth:190},
- liveDot:{width:7,height:7,borderRadius:4,backgroundColor:'#fff'},
  handleText:{fontFamily:F.mono,fontSize:12,color:'#fff',letterSpacing:.6},
 });

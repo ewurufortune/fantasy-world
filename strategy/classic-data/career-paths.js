@@ -95,7 +95,7 @@ export const PATHS=[
    {id:'meltdown',name:'The fainting',line:'Collapsed from exhaustion in front of a whole hall.',check:q=>q.event('collapse')+q.log('burnout.collapse')>0},
   ]},
 
- {id:'tiktok',name:'Tavern-song sensation',title:'The Song on Every Lip',icon:'📱',stat:CELEB,look:LOOK.teal,origin:'always-online',
+ {id:'tiktok',name:'Tavern-song sensation',title:'The Song on Every Lip',icon:'🪕',stat:CELEB,look:LOOK.teal,origin:'always-online',
   tagline:'Forty listeners a night, then one verse that swept the Continent.',
   story:'A lute and a loud voice, a chorus every tavern in Novigrad learned in a week, a scramble to prove it wasn’t luck, and the long work of keeping the crowd that found you by chance.',
   chapters:[
