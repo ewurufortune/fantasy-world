@@ -48,14 +48,14 @@ const NEWS=[null,
  ['Pop Crave','{name} is now an A-list celebrity. One of the biggest stars in the world right now.'],
  ['Pop Base','{name} has reached S-list status. A true legend of this era.'],
 ];
-// In Vice City the word goes round the city's own gossip pages, not the pop accounts.
+// In the Realms the word goes round by town criers, the Daily Prophet and the Citadel's ravens, not the pop accounts.
 const VICE_NEWS=[null,
- ['StreamWatch','{name} is officially an E-list streamer. Keep an eye on this one.'],
- ['StreamWatch','{name} is officially D-list. Clips are starting to travel.'],
- ['Miami Confidential','{name} has made the C-list. Brands are calling.'],
- ['Miami Confidential','{name} is officially B-list. Every collab request gets a yes now.'],
- ['The Miami Herald','{name} is now A-list. One of the biggest streamers this city has ever seen.'],
- ['The Miami Herald','{name} has reached S-list. The whole internet is watching.'],
+ ['The Bree Town Crier','{name} is officially an E-list name in Bree. Barliman Butterbur says remember where you heard it first.'],
+ ['The Bree Town Crier','{name} is officially D-list. The tales are reaching Archet and Staddle now.'],
+ ['The Novigrad Town Crier','{name} has made the C-list. The noble houses are sending letters.'],
+ ['Rita Skeeter, The Daily Prophet','{name} is officially B-list. Every lord with a hall wants them at the high table.'],
+ ['Ravens from the Citadel','{name} is now A-list. The maesters say no sword in this age has been sung about more.'],
+ ['Ravens from the Citadel','{name} has reached S-list. Every bard from Winterfell to Cair Paravel sings the name.'],
 ];
 function announce(s,rank){
  const news=isVice(s.star?.city||'vicecity')?VICE_NEWS:NEWS;

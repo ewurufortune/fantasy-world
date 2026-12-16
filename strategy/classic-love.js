@@ -38,9 +38,9 @@ export const MAX_CLIQUES=2,GATHER_WEEKS=3,MISSES_TO_KICK=2,COOL_WEEKS=3,RIVAL_SN
 export const PARTY_MOVES=['home.party','home.pool-party','home.bonfire','home.dinner-party'];
 export const MAX_GUESTS=8,GUEST_XP=10;
 export const LOVE_ENERGY={intro:5,gift:5,unfriend:0,engage:10,wed:5,baby:10,fling:10,unfling:0};
-const BLACKMAILERS=['A paparazzo','A hotel night manager','A gossip blogger','A former assistant'];
-const BABY_NAMES=['Nova','Blue','River','Sky','Remi','Zion','Luna','Kai','Milan','Ari','Indigo','Saint','Stormi','North','Psalm','Bear','Rumi','Apple','Moses','Lyric'];
-const TOPICS=["You're never around. I see more of you on TikTok than in real life.",'Your career always comes first. Always.',"Your friends treat me like I'm not even there.","I told you something important last week and you weren't even listening.",'Every time we go out, you spend the whole night on your phone.','You made plans with me and then showed up two hours late.'];
+const BLACKMAILERS=['A Bree pickpocket','A night porter at The Prancing Pony','A little bird of Varys’s','A squire you let go'];
+const BABY_NAMES=['Rowan','Elowen','Bram','Wynn','Tamsin','Edric','Isla','Alaric','Maren','Osric','Briar','Cedric','Linnea','Garrick','Eira','Aldous','Sable','Hollis','Merrin','Torin'];
+const TOPICS=["You're never around. The bards see more of you than I do.",'Your quests always come first. Always.',"Your friends treat me like I'm not even there.","I told you something important last week and you weren't even listening.",'Every time we go out, you spend the whole night with your bannermen.','You promised me supper and then turned up two bells late.'];
 
 const SOCIAL=new Map(LOVE.social.map(x=>[x.id,x]));
 const SCENES=new Map(LOVE.drama.map(d=>[d.id,d]));
@@ -95,7 +95,7 @@ function goPublic(s,id,what){
  const name=nameOf(s,id);
  for(const p of partners(s).filter(p=>p.id!==id&&!knowsAbout(s,p.id,id))){
   foundOut(s,p,id,name);
-  news(s,{kind:'found-out',who:p.name,about:name,text:`${p.name} saw the news: you ${what} ${name}.`});
+  news(s,{kind:'found-out',who:p.name,about:name,text:`${p.name} heard it from the town crier: you ${what} ${name}.`});
  }
 }
 /** You started seeing someone (classic-star addPartner). */
@@ -142,8 +142,8 @@ function settlement(s,p){
  s.player.money-=claim;
  const names=kids.map(k=>k.name).join(' and ');
  if(p.stage==='married')logPath(s,'love.divorce',{who:p.name});
- const why=p.stage==='married'?`your divorce${kids.length?` and child support for ${names}`:''}`:`child support for ${names}`;
- news(s,{kind:'lawsuit',who:p.name,amount:claim,text:`${p.name} took you to court over ${why}. You settled for ${I.money(claim)}.`});
+ const why=p.stage==='married'?`the end of your marriage${kids.length?` and the upkeep of ${names}`:''}`:`the upkeep of ${names}`;
+ news(s,{kind:'lawsuit',who:p.name,amount:claim,text:`${p.name} brought ${why} before the Small Council. You settled for ${I.money(claim)}.`});
  return claim;
 }
 /** Someone wants paying to keep your secret: you have until Next Week. */
@@ -162,7 +162,7 @@ function exposed(s,about,aboutId=null){
  const me=s.player.name||'You',headline=pickOf(LOVE.headlines.cheating,I.rng(s)).replace('{me}',me).replace('{who}',hurt[0]?.name||partnerOf(s)?.name||about);
  const fling=l.flings.some(f=>aboutId?f.id===aboutId:f.name===about);
  l.flings=l.flings.filter(f=>aboutId?f.id!==aboutId:f.name!==about);
- news(s,{kind:'scandal',headline,lost,got,text:`${headline}. ${fling?'Your secret fling':'What you have'} with ${about} is everywhere (${[got?`+${got} Celebrity XP`:'',lost?`−${lost} Star quality XP`:''].filter(Boolean).join(', ')||'it blows over'}).`});
+ news(s,{kind:'scandal',headline,lost,got,text:`${headline}. ${fling?'Your secret fling':'What you have'} with ${about} is the talk of every tavern (${[got?`+${got} Celebrity XP`:'',lost?`−${lost} Star quality XP`:''].filter(Boolean).join(', ')||'it blows over'}).`});
  for(const p of hurt)foundOut(s,p,aboutId,about);
  return {lost,got};
 }
@@ -182,18 +182,24 @@ const flingWith=(s,id)=>love(s).flings.find(f=>f.id===id)||null;
 const cooldownKey=(act,id)=>act.perPerson?`love:${act.id}:${id}`:`love:${act.id}`;
 const waitOf=(s,key)=>Math.max(0,(s.star.cooldowns[key]||0)-s.week);
 const costOf=(kind,grade)=>kind==='engage'?RING_COST[Star.gradeIndex(grade)]:kind==='gift'?GIFT_COST[Star.gradeIndex(grade)]:0;
+/** Fantasy World: the Realms' heroes (Jon Snow, Aragorn, Hermione...) are never romance options. Only the made-up
+ * locals (Wren at the Prancing Pony, Hal on the Street of Steel...) can be dated, courted in secret or gossiped about
+ * as your lover. Outside the Realms anyone can. */
+export const canRomance=c=>!!c&&(!c.vice||c.crowd==='locals');
+const HEART_SWORN=c=>`${c.name} is sworn to the road ahead, not to romance. Keep them as a friend.`;
 /** Why you can't do something with someone right now, or ''. */
 function blocked(s,kind,id){
  const act=SOCIAL.get(kind),c=Star.celebrity(id),tie=tieOf(s,id),l=love(s);
  if(!act||!c)return 'That action does not exist.';
  if(kind==='unfling'){if(!flingWith(s,id))return `You and ${c.name} aren't seeing each other.`;return '';}
+ if(kind==='fling'&&!canRomance(c))return HEART_SWORN(c);
  if(act.needs.length&&!act.needs.includes(tie))return tie?`You're already ${tie==='friends'?'friends with':tie==='married'?'married to':tie==='engaged'?'engaged to':'dating'} ${c.name}.`:`You and ${c.name} aren't ${NEEDS_TEXT[kind]||'like that'}.`;
  if(kind==='unfriend'&&Star.isPartner(s,id))return `${c.name} is your partner. Break up instead.`;
  // A fling is a secret from someone: single, you'd just ask them out.
  if(kind==='fling'&&!Star.partnersOf(s).length)return `You're single. Just ask ${c.name} out.`;
  if(kind==='fling'&&flingWith(s,id))return `You're already seeing ${c.name} in secret.`;
  if(kind==='baby'&&l.due.some(b=>b.id===id))return `You're already expecting a baby with ${c.name}.`;
- if(kind==='wed'&&s.star.offers.some(o=>o.id==='wedding'&&o.who?.id===id))return `Your wedding with ${c.name} is already on the calendar.`;
+ if(kind==='wed'&&s.star.offers.some(o=>o.id==='wedding'&&o.who?.id===id))return `Your wedding with ${c.name} is already set.`;
  return '';
 }
 /** The love-life actions you could do with someone, each with what it costs and why it's off (`locked`). */
@@ -222,11 +228,11 @@ export function loveAction(s,kind,id){
  s.player.money-=cost;r.cost=cost;
  r.xp=Math.round(act.xp*Star.gradeXp(c.grade));r.levelUps=Star.starInternals.addXp(s,{celebrity:r.xp});
  const e=entry(s,id);
- if(kind==='intro'){r.offer=introCall(s,c);r.text=`${c.name} says they know just the person. Expect a call.`;}
- if(kind==='gift'){if(p)nudgeHeart(s,id,GIFT_HEART);else Star.starInternals.meet(s,c,1);r.text=`You spoil ${c.name}. They love it.`;}
+ if(kind==='intro'){r.offer=introCall(s,c);r.text=`${c.name} says they know just the person. Expect a letter.`;}
+ if(kind==='gift'){if(p)nudgeHeart(s,id,GIFT_HEART);else Star.starInternals.meet(s,c,1);r.text=`You bring ${c.name} a gift from the Bree market. They love it.`;}
  if(kind==='unfriend'){if(e){e.tie='acquainted';e.bond=0;}r.text=`You and ${c.name} drift apart.`;}
  if(kind==='engage'){l.stage[id]='engaged';nudgeHeart(s,id,ENGAGE_HEART);r.text=`You get down on one knee. ${c.name} says yes! 💍`;goPublic(s,id,'got engaged to');}
- if(kind==='wed'){r.offer=bookWedding(s,c);r.text=`The wedding is booked at ${Star.place('events')?.name||'the Grand Hall'}. Show up before the end of next week.`;}
+ if(kind==='wed'){r.offer=bookWedding(s,c);r.text=`The wedding is booked at ${Star.place('events')?.name||'the Tourney Grounds'}. Show up before the end of next week.`;}
  if(kind==='baby'){l.due.push({id,name:c.name,due:s.week+DUE_WEEKS});r.text=`You and ${c.name} are starting a family. The baby is due in ${DUE_WEEKS} weeks.`;}
  if(kind==='fling'){l.flings.push({id,name:c.name,since:s.week});seenWith(s,id);r.text=`You and ${c.name} start seeing each other in secret.`;}
  if(kind==='unfling'){l.flings=l.flings.filter(f=>f.id!==id);r.text=`You end things with ${c.name}.`;if(I.rng(s)<SPURNED_BLACKMAIL){blackmailFor(s,c.name,c.name,id);r.text+=` They don't take it well: they want paying to keep quiet.`;}}
@@ -411,11 +417,11 @@ export function guestChance(g,celebrity,home){
 }
 export const oddsLabel=c=>c>=.99?'Already with you':c>=.85?'Sure thing':c>=.6?'Likely':c>=.35?'Maybe':c>=.12?'Long shot':'No chance';
 export function standingLabel(g){return g.tie==='feud'?'Feuding':g.tie==='dating'?'Dating':g.tie==='engaged'?'Engaged':g.tie==='married'?'Married':['Stranger','Acquainted','Friends','Close friends'][g.step];}
-const YES=["I'm there! What should I bring? 🍾",'Say less. On my way 🎉',"Wouldn't miss it! 💃",'Clearing my night for this.',"Ooh, {name}'s party? Count me in.",'Be there in a bit. Save me a drink 🥂'];
-const NO={feud:["After everything? I don't think so.",'Funny. No.'],team:['My team handles my schedule. Sorry 🙏',"Their manager replies: they're unavailable."],
- stranger:['Do I… know you? 😅',"Sorry, I don't really go to strangers' parties."],above:["Sweet of you, but I'm slammed tonight.","Can't make it. Maybe next time? 🙏"],
+const YES=["I'm there! Shall I bring a cask? 🍺",'Say no more. I’ll ride over 🐎',"Wouldn't miss it! 💃",'Clearing my whole evening for this.',"Ooh, {name}'s feast? Count me in.",'Be there by sundown. Save me a cup 🍷'];
+const NO={feud:["After everything? I don't think so.",'Funny. No.'],team:['My steward keeps my days. Sorry 🙏',"Their steward sends word: they're not receiving guests."],
+ stranger:['Do I… know you? 😅',"Sorry, I don't go to strangers' feasts."],above:["Sweet of you, but my evening is spoken for.","Can't make it. Maybe next time? 🙏"],
  rival:["Not with the company you keep. You know what you did 😒",'And be seen with your crew? Pass.'],distant:["Honestly? You've been kind of distant lately.",'Now you remember me? I\'ll pass.'],
- busy:["Ugh, I'm in the studio all night 😩",'Already have plans, sorry! Next one for sure.',"I'm flying out tonight. Have fun for me!",'Totally wiped out tonight. Rain check? 💤']};
+ busy:["Ugh, I'm at the forge all night 😩",'Already have plans, sorry! Next one for sure.',"I ride out at dusk. Have fun for me!",'Too worn out tonight. Another time? 💤']};
 /** Everyone you could invite: the people you know first, best bets first (the guest list sheet). */
 export function guestList(s,query=''){
  ensureLove(s);
@@ -476,7 +482,7 @@ export function loveWeek(s,result){
   l.due=l.due.filter(b=>b!==e);l.kids.push({name,withId:e.id,withName:e.name,born:week});
   s.player.money-=bill;
   if(Star.isPartner(s,e.id))nudgeHeart(s,e.id,BIRTH_HEART);
-  news(s,{kind:'birth',text:`You and ${e.name} welcomed ${name}! 👶 The hospital bill was ${I.money(bill)}.`});
+  news(s,{kind:'birth',text:`You and ${e.name} welcomed ${name}! 👶 The midwife’s fee was ${I.money(bill)}.`});
   goPublic(s,e.id,'had a baby with');
  }
  // A fling only lasts while you're with someone; each week there's a chance you're caught, or someone wants paying.
@@ -518,7 +524,7 @@ export function loveWeek(s,result){
     const rr=r/DRAMA_CHANCE,kind=pickDrama(q.heart,l.families.includes(q.id),rr);
     let about=null,topic=null;
     if(kind==='fight')topic=pickOf(TOPICS,I.rng(s));
-    if(kind==='rumour'){const others=Star.worldCelebs().filter(c=>c.id!==q.id);about=others[Math.floor(I.rng(s)*others.length)].name;}
+    if(kind==='rumour'){const others=Star.worldCelebs().filter(c=>c.id!==q.id&&canRomance(c));about=others[Math.floor(I.rng(s)*others.length)].name;}
     if(kind==='family')l.families.push(q.id);
     dramaFor(s,kind,q,about,topic);
    }

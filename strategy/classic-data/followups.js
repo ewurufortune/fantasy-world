@@ -91,6 +91,6 @@ export const FOLLOWUPS={
 };
 // Anything without its own words: what it is, by the kind of thing it is.
 export const FOLLOWUP_KIT={
- sing:'your set',record:'the session',deal:'the meeting',talkshow:'the show',podcast:'the interview',pose:'the shoot',acting:'the audition',
- present:'the ceremony',entrance:'the event',party:'the night',interview:'the interview',sitdown:'the sit-down',dance:'the rehearsal',mix:'the remix',
+ sing:'your songs',record:'the session',deal:'the meeting',talkshow:'the show',podcast:'the interview',pose:'the portrait sitting',acting:'the audition',
+ present:'the ceremony',entrance:'the gathering',party:'the night',interview:'the interview',sitdown:'the sit-down',dance:'the rehearsal',mix:'the new arrangement',
 };

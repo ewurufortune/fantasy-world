@@ -113,12 +113,12 @@ export const LEGACY_OPPS=[
 const story={...base,call:'story'};
 const same=n=>[n,n,n,n,n];
 export const LEGACY_STORY_OPPS=[
- {...story,id:'hall-of-fame',stat:'fame',city:'poppywood',place:'events',kit:'present',caller:'the Hall of Fame',showMinutes:180,
-  blurb:'Your induction into the Poppywood Music Hall of Fame.',
-  tiers:tiers(same('Your induction into the Poppywood Music Hall of Fame, with {what} inducting you'),'fame',XP,'starQuality')},
- {...story,id:'exhibit-opening',stat:'celebrity',city:'poppywood',place:'events',kit:'present',caller:'the curator',showMinutes:120,
-  blurb:'The opening night of an exhibit of your career.',
-  tiers:tiers(same('Open {what}, the exhibit of your career'),'celebrity',XP,'fame')},
+ {...story,id:'hall-of-fame',stat:'fame',city:'poppywood',place:'events',kit:'present',caller:'the Hall of Heroes',showMinutes:180,
+  blurb:'Your banner hung in the Hall of Heroes.',
+  tiers:tiers(same('Your banner hung in the Hall of Heroes, with {what} raising it'),'fame',XP,'starQuality')},
+ {...story,id:'exhibit-opening',stat:'celebrity',city:'poppywood',place:'events',kit:'present',caller:'the keeper of the tapestries',showMinutes:120,
+  blurb:'The unveiling of a tapestry hall of your deeds.',
+  tiers:tiers(same('Unveil {what}, the tapestry hall of your deeds'),'celebrity',XP,'fame')},
  {...story,id:'catalogue-signing',stat:'fame',place:'label',kit:'deal',caller:'the label',showMinutes:60,
   blurb:'Sign the sale of your catalogue.',
   tiers:tiers(same('Sign the sale of your catalogue to {what}'),'fame',[20,45,90,160,250],null)},

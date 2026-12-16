@@ -47,10 +47,11 @@ export function routeFares(from,to){
 
 // 2.5's flight classes (world.json flightClasses). `rested`: you land with your energy. A long economy flight costs energy like any other time spent.
 export const FLIGHT_CLASSES=[
- {id:'economy',name:'Economy',icon:'💺',blurb:'A middle seat and a long queue at passport control.',rested:false},
- {id:'first',name:'First class',icon:'🥂',blurb:'A flat bed, a proper meal and a shower on board. You land fully rested.',rested:true},
- {id:'charter',name:'Charter a private jet',icon:'🛩️',blurb:'No queues, no stopovers, half the flight time, and you land fully rested.',rested:true,speed:2},
- {id:'jet',name:'Your private jet',icon:'✈️',blurb:"Your own jet, fuelled and waiting: no queues, half the flight time, you land fully rested, and there's no ticket to pay.",rested:true,speed:2,free:true},
+ // Fantasy World: the same four classes on the roads and seas of the Realms. Ids stay.
+ {id:'economy',name:'The mail coach',icon:'🐴',blurb:'A hard bench, a long road and a night at every inn on the way.',rested:false},
+ {id:'first',name:'A private carriage',icon:'🛞',blurb:'Cushions, a hamper and a driver who knows every road. You arrive fully rested.',rested:true},
+ {id:'charter',name:'A Portkey from the Ministry',icon:'🗝️',blurb:'Touch the old boot at the hour and you are there. Half the time, and you arrive fully rested.',rested:true,speed:2},
+ {id:'jet',name:'Your own ride',icon:'🧹',blurb:"Your own ride, saddled and waiting: half the time, you arrive fully rested, and there's no fare to pay.",rested:true,speed:2,free:true},
 ];
 // Planes in the luxury store that can cross an ocean. A helicopter, a Cessna 152 or a single-engine turboprop can't.
 const JET=/jet|Gulfstream|Bombardier|Falcon|Embraer|Citation|PC-24/i;
@@ -68,7 +69,7 @@ export function flightOptions(s,to){
   const price=c.free||comped?0:f[c.id],hours=Math.max(1,Math.round(f.hours/(c.speed||1))),energy=c.rested?0:energyFor(hours*60);
   // Economy home is never out of reach: stranded and broke, you fly home on credit and pay it off later.
   const credit=to===HOME_CITY&&c.id==='economy';
-  const blocked=!credit&&s.player.money<price?`You need ${I.money(price)}.`:s.energy.current<energy?`You need ⚡${energy} to sit through it.`:'';
+  const blocked=!credit&&s.player.money<price?`You need ${I.money(price)}.`:s.energy.current<energy?`You need ⚡${energy} for the journey.`:'';
   return {...c,name:c.id==='jet'?jet.name:c.name,price,hours,energy,blocked,credit:credit&&s.player.money<price,
    ...(comped?{comped:true,paidBy:trip.by,trip:trip.title,blurb:`Paid for by ${trip.by}, for ${trip.title.replace(/^./,x=>x.toLowerCase())}. Your first week at the hotel is on them too.`}:{})};
  }).sort((a,b)=>Number(!!b.comped)-Number(!!a.comped));
@@ -85,7 +86,7 @@ export const HOTELS={
  newyork:{name:'The Park Lane',icon:'🏨',rooms:[room('Classic room','A queen bed and a slice of Central Park between the towers',450),room('Park view room','The whole park out the window and a marble bath',1200),room('Fifth Avenue suite','Two rooms over Fifth Avenue and a butler on call',3600),room('Tower suite','A corner suite on the top floor with the skyline on three sides',10000),room('The penthouse','The whole top floor, a grand piano, a chef and a car waiting downstairs',30000)]},
  lagos:{name:'The Eko Grand',icon:'🏨',rooms:[room('Ocean room','A king bed and the Atlantic out of the window',180),room('Club room','Lounge access and the lagoon at sunset',500),room('Victoria Island suite','A living room, a balcony and a driver on call',1500),room('Royal suite','The top floor, a private pool and a chef',4500),room('Presidential villa','The villa in the gardens, staff and security around the clock',14000)]},
  rio:{name:'The Copacabana Palace',icon:'🏨',rooms:[room('City room','A bright room a block back from the beach',220),room('Ocean view room','A balcony over Copacabana',650),room('Beach suite','The beach out of every window and a terrace for breakfast',1900),room('Penthouse','The top floor, a plunge pool and Sugarloaf at sunset',5500),room('Penthouse, staffed','The penthouse with a butler, a chef and a boat on call',17000)]},
- vicecity:{name:'The Biltmore',icon:'🏨',rooms:[room('Courtyard room','A king bed and the fountain court below',240),room('Pool view room','A balcony over the Biltmore pool and the golf course',700),room('Gables suite','Two rooms of tile and carved wood under the tower',2200),room('Tower suite','A terrace in the bell tower with Coral Gables below',8000),room('The Everglades suite','The whole top floor of the tower, and a car waiting downstairs',26000)]},
+ vicecity:{name:'The Prancing Pony',icon:'🍺',rooms:[room('A small room off the yard','A narrow bed, a jug of water and the stable yard below',240),room('A front room on the East Road','A wide bed, a fire and the East Road through the window',700),room('The best room over the common room','A feather bed, a private fire and the singing coming up through the boards',2200),room('The two rooms at the top of the stairs','A sitting room and a bedroom, with supper brought up by Nob',8000),room('The whole top floor','Every room up top, Barliman Butterbur’s own cook and Bob at your door',26000)]},
  poppywood:{name:'The Sunset Marquee',icon:'🏨',rooms:[room('Garden room','A king bed and a patio under the palms',260),room('Pool bungalow','A bungalow by the pool, where the musicians stay',750),room('Hills suite','Two rooms, a terrace and the canyon lights at night',2200),room('Penthouse','The top floor, a piano and the whole Strip below',6500),room('The whole top floor','Every suite up top, a chef and a driver on call',20000)]},
 };
 /** The room you'd get in `cityId` at your star tier, priced by the week. */
@@ -119,9 +120,9 @@ function checkOut(s){
 // out of reach, even broke.
 export const HOME_IDS=['starter','home','penthouse','mansion','beach','island'];
 export const RENTALS=[
- {id:'starter',name:'Studio flat',icon:'🛏️',base:350,blurb:'One room, a kitchenette and a mattress on the floor. Cheap, and never out of reach.'},
- {id:'home',name:'Apartment',icon:'🏢',base:900,blurb:'A proper apartment with a living room. Room to have people over.'},
- {id:'penthouse',name:'Penthouse',icon:'🌇',base:4500,blurb:'The top floor, glass on two sides and the city at your feet.'},
+ {id:'starter',name:'Loft over the stables',icon:'🛏️',base:350,blurb:'One room of boards and straw over the Prancing Pony’s stables in Bree. Cheap, and never out of reach.'},
+ {id:'home',name:'Thatched cottage',icon:'🏡',base:900,blurb:'A cottage off the East Road with a hearth and a front room. Room to have people over.'},
+ {id:'penthouse',name:'Merchant’s tower',icon:'🏰',base:4500,blurb:'The top of a merchant’s tower in Novigrad, windows on every side and the harbour at your feet.'},
 ];
 const rentName=r=>`Rent ${/^[aeiou]/i.test(r.name)?'an':'a'} ${r.name.toLowerCase()}`;
 /** What renting costs in each city, against Poppywood. */
@@ -141,10 +142,10 @@ export const homesIn=(s,cityId)=>(s.player?.properties||[]).filter(p=>p.type==='
 export function stayOptions(s,cityId=cityOf(s).id,spend=0){
  const cur=residenceOf(s),money=(s.player?.money||0)-spend;
  const owned=homesIn(s,cityId).map(p=>({kind:'owned',key:`owned:${p.id}`,propertyId:p.id,name:p.name,icon:'🔑',home:HOME_IDS[homeKind(p.name)],rate:0,upkeep:upkeep(s,p),
-  blurb:'Your own home. No rent, only its running costs.'}));
+  blurb:'Your own home. No rent, only its upkeep.'}));
  const rent=RENTALS.map(r=>({kind:'rent',key:`rent:${r.id}`,rental:r.id,name:rentName(r),icon:r.icon,home:r.id,rate:rentRate(cityId,r.id),blurb:r.blurb}));
  const h=hotelRoom(s,cityId);
- const hotel=h?[{kind:'hotel',key:'hotel',name:`${h.hotel}: ${h.room}`,icon:h.icon,home:h.home,rate:h.rate,blurb:`${h.blurb}. Paid by the week; the room gets better as your star rises.`}]:[];
+ const hotel=h?[{kind:'hotel',key:'hotel',name:`${h.hotel}: ${h.room}`,icon:h.icon,home:h.home,rate:h.rate,blurb:`${h.blurb}. Paid by the week, and the room gets better as your name grows.`}]:[];
  return [...owned,...rent,...hotel].map(o=>{
   const current=cur.city===cityId&&cur.key===o.key;
   const free=o.kind==='owned'||o.key==='rent:starter'||current;
@@ -217,7 +218,7 @@ export function moveSummary(r){
 /** Fly to `to` in `classId` and stay at `choice` (a stayOptions key; a home you own, the hotel or the studio flat if left out). */
 export function fly(s,to,classId='economy',choice=null){
  I.active(s);ensureTravel(s);
- if(cityLocked(to))I.fail(`${city(to).name} is a Premium city. Get Premium to fly there.`);
+ if(cityLocked(to))I.fail(`${city(to).name} is a Premium city. Get Premium to travel there.`);
  const option=flightOptions(s,to).find(o=>o.id===classId)||I.fail('That way to fly is not open to you.');
  if(option.blocked)I.fail(option.blocked);
  const options=stayOptions(s,to,option.price);
@@ -238,7 +239,7 @@ export function flightSummary(r){
  const tired=r.flight.energy?` · ⚡${r.flight.energy}`:'';
  const left=r.checkedOut?` Checked out of ${r.checkedOut.hotel} after ${r.checkedOut.weeks} week${r.checkedOut.weeks===1?'':'s'} (${I.money(r.checkedOut.spent)}).`:'';
  const o=r.residence;
- const stay=r.stay?` Checked in at ${r.stay.hotel}, ${r.stay.room} (${r.hotelPaid?'first week paid by the brand':`${I.money(r.stay.rate)} a week`}).`
+ const stay=r.stay?` Checked in at ${r.stay.hotel}, ${r.stay.room} (${r.hotelPaid?'first week paid by your host':`${I.money(r.stay.rate)} a week`}).`
   :o?.kind==='owned'?` Home to your ${o.name}.`:o?.kind==='rent'?` ${o.name.replace(/^Rent/,'Renting')} (${I.money(o.rate)} a week).`:'';
  return `${r.flight.icon} ${r.flight.name} to ${r.name}${fare}${tired}.${left}${stay}`;
 }

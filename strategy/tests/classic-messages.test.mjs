@@ -36,14 +36,14 @@ test('a money request pays real money; declining and ignoring run the consequenc
  const s2=game(8);C.nextWeek(s2);const a2=Msg.sendHandout(s2,'rolling'),t2=Msg.threads(s2)[0],tweets=s2.social.tweets.length,m2=s2.player.money;
  Msg.declineRequest(s2,t2.id,a2.id);
  assert.equal(s2.player.money,m2);assert.ok(s2.social.tweets.length>tweets,'they post and it makes the gossip pages');
- assert.ok(t2.msgs.some(m=>m.from==='me'&&m.text==="I'm not a bank."));
+ assert.ok(t2.msgs.some(m=>m.from==='me'&&m.text==="I'm not a moneylender."));
  // Ignore: after IGNORE_WEEKS it counts as a no, with a nudge on the way.
  const s3=game(9);C.nextWeek(s3);const a3=Msg.sendHandout(s3,'cousin'),t3=Msg.threads(s3)[0];
  for(let w=0;w<Msg.IGNORE_WEEKS;w++)C.nextWeek(s3);
  assert.equal(a3.request.status,'ignored');
- assert.ok(t3.msgs.some(m=>m.text==='Cuz? Rent is due Friday.'),'a nudge');
+ assert.ok(t3.msgs.some(m=>m.text==='Cousin? The rent is due at the end of the week.'),'a nudge');
  assert.match(lastResult(t3)[0],/counts as a no/);
- assert.ok(t3.msgs.some(m=>m.from==='them'&&/Your dad's side won't forget this/.test(m.text)),'an angry follow-up');
+ assert.ok(t3.msgs.some(m=>m.from==='them'&&/Your father's side won't forget this/.test(m.text)),'an angry follow-up');
 });
 
 test('you cannot pay what you do not have',()=>{
@@ -58,7 +58,7 @@ test('scams come back later on the gossip pages',()=>{
  Msg.payRequest(s,th.id,a.id);
  const tweets=s.social.tweets.length;
  for(let w=0;w<4;w++)C.nextWeek(s);
- assert.ok(s.social.tweets.slice(0,s.social.tweets.length-tweets+5).some(t=>/restaurant closes/.test(t.content)));
+ assert.ok(s.social.tweets.slice(0,s.social.tweets.length-tweets+5).some(t=>/inn at Staddle closes/.test(t.content)));
  assert.ok(th.msgs.some(m=>/had to close it/.test(m.text)));
 });
 

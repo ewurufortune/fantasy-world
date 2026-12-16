@@ -118,14 +118,14 @@ test('skip a criminal court date and the police pick you up; bail or time gets y
  D.serveTime(s,'police');assert.equal(s.star.drama.jail,null);assert.equal(s.energy.current,0);
 });
 
-test('community service is done in shifts at the police station; leave it and a warrant goes out',()=>{
+test('penance work is done in shifts from the Gold Cloaks\' barracks; leave it and a warrant goes out',()=>{
  const s=game();
  D.consequence(s,'service',{why:'your conviction'});
  // More than one shift's worth, whatever the roll, so there's still service left after the first shift.
  s.star.drama.service.hours=Math.max(8,s.star.drama.service.hours);
  const hours=s.star.drama.service.hours;
  const r=D.doService(s,'police');assert.equal(r.hours,Math.min(4,hours));
- assert.throws(()=>D.doService(s,'club'),/police station/);
+ assert.throws(()=>D.doService(s,'club'),/Penance work starts at/);
  week(s);week(s);
  assert.equal(s.star.drama.service,null);assert.ok(s.star.drama.warrant);
 });
@@ -257,7 +257,7 @@ test('a feud ends after three weeks, and whoever is ahead wins it',()=>{
 });
 
 test('court mail: a reminder the week your case is in session, once, and word the week after if you skip it',()=>{
- const courtMail=s=>(s.mail||[]).filter(m=>/court date/.test(m.subject));
+ const courtMail=s=>(s.mail||[]).filter(m=>/hearing/.test(m.subject));
  // A lawsuit: no mail the week you're served, one reminder in court week, none again if you go out that week.
  const s=game();
  D.consequence(s,'lawsuit',{why:'you missed their party',plaintiff:'The promoter'});
@@ -265,15 +265,15 @@ test('court mail: a reminder the week your case is in session, once, and word th
  assert.equal(courtMail(s).length,0);
  week(s);
  let m=courtMail(s);
- assert.equal(m.length,1);assert.equal(m[0].subject,'Your court date is this week');
- assert.match(m[0].from,/Courthouse Clerk/);
+ assert.equal(m.length,1);assert.equal(m[0].subject,'Your hearing before the Small Council is this week');
+ assert.match(m[0].from,/clerk of the Small Council/);
  assert.match(m[0].body,/The promoter v\. you/);assert.match(m[0].body,/because you missed their party/);
  assert.match(m[0].body,/settle for [\d,]+ gold/);
  D.arrive(s,'court');assert.equal(courtMail(s).length,1,'no second reminder');
  // Skip it: the judgment lands and the mail says so.
  const cash=s.player.money;week(s);
  m=courtMail(s);
- assert.equal(m[0].subject,'You missed your court date last week');
+ assert.equal(m[0].subject,'You missed your hearing last week');
  assert.match(m[0].body,/ruled for The promoter/);
  assert.ok(s.player.money<cash);assert.ok(kinds(s).includes('judgment'));
  for(const x of m)assert.doesNotMatch(x.body,/undefined|NaN/);
@@ -282,7 +282,7 @@ test('court mail: a reminder the week your case is in session, once, and word th
  const t=game(9);
  D.consequence(t,'lawsuit',{why:'a contract dispute'});[c]=D.cases(t);
  week(t);D.hearing(t,c.key,'court');week(t);
- assert.deepEqual(courtMail(t).map(x=>x.subject),['Your court date is this week']);
+ assert.deepEqual(courtMail(t).map(x=>x.subject),['Your hearing before the Small Council is this week']);
 });
 
 test('court mail for charges comes from your lawyer if you hired one, and a skipped hearing means a warrant',()=>{
@@ -291,12 +291,12 @@ test('court mail for charges comes from your lawyer if you hired one, and a skip
  const [c]=D.cases(s);D.hireLawyer(s,c.key,'court');
  week(s);
  const lawyer=DRAMA.staff.lawyer.name;
- let [m]=(s.mail||[]).filter(x=>/court date/.test(x.subject));
- assert.equal(m.subject,'Your court date is this week');assert.match(m.from,new RegExp(`${lawyer}, Attorney`));
- assert.match(m.body,/The State v\. you/);assert.match(m.body,new RegExp(c.charge));
+ let [m]=(s.mail||[]).filter(x=>/hearing/.test(x.subject));
+ assert.equal(m.subject,'Your hearing before the Small Council is this week');assert.match(m.from,new RegExp(`${lawyer}, your advocate`));
+ assert.match(m.body,/The Crown v\. you/);assert.match(m.body,new RegExp(c.charge));
  week(s);
- [m]=(s.mail||[]).filter(x=>/court date/.test(x.subject));
- assert.equal(m.subject,'You missed your court date last week');assert.match(m.body,/warrant/);
+ [m]=(s.mail||[]).filter(x=>/hearing/.test(x.subject));
+ assert.equal(m.subject,'You missed your hearing last week');assert.match(m.body,/warrant/);
  assert.ok(s.star.drama.warrant);
 });
 
@@ -305,5 +305,5 @@ test('a save already in its court week from before court mail still gets the rem
  D.consequence(s,'lawsuit',{why:'unpaid fees'});
  s.star.drama.cases[0].at=s.week;// as an older save would be: court week, no reminder sent
  D.arrive(s,'home');
- assert.equal((s.mail||[]).filter(x=>x.subject==='Your court date is this week').length,1);
+ assert.equal((s.mail||[]).filter(x=>x.subject==='Your hearing before the Small Council is this week').length,1);
 });

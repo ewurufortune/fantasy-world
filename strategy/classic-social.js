@@ -8,6 +8,8 @@ import {EVENT_TITLES_BY_ROLE} from './classic-data/events.js';
 import {NO_STAFF_CRISES,STAFF_CRISES} from './classic-data/crises.js';
 import {audience,fameFloor,boostAudience,coolAudience} from './classic-market.js';
 import {STAR} from './classic-data/star.js';
+import {VICE_PEOPLE} from './classic-data/vice-city.js';
+import {isVice} from './classic-vice.js';
 
 const DAY=86400000,WEEK=7*DAY;
 const date=s=>new Date(s.date);
@@ -52,9 +54,19 @@ const relate=(s,npc,text,change)=>{npc.relationship=[...(npc.relationship||[]),{
 // ---- clubs (app/utils/clubNamesArray.tsx, fTeirClub, cTeirClub, aTeirClub) ----
 const SEASONAL_CLUBS=[{name:'Fortunato Subana Lounge',months:[0,2]},{name:'The Velvet Room',months:[3,5]},{name:'Sky Lounge 73',months:[6,8]},{name:'The Golden Suite',months:[9,11]}];
 const EVENT_TYPES=['Private Showcase','VIP Album Listening Party','Exclusive Birthday Bash','Industry Mixer','After Party','Label Launch Party','Album Release Party','Award Win After Party','Music Video Premiere',"New Year's Eve Party",'Listening Session with Fans','Secret Pop-Up Show','Luxury Yacht Party','Red Carpet Gala','Artist Appreciation Night','Platinum Celebration Party','Movie Premiere Afterparty','Brand Endorsement Launch','Fashion Week Afterparty','All-Black Attire Gala','Studio Release Celebration','Collaboration Announcement Event','Producers & Songwriters Meetup','Rooftop Champagne Celebration','Record-Breaking Sales Bash','Streaming Milestone Celebration','Exclusive Dinner with Executives','Battle of the DJs','Songwriting Camp Retreat','Music Festival Kickoff Party','Meet & Greet with Superfans','Grammy Pre-Show Party','Oscars Afterparty','Soundtrack Release Event','Late-Night Studio Party','White Party Extravaganza','Backstage VIP Experience','Billion Streams Celebration','Silent Disco Networking Event','Unreleased Music Listening Party','Celebrity Poker Night','Viral Hit Celebration','Global Tour Announcement Party','Super Bowl Halftime Afterparty','A-List Mansion Pool Party','High Stakes Casino Night','Coachella VIP Afterparty','Exclusive Midnight Album Drop','Hollywood Hills Mansion Party'];
+// In the Realms the year's big nights are feasts and revels thrown by its heroes, at their own halls.
+const VICE_FEASTS=['Midwinter Feast','Harvest Revel','Name-day Feast','Victory Feast','Masked Revel','Hunt Supper','Tourney Eve Feast','Midsummer Revel','Bonfire Night','Feast of the First Snow','Spring Dance','Night of Ballads'];
+const VICE_HALLS={westeros:['in the Great Hall of Winterfell','in the Red Keep','in the Castle Black mess hall','at the Tourney Grounds'],middleearth:['on the Party Field in Hobbiton','in the Hall of Fire in Rivendell','at The Prancing Pony','in the Citadel of Minas Tirith','at the Green Dragon in Bywater'],wizarding:['in the Great Hall at Hogwarts','at The Three Broomsticks','on the Hogwarts Quidditch pitch'],continent:['at The Chameleon in Novigrad','at the Rosemary and Thyme','at Kaer Morhen','in Hierarch Square'],narnia:['at Cair Paravel','in the Lantern Waste','aboard the Dawn Treader']};
+const viceHosts=()=>VICE_PEOPLE.filter(p=>VICE_HALLS[p.crowd]);
 function celebrityEvents(s){
+ const year=date(s).getUTCFullYear();
+ // Same two rolls a month as Popstar's, so the save's random stream stays where it was.
+ if(isVice(s.star?.city||'vicecity')&&viceHosts().length){
+  const hosts=viceHosts();
+  return {year,list:Array.from({length:12},(_,month)=>{const host=I.pick(s,hosts),feast=I.pick(s,VICE_FEASTS),halls=VICE_HALLS[host.crowd];return {name:`${host.name}'s ${feast} ${halls[month%halls.length]}`,month};})};
+ }
  const top=[...s.npcs].sort((a,b)=>b.fans-a.fans).slice(0,50);
- return {year:date(s).getUTCFullYear(),list:Array.from({length:12},(_,month)=>({name:`${I.pick(s,top).name}'s ${I.pick(s,EVENT_TYPES)}`,month}))};
+ return {year,list:Array.from({length:12},(_,month)=>({name:`${I.pick(s,top).name}'s ${I.pick(s,EVENT_TYPES)}`,month}))};
 }
 export function eliteVenueName(s){
  const d=date(s),m=d.getUTCMonth(),day=d.getUTCDate();

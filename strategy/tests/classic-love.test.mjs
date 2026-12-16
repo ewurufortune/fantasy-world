@@ -47,7 +47,7 @@ test('proposing needs two weeks and a warm heart; the wedding is booked and make
  assert.equal(L.stageOf(s,c.id),'engaged');
  const w=L.loveAction(s,'wed',c.id);
  assert.equal(w.offer.id,'wedding');
- assert.throws(()=>L.loveAction(s,'wed',c.id),/already on the calendar|again/);
+ assert.throws(()=>L.loveAction(s,'wed',c.id),/already set|again/);
  S.showUp(s,w.offer.key,'events');
  assert.equal(L.stageOf(s,c.id),'married');
 });
@@ -133,7 +133,7 @@ test('cliques: half the members as friends plus the leader brings an invite; two
  week(s);
  const night=s.star.offers.find(o=>o.clique==='otf');
  assert.ok(night,'a gathering call');
- assert.match(S.offerName(night),/OTF/);
+ assert.match(S.offerName(night),/The Shire Folk/);
  // Letting a call you never answered run out costs nothing.
  for(let i=0;i<8;i++)week(s);
  assert.ok(L.isMember(s,'otf'),'an unanswered gathering is not a miss');
@@ -227,7 +227,7 @@ test('weddings are booked per partner, and the person who knows still feels it e
  const s=game(15),[a,b]=twoD();dateThem(s,a);befriend(s,b);S.addPartner(s,b.id);
  L.ensureLove(s);s.star.love.stage[a.id]='engaged';s.star.love.stage[b.id]='engaged';
  L.loveAction(s,'wed',a.id);
- assert.throws(()=>L.loveAction(s,'wed',a.id),/already on the calendar|again/);
+ assert.throws(()=>L.loveAction(s,'wed',a.id),/already set|again/);
  s.star.cooldowns={};
  const w=L.loveAction(s,'wed',b.id);
  assert.equal(w.offer.id,'wedding');
@@ -270,4 +270,12 @@ test('older saves with one partner, one fling and one baby on the way still load
  assert.equal(L.loveStatus(s).expecting.id,a.id);
  week(s);
  assert.equal(L.loveStatus(s).kids.length,1);
+});
+
+test('the Realms’ heroes are never romance options: only the made-up locals can be dated or courted in secret',async()=>{
+ const Star=await import('../classic-star.js'),Love=await import('../classic-love.js');
+ const all=Star.worldCelebs(),locals=all.filter(c=>c.crowd==='locals'),heroes=all.filter(c=>c.crowd!=='locals');
+ assert.ok(locals.length&&heroes.length);
+ assert.ok(locals.every(Love.canRomance));
+ assert.ok(!heroes.some(Love.canRomance));
 });
