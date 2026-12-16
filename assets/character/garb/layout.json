@@ -14,10 +14,10 @@
   "S": 2
  },
  "garb-shire-linen-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-rivendell-robe-torso": {
@@ -35,10 +35,10 @@
   "S": 2
  },
  "garb-rivendell-robe-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-ranger-gugel-torso": {
@@ -56,10 +56,10 @@
   "S": 2
  },
  "garb-ranger-gugel-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-casterly-doublet-torso": {
@@ -77,10 +77,10 @@
   "S": 2
  },
  "garb-casterly-doublet-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-winterfell-surcoat-torso": {
@@ -98,10 +98,10 @@
   "S": 2
  },
  "garb-winterfell-surcoat-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-nights-watch-torso": {
@@ -119,10 +119,10 @@
   "S": 2
  },
  "garb-nights-watch-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-kaer-morhen-jerkin-torso": {
@@ -140,10 +140,10 @@
   "S": 2
  },
  "garb-kaer-morhen-jerkin-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-dornish-kaftan-torso": {
@@ -161,10 +161,10 @@
   "S": 2
  },
  "garb-dornish-kaftan-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-highgarden-kirtle-torso": {
@@ -182,10 +182,10 @@
   "S": 2
  },
  "garb-highgarden-kirtle-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-braavosi-houppelande-torso": {
@@ -203,10 +203,10 @@
   "S": 2
  },
  "garb-braavosi-houppelande-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-hogwarts-robe-torso": {
@@ -224,10 +224,10 @@
   "S": 2
  },
  "garb-hogwarts-robe-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-lorien-tunic-torso": {
@@ -245,10 +245,10 @@
   "S": 2
  },
  "garb-lorien-tunic-skirt": {
-  "x0": -50,
+  "x0": -80,
   "y0": 4,
-  "w": 262,
-  "h": 300,
+  "w": 330,
+  "h": 380,
   "S": 2
  },
  "garb-casterly-doublet-torsoF": {
@@ -431,6 +431,223 @@
   "y0": -40,
   "w": 218,
   "h": 449,
+  "S": 2
+ },
+ "garb-shire-linen-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-shire-linen-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-winterfell-surcoat-cloak": {
+  "x0": -110,
+  "y0": 40,
+  "w": 420,
+  "h": 640,
+  "S": 2
+ },
+ "garb-nights-watch-cloak": {
+  "x0": -110,
+  "y0": 40,
+  "w": 420,
+  "h": 640,
+  "S": 2
+ },
+ "garb-dornish-kaftan-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-dornish-kaftan-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-skellige-fur-coat-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-skellige-fur-coat-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-skellige-fur-coat-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-skellige-fur-coat-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 380,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 380,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-valyrian-silk-robe-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-edoras-riding-coat-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-edoras-riding-coat-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-edoras-riding-coat-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-edoras-riding-coat-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 380,
+  "S": 2
+ },
+ "garb-edoras-riding-coat-cloak": {
+  "x0": -110,
+  "y0": 40,
+  "w": 420,
+  "h": 640,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 380,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-riverrun-gambeson-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
   "S": 2
  }
 }

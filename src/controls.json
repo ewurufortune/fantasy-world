@@ -2912,6 +2912,22 @@
       {
         "value": 12,
         "label": "Lothlórien Elven Tunic"
+      },
+      {
+        "value": 13,
+        "label": "Skellige Wolf-Fur Coat"
+      },
+      {
+        "value": 14,
+        "label": "Valyrian Silk Robe"
+      },
+      {
+        "value": 15,
+        "label": "Edoras Riding Coat"
+      },
+      {
+        "value": 16,
+        "label": "Riverrun Quilted Gambeson"
       }
     ]
   },

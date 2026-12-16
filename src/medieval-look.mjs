@@ -4,7 +4,7 @@
 // picked from its old clothes, so the same person always wears the same thing.
 // Garments, boots and armour are the controls in the Garb group (src/controls.json); their art is in
 // scripts/rive-moves/garb.
-export const GARMENT_COUNT=12,BOOT_COUNT=3;
+export const GARMENT_COUNT=16,BOOT_COUNT=3;
 // Hose: the plain trouser fabrics only (Charcoal, Navy, Plum, Sand, Black).
 export const HOSE_FABRICS=[1,2,3,4,5];
 const MODERN_OFF={shirtStyle:0,femaleShirtStyle:0,vestStyle:0,frontSleeveStyle:0,backSleeveStyle:0,frontFullSleeveVariant:0,backFullSleeveVariant:0,

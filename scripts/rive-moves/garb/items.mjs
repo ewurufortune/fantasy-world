@@ -4,11 +4,14 @@
 //
 // tex: linen | wool | velvet | leather | brocade. trimKind: plain | brocade | embroidery | fur | leather.
 // neck: laced | v | buttoned. capelet: a hood down with a short cape over the shoulders (the gugel), dag = dagged edge.
-// sleeve (forearm, past the arm's outline): full | trumpet | wide | angel | bag. upper: puff (slashed).
+// sleeve (forearm, past the arm's outline): full | trumpet | wide | angel | bag | quilted.
+// upper (upper arm): puff (slashed) | billow (bishop sleeve gathered at the elbow) | padded (gambeson rolls).
+// coat: an open coat or robe over the garment in `inner`: open [half-width at neck, waist, hem], hem, edge band
+// (trimKind, fur). cloak: a cloak hanging behind the body {base, lining, hem, fur, brooch}. quilt: gambeson channels.
 // belt: rope | leather | gold | sash, hang: pouch, knife, scroll, keys. hem: skirt length (560 knee, 566 longest).
 const wool=(base,light,dark)=>({tex:'wool',base,light,dark,fold:'rgba(0,0,0,.22)'});
 export const GARMENTS=[
- {id:'shire-linen',sleeve:'full',name:'Shire-spun Linen Tunic',tex:'linen',base:'#cbb48c',light:'rgba(255,248,225,.9)',dark:'rgba(90,65,35,.9)',fold:'rgba(80,55,20,.2)',
+ {id:'shire-linen',sleeve:'full',upper:'billow',name:'Shire-spun Linen Tunic',tex:'linen',base:'#cbb48c',light:'rgba(255,248,225,.9)',dark:'rgba(90,65,35,.9)',fold:'rgba(80,55,20,.2)',
   trim:'#6d4c2e',trimKind:'plain',neck:'laced',lace:'#4a3020',belt:'rope',hem:560},
  {id:'casterly-doublet',upper:'puff',slash:'#e8c56a',name:'Casterly Crimson Doublet',tex:'velvet',base:'#7a0f1e',light:'rgba(255,120,130,.6)',dark:'rgba(30,0,5,.7)',fold:'rgba(0,0,0,.3)',
   trim:'#4a0a12',trimKind:'brocade',neck:'buttoned',belt:'gold',tail:true,mantle:true,mantleFur:'#f1ece1',ermine:true,hem:560},
@@ -18,13 +21,13 @@ export const GARMENTS=[
  {id:'ranger-gugel',name:"Dúnedain Ranger's Gugel",...wool('#3a5233','rgba(170,200,150,.6)','rgba(10,20,8,.8)'),trim:'#4a2f1a',trimKind:'leather',
   neck:'laced',lace:'#2a1a0e',belt:'leather',hang:[{kind:'pouch',at:.2},{kind:'knife',at:.85}],split:true,hem:560,
   capelet:{base:'#4b3a26',light:'rgba(220,190,150,.5)',dark:'rgba(20,10,0,.8)',hem:150,point:166,dag:true,lining:'#3a2c1c'}},
- {id:'winterfell-surcoat',name:'Winterfell Grey Wool Surcoat',...wool('#6f7377','rgba(220,225,230,.6)','rgba(20,22,25,.8)'),trim:'#3a3d42',trimKind:'leather',
+ {id:'winterfell-surcoat',cloak:{base:'#4a4d52',lining:'#2c2e31',hem:640,fur:'#8b8378'},name:'Winterfell Grey Wool Surcoat',...wool('#6f7377','rgba(220,225,230,.6)','rgba(20,22,25,.8)'),trim:'#3a3d42',trimKind:'leather',
   neck:'laced',lace:'#22252a',emblem:'wolf',emblemColor:'#e7e4dc',belt:'leather',hang:[{kind:'knife',at:.82}],mantle:true,mantleFur:'#8b8378',hem:560},
- {id:'nights-watch',name:"Night's Watch Blacks",...wool('#1d1c1f','rgba(140,140,150,.45)','rgba(0,0,0,.8)'),trim:'#101012',trimKind:'leather',
+ {id:'nights-watch',cloak:{base:'#141316',lining:'#0b0b0c',hem:650},name:"Night's Watch Blacks",...wool('#1d1c1f','rgba(140,140,150,.45)','rgba(0,0,0,.8)'),trim:'#101012',trimKind:'leather',
   neck:'laced',lace:'#050505',belt:'leather',beltColor:'#1a120c',hang:[{kind:'knife',at:.84}],mantle:true,mantleFur:'#2b2622',hem:560},
  {id:'kaer-morhen-jerkin',name:'Kaer Morhen Leather Jerkin',tex:'leather',base:'#4d3322',light:'rgba(255,220,180,.5)',dark:'rgba(15,8,2,.8)',fold:'rgba(0,0,0,.25)',
   trim:'#2e1d12',trimKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#2a1a10',hang:[{kind:'pouch',at:.25},{kind:'knife',at:.8}],hem:520,cuffKind:'leather'},
- {id:'dornish-kaftan',sleeve:'wide',lining:'#b4521e',name:'Dornish Sand Kaftan',tex:'linen',base:'#d9b77a',light:'rgba(255,245,215,.9)',dark:'rgba(120,80,30,.8)',fold:'rgba(110,70,20,.2)',
+ {id:'dornish-kaftan',sleeve:'wide',upper:'billow',lining:'#b4521e',name:'Dornish Sand Kaftan',tex:'linen',base:'#d9b77a',light:'rgba(255,245,215,.9)',dark:'rgba(120,80,30,.8)',fold:'rgba(110,70,20,.2)',
   trim:'#b4521e',trimKind:'embroidery',thread:'gold',neck:'v',under:'#f2e7cf',belt:'sash',sash:'#c4561f',hem:566},
  {id:'highgarden-kirtle',name:'Highgarden Rose Kirtle',...wool('#b2475e','rgba(255,190,200,.6)','rgba(60,10,20,.7)'),trim:'#5f1a2a',trimKind:'embroidery',thread:'gold',
   neck:'laced',chest:'lacedbodice',lace:'#f0dca0',belt:'gold',tail:true,hem:566,flare:10},
@@ -34,6 +37,21 @@ export const GARMENTS=[
   neck:'v',under:'#ece6da',belt:null,hem:566,flare:6,cuff:.95,capelet:{base:'#1d1c21',hem:120,point:136,trim:'#7a1d26',trimKind:'plain',lining:'#7a1d26'}},
  {id:'lorien-tunic',sleeve:'trumpet',lining:'#5b6650',name:'Lothlórien Elven Tunic',...wool('#6f7d63','rgba(230,240,210,.6)','rgba(20,30,15,.7)'),trim:'#3e4a37',trimKind:'embroidery',thread:'silver',
   neck:'v',under:'#e4e4d4',belt:'leather',beltColor:'#5a4a35',hem:560,capelet:{base:'#8a9479',hem:140,point:160,lining:'#5b6650'}},
+ // Open coats and robes over a garment, fur coats, a cloak and a quilted gambeson.
+ {id:'skellige-fur-coat',name:'Skellige Wolf-Fur Coat',...wool('#4a3524','rgba(220,190,150,.5)','rgba(15,8,2,.8)'),trim:'#3a2a1c',trimKind:'fur',fur:'#9a9288',cuffKind:'fur',
+  mantle:true,mantleFur:'#a39a8e',belt:'leather',beltColor:'#2a1a10',hang:[{kind:'knife',at:.86}],hem:560,
+  coat:{open:[14,30,62],hem:630,flare:18,edge:16,trimKind:'fur',fur:'#9a9288'},
+  inner:{tex:'linen',base:'#cbb48c',light:'rgba(255,248,225,.9)',dark:'rgba(90,65,35,.9)',fold:'rgba(80,55,20,.2)',trim:'#6d4c2e',trimKind:'plain',neck:'laced',lace:'#4a3020',hem:560}},
+ {id:'valyrian-silk-robe',name:'Valyrian Silk Robe',tex:'velvet',base:'#1b1012',light:'rgba(255,120,110,.4)',dark:'rgba(0,0,0,.8)',fold:'rgba(0,0,0,.35)',
+  trim:'#3a0d12',trimKind:'embroidery',thread:'gold',upper:'billow',sleeve:'full',cuffKind:'embroidery',belt:'sash',sash:'#a3171f',hem:566,
+  coat:{open:[10,22,48],hem:650,flare:20,edge:12,trimKind:'embroidery'},
+  inner:{tex:'velvet',base:'#8e1620',light:'rgba(255,140,140,.6)',dark:'rgba(40,0,5,.7)',fold:'rgba(0,0,0,.3)',trim:'#4a0a12',trimKind:'embroidery',neck:'v',under:'#e8dcc4',hem:566}},
+ {id:'edoras-riding-coat',name:'Edoras Riding Coat',...wool('#2f4a2a','rgba(190,220,160,.5)','rgba(8,18,6,.8)'),trim:'#b38a2e',trimKind:'brocade',cuffKind:'brocade',
+  belt:'leather',beltColor:'#4a2e1a',hang:[{kind:'pouch',at:.2}],hem:540,cloak:{base:'#1f3320',lining:'#b38a2e',hem:630,brooch:'gold',gem:'#1d5a2a'},
+  coat:{open:[6,16,40],hem:600,flare:12,edge:9,trimKind:'brocade'},
+  inner:{tex:'leather',base:'#6b4a2e',light:'rgba(255,220,180,.5)',dark:'rgba(15,8,2,.8)',fold:'rgba(0,0,0,.25)',trim:'#3a2616',trimKind:'leather',neck:'buttoned',hem:540}},
+ {id:'riverrun-gambeson',name:'Riverrun Quilted Gambeson',tex:'linen',base:'#b7a27c',light:'rgba(255,245,220,.8)',dark:'rgba(80,60,30,.8)',fold:'rgba(70,50,20,.2)',
+  trim:'#3c5a8a',trimKind:'plain',quilt:true,upper:'padded',sleeve:'quilted',cuffKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#3a2414',hang:[{kind:'pouch',at:.3}],hem:520},
 ];
 export const BOOTS=[
  {id:'riding-brown',name:'Brown riding boots',base:'#5a3a22',top:.04,cuff:.14,cuffShade:.1},
@@ -69,7 +87,11 @@ export const ITEMS=[
   ...['bShoulder','bArm'].map(p=>({kind:'limb',setting:'garb',on:[v],art:a(p),src:p})),
   // Styled sleeves over the garment's own fitted sleeve: on the forearm (sleeve) or the upper arm (upper).
   ...(g.sleeve?[['fSleeve','fArm','f_Arm'],['bSleeve','bArm','b_Arm']]:[]).map(([p,ref,bone])=>({kind:'prop',setting:'garb',on:[v],art:a(p),ref,parent:bone,overArt:a(ref),place:0})),
-  ...(g.upper?[['fUpper','fShoulder','f_Shoulder'],['bUpper','bShoulder','b_Shoulder']]:[]).map(([p,ref,bone])=>({kind:'prop',setting:'garb',on:[v],art:a(p),ref,parent:bone,overArt:a(ref),place:0}))];}),
+  ...(g.upper?[['fUpper','fShoulder','f_Shoulder'],['bUpper','bShoulder','b_Shoulder']]:[]).map(([p,ref,bone])=>({kind:'prop',setting:'garb',on:[v],art:a(p),ref,parent:bone,overArt:a(ref),place:0})),
+  // A cloak hangs behind the whole body: just behind the far leg's hose (the far arm draws in front of that). It hangs
+  // from the pelvis bone
+  // because the torso's group clips anything below the torso picture.
+  ...(g.cloak?[{kind:'prop',setting:'garb',on:[v],art:a('cloak'),ref:'torso',parent:'Pelvis',over:'bThighTop',place:1}]:[])];}),
  // No thigh pieces: the skirt covers the thighs to the knee, and below it (walking, seated) the hose show.
  ...BOOTS.flatMap((b,i)=>{const v=i+1,a=p=>`boots-${b.id}-${p}`;return [
   // Draw order on each leg, front to back: hose (always in front, tucked under the garment), boot shaft, boot foot.
