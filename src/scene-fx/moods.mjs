@@ -6,7 +6,7 @@
 // (WCAG 2.3.1), covers a small part of the screen or is low contrast, and is turned off by the
 // "Flashing lights" setting or the system's Reduce Motion.
 
-/** @typedef {'club'|'stage'|'carpet'|'gym'|'beach'|'pool'|'home'|'studio'|'cafe'|'street'|'night'|'cold'|'casino'|'luxe'|'daylight'} MoodId */
+/** @typedef {'club'|'stage'|'carpet'|'gym'|'beach'|'pool'|'home'|'studio'|'cafe'|'street'|'night'|'cold'|'casino'|'luxe'|'daylight'|'torch'|'frost'} MoodId */
 /** @typedef {'haze'|'sparkle'|'motes'|'chalk'|'spray'|'bubbles'|'steam'|'rain'|'fireflies'|'pollen'|'confetti'} ParticleKind */
 /**
  * @typedef {{
@@ -92,6 +92,15 @@ export const MOODS={
   glows:{colors:['#dff0ff'],count:1,pulse:6,opacity:.14},
   particles:[{kind:'sparkle',count:6,colors:['#ffffff']}],
   ambience:null,watchers:false},
+ // Fantasy World: taverns, halls and torch-lit streets. Amber firelight, a slow flicker, embers and haze.
+ torch:{grade:{color:'#ff9a3c',opacity:.16,blend:'soft-light'},wash:{top:'#1a0d0566',bottom:'#ff8a2a1c'},vignette:.65,
+  glows:{colors:['#ffb45c','#ff8a2a'],count:2,pulse:2.2,opacity:.22},
+  particles:[{kind:'motes',count:14,colors:['#ffd08a','#ffb45c']},{kind:'haze',count:3,colors:['#ffcf9a']}],
+  ambience:'amb-crowd',watchers:true},
+ // Fantasy World: the North and the snowy wood. Cold blue-white light, drifting snow.
+ frost:{grade:{color:'#9fc4e8',opacity:.16,blend:'soft-light'},wash:{top:'#dfefff22',bottom:'#0a142244'},vignette:.55,
+  particles:[{kind:'motes',count:22,colors:['#ffffff','#e8f3ff']}],
+  ambience:'amb-wind',watchers:true},
  // Parks, campuses, landmarks by day: fresh and sunny, pollen in the air.
  daylight:{grade:{color:'#ffc24d',opacity:.11,blend:'soft-light'},wash:{top:'#fff1c422',bottom:'#1a2a1a22'},vignette:.4,sun:'#ffe2a0',
   particles:[{kind:'pollen',count:12,colors:['#fff6c8','#ffffff']}],
@@ -126,6 +135,12 @@ const ACTIVITY_MOOD={dancing:'club',clubbing:'club',djing:'club',karaoke:'club',
  * @param {string} location @param {string|null} [activity] @param {boolean} [night] @returns {MoodId}
  */
 export function moodFor(location,activity,night=false){
+ // Fantasy World's rooms (fw-*): firelight, northern frost or a bright day, never a nightclub or neon night.
+ if(/^fw-/.test(location||'')){
+  if(/castleblack|winterfell|lanternwaste/.test(location))return 'frost';
+  if(!night&&/hobbiton|rivendell|cairparavel|minastirith/.test(location)&&ACTIVITY_MOOD[activity||'']!=='club')return 'daylight';
+  return 'torch';
+ }
  const a=activity&&ACTIVITY_MOOD[activity];
  // A dance at home is still a dance; a workout or a swim keeps the room's own look unless the room has none.
  if(a==='club')return 'club';

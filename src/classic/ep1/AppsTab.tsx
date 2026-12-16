@@ -67,7 +67,7 @@ function RealmScrolls({game,act,go}:P){
        <Image source={app.icon} style={r.banner} resizeMode="cover"/>
        {badge(app.route)>0?<View style={r.seal}><Text style={r.sealText}>{badge(app.route)}</Text></View>:null}
       </View>
-      <Text numberOfLines={1} style={r.name}>{app.name}</Text>
+      <Text numberOfLines={2} adjustsFontSizeToFit style={[r.name,sec.rows.length>2&&{fontSize:12}]}>{app.name}</Text>
       <Text numberOfLines={2} style={r.sub}>{app.sub}</Text>
      </Pressable>)}
     </View>

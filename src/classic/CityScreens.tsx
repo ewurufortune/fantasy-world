@@ -418,7 +418,7 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
   return {event:own||ST.happeningAt(game,state.place)||null,venue};
  },[r,plan,state.place]);
  if(plan&&!framed)return <ShowContext.Provider value={show}><FramePlayer game={game} plan={plan} result={r} name={name} appearance={look} withName={r.with} onDone={()=>{if(beats.length)setFramed(true);else onClose();}}/></ShowContext.Provider>;
- return <ShowContext.Provider value={show}><View style={{flex:1,backgroundColor:'#21182e'}}>
+ return <ShowContext.Provider value={show}><View style={{flex:1,backgroundColor:'#1A120B'}}>
   {!talk&&sc.concert?<ConcertScene playerAppearance={look} performing hidePerformanceControls onBack={onClose} onReady={loaded} sceneActions={<></>}/>:<LocationScene key={sceneKey} initialLocation={live.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onClose} player={{name,appearance:look}} scripted={scripted}/>}
   {!ready?<View style={m.loading}><Text style={{color:'#fff'}}>{talk?`${talk.who.name} wants a word…`:`Heading to ${ST.place(state.place)?.name}…`}</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
   {ready&&beat?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
