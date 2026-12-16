@@ -66,49 +66,49 @@ export function buzzLevel(s,{gap=0,fame=1,momentum=1,artistRank=0}={}){
 // The opener before why they called: low buzz talks down, high buzz is deferential and in a hurry.
 const OPEN={
  low:{
-  exec:["I'll be honest with you. I don't usually take a chance on someone at your stage.","You're not on many people's radar yet, so I'll keep this short.","Most people at my level wouldn't bother, but I like to find people early.","Nobody in my office had heard of you last month."],
-  booker:["Nobody is lining up to book you yet, so this could be a real break for you.","I had a slot to fill, and your name was on a list someone gave me.","You're not a draw yet, but everyone has to start somewhere."],
-  brand:["We usually work with much bigger names, but our team wanted to try someone new.","You're a little under the radar for us, but someone on our team pushed for you."],
-  media:["You're not someone our readers know yet, so think of this as a favour.","We don't usually cover people this early, but my editor wanted a fresh face."],
-  creator:["You don't have much of a following yet, but I've got a good ear for these things."],
+  exec:["I'll be honest with you. I don't usually take a chance on someone at your stage.","You're not on many people's radar yet, so I'll keep this short.","Most people at my level wouldn't bother, but I like to find people early.","Nobody in my hall had heard your name last month."],
+  booker:["Nobody is lining up to book you yet, so this could be a real break for you.","I had a place to fill in the lists, and your name was on a scroll someone gave me.","You don't fill the stands yet, but everyone has to start somewhere."],
+  brand:["Our guild usually works with much bigger names, but the masters wanted to try someone new.","You're a little unknown for us, but one of our journeymen spoke up for you."],
+  media:["You're not a name the taverns know yet, so think of this as a favour.","We don't usually write about people this early, but the archmaester wanted a fresh tale."],
+  creator:["You don't have many bannermen yet, but I've got a good ear for these things."],
   host:["The guest list was mostly full, but there's room for one more if you behave."],
   star:["I'm not going to pretend I knew who you were until recently.","Not many people know your name yet, but I have a feeling about you.","I don't usually go out on a limb for someone this new.","You're still new, so let me give you a little push."],
   friend:[],
  },
  high:{
-  exec:["Thank you for making time for me. I know everyone wants a piece of you right now.","I'll get straight to the point, because I know your phone hasn't stopped ringing.","Before anyone else gets to you, hear me out."],
-  booker:["I'm so glad I reached you before someone else did.","I've been trying to get hold of you all week. Everyone is asking for you."],
-  brand:["Our whole team has been begging me to reach out to you.","I'll be honest, we've been racing other brands to reach you first."],
-  media:["Everyone wants your story right now, and I'd love it to be us.","My editor told me not to come back without you."],
-  creator:["Okay, you're officially everywhere right now."],
+  exec:["Thank you for making time for me. I know everyone wants a piece of you right now.","I'll get straight to the point, because I know the ravens haven't stopped coming.","Before anyone else gets to you, hear me out."],
+  booker:["I'm so glad I reached you before someone else did.","I've been sending riders after you all week. Everyone is asking for you."],
+  brand:["Every master in our guild has been begging me to write to you.","I'll be honest, we've been racing the other guilds to reach you first."],
+  media:["Every bard wants your story right now, and I'd love it to be me.","The archmaester told me not to come back without you."],
+  creator:["Every tavern in the Realms is singing about you right now."],
   host:["Everyone keeps asking if you're coming, so I had to ask myself."],
-  star:["Okay, you're officially everywhere. I had to reach out.","I don't usually reach out myself, but you're the name everyone keeps saying."],
-  friend:["Okay, you're officially everywhere right now!"],
+  star:["Every tavern is singing about you. I had to write.","I don't usually write myself, but you're the name everyone keeps saying."],
+  friend:["Every tavern is singing about you right now!"],
  },
 };
-// The same attitude, typed into a DM (anyone but a friend).
+// The same attitude, written in a note (anyone but a friend). Fantasy World: notes come by owl or messenger.
 const OPEN_DM={
- low:["Not sure you check your message requests, but here goes.","You don't have a big following yet, but your page caught my eye.","Sliding in early, before anyone else has heard of you."],
- high:["I know your DMs must be flooded right now, so I'll keep this short.","Sorry for sliding in. I know everyone is in your inbox right now.","Had to get in your DMs before anyone else did."],
+ low:["Not sure you read notes from strangers, but here goes.","You don't have many bannermen yet, but your last deed caught my eye.","Writing early, before anyone else has heard of you."],
+ high:["I know the owls must be queuing at your window, so I'll keep this short.","Sorry for the note. I know everyone is writing to you right now.","Had to get a note to you before anyone else did."],
 };
-// Said down the phone.
+// Said face to face by a messenger they sent, or over a speaking fire (the call scene).
 const OPEN_CALL={
- low:["I'll keep this call short.","I don't usually call people this early in their career."],
- high:["Thanks for picking up. I know your phone hasn't stopped ringing.","I'll be quick, because I know everyone is calling you right now."],
+ low:["I'll keep this short.","I don't usually send for people this early in their road."],
+ high:["Thanks for hearing me out. I know the ravens haven't stopped coming.","I'll be quick, because I know everyone is sending for you right now."],
 };
-// Face to face, right after they watched you: nobody "reached out", called round or saw it online. They walked over.
+// Face to face, right after they watched you: nobody wrote or heard it second-hand. They walked over.
 const OPEN_HERE={
  low:["I'll be honest, I almost didn't come over.","Nobody in here knew your name when you walked in.","You're not on many people's radar yet, so I'll keep this short.","I don't usually walk up to someone this new."],
  high:["I had to come over before somebody else did.","I know everyone in here wants a minute with you, so I'll be quick.","Before anyone else gets to you, hear me out.","Sorry, I had to catch you while you're here."],
 };
 // Who's talking about you, in the speaker's own world.
-const CROWD={exec:'my staff',booker:'my phones',brand:'our social team',media:'our readers',creator:'my followers',host:'everyone on the guest list',star:'my fans',friend:'my group chat'};
+const CROWD={exec:'my household',booker:'my heralds',brand:'our guild masters',media:'the taverns',creator:'my listeners',host:'everyone at my table',star:'my bannermen',friend:'the whole company'};
 const TREND={
- tiktok:song=>`${song} is all over my For You page.`,
- meme:song=>`Everyone keeps sending me memes of ${song}.`,
- celebrity:song=>`A celebrity posted ${song}, and now everyone is asking about you.`,
- tv:song=>`Someone heard ${song} on that TV show and came straight to me about you.`,
- playlist:song=>`${song} landed on a huge playlist, and people noticed.`,
+ tiktok:song=>`${song} is in every tavern I walk into.`,
+ meme:song=>`The children in the square keep singing ${song} at me.`,
+ celebrity:song=>`A great lord asked his minstrel for ${song}, and now everyone is asking about you.`,
+ tv:song=>`Someone heard ${song} at a feast in the Red Keep and came straight to me about you.`,
+ playlist:song=>`Dandelion added ${song} to his songbook, and people noticed.`,
 };
 const ordinal=n=>`number ${n}`;
 /** One sentence about a real fact, said the way this kind of speaker would say it. */
@@ -117,27 +117,27 @@ export function factLine(fact,kind,level,offer){
  switch(fact.kind){
   case 'trend':{
    const base=(TREND[fact.via]||TREND.tiktok)(song);
-   if(level==='high'&&kind==='star')return pickBy(offer,'fans',[`${base} My fans keep tagging me in your videos.`,`My fans won't stop asking me about ${song}.`]);
-   if(level==='high'&&kind==='exec')return pickBy(offer,'fans',[`${base} ${crowd[0].toUpperCase()+crowd.slice(1)} won't stop playing it.`,`${song} is everywhere, and fans are flooding our comments asking about you.`]);
+   if(level==='high'&&kind==='star')return pickBy(offer,'fans',[`${base} My bannermen keep singing it at me.`,`My fans won't stop asking me about ${song}.`]);
+   if(level==='high'&&kind==='exec')return pickBy(offer,'fans',[`${base} ${crowd[0].toUpperCase()+crowd.slice(1)} won't stop playing it.`,`${song} is everywhere, and folk keep knocking at our door asking about you.`]);
    return base;
   }
   case 'chart':
-   if(kind==='exec')return pickBy(offer,'chart',[`Someone put the Hot 100 on my desk this morning, and ${song} is at ${ordinal(fact.n)}.`,`${song} is at ${ordinal(fact.n)} on the Hot 100, and the whole office is talking about it.`]);
-   if(kind==='booker')return `${song} is at ${ordinal(fact.n)} on the Hot 100, and ${crowd} haven't stopped ringing about you.`;
+   if(kind==='exec')return pickBy(offer,'chart',[`A herald read out the Bards' Board this morning, and ${song} is at ${ordinal(fact.n)}.`,`${song} is at ${ordinal(fact.n)} on the Bards' Board, and the whole hall is talking about it.`]);
+   if(kind==='booker')return `${song} is at ${ordinal(fact.n)} on the Bards' Board, and ${crowd} haven't stopped asking about you.`;
    if(kind==='star'||kind==='friend')return `You're at ${ordinal(fact.n)} with ${song}. I see you!`;
-   return `${song} is at ${ordinal(fact.n)} on the Hot 100, and ${crowd} keep asking about you.`;
+   return `${song} is at ${ordinal(fact.n)} on the Bards' Board, and ${crowd} keep asking about you.`;
   case 'viral':
-   if(kind==='creator')return `Your TikTok with ${song} is on everyone's feed right now.`;
-   return pickBy(offer,'viral',[`That TikTok you posted with ${song} blew up. Somebody showed it to me twice in one day.`,`I saw your TikTok with ${song}. Everyone did.`]);
+   if(kind==='creator')return `Your tale with ${song} is in every tavern right now.`;
+   return pickBy(offer,'viral',[`That tale of yours with ${song} spread like fire. Somebody told it to me twice in one day.`,`I heard your tale with ${song}. Everyone did.`]);
   case 'radio':
-   if(kind==='exec')return `${crowd[0].toUpperCase()+crowd.slice(1)} turn the radio up every time ${song} comes on.`;
-   return `I heard ${song} on the radio on my way in this morning.`;
+   if(kind==='exec')return `${crowd[0].toUpperCase()+crowd.slice(1)} hush the hall every time ${song} is sung.`;
+   return `I heard a minstrel sing ${song} on the road this morning.`;
   case 'release':
    if(level==='low')return `I gave ${song} a listen. It's not bad at all.`;
-   return pickBy(offer,'release',[`I've had ${song} on repeat since it came out.`,`I listened to ${song} the day it came out.`]);
+   return pickBy(offer,'release',[`I've been humming ${song} since the day it was first sung.`,`I heard ${song} the day it was first sung.`]);
   case 'post':
-   if(kind==='brand')return 'Our social team flagged your latest Instagram post.';
-   return 'I saw your post on Instagram the other day.';
+   if(kind==='brand')return 'Our guild masters read the notice you nailed up this week.';
+   return 'I read the notice you nailed up at the Pony the other day.';
  }
  return '';
 }
@@ -174,8 +174,8 @@ function heardText(s,offer,{kind='booker',level='mid',seen=null,after=null}={}){
   return extra&&open?(hashOf(offer,'beat')<.5?say(open,saw):say(saw,extra)):say(open,saw,extra);
  }
  if(after){
-  const press=level==='low'?`I read a little about how ${after}.`
-   :level==='high'?pickBy(offer,'press',[`Ever since ${after}, your name is in every write-up I read.`,`After ${after}, everyone wants a piece of you.`])
+  const press=level==='low'?`I heard a little about how ${after}.`
+   :level==='high'?pickBy(offer,'press',[`Ever since ${after}, your name is in every tale I hear.`,`After ${after}, everyone wants a piece of you.`])
    :pickBy(offer,'press',[`Ever since ${after}, your name keeps coming up.`,`I heard how ${after}. Word travels fast.`]);
   return say(open,press);
  }

@@ -45,7 +45,7 @@ test('buzz facts are only what really happened, and they change the noise level'
  // Every line names the real song and position.
  const chart=facts.find(f=>f.kind==='chart');
  for(const kind of ['exec','booker','star','media'])assert.match(W.factLine(chart,kind,'high',{key:1,id:'x'}),/Neon Heart.*number 7|number 7.*Neon Heart/);
- assert.match(W.factLine(facts.find(f=>f.kind==='trend'),'booker','mid',{key:1,id:'x'}),/memes of Neon Heart/);
+ assert.match(W.factLine(facts.find(f=>f.kind==='trend'),'booker','mid',{key:1,id:'x'}),/keep singing Neon Heart/);
 });
 
 test('how they heard: low buzz talks down, high buzz defers, and what they saw stays in the line',()=>{
