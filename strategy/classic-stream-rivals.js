@@ -125,9 +125,9 @@ export function rivalWeek(s,result){
   const p=person(s,r.id),mine=st.followers[r.platform];
   if(p&&mine>=p.followers){
    const bonus=Math.round(mine*.02);st.followers[r.platform]+=bonus;
-   news.push(`You passed ${r.name} in the ${PLATFORMS[r.platform].name} Hall of Heroes. Every tavern is calling it: you won. ${fmt(bonus)} more bannermen rode in.`);
+   news.push(`You passed ${r.name} in ${PLATFORMS[r.platform].name}. Every tavern is calling it: you won. ${fmt(bonus)} more bannermen rode in.`);
    moments.push({type:'rival-win',id:r.id,name:r.name,platform:r.platform,bonus,line:news.at(-1),subject:`You passed ${r.name}`});
-   mail(s,'The Hall of Heroes',`You passed ${r.name}`,`You’re ahead of ${r.name} in the ${PLATFORMS[r.platform].name} Hall of Heroes now. They’ve gone quiet about you.`);
+   mail(s,'The Bards of '+PLATFORMS[r.platform].name,`You passed ${r.name}`,`You’re ahead of ${r.name} in ${PLATFORMS[r.platform].name} now. They’ve gone quiet about you.`);
    st.rival=null;st.lastRival=r.id;st.rivalCool=s.week+3;st.beef=0;
   }else if(r.status==='beef'&&s.week-(r.beefFrom||r.since)>=6){
    news.push(`The feud with ${r.name} fizzled out. Nobody won.`);

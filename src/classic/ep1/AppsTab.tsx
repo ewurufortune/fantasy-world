@@ -12,47 +12,32 @@ import {POPSTAR_APPS,VICE_APPS,isVice} from '../../../strategy/classic-vice.js';
 import {F as Type,V} from '../vice/theme';
 
 // EP1 app/(tabs)/Apps.tsx: a three-column grid of real app icons, with Mail opening as a sheet.
-// IMDb, Shopping and Your Brands moved here from the old Lifestyle tab. Forbes is a site in the Browser; Travel books flights like the airport. Messages (texts and Cash requests) opens as a sheet too.
+// IMDb moved here from the old Lifestyle tab. Forbes is a site in the Browser; Travel books flights like the airport. Messages (texts and Cash requests) opens as a sheet too.
 const APPS=[
  {name:'Music',route:'amusic',icon:IMG.apps.amusic},
  {name:'Billboard.com',route:'billboard',icon:IMG.apps.billboard},
  {name:'Browser',route:'browser',icon:IMG.apps.browser},
  {name:'IMDb',route:'imdb',icon:IMG.apps.imdb},
  {name:'Instagram',route:'instagram',icon:IMG.apps.instagram},
- {name:'The Continent',route:'kick',icon:IMG.apps.kick},
  {name:'Mail',route:'mail',icon:IMG.apps.mail},
  {name:'Messages',route:'messages',icon:IMG.apps.messages},
- {name:'Shopping',route:'luxury',icon:IMG.apps.shopping},
  {name:'Spotify',route:'spotify',icon:IMG.apps.spotify},
  {name:'Ticket Master',route:'ticketmaster',icon:IMG.apps.ticketmaster},
  {name:'Travel',route:'travel',icon:IMG.apps.travel},
  {name:'TikTok',route:'tiktok',icon:IMG.apps.tiktok},
- {name:'Westeros',route:'twitch',icon:IMG.apps.twitch},
  {name:'X',route:'x',icon:IMG.apps.x},
  {name:'YouTube',route:'youtube',icon:IMG.apps.youtube},
- {name:'Middle-earth',route:'ytchannel',icon:IMG.apps.youtube},
- {name:'Your Brands',route:'brands',icon:IMG.apps.brands},
 ];
-// Fantasy World: no phone. The Scrolls tab is your letters and ravens, the Hall of Heroes of each realm, and the
-// market and your sigil wares, as banners on the wall. No browser, Forbes, Instagram, TikTok, X or travel app.
+// Fantasy World: no phone. The Scrolls tab is your letters, and only your letters (Fortune, December 2026: the realms'
+// Halls of Heroes, the Market and Sigil Wares are gone until Fortune specs their return).
 const SCROLLS:{title:string;rows:{name:string;sub:string;route:string;icon:any}[]}[]=[
  {title:'Sealed for you',rows:[
   {name:'Letters',sub:'From the great houses',route:'mail',icon:require('../../../assets/apps/fantasy-world/letters.webp')},
-  {name:'Ravens',sub:'Short notes, flown in',route:'messages',icon:require('../../../assets/apps/fantasy-world/ravens.webp')},
- ]},
- {title:'The Hall of Heroes',rows:[
-  {name:'Westeros',sub:'The Iron Throne’s top 50',route:'twitch',icon:IMG.apps.twitch},
-  {name:'Middle-earth',sub:'Gondor’s roll of honour',route:'ytchannel',icon:IMG.apps.youtube},
-  {name:'The Continent',sub:'Novigrad’s notice wall',route:'kick',icon:IMG.apps.kick},
- ]},
- {title:'Coin and trade',rows:[
-  {name:'The Market',sub:'The Street of Steel',route:'luxury',icon:require('../../../assets/apps/fantasy-world/market.webp')},
-  {name:'Sigil Wares',sub:'Goods under your sigil',route:'brands',icon:require('../../../assets/apps/fantasy-world/wares.webp')},
  ]},
 ];
-function RealmScrolls({game,act,go}:P){
- const [mail,setMail]=useState(false),[texts,setTexts]=useState(false),unread=game.mail.filter((m:any)=>!m.read).length,texted=(Msg as any).unread(game),
- badge=(route:string)=>route==='mail'?unread:route==='messages'?texted:0;
+function RealmScrolls({game,act}:P){
+ const [mail,setMail]=useState(false),unread=game.mail.filter((m:any)=>!m.read).length,
+ badge=(route:string)=>route==='mail'?unread:0;
  return <View style={{flex:1}}>
   <ScrollView contentContainerStyle={a.scroll} showsVerticalScrollIndicator={false}>
    <Text style={r.kicker}>Hung on your wall</Text>
@@ -61,7 +46,7 @@ function RealmScrolls({game,act,go}:P){
     <Text style={r.sectionTitle}>{sec.title}</Text>
     <View style={r.row}>
      {sec.rows.map(app=><Pressable key={app.route} accessibilityRole="button" accessibilityLabel={badge(app.route)?`${app.name}, ${badge(app.route)} unread`:app.name}
-      onPress={()=>{tapHaptic();if(app.route==='mail')setMail(true);else if(app.route==='messages')setTexts(true);else go({name:app.route});}}
+      onPress={()=>{tapHaptic();setMail(true);}}
       style={({pressed})=>[r.card,sec.rows.length===2&&r.cardHalf,pressed&&r.cardPressed]}>
       <View>
        <Image source={app.icon} style={r.banner} resizeMode="cover"/>
@@ -74,7 +59,6 @@ function RealmScrolls({game,act,go}:P){
    </View>)}
   </ScrollView>
   <MailSheet game={game} act={act} visible={mail} onClose={()=>setMail(false)}/>
-  <MessagesSheet game={game} act={act} visible={texts} onClose={()=>setTexts(false)}/>
  </View>;
 }
 export function AppsHub(props:P){
