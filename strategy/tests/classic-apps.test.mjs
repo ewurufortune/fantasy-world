@@ -56,19 +56,14 @@ test('artist beefs start and end with tweets from both sides',()=>{
  assert.ok(names.every(n=>s.social.tweets.some(t=>t.author===n)));
 });
 
-test('in Vice City, the feeds are Vice City people and beefs, not the music industry',async()=>{
- const {VICE_PEOPLE}=await import('../classic-data/vice-city.js');
- const names=new Set(VICE_PEOPLE.map(c=>c.name));
+test('in the Realms there is no social media: no feeds, posts or beefs fill up as the weeks go by',()=>{
  const s=game();
- for(let i=0;i<60&&!s.viceSocial?.beefs?.length;i++)C.nextWeek(s);
- assert.ok(s.viceSocial.beefs.length>0,'a beef started');
- const b=s.viceSocial.beefs[0],who=[b.a,b.b].map(id=>VICE_PEOPLE.find(c=>c.id===id).name);
- assert.ok(who.every(n=>s.social.tweets.some(t=>t.author===n)));
- const feed=A.instagramFeed(s);
- assert.ok(feed.length>=8);
- for(const p of feed.filter(p=>!p.isPlayerPackage))assert.ok(names.has(A.postCreator(s,p).name),p.name);
+ const posts=s.viceSocial?.posts?.length||0,tweets=s.social.tweets.length;
+ for(let i=0;i<20;i++)C.nextWeek(s);
+ assert.equal(s.viceSocial?.posts?.length||0,posts,'no feed posts from the Realms’ heroes');
+ assert.equal(s.viceSocial?.beefs?.length||0,0,'no feed beefs');
  assert.equal(s.x.beefs.length,0,'no music beefs');
- assert.doesNotMatch(JSON.stringify(feed.map(p=>p.name)),/#(Singer|Producer|NewMusic|Studio|Musician)|album|song/i);
+ assert.ok(!s.social.tweets.slice(0,s.social.tweets.length-tweets).some(t=>t.stanOf),'no fan accounts posting');
 });
 
 test('TikTok posts cost 10 energy and the campaign fee and add hype within the cap',()=>{

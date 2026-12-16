@@ -12,7 +12,7 @@ import * as MC from './classic-metacritic.js';
 import {reviewOut,weeksUntilReview} from './classic-review-dates.js';
 import {level as statLevel} from './classic-star.js';
 import {promoFocus} from './classic-promo.js';
-import {inVice,viceSocialWeek,vicePosts,vicePoster} from './classic-vice-social.js';
+import {inVice,vicePosts,vicePoster} from './classic-vice-social.js';
 
 const last=a=>a?.length?a[a.length-1]||0:0;
 const allReleased=s=>[...s.packages.released,...s.npcPackages.released];
@@ -442,7 +442,9 @@ export function releaseDetail(s,id){
 // ---- weekly hook ----
 export function appsWeek(s,result){
  ensureApps(s);
- if(inVice(s)){viceSocialWeek(s);return;}
+ // Fantasy World has no social media: no feeds, posts or beefs fill up in the background. (Going Live's feed,
+ // viceSocialWeek, stays in the repo for the template's other apps.)
+ if(inVice(s))return;
  npcPosts(s);
  weeklyBeefs(s);
 }

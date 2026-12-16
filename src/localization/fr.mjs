@@ -33976,5 +33976,21 @@ export default {
  "bro took the RAID money": "il a pris l'argent de RAID",
  "cutting taxes to zero and paying for the roads with a toll on every driveway": "baisser les impôts à zéro et payer les routes avec un péage devant chaque garage",
  "iFood wants a shout-out": "iFood veut une dédicace",
- "skipping the RAID read": "je zappe la pub RAID"
+ "skipping the RAID read": "je zappe la pub RAID",
+ "Sit for a portrait together": "Poser ensemble pour un portrait",
+ "You and {v0} sit for Ambrose the portrait painter in Bree market. He sells copies by supper.": "{v0} et toi posez pour Ambrose, le portraitiste du marché de Bree. Au souper, il en vend déjà des copies.",
+ "📜 Waiting on you": "📜 On attend ta réponse",
+ "It's {v0}. I was hoping this would find you.": "C’est {v0}. J’espérais que cette lettre te trouverait.",
+ "{v0} here. Read this one twice.": "C’est {v0}. Lis celle-ci deux fois.",
+ "{v0}, writing to you myself.": "{v0}, qui t’écrit de sa propre main.",
+ "It's {v0}. Break the seal and hear me out.": "C’est {v0}. Brise le sceau et écoute-moi.",
+ "Good, my rider found you. This is {v0}.": "Bien, mon cavalier t’a trouvé. Ici {v0}.",
+ "Forgive the knock at your door. This is {v0}.": "Pardon d’avoir frappé à ta porte. Ici {v0}.",
+ "{v0} sent word: “{v1}”": "{v0} t’a fait porter un message : « {v1} »",
+ "{v0} sent word by messenger.": "{v0} t’a envoyé un messager.",
+ "I saw the two of you together at The Prancing Pony. Half of Bree did.": "Je vous ai vus ensemble à The Prancing Pony. La moitié de Bree aussi.",
+ "one tale": "un récit",
+ "one tale told at The Prancing Pony": "un récit raconté à The Prancing Pony",
+ "one song on Hierarch Square": "une chanson sur Hierarch Square",
+ "one showing of their wares in Bree market": "une présentation de leurs marchandises au marché de Bree"
 };

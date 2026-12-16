@@ -27,7 +27,7 @@ function Waiting({game,act,setToast}:Pick<P,'game'|'act'|'setToast'>){
  const w=LV.waiting(game);
  const [reply,setReply]=useState<any>(null);
  if(!w.drama.length&&!w.blackmail.length&&!w.invites.length&&!reply)return null;
- return <Section title="📱 Waiting on you">
+ return <Section title="📜 Waiting on you">
   {reply?<View style={[l.card,{backgroundColor:V.velvet}]}><Text style={s.cardTitle}>{reply.who}</Text>{reply.lines.map((t:string,i:number)=><Text key={i} style={s.caption}>“{t}”</Text>)}<Text style={[s.caption,{fontFamily:F.caps}]}>{reply.ended?'It\'s over.':`Heart ${reply.heart>=0?'+':''}${reply.heart}`}</Text><GameButton compact label="OK" onPress={()=>setReply(null)}/></View>:null}
   {w.drama.map((e:any)=><View key={e.key} style={l.card}>
    <Text style={l.head}>{e.head} · {e.name}</Text>

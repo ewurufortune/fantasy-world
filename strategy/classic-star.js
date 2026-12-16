@@ -319,7 +319,7 @@ export function offerName(offer){
  const o=OPPS.get(offer.id);if(!o)return 'An opportunity';
  return withCaller(cityText(offerCity(offer)||HERE,renamed(offer,offer.tier)||offerTier(o,offer.tier).name),offer).replace('{who2}',offer.who2?.name||'someone').replace('{who}',offer.who?.name||'Someone').replace('{clique}',offer.cliqueName||'the crew').replace('{what}',offer.what||'them').replace(/^\{artist\}/,Features.artistName(offer,{start:true})).replace('{artist}',Features.artistName(offer));
 }
-/** Who it's from, as a line for the phone or the person in the room. */
+/** Who it's from, as a line for the messenger's letter or the person in the room. */
 export function offerFrom(offer){
  const o=OPPS.get(offer.id);if(!o)return '';
  if(offer.story&&offer.deal)return `${offer.id==='rerecord-session'||offer.id==='leak-session'?'Session':'Date'} ${offer.step} of ${offer.steps} · part of ${offer.deal}. You said yes to all ${offer.steps} at once. Don't miss it.`;
@@ -330,10 +330,10 @@ export function offerFrom(offer){
 function offerFromLine(offer,o){
  if(offer.inPerson&&(offer.caller||offer.who))return `${(offer.caller||offer.who).name} came over in person.`;
  if(offer.inPerson&&o.caller)return `${spoken(callerOf(offer))} came over in person.`;
- if(offer.via&&offer.caller)return `${offer.caller.name} called: “${o.contactLine}”`;
- if(offer.caller)return `${offer.caller.name} called.`;
- if(offer.who)return `${offer.who.name} called.`;
- return `${spoken(callerOf(offer))} called.`;
+ if(offer.via&&offer.caller)return `${offer.caller.name} sent word: “${o.contactLine}”`;
+ if(offer.caller)return `${offer.caller.name} sent word by messenger.`;
+ if(offer.who)return `${offer.who.name} sent word by messenger.`;
+ return `${spoken(callerOf(offer))} sent word by messenger.`;
 }
 // "Marcus, the playlist curator," as the subject of a sentence ("… called."); "Amara from the palace" needs no commas.
 const spoken=who=>who.star?who.name:/ from /.test(who.intro)&&!who.intro.includes(',')?who.intro:`${who.intro},`;
@@ -764,11 +764,12 @@ export function pickFrom(offer,list){
 }
 // Friends and stars calling you personally: casual.
 const HELLO_FRIEND=[n=>`Hey, it's ${n}!`,n=>`${n} here!`,n=>`Hey you! It's ${n}.`,n=>`Guess who? It's ${n}.`,n=>`Hiii, it's ${n}.`];
-const HELLO_DATE=[n=>`Hey, you. It's ${n}.`,n=>`Hi, it's ${n}. I was hoping you'd pick up.`,n=>`${n} here. Been thinking about you.`];
+// In the Realms these come by messenger as sealed letters, never phone calls: no "pick up", "calling" or "caught you".
+const HELLO_DATE=[n=>`Hey, you. It's ${n}.`,n=>`It's ${n}. I was hoping this would find you.`,n=>`${n} here. Been thinking about you.`];
 // A big name calling about business: warm, but to the point.
-const HELLO_BUSINESS=[n=>`Hi, it's ${n}.`,n=>`${n} here. Got a minute?`,n=>`Hey, ${n} calling.`,n=>`It's ${n}. Have you got a second?`,n=>`Hi! ${n} here.`];
+const HELLO_BUSINESS=[n=>`Hi, it's ${n}.`,n=>`${n} here. Read this one twice.`,n=>`${n}, writing to you myself.`,n=>`It's ${n}. Break the seal and hear me out.`,n=>`Hi! ${n} here.`];
 // Someone from the industry, by their job: polite and professional.
-const HELLO_ROLE=[r=>`Hi, this is ${r}.`,r=>`Hello, this is ${r}.`,r=>`Hi there! This is ${r}.`,r=>`Good, I caught you. This is ${r}.`,r=>`Hope I'm not interrupting. This is ${r}.`];
+const HELLO_ROLE=[r=>`Hi, this is ${r}.`,r=>`Hello, this is ${r}.`,r=>`Hi there! This is ${r}.`,r=>`Good, my rider found you. This is ${r}.`,r=>`Forgive the knock at your door. This is ${r}.`];
 // Introducing themselves face to face.
 const HELLO_FACE=[n=>`Hey! I'm ${n}.`,n=>`Hi! I'm ${n}. I had to come say hi.`,n=>`Sorry to interrupt. I'm ${n}.`,n=>`Hey, you! I'm ${n}.`];
 // Someone from the industry who was in the room, by their job ("I'm the festival booker", "I'm from the fashion house").
@@ -914,7 +915,7 @@ function because(s,offer,who=callerOf(offer)){
  if(kind==='loc'){const m=MOVES.get(key);const saw=offer.inPerson?(offer.during?`I came for ${offer.during} and I just watched you`:'I just watched you'):offer.during?`I was at ${offer.during} and saw you`:'I saw you';
   return Word.heardLine(s,offer,{...ctx,seen:`${saw} ${m?withName(offer.inPerson?seenHere(key,m.seen):m.seen,m.needs,offer.with||null):'out there'}`});}
  if(kind==='met')return offer.inPerson?"I've been watching you all night. You've got something.":'We met the other night, remember?';
- if(kind==='social')return ({photo:'I saw your photos together. Everyone did.',date:'I heard about you two. The whole city has.',engage:'Congratulations on the engagement!',wed:'Congratulations on the wedding!',
+ if(kind==='social')return ({photo:'I saw the two of you together at The Prancing Pony. Half of Bree did.',date:'I heard about you two. The whole city has.',engage:'Congratulations on the engagement!',wed:'Congratulations on the wedding!',
   breakup:"I heard about the breakup. People can't stop talking about you.",feud:'That feud is all anyone is talking about.',makeup:'Good for you, ending that feud.'})[key]||'People are talking about you.';
  if(kind==='offer'){
   // Calls land a week later, so they name what you did ("after you played SXSW"), not "your last booking".
@@ -929,7 +930,7 @@ function because(s,offer,who=callerOf(offer)){
  return Word.buzzFacts(s).length?Word.heardLine(s,offer,ctx):'People are talking about you.';
 }
 // What a series deal asks for each week, as its caller says it.
-const OWE_WORDS={episode:'one episode',igPost:'one post on your Instagram',ttPost:'one TikTok',haul:'one haul on your TikTok'};
+const OWE_WORDS={episode:'one tale',igPost:'one tale told at The Prancing Pony',ttPost:'one song on Hierarch Square',haul:'one showing of their wares in Bree market'};
 // A jackpot offer says so: this one doesn't come around twice.
 const JACKPOT_LINES=["I'll be honest, this doesn't come around twice.","This is the big one. Offers like this come once in a career.","I've never made a call like this. Nobody at your level gets this."];
 /** The words of an offer, as paragraphs. Classic counts weeks, not hours, so "when" says the week it ends. */

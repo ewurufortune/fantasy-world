@@ -180,7 +180,8 @@ test('someone known only by their job gets a first name, the same one on every c
  assert.equal(who.role,'the playlist curator','the bare job still decides how they talk');
  // Same person in person, on the phone, in a DM and in a later offer of the same kind.
  for(const o of [offer(2,{inPerson:true}),offer(3,{medium:'instagram'}),offer(40)])assert.equal(S.callerOf(o).first,who.first);
- assert.match(S.offerFrom(offer(5)),new RegExp(`^${who.first}, the playlist curator, called\\.$`));
+ // No phones in the Realms: word comes by messenger.
+ assert.match(S.offerFrom(offer(5)),new RegExp(`^${who.first}, the playlist curator, sent word by messenger\\.$`));
  // Your own team keeps one name whatever they call about.
  for(const about of ['residency','collab-offer','drama'])assert.equal(firstNameFor('your manager',about),'Garrick');
  assert.equal(firstNameFor('your agent','residency'),firstNameFor('your agent','drama'));

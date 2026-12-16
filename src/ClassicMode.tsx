@@ -178,7 +178,8 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  // Offers that came in as a DM drop down as that app's notification once the week's screens and calls are done.
  const [dmWeek,setDmWeek]=useState(-1),[dmLast,setDmLast]=useState<any>(null);
  useEffect(()=>{if(report?.star)setDmLast({week:game?.week,calls:[...(report.star.calls||[]),...(report.star.nudges||[])]});},[report]);// eslint-disable-line react-hooks/exhaustive-deps
- const dmBanner=game&&dmLast&&dmLast.week===game.week&&dmWeek!==game.week&&mapShown&&!busy&&!report&&!moment&&!pitches&&!tierOpen&&!held&&!banner?dmBannerFor(dmLast.calls):null;
+ // Fantasy World has no Instagram or TikTok, so no DM notification ever drops down in the Realms.
+ const dmBanner=game&&!viceSave(game)&&dmLast&&dmLast.week===game.week&&dmWeek!==game.week&&mapShown&&!busy&&!report&&!moment&&!pitches&&!tierOpen&&!held&&!banner?dmBannerFor(dmLast.calls):null;
  const bannerLayer=<>
   <DmBanner banner={dmBanner} onClose={()=>setDmWeek(game?.week??-1)} onOpen={(app,key)=>{setDmWeek(game.week);go({name:'dms',id:`${app}:${key}`});}}/>
   <MessageBanner banner={banner} onClose={()=>setBannerSeen(game?.week??-1)} onOpen={id=>{setBannerSeen(game.week);setTextsOpen(id);}}/>
@@ -195,7 +196,9 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  </>;
  if(!game)return <LinearGradient colors={[V.midnight,V.water]} style={s.loading}><ActivityIndicator color={V.pink}/><Text style={[s.body,{color:V.chrome,fontFamily:F.body}]}>{error||'Opening your channel…'}</Text><GameButton compact label="Home" onPress={onBack}/></LinearGradient>;
  const st=C.classicStatus(game),root=stack.length===1,star=(Star as any).starStatus(game);
- const page=(()=>{const p={game,act,go,back,setToast};switch(route.name){
+ // Fantasy World has no social media or phone apps: an old save or a stray link to one of them opens the Realms map.
+ const shut=viceSave(game)&&SOCIAL_ROUTES.has(route.name);
+ const page=(()=>{const p={game,act,go,back,setToast};switch(shut?'home':route.name){
   case 'home':return <CityHome {...p} onPremium={openStore} hold={busy||!!report||!!moment||!!pitches||tierOpen||!mapShown} onMapShown={showMap} appearance={appearance} name={st.name} extra={<HomeExtras game={game} act={act} setToast={setToast}/>}/>;
   case 'star':return <StarScreen {...p} appearance={appearance} name={st.name}/>;
   case 'apps':return <AppsHub {...p}/>;
@@ -357,6 +360,8 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
 const PT:any=Paths;
 // The challenges are music-career stories (Pop diva, Trap legend…): Vice City keeps them quiet, with no ticks and no chapter moments.
 const viceSave=(s:any)=>isVice(s?.star?.city||'vicecity');
+/** The template's social and phone apps. None of them exist in the Realms (Fantasy World). */
+const SOCIAL_ROUTES=new Set(['x','tiktok','instagram','dms','socialDeals','igProfile','igPost','travel','browser','youtube','videoPage','channel']);
 /** Streamer Life's app for the platform you go live on (src/classic/vice/PlatformApp.tsx). */
 const mainApp=(s:any)=>{const p=s?.stream?.platform||'twitch';return p==='youtube'?'ytchannel':p;};
 const plusStyle={width:15,height:15,borderRadius:8,backgroundColor:'#8f5fa6',alignItems:'center' as const,justifyContent:'center' as const,marginLeft:1};
