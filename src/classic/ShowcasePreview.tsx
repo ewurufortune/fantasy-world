@@ -7,14 +7,15 @@ import {pickShowcase} from '../../strategy/classic-stream-showcase.js';
 import {saveClassic} from './classic-store';
 import {generateRandomCharacter} from '../random-character.mjs';
 
-// Development on the web only (App.tsx ?showcase=…): the real Streamer Life career on a save set up so that the next
-// Next Week brings one kind of weekly showcase moment. Press Next week and it plays, then the weekly report.
-//  ?showcase=premiere|irl24|charity|subathon|fightcard|festival   your Big Stream's night (with a guest and a sponsor)
-//  ?showcase=milestone      passing 1,000 followers, which opens Ultra Music Festival at Bayfront Park
-//  ?showcase=milestone100k  passing 100K (Dexerto posts it)
-//  ?showcase=twitchcon      TwitchCon opening at the Knight Center
-//  ?showcase=callout|raid|rivalwin|heat|unban   rivals, raids and comebacks
-//  ?showcase=switch|switchbig|switchback   Kick's offer at 25K and at 150K (a news report), and Twitch's offer to a Kick streamer
+// Development on the web only (App.tsx ?showcase=…): a real Fantasy World career on a save set up so that the next
+// Next Week brings one kind of weekly showcase moment. Press Next week and it plays, then the steward's ledger.
+//  ?showcase=premiere|irl24|charity|subathon|fightcard|festival   your Great Quest's night (with a companion and a patron house)
+//  ?showcase=milestone      passing 1,000 bannermen, which opens Bilbo's Birthday Party in Hobbiton
+//  ?showcase=milestone100k  passing 100K bannermen (the great bards sing it)
+//  ?showcase=twitchcon      a great event opening on the map
+//  ?showcase=callout|raid|rivalwin|heat|unban   feuds, a rival's crowd sent your way, a won feud, a scandal dying down, banishment lifted
+//  ?showcase=switch|switchbig|switchback   a crown asking for your sworn oath at 25K and at 150K, and Westeros's offer to a Continent hero
+// (The format ids and realm keys twitch/youtube/kick are the template's internal names for the formats and realms.)
 const ST:any=Star,SR:any=Stream,BG:any=Big;
 const seeded=(seed:number)=>()=>((seed=Math.imul(seed^seed>>>15,2246822507)+1|0)>>>0)/4294967296;
 const LOOK=generateRandomCharacter(seeded(11)) as any;

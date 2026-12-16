@@ -14,6 +14,8 @@ import {DramaSections} from './DramaScreens';
 import type {Appearance} from '../character-types';
 
 const ST:any=Star;
+// The stats' marks in the Realms: a tale for Fame, a crown for Celebrity, a sword for Star quality (no cameras).
+const ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 
 // The star tier: your three stats and your circle (2.5's stats panel).
 export function StarScreen({game,act,go,setToast}:P&{appearance?:Appearance;name?:string}){
@@ -36,7 +38,7 @@ export function StarScreen({game,act,go,setToast}:P&{appearance?:Appearance;name
    </Pressable>
   </View>;})()}
   {st.stats.map((x:any)=><View key={x.id} style={[s.listCard,{flexDirection:'column',alignItems:'stretch',gap:5}]}>
-   <View style={[s.row,{justifyContent:'space-between'}]}><Text style={s.cardTitle}>{x.icon} {x.name} · {x.word}</Text><Text style={s.statValue}>{x.boost?`${x.playGrade} · Lv ${x.playLevel}`:`${x.grade} · Lv ${x.level}`}{x.boost?<Text style={{color:'#b07a12'}}>{` ⏳${x.boostWeeks}w`}</Text>:null}</Text></View>
+   <View style={[s.row,{justifyContent:'space-between'}]}><Text style={s.cardTitle}>{ICON[x.id]||x.icon} {x.name} · {x.word}</Text><Text style={s.statValue}>{x.boost?`${x.playGrade} · Lv ${x.playLevel}`:`${x.grade} · Lv ${x.level}`}{x.boost?<Text style={{color:'#b07a12'}}>{` ⏳${x.boostWeeks}w`}</Text>:null}</Text></View>
    <View style={s.bar}><View style={[s.barFill,{width:`${Math.round(x.progress*100)}%`}]}/></View>
    <Text style={s.caption}>{x.next?`${x.xp} / ${x.next} XP to level ${x.level+1}`:`${x.xp} XP · top level`} · {x.blurb}</Text>
    {x.boost?<Text style={[s.caption,{fontFamily:F.caps,color:'#b07a12'}]}>⏳ Playing {x.boost} level{x.boost>1?'s':''} higher for {x.boostWeeks===1?'this week':`${x.boostWeeks} weeks`}. Your own level is {x.level}; the boost doesn't add XP.</Text>:null}
