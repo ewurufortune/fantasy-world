@@ -38,7 +38,7 @@ export function AppsHub({game,act,go}:P){
  vice=isVice(game.star?.city||'vicecity'),badge=(route:string)=>route==='mail'?unread:route==='messages'?texted:route==='instagram'||route==='tiktok'?unreadDms(game,route):0;
  return <View style={{flex:1}}>
   <ScrollView contentContainerStyle={a.scroll} showsVerticalScrollIndicator={false}>
-   <Text style={[a.header,vice&&{color:V.moon}]}>Apps</Text>
+   <Text style={[a.header,vice&&{color:V.moon}]}>{vice?'Scrolls':'Apps'}</Text>
    <View style={a.grid}>
     {APPS.filter(app=>vice?!POPSTAR_APPS.has(app.route):!VICE_APPS.has(app.route)).map(app=><View key={app.route} style={a.gridItem}>
      <Pressable accessibilityRole="button" accessibilityLabel={badge(app.route)?`${app.name}, ${badge(app.route)} unread`:app.name} onPress={()=>{tapHaptic();if(app.route==='mail')setMail(true);else if(app.route==='messages')setTexts(true);else go({name:app.route});}} style={({pressed})=>[a.touchable,pressed&&{opacity:.6}]}>

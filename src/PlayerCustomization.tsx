@@ -19,16 +19,16 @@ import DevCopyLook from './DevCopyLook';
 import {sound} from './audio';
 import {tapHaptic} from './haptics';
 
-// Going Live's look editor, in daylight. Your streamer stands big in the sunset stream preview while chat
-// reacts to every change; below, a white card of candy chips, colour swatches and real fabric swatches
-// (cut from the character file) with their names, so leather, sequin and holographic are easy to find.
+// Fantasy World's look editor, on parchment. Your hero stands big in the castle courtyard while the townsfolk remark
+// on every change; below, a vellum card of chips, colour swatches and real fabric swatches (cut from the character
+// file) with their names, so leather, linen and mail are easy to find.
 const categories=[{id:'Face',icon:'happy',color:C.hot},{id:'Hair',icon:'cut',color:C.grape},{id:'Outfit',icon:'shirt',color:C.sky},{id:'Accessories',icon:'diamond',color:C.sun}] as const;
 type Category=typeof categories[number]['id'];
 const names:Record<string,string>={bodyType:'Build',skinTone:'Skin tone',torsoStyle:'Body',headStyle:'Face shape & beard',eyes:'Eyes',eyebrows:'Brows',nose:'Nose',mouth:'Expression',lipColor:'Lip color',maleHairStyle:'Short & cropped',femaleHairStyle:'Long & styled',hairColor:'Hair color',sideFringe:'Side fringe',shirtStyle:'Top',femaleShirtStyle:'Top',shirtVariant:'Top fabric',femaleShirtVariant:'Top fabric',vestStyle:'Outerwear',outerwearVariant:'Outerwear fabric',frontSleeveStyle:'Sleeves',frontShoulderSleeveVariant:'Sleeve fabric',frontShortSleeveVariant:'Sleeve fabric',frontExtendedSleeveVariant:'Sleeve fabric',frontArmStyle:'Lower sleeves',frontFullSleeveVariant:'Lower sleeve fabric',frontThighStyle:'Bottoms',frontThighPantsVariant:'Trouser fabric',frontThighShortsVariant:'Shorts fabric',frontShinStyle:'Trouser length',frontShinPantsVariant:'Lower fabric',frontShinPants2Variant:'Lower fabric',shoes:'Shoes',shoeColor:'Shoe color',bootShinLength:'Boot height',waistClothingVariant:'Waist fabric',headwear:'Headwear',headwearColor:'Headwear color',necklace:'Necklace',pendant:'Pendant',jewelryColor:'Jewelry color',earrings:'Earrings',glasses:'Glasses',wristAccessory:'Wristwear'};
 const idle={id:1,sequence:0};
 const ART={height:.733,feet:.8,lean:.075};
 type Control={name:string;value:number;options:{value:number;label:string}[];appearance?:Appearance};
-/** The words around the editor. The new-game creator uses the defaults; the glam room at home passes its own. */
+/** The words around the editor. The new-game creator uses the defaults; the dressing room at home passes its own. */
 export type CustomizerCopy={eyebrow:string;title:string;cancel:string;save:string;unchanged?:string};
 const CREATE_COPY:CustomizerCopy={eyebrow:'YOUR SIGNATURE LOOK',title:'Make it yours',cancel:'Cancel',save:'Save my look'};
 
@@ -66,7 +66,7 @@ function OptionRow({control,focused,accent,onPick,onLayout}:{control:Control;foc
  </View>;
 }
 
-/** `locked` rows are hidden and kept as they are, even by Shuffle (the glam room locks build, skin tone and nose). */
+/** `locked` rows are hidden and kept as they are, even by Shuffle (the dressing room locks build, skin tone and nose). */
 export default function PlayerCustomization({appearance,onSave,onCancel,copy=CREATE_COPY,locked=[]}:{appearance:Appearance;onSave:(a:Appearance)=>void;onCancel:()=>void;copy?:CustomizerCopy;locked?:string[]}){
  const [draft,setDraft]=useState<Appearance>(()=>storyAppearance(appearance));
  const [history,setHistory]=useState<Appearance[]>([]);
@@ -116,12 +116,12 @@ export default function PlayerCustomization({appearance,onSave,onCancel,copy=CRE
       <Character appearance={{...draft,musicMode:0,talkMode:0}} action={idle} onLoadState={setLoad} style={{flex:1}}/>
       {load==='ready'&&<BodyPartPicker onSelect={selectPart} selected={selectedPart}/>}
      </View>
-     {load==='ready'&&<View pointerEvents="none" style={s.hintPill}><Ionicons name="hand-left" size={11} color={C.grape}/><Text style={s.hint}>Tap your streamer to jump to a part</Text></View>}
+     {load==='ready'&&<View pointerEvents="none" style={s.hintPill}><Ionicons name="hand-left" size={11} color={C.grape}/><Text style={s.hint}>Tap your hero to jump to a part</Text></View>}
      <Pressable accessibilityRole="button" accessibilityLabel="Shuffle look" disabled={load!=='ready'} onPressIn={()=>sound('ui-click')} onPress={shuffle} style={({pressed})=>[s.dock,{opacity:load==='ready'?1:.45,transform:[{scale:pressed?.92:1}]}]}>
-      <LinearGradient colors={['#6FD3FF',C.sky,'#5B6CFF']} start={{x:0,y:0}} end={{x:1,y:1}} style={s.dockIcon}><Ionicons name="dice" size={24} color="#fff"/></LinearGradient>
+      <LinearGradient colors={['#4A6CB0',C.sky,'#1E3770']} start={{x:0,y:0}} end={{x:1,y:1}} style={s.dockIcon}><Ionicons name="dice" size={24} color="#fff"/></LinearGradient>
       <Text style={s.dockText}>Shuffle</Text>
      </Pressable>
-     {load!=='ready'&&<View style={[StyleSheet.absoluteFill,{alignItems:'center',justifyContent:'center',gap:8,backgroundColor:'rgba(255,240,245,.6)'}]}><ActivityIndicator color={C.grape}/><Text style={s.hint}>{load==='error'?'Preview could not load. Go back and try again.':'Getting your look ready…'}</Text></View>}
+     {load!=='ready'&&<View style={[StyleSheet.absoluteFill,{alignItems:'center',justifyContent:'center',gap:8,backgroundColor:'rgba(244,236,216,.6)'}]}><ActivityIndicator color={C.grape}/><Text style={s.hint}>{load==='error'?'Preview could not load. Go back and try again.':'Getting your look ready…'}</Text></View>}
     </StreamStage>
    </View>
    {/* Options panel */}
@@ -160,25 +160,25 @@ const s=StyleSheet.create({
  dock:{position:'absolute',right:12,bottom:30,alignItems:'center',gap:3,padding:6,borderRadius:18,backgroundColor:'rgba(255,255,255,.85)'},
  dockIcon:{width:46,height:46,borderRadius:15,alignItems:'center',justifyContent:'center'},
  dockText:{fontFamily:F.caps,fontSize:10,color:C.ink},
- panel:{flex:1,minHeight:190,backgroundColor:C.card,borderRadius:26,borderWidth:1,borderColor:C.cardEdge,paddingHorizontal:10,paddingTop:10,shadowColor:'#7C5CFF',shadowOpacity:.14,shadowRadius:16,shadowOffset:{width:0,height:-2},elevation:4},
- tabs:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#F3EFFC'},
+ panel:{flex:1,minHeight:190,backgroundColor:C.card,borderRadius:26,borderWidth:1,borderColor:C.cardEdge,paddingHorizontal:10,paddingTop:10,shadowColor:'#3C2610',shadowOpacity:.14,shadowRadius:16,shadowOffset:{width:0,height:-2},elevation:4},
+ tabs:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#EFE5CF'},
  tab:{borderRadius:14,paddingVertical:7,paddingHorizontal:2,alignItems:'center',gap:2},
  tabText:{fontFamily:F.caps,color:C.ink,fontSize:11},
- subTab:{flex:1,flexDirection:'row',gap:5,minHeight:34,alignItems:'center',justifyContent:'center',borderRadius:12,borderWidth:1.5,borderColor:'#ECE7F7',backgroundColor:'#FAF8FF'},
+ subTab:{flex:1,flexDirection:'row',gap:5,minHeight:34,alignItems:'center',justifyContent:'center',borderRadius:12,borderWidth:1.5,borderColor:'#E4D9C1',backgroundColor:'#FAF8FF'},
  subTabText:{fontFamily:F.caps,fontSize:12,color:C.soft},
  row:{paddingVertical:10,paddingLeft:8,gap:9,borderRadius:16,borderWidth:1.5,borderColor:'transparent',marginTop:4},
  rowHead:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:10,paddingRight:8},
  rowLabel:{fontFamily:F.heavy,color:C.ink,fontSize:14},
  valuePill:{flexShrink:1,paddingHorizontal:9,paddingVertical:3,borderRadius:9},
  rowValue:{fontFamily:F.caps,fontSize:12},
- chip:{minHeight:38,paddingHorizontal:14,borderRadius:14,borderWidth:1.5,borderColor:'#E7E1F5',backgroundColor:'#FAF8FF',alignItems:'center',justifyContent:'center',overflow:'hidden'},
+ chip:{minHeight:38,paddingHorizontal:14,borderRadius:14,borderWidth:1.5,borderColor:'#E4D9C1',backgroundColor:'#FFFAEE',alignItems:'center',justifyContent:'center',overflow:'hidden'},
  chipText:{fontFamily:F.caps,color:C.ink,fontSize:12.5},
  swatchRing:{width:42,height:42,borderRadius:21,padding:3,borderWidth:2.5,borderColor:'transparent'},
  swatch:{flex:1,borderRadius:16,borderWidth:1,borderColor:'rgba(0,0,0,.08)'},
  fabric:{width:66,alignItems:'center',gap:4},
  fabricRing:{width:60,height:60,borderRadius:30,padding:3,borderWidth:2.5,borderColor:'transparent'},
  fabricImg:{width:49,height:49,borderRadius:25},
- fabricNone:{backgroundColor:'#F3EFFC',alignItems:'center',justifyContent:'center'},
+ fabricNone:{backgroundColor:'#EFE5CF',alignItems:'center',justifyContent:'center'},
  fabricTick:{position:'absolute',right:-2,top:-2,width:18,height:18,borderRadius:9,alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#fff'},
  fabricName:{fontFamily:F.semi,fontSize:10.5,lineHeight:13,color:C.soft,textAlign:'center'},
 });

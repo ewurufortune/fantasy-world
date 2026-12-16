@@ -12,8 +12,8 @@ import {C,CandyButton,CreatorBackdrop,StreamStage,press} from './CreatorStage';
 import type {Appearance} from './character-types';
 import type {PlayerProfile} from './character-types';
 
-// Going Live's creator, in daylight: your streamer stands in a Miami-sunset stream preview with a ring
-// light while chat reacts, then three bright cards: look, who you are, and one big button to go live.
+// Fantasy World's creator: your hero stands in the castle courtyard while the townsfolk remark on the look, then
+// three parchment cards: look, who you are, and one big button to set out.
 const genders=[{name:'Woman',mark:'♀︎'},{name:'Man',mark:'♂︎'},{name:'Nonbinary',mark:'⚧︎'}];
 const builds=[{label:'Feminine',bodyType:1,icon:'woman'},{label:'Masculine',bodyType:0,icon:'man'}] as const;
 
@@ -46,7 +46,7 @@ function Field({title,icon,color,value,placeholder,prefix,onChange,words,inputRe
  const done=!!value.trim();
  return <View style={{gap:7}}>
   <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Badge icon={icon} color={color}/><Text style={s.label}>{title}</Text>{done?<Ionicons name="checkmark-circle" size={17} color={C.lime} style={{marginLeft:'auto'}}/>:null}</View>
-  <View style={{flexDirection:'row',alignItems:'center',height:50,paddingHorizontal:14,borderRadius:15,backgroundColor:'#F6F3FF',borderWidth:2,borderColor:done?color:alert?C.live:'transparent'}}>
+  <View style={{flexDirection:'row',alignItems:'center',height:50,paddingHorizontal:14,borderRadius:15,backgroundColor:'#FFFAEE',borderWidth:2,borderColor:done?color:alert?C.live:'transparent'}}>
    {prefix?<Text style={{fontFamily:F.heavy,fontSize:17,color,marginRight:2}}>{prefix}</Text>:null}
    <TextInput ref={inputRef} returnKeyType="done" accessibilityLabel={title} value={value} maxLength={32} autoCapitalize={words?'words':'none'} autoCorrect={false} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={C.faint} style={{flex:1,height:46,color:C.ink,fontSize:17,fontFamily:F.semi}}/>
   </View>
@@ -73,11 +73,11 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
    <View style={{width:pageW,paddingHorizontal:16}}>
     {/* title sits beside the home button */}
     <View style={{height:head,justifyContent:'flex-end',alignItems:'flex-end',paddingBottom:10}}>
-     <Text style={s.eyebrow}>GOING LIVE · MIAMI</Text>
-     <Text style={s.title}>Create your streamer</Text>
+     <Text style={s.eyebrow}>FANTASY WORLD · BREE</Text>
+     <Text style={s.title}>Create your hero</Text>
     </View>
-    {/* the character, live on stream */}
-    <StreamStage beat={beat} height={panelH} topLeft={<View style={s.handlePill}><View style={s.liveDot}/><Text numberOfLines={1} style={s.handleText}>{handle?`@${handle}`:named?profile.name.trim():'LIVE'}</Text></View>}>
+    {/* the character, in the castle courtyard */}
+    <StreamStage beat={beat} height={panelH} topLeft={<View style={s.handlePill}><View style={s.liveDot}/><Text numberOfLines={1} style={s.handleText}>{named?`${profile.name.trim()}${handle?` ${handle}`:''}`:'BREE'}</Text></View>}>
      <Character appearance={appearance} action={{id:1,sequence:0}} style={{position:'absolute',width:art,height:art,left:(panelW-6-art)/2-art*ART.lean,top:floor-art*ART.feet}}/>
     </StreamStage>
     {/* 1. look */}
@@ -93,7 +93,7 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
     {/* 2. who you are */}
     <View style={[s.card,{marginTop:12,gap:16}]}>
      <Field title="Your name" icon="person" color={C.hot} value={profile.name} placeholder="Type your name" words inputRef={nameField} alert={tried&&!named} onChange={name=>{setProfile({...profile,name});}}/>
-     <Field title="Channel handle (optional)" icon="at" color={C.sky} value={profile.stageName} placeholder="yourchannel" prefix="@" onChange={v=>setProfile({...profile,stageName:v.replace(/^@+/,'')})}/>
+     <Field title="Epithet (optional)" icon="ribbon" color={C.sky} value={profile.stageName} placeholder="the Bold" onChange={v=>setProfile({...profile,stageName:v.replace(/^@+/,'')})}/>
      <View style={{gap:7}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Badge icon="sparkles" color={C.sun}/><Text style={s.label}>Goes by</Text>{profile.gender?<Ionicons name="checkmark-circle" size={17} color={C.lime} style={{marginLeft:'auto'}}/>:null}</View>
       <View accessibilityRole="radiogroup" accessibilityLabel="Goes by" style={[s.segment,tried&&!profile.gender&&{borderWidth:2,borderColor:C.live}]}>
@@ -114,8 +114,8 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
 const s=StyleSheet.create({
  eyebrow:{fontFamily:F.mono,fontSize:11,letterSpacing:2.4,color:C.live},
  title:{fontFamily:F.heavy,fontSize:27,color:C.ink,letterSpacing:-.4},
- card:{backgroundColor:C.card,borderRadius:24,padding:14,gap:12,borderWidth:1,borderColor:C.cardEdge,shadowColor:'#7C5CFF',shadowOpacity:.1,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:2},
- segment:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#F3EFFC'},
+ card:{backgroundColor:C.card,borderRadius:24,padding:14,gap:12,borderWidth:1,borderColor:C.cardEdge,shadowColor:'#3C2610',shadowOpacity:.1,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:2},
+ segment:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#EFE5CF'},
  label:{fontFamily:F.caps,fontSize:14,color:C.ink},
  handlePill:{flexDirection:'row',alignItems:'center',gap:6,backgroundColor:C.live,paddingHorizontal:10,height:26,borderRadius:9,maxWidth:190},
  liveDot:{width:7,height:7,borderRadius:4,backgroundColor:'#fff'},

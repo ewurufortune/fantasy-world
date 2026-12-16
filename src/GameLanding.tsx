@@ -13,7 +13,7 @@ type Props={appearance:Appearance;ready:boolean;created:boolean;hasCampaign:bool
 const idle={id:0,sequence:0};
 
 // Title-screen models are art-directed, independent of the saved player.
-// Each stands in front of the ring light in the castle title art (assets/ui/fantasy-world/title.webp, 1080 x 1920; scripts/blender-fantasy-world/brand.py): x and feet are art pixels.
+// Each stands on the terrace in the castle title art (assets/ui/fantasy-world/title.webp, 1080 x 1920; scripts/blender-fantasy-world/brand.py): x and feet are art pixels.
 const cast=[
  {appearance:landingLooks.male,flip:-1,x:468,feet:1560,action:idle},
  {appearance:landingLooks.female,flip:1,x:626,feet:1540,action:idle},
@@ -29,23 +29,6 @@ function MenuButton({label,primary=false,compact=false,locked=false,onPress}:{la
    {primary?<View style={s.buttonDot}/>:null}<Text style={[s.buttonText,primary&&s.primaryText]}>{label}</Text>{locked?<Text style={s.lockTag}>🔒 PREMIUM</Text>:null}
   </View>
  </Pressable>;
-}
-
-/** The stream overlay on the title: a running LIVE timecode, a viewer count, and viewfinder corners (the app icon's frame). */
-function Overlay({top}:{top:number}){
- const [t,setT]=useState(0);
- useEffect(()=>{const id=setInterval(()=>setT(x=>x+1),1000);return()=>clearInterval(id);},[]);
- const pad=(n:number)=>String(n).padStart(2,'0'),code=`${pad(Math.floor(t/3600))}:${pad(Math.floor(t/60)%60)}:${pad(t%60)}`;
- const watching=Math.floor(1204+t*7+Math.sin(t/3)*11);
- return <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
-  {(['tl','tr','bl','br'] as const).map(c=><View key={c} style={[s.corner,{[c[0]==='t'?'top':'bottom']:c[0]==='t'?top+6:14,[c[1]==='l'?'left':'right']:14,[c[0]==='t'?'borderTopWidth':'borderBottomWidth']:2,[c[1]==='l'?'borderLeftWidth':'borderRightWidth']:2}]}/>)}
-  <View style={[s.hud,{top:top+18}]}>
-   <View style={s.livePill}><View style={s.liveDot}/><Text translate={false} style={s.liveText}>LIVE</Text></View>
-   <Text translate={false} style={s.hudText}>{code}</Text>
-   <View style={{flex:1}}/>
-   <Text translate={false} style={s.hudText}>{watching.toLocaleString('en-US')} watching</Text>
-  </View>
- </View>;
 }
 
 export default function GameLanding(p:Props){
@@ -84,21 +67,20 @@ export default function GameLanding(p:Props){
     return models[i]==='error'?null:[<View key={'shadow-'+i} style={{position:'absolute',left:x-boxH*.1,top:feet-boxH*.018,width:boxH*.2,height:boxH*.035,borderRadius:boxH,backgroundColor:'rgba(0,0,0,.45)'}}/>,<Character key={`${attempt}-${i}`} onLoadState={(state,detail)=>modelLoaded(i,state,detail)} appearance={person.appearance} action={person.action} paused={complete&&reduced} style={{position:'absolute',left:x-boxH*RIG.aspect/2-person.flip*boxH*RIG.offset,top:feet-boxH*RIG.feet,height:boxH,width:boxH*RIG.aspect,transform:[{scaleX:person.flip}]}}/>];
    })}
   </View>
-  <Overlay top={insets.top}/>
   <SafeAreaView style={s.safe} pointerEvents={complete?'auto':'none'} accessibilityElementsHidden={!complete} importantForAccessibility={complete?'auto':'no-hide-descendants'}>
    <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={[s.layout,wide&&s.wide]}>
     <View style={[s.hero,wide&&s.heroWide]}>
-     <View accessibilityRole="header" accessibilityLabel="Going Live" style={s.logo}>
-      <Text translate={false} style={[s.popstar,small&&{fontSize:52,lineHeight:56}]}>Going Live</Text>
-      <Text accessible={false} translate={false} style={s.essential}>A STREAMER LIFE SIM</Text>
+     <View accessibilityRole="header" accessibilityLabel="Fantasy World" style={s.logo}>
+      <Text translate={false} style={[s.popstar,small&&{fontSize:38,lineHeight:46}]}>Fantasy World</Text>
+      <Text accessible={false} translate={false} style={s.essential}>A FANTASY LIFE SIM</Text>
      </View>
      <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.performer,{minHeight:wide?260:Math.min(small?190:260,characterHeight)}]}>
 
      </View>
     </View>
     <View style={[s.menu,wide&&s.menuWide]}>
-     {!p.ready?<ActivityIndicator color="#FF4B3A" accessibilityLabel="Loading your game"/>:<>
-      {/* Going Live is one game: Play opens your saves. Strategy and Story Mode are Essential Popstar's and stay off this menu. */}
+     {!p.ready?<ActivityIndicator color="#C8921E" accessibilityLabel="Loading your game"/>:<>
+      {/* Fantasy World is one game: Play opens your saves. */}
       <MenuButton primary compact={tight} label="Play" onPress={p.onClassic}/>
       <View style={s.utilities}>
        {[{label:'How to Play',onPress:p.onHelp},{label:'Settings',onPress:p.onSettings},{label:'New Game',onPress:p.onNew}].map(item=><Pressable key={item.label} accessibilityRole="button" onPress={item.onPress} style={({pressed})=>[s.utility,{opacity:pressed?.6:1}]}><Text style={s.utilityText}>{item.label}</Text></Pressable>)}
@@ -108,19 +90,19 @@ export default function GameLanding(p:Props){
    </ScrollView>
   </SafeAreaView>
   {!complete&&<ImageBackground source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,justifyContent:'center',alignItems:'center',gap:22,padding:28,backgroundColor:'#0E0E0F'}]} accessibilityViewIsModal>
-   <View style={{alignItems:'center'}}><Text translate={false} style={s.popstar}>Going Live</Text><Text translate={false} style={s.essential}>A STREAMER LIFE SIM</Text></View>
-   {<ActivityIndicator color="#FF4B3A" size="large" accessibilityLabel="Loading your game"/>}
+   <View style={{alignItems:'center'}}><Text translate={false} style={s.popstar}>Fantasy World</Text><Text translate={false} style={s.essential}>A FANTASY LIFE SIM</Text></View>
+   {<ActivityIndicator color="#C8921E" size="large" accessibilityLabel="Loading your game"/>}
   </ImageBackground>}
  </View>;
 }
 const s=StyleSheet.create({
  root:{flex:1,backgroundColor:'#0E0E0F'},safe:{flex:1},layout:{flexGrow:1,paddingHorizontal:26,paddingTop:44,paddingBottom:24,alignItems:'center'},wide:{flexDirection:'row',justifyContent:'center',gap:36,paddingHorizontal:40},
  hero:{flex:1,width:'100%',maxWidth:520,alignItems:'center'},heroWide:{maxWidth:500},logo:{alignItems:'center',paddingTop:14,zIndex:2},
- popstar:{fontFamily:'GLSansHeavy',fontSize:60,lineHeight:64,letterSpacing:-2.2,color:'#F3F1EC',textAlign:'center'},
+ popstar:{fontFamily:'FWDisplay',fontSize:44,lineHeight:52,letterSpacing:.5,color:'#F3F1EC',textAlign:'center'},
  essential:{fontFamily:'GLMono',fontSize:11.5,letterSpacing:3,color:'#A9A6A0',marginTop:6},
  performer:{flex:1,width:'100%',minHeight:260,maxHeight:510,alignItems:'center',justifyContent:'flex-end'},
  menu:{width:'100%',maxWidth:390,gap:10,paddingTop:8,transform:[{translateY:-6}]},menuWide:{maxWidth:340},
- button:{borderRadius:14,shadowColor:'#000',shadowOpacity:.45,shadowOffset:{width:0,height:6},shadowRadius:12,elevation:5},primary:{backgroundColor:'#FF4B3A'},secondary:{backgroundColor:'rgba(25,26,29,.94)',borderWidth:1,borderColor:'rgba(243,241,236,.14)'},
+ button:{borderRadius:14,shadowColor:'#000',shadowOpacity:.45,shadowOffset:{width:0,height:6},shadowRadius:12,elevation:5},primary:{backgroundColor:'#A8261C'},secondary:{backgroundColor:'rgba(25,26,29,.94)',borderWidth:1,borderColor:'rgba(243,241,236,.14)'},
  buttonFill:{minHeight:56,borderRadius:14,flexDirection:'row',gap:10,alignItems:'center',justifyContent:'center',paddingHorizontal:36,paddingVertical:13},
  buttonDot:{width:9,height:9,borderRadius:4.5,backgroundColor:'#FFFFFF'},
  buttonText:{fontFamily:'GLSansBold',fontSize:19,letterSpacing:-.2,color:'#F3F1EC'},primaryText:{color:'#FFFFFF'},
