@@ -88,7 +88,7 @@ export function Mail({game,act,back}:P){
 // ---------- Award ceremony (EP1 app/package/GrammyAwards.tsx), for the Grammys and every other show ----------
 export function AwardCeremony({game,act,setToast,onClose,id}:{game:any;act:P['act'];setToast:(t:string)=>void;onClose:()=>void;id:string}){
  const g=K.ceremonyView(game,id),[i,setI]=useState(0),[reveal,setReveal]=useState(false);
- const trophy=id==='grammys'?'Grammy':id==='pelicans'?'Streamer Award':'award',pelican=id==='pelicans';
+ const trophy=id==='grammys'?'Grammy':id==='pelicans'?'Tourney crown':'award',pelican=id==='pelicans';
  const mine=g.categories.filter((c:any)=>c.nominees.some((n:any)=>n.isPlayer));
  const slides=g.categories.length+2,cat=i>=1&&i<=g.categories.length?g.categories[i-1]:null;
  const finish=()=>{const won=act(x=>K.finishCeremony(x,id));if(won)setToast(won.length?`You won ${won.length} ${trophy}${won.length>1?'s':''}!${pelican?'':' Give your speech at The Grand Hall.'}`:'Better luck next year.');onClose();};

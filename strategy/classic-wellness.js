@@ -74,8 +74,9 @@ export function afterMove(s,m){
  if(PARTY_MOVES.has(m.id))raise(s,PARTY);
  if(STAGE_MOVES.has(m.id)){raise(s,STAGE);onStage(s);}
  if(YACHT_HOLIDAY.has(m.id))raise(s,-YACHT_REST);
- // Streamer Life's off-camera actions (stream-offcam.js) each take some burnout off.
- if(m.offStream&&m.ease)raise(s,-m.ease);
+ // Fantasy World's resting deeds (a soak in Winterfell's hot springs, the Houses of Healing, a day in bed) each take
+ // some weariness off, like the Linden's sessions do in Popstar.
+ if(m.ease)raise(s,-m.ease);
  if(EASES[m.id]){raise(s,-EASES[m.id]);note=SESSION_NOTES[m.id][lvl];}
  if(m.id==='wellness.vocal-rest')w.voiceSafe=s.week+VOICE_REST_WEEKS;
  if(m.id==='wellness.rehab'){const cleared=checkIn(s,'self');note=checkInNote(cleared);}

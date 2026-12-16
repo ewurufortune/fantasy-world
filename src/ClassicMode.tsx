@@ -369,7 +369,8 @@ const heard=(report:any):any[]=>[...(report?.star?.calls||[]),...(report?.star?.
 // Screens you only look at have no header row: each draws a small back arrow in its own first row.
 // Song, album, video and tour screens draw their own top bar (back arrow, money and energy) above the hero.
 const VIEW_ONLY=new Set(['mail','achievements','paths','path','releases','spotlight','chartRun','firstWeek','track','album','video','tour']);
-// Streamer Life's four tabs. Live (your streaming numbers, platform and events) takes Career's seat.
+// Fantasy World's four tabs: Home (the Realms map), Deeds (your bannermen, realm and great events), Scrolls (letters,
+// ravens and the realm halls; the route id stays 'apps') and Life.
 // Glossy jelly tab pictures rendered in Blender (scripts/blender-live/dock_icons.py).
 // Next Week's holographic gradient: pink, orange, yellow, cyan.
 const NEXT_HOLO=['#FF3DA5','#FF8A1F','#FFE53B','#3DF5FF'] as const;
@@ -383,7 +384,7 @@ function OutlinedText({text,style}:{text:string;style:any}){
  </View>;
 }
 const DOCK:Record<string,any>={home:require('../assets/live/dock/home.webp'),live:require('../assets/live/dock/live.webp'),apps:require('../assets/live/dock/apps.webp'),lifestyle:require('../assets/live/dock/life.webp'),next:require('../assets/live/dock/next.webp')};
-const TABS:{id:string;label:string;icon:string}[]=[{id:'home',label:'Home',icon:'home-outline'},{id:'live',label:'Deeds',icon:'shield-outline'},{id:'apps',label:'Apps',icon:'phone-portrait-outline'},{id:'lifestyle',label:'Life',icon:'diamond-outline'}];
+const TABS:{id:string;label:string;icon:string}[]=[{id:'home',label:'Home',icon:'home-outline'},{id:'live',label:'Deeds',icon:'shield-outline'},{id:'apps',label:'Scrolls',icon:'mail-outline'},{id:'lifestyle',label:'Life',icon:'diamond-outline'}];
 const vs=StyleSheet.create({
  card:{flexDirection:'row',alignItems:'center',gap:6,marginHorizontal:10,marginTop:4,marginBottom:8,paddingVertical:9,paddingLeft:10,paddingRight:10,borderRadius:18,backgroundColor:V.velvet,
   shadowColor:'#101828',shadowOpacity:.12,shadowRadius:12,shadowOffset:{width:0,height:4},elevation:4,zIndex:5},

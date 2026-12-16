@@ -62,11 +62,9 @@ test('no two tiles at a place share a picture', ()=>{
 
 test('places with many actions spread them over more than one room', ()=>{
  const byPlace={};
- // Off-camera actions (strategy/stream-offcam.js) take whichever room the place's streams use, so they don't count.
- const streamed=moves.filter(m=>!m.offStream);
- for(const m of streamed)(byPlace[m.place]??=new Set()).add(TILE_SHOTS[m.id].room);
+ for(const m of moves)(byPlace[m.place]??=new Set()).add(TILE_SHOTS[m.id].room);
  for(const [place,set] of Object.entries(byPlace)){
-  const n=streamed.filter(m=>m.place===place).length;
+  const n=moves.filter(m=>m.place===place).length;
   if(n>=6)assert.ok(set.size>=2,`${place}: ${n} tiles in one room`);
  }
 });

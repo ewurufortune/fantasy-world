@@ -32,7 +32,7 @@ test('combos only use moves the Rive file animates, and instruments only with mo
 });
 
 test('every deed you do on camera plays an activity', ()=>{
- const none=deeds.filter(m=>!m.offStream&&!activityFor(m.id)).map(m=>m.id);
+ const none=deeds.filter(m=>!activityFor(m.id)).map(m=>m.id);
  assert.deepEqual(none,[]);
 });
 

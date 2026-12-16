@@ -5,17 +5,16 @@ import {LinearGradient} from './RoundedLinearGradient';
 import {ViceButton,VM} from './ViceMenu';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-// Going Live's loading screen: the dimmed studio wall (art: scripts/going-live-brand-art.cjs) with the wordmark at the top
-// and a thin progress line, like an upload bar, at the bottom.
+// Fantasy World's loading screen: the castle menu backdrop with the wordmark at the top and a thin progress line at the bottom.
 export default function SceneLoading({error,onBack,readyCount=0,total=1}:{error:boolean;onBack:()=>void;readyCount?:number;total?:number}){
  const insets=useSafeAreaInsets();
  const shimmer=useRef(new Animated.Value(0)).current;
  useEffect(()=>{const loop=Animated.loop(Animated.timing(shimmer,{toValue:1,duration:1800,easing:Easing.linear,useNativeDriver:true}));if(!error)loop.start();return()=>loop.stop();},[error,shimmer]);
  const pct=Math.max(0,Math.min(100,readyCount/Math.max(1,total)*100));
  return <ImageBackground accessibilityViewIsModal source={require('../assets/ui/fantasy-world/menu-backdrop.webp')} resizeMode="cover" style={[StyleSheet.absoluteFill,{zIndex:100,backgroundColor:VM.dusk}]}>
-  <View accessibilityRole="header" accessibilityLabel="Going Live" style={{position:'absolute',top:insets.top+56,left:0,right:0,alignItems:'center'}}>
-   <Text accessible={false} translate={false} style={s.vice}>Going Live</Text>
-   <Text accessible={false} translate={false} style={s.city}>A STREAMER LIFE SIM</Text>
+  <View accessibilityRole="header" accessibilityLabel="Fantasy World" style={{position:'absolute',top:insets.top+56,left:0,right:0,alignItems:'center'}}>
+   <Text accessible={false} translate={false} style={s.vice}>Fantasy World</Text>
+   <Text accessible={false} translate={false} style={s.city}>A FANTASY LIFE SIM</Text>
   </View>
   <View style={{position:'absolute',left:28,right:28,bottom:insets.bottom+30,alignItems:'center',gap:14}}>
    <Text accessibilityRole="alert" style={s.note}>{error?'The scene couldn’t load. Please go back and try again.':'Loading…'}</Text>
@@ -28,7 +27,7 @@ export default function SceneLoading({error,onBack,readyCount=0,total=1}:{error:
  </ImageBackground>;
 }
 const s=StyleSheet.create({
- vice:{fontFamily:'GLSansHeavy',fontSize:52,lineHeight:58,letterSpacing:-2,color:VM.moon},
+ vice:{fontFamily:'FWDisplay',fontSize:40,lineHeight:48,letterSpacing:.5,color:VM.moon},
  city:{fontFamily:'GLMono',fontSize:11.5,letterSpacing:3,color:VM.mute,marginTop:4},
  note:{color:VM.moon,fontFamily:'GLMono',fontSize:12.5,textAlign:'center',lineHeight:20,letterSpacing:.6},
  track:{width:'100%',maxWidth:290,height:6,borderRadius:3,backgroundColor:'rgba(243,241,236,.14)',overflow:'hidden'},
