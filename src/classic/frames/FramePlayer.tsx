@@ -39,35 +39,11 @@ const crowd=(aspect=9/16,shot:Shot='waist'):Look=>({shot,aspect,loading:'The cro
 const board=(shot:Shot='knees'):Look=>({shot,loading:'Nailing it to the Bards’ Board…',chrome:p=><BoardFrame {...p}/>});
 const herald=(aspect=.7,shot:Shot='knees'):Look=>({shot,aspect,loading:'The herald clears his throat…',chrome:p=><HeraldFrame {...p}/>});
 const LOOKS:Record<FrameKind,Look>={
-<<<<<<< HEAD
- tiktok:{shot:'knees',aspect:9/16,loading:'Rolling…',chrome:p=><TikTokChrome {...p}/>},
- igStory:{shot:'knees',aspect:9/16,loading:'Rolling…',chrome:p=><StoryChrome {...p}/>},
- igPost:{shot:'full',loading:'Taking the shot…',chrome:p=><PostChrome {...p}/>},
- x:{shot:'knees',loading:'Posting…',chrome:p=><XChrome {...p}/>},
- youtube:{shot:'waist',aspect:.72,loading:'Loading video…',chrome:p=><YouTubeChrome {...p}/>},
- live:{shot:'waist',aspect:9/16,loading:'The bards gather…',chrome:p=><LiveChrome {...p}/>},
- fancam:{shot:'crowd',aspect:9/16,loading:'Phones up…',chrome:p=><FanCamChrome {...p}/>},
- studio:{shot:'waist',aspect:.95,loading:'Recording…',chrome:p=><StudioChrome {...p}/>},
- tv:{shot:'waist',aspect:.92,loading:'On air in 3, 2, 1…',chrome:p=><TVChrome {...p}/>},
- podcast:{shot:'waist',aspect:.9,loading:'On air…',chrome:p=><PodcastChrome {...p}/>},
- filmset:{shot:'knees',aspect:.95,loading:'Quiet on set…',chrome:p=><FilmSetChrome {...p}/>},
- commercial:{shot:'knees',aspect:1.36,max:520,loading:'Rolling…',chrome:p=><CommercialChrome {...p}/>},
- carpet:{shot:'full',aspect:.72,loading:'Arriving…',chrome:p=><CarpetChrome {...p}/>},
- magazine:{shot:'knees',aspect:.74,loading:'Lights up…',chrome:p=><MagazineChrome {...p}/>},
- paparazzi:{shot:'knees',aspect:.72,loading:'Click…',chrome:p=><PaparazziChrome {...p}/>},
- news:{shot:'waist',aspect:.78,loading:'Breaking…',chrome:p=><NewsChrome {...p}/>},
- texts:{shot:'waist',aspect:9/16,loading:'',chrome:p=><TextsChrome {...p}/>},
- mugshot:{shot:'chest',aspect:.72,loading:'Booking…',chrome:p=><MugshotChrome {...p}/>},
- sketch:{shot:'knees',aspect:1.05,max:520,loading:'Sketching…',chrome:p=><SketchChrome {...p}/>},
- billboard:{shot:'knees',aspect:.7,loading:'Going up…',chrome:p=><BillboardChrome {...p}/>},
- cctv:{shot:'full',aspect:.8,loading:'Pulling the tape…',chrome:p=><CctvChrome {...p}/>},
-=======
  tiktok:board(),igStory:crowd(9/16,'knees'),igPost:board('full'),x:board(),
  youtube:herald(.66,'waist'),live:crowd(),fancam:crowd(9/16,'crowd'),studio:herald(.7,'waist'),tv:herald(.66,'waist'),
  podcast:herald(.7,'waist'),filmset:herald(),commercial:herald(),carpet:herald(.66,'full'),magazine:herald(),
  paparazzi:herald(),news:herald(.66,'waist'),texts:{shot:'waist',aspect:9/16,loading:'',chrome:p=><LetterFrame {...p}/>},
  mugshot:herald(.7,'chest'),sketch:herald(),billboard:herald(),cctv:herald(.7,'full'),
->>>>>>> fw-deeds
 };
 const handleOf=(name:string)=>'@'+name.toLowerCase().replace(/[^a-z0-9_.]/g,'');
 function latestSong(game:any){

@@ -203,19 +203,7 @@ export function ActionTile({theme,x,shot,onPress,wide,width}:{theme:PlaceTheme;x
 /** The place's things to do as big picture tiles you swipe through: a picture, the title and what it costs. */
 /** `part` splits the grid round who's here: 'feature' is the big landscape card alone, 'rest' everything else. */
 export function ActionGrid({theme,moves,onDo,shot,title,feature,part}:{theme:PlaceTheme;moves:any[];onDo:(x:any)=>void;shot:(x:any)=>Shotlist;title?:string;feature?:(x:any)=>boolean;part?:'feature'|'rest'}){
-<<<<<<< HEAD
  // Fantasy World: one list of deeds per place, no separate off-camera row.
-=======
- // Fantasy World: the things to do away from the crowd get their own row under the deeds (strategy/stream-offcam.js).
- const off=moves.filter(x=>x.offStream);
- if(off.length){
-  const on=moves.filter(x=>!x.offStream);
-  return <>
-   {on.length?<ActionGrid theme={theme} moves={on} onDo={onDo} shot={shot} title={title} feature={feature} part={part}/>:null}
-   {part==='feature'?null:<OffCamera theme={theme} moves={off} onDo={onDo} shot={shot}/>}
-  </>;
- }
->>>>>>> fw-deeds
  const t=theme,shown=moves,{width}=useWindowDimensions();
  // A tile is a little over half the screen wide, so the next one peeks in from the right.
  const tileW=Math.round(Math.min(300,width*.6));
@@ -235,22 +223,6 @@ export function ActionGrid({theme,moves,onDo,shot,title,feature,part}:{theme:Pla
  </Section>;
 }
 
-<<<<<<< HEAD
-=======
-/** The quiet-hours row: no onlookers, no tribute; rest, training, your people, and a bigger next deed. */
-function OffCamera({theme,moves,onDo,shot}:{theme:PlaceTheme;moves:any[];onDo:(x:any)=>void;shot:(x:any)=>Shotlist}){
- const t=theme,{width}=useWindowDimensions(),tileW=Math.round(Math.min(300,width*.6));
- const sorted=[...moves.filter(x=>!x.locked&&!x.wait),...moves.filter(x=>x.locked||x.wait)];
- return <Section theme={t} title="Away from the crowd" right={<Text style={[k.small,{color:t.soft,fontFamily:F.semi}]}>No onlookers</Text>}>
-  <Text style={[k.small,{color:t.soft,marginTop:-4}]}>No bard is watching. Rest, train, see your people, and come back with stories: your next deed draws a bigger crowd.</Text>
-  <ScrollView horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={tileW+12} snapToAlignment="start"
-   style={k.rail} contentContainerStyle={k.railInner}>
-   {sorted.map(x=><ActionTile key={x.id} theme={t} x={x} shot={shot(x)} width={tileW} onPress={()=>onDo(x)}/>)}
-  </ScrollView>
- </Section>;
-}
-
->>>>>>> fw-deeds
 // ---------- opportunities: tickets waiting for you here ----------
 // Each ticket says how far off it is ("This week", "In 2 weeks"). A booking stays until you show up or it runs out;
 // only an unanswered call can be passed on. No clash warnings: the

@@ -1261,7 +1261,7 @@ function luxuryBonusText(tactic, b) {
   if (b.chance) lines.push(`${name}: +${b.chance} percentage points to success (96% maximum).`);
   if (b.people) lines.push(`${name}: ${b.people} fewer people needed (minimum 1).`);
   if (b.discount) lines.push(`${name}: ${Math.round(b.discount * 100)}% lower cost.`);
-  if (b.payout) lines.push(`${name}: ${Math.round(b.payout * 100)}% more cash on success.`);
+  if (b.payout) lines.push(`${name}: ${Math.round(b.payout * 100)}% more gold on success.`);
   if (b.days) lines.push(`${name}: ${b.days} fewer work days (minimum 1 execution day).`);
   if (b.learning) lines.push(`${name}: ${Math.round((.1 + b.learning) * 100)}% chance per member to learn a new skill or quality.`);
   if (b.fear) lines.push(`Rest: removes ${15 + b.fear} fear and restores ${18 + (b.enthusiasm || 0)} enthusiasm for the coordinator, plus the usual completion bonus.`);
