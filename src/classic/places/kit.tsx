@@ -195,15 +195,7 @@ export function ActionTile({theme,x,shot,onPress,wide,width}:{theme:PlaceTheme;x
 /** The place's things to do as big picture tiles you swipe through: a picture, the title and what it costs. */
 /** `part` splits the grid round who's here: 'feature' is the big landscape card alone, 'rest' everything else. */
 export function ActionGrid({theme,moves,onDo,shot,title,feature,part}:{theme:PlaceTheme;moves:any[];onDo:(x:any)=>void;shot:(x:any)=>Shotlist;title?:string;feature?:(x:any)=>boolean;part?:'feature'|'rest'}){
- // Streamer Life: the things to do with the phone away get their own row under the streams (strategy/stream-offcam.js).
- const off=moves.filter(x=>x.offStream);
- if(off.length){
-  const on=moves.filter(x=>!x.offStream);
-  return <>
-   {on.length?<ActionGrid theme={theme} moves={on} onDo={onDo} shot={shot} title={title} feature={feature} part={part}/>:null}
-   {part==='feature'?null:<OffCamera theme={theme} moves={off} onDo={onDo} shot={shot}/>}
-  </>;
- }
+ // Fantasy World: one list of deeds per place, no separate off-camera row.
  const t=theme,shown=moves,{width}=useWindowDimensions();
  // A tile is a little over half the screen wide, so the next one peeks in from the right.
  const tileW=Math.round(Math.min(300,width*.6));
@@ -220,19 +212,6 @@ export function ActionGrid({theme,moves,onDo,shot,title,feature,part}:{theme:Pla
    style={k.rail} contentContainerStyle={k.railInner}>
    {small.map(x=><ActionTile key={x.id} theme={t} x={x} shot={shot(x)} width={tileW} onPress={()=>onDo(x)}/>)}
   </ScrollView>:null}
- </Section>;
-}
-
-/** The off-camera row: no viewers, no tips; rest, practice, your people, and a bigger next stream. */
-function OffCamera({theme,moves,onDo,shot}:{theme:PlaceTheme;moves:any[];onDo:(x:any)=>void;shot:(x:any)=>Shotlist}){
- const t=theme,{width}=useWindowDimensions(),tileW=Math.round(Math.min(300,width*.6));
- const sorted=[...moves.filter(x=>!x.locked&&!x.wait),...moves.filter(x=>x.locked||x.wait)];
- return <Section theme={t} title="Off camera" right={<Text style={[k.small,{color:t.soft,fontWeight:'800'}]}>📵 No stream</Text>}>
-  <Text style={[k.small,{color:t.soft,marginTop:-4}]}>Put the phone away. Rest up, learn something, and come back with stories: your next stream draws more viewers.</Text>
-  <ScrollView horizontal showsHorizontalScrollIndicator={false} decelerationRate="fast" snapToInterval={tileW+12} snapToAlignment="start"
-   style={k.rail} contentContainerStyle={k.railInner}>
-   {sorted.map(x=><ActionTile key={x.id} theme={t} x={x} shot={shot(x)} width={tileW} onPress={()=>onDo(x)}/>)}
-  </ScrollView>
  </Section>;
 }
 

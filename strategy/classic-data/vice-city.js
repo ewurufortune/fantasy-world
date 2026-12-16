@@ -36,21 +36,22 @@ function opp(id,place,stat,{blurb,caller='',kit,minutes=150,names,cash=[0,0,0,0,
  return {id,city:VICE_CITY,place,stat,blurb,call,career:'',kit,caller,showMinutes:minutes,contacts:call?[]:(CONTACTS.get(id)||[]),contactLine,did,leadsTo,
   tiers:names.map((name,i)=>({name,grade:GRADES[i],xp:[{stat,amount:XP[i]}],cash:cash[i],cost:cost[i]}))};
 }
-function move(place,key,stat,name,seen,kit,{needs='',opportunities=[],restHours=24,minutes=90,cost=[0,0,0,0,0],pay=[0,0,0,0,0],followers=0,ev='',hype=0}={}){
+function move(place,key,stat,name,seen,kit,{needs='',opportunities=[],restHours=24,minutes=90,cost=[0,0,0,0,0],pay=[0,0,0,0,0],followers=0,ev='',hype=0,ease=0}={}){
  return {id:`vc.${place}.${key}`,city:VICE_CITY,place,stat,name,seen,kit,needs,opportunities,restHours,minutes,cost,pay,
-  ...(followers?{followers}:{}),...(ev?{ev}:{}),...(hype?{hype}:{})};
+  ...(followers?{followers}:{}),...(ev?{ev}:{}),...(hype?{hype}:{}),...(ease?{ease}:{})};
 }
 const o=(id,chance)=>({id,chance});
 
 // ---------- actions at the places every city has ----------
 export const VICE_MOVES=[
  // Your room at The Prancing Pony
- move('home','window','celebrity','Lean out of your window over the inn yard and talk to whoever passes','talk to passers-by from your window','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-guest',.1),o('sl-collab',.1),o('vc-hang-out',.08)]}),
+ move('home','window','celebrity','Hear out the Bree folk who come to your window and settle their quarrels','settle Bree’s quarrels from your window','sitdown',{minutes:90,restHours:10,opportunities:[o('sl-guest',.1),o('sl-collab',.1),o('vc-hang-out',.08)]}),
  move('home','sharpen','starQuality','Sharpen and oil your blade while the yard watches','sharpen your blade in the inn yard','extra',{minutes:60,restHours:10,opportunities:[o('sl-fight',.1),o('sl-showmatch',.06)]}),
- move('home','cook','starQuality','Cook a coney stew in the Pony’s kitchen for the whole common room','cook stew for the common room','extra',{minutes:90,restHours:12,cost:[10,30,100,300,800],opportunities:[o('sl-brand',.1),o('vc-hang-out',.06)]}),
- move('home','maps','fame','Spread your maps on the table and plan a route nobody has ridden','plan a new route over your maps','interview',{minutes:120,restHours:12,opportunities:[o('sl-trip',.12),o('sl-speedrun',.06),o('sl-creator-group',.05)]}),
+ move('home','cook','celebrity','Cook a coney stew in the Pony’s kitchen for the whole common room','cook stew for the common room','extra',{minutes:90,restHours:12,cost:[10,30,100,300,800],opportunities:[o('sl-brand',.1),o('vc-hang-out',.06)]}),
+ move('home','maps','starQuality','Spread your maps on the table and plan a route nobody has ridden','plan a new route over your maps','interview',{minutes:120,restHours:12,opportunities:[o('sl-trip',.12),o('sl-speedrun',.06),o('sl-creator-group',.05)]}),
  move('home','tales-with','celebrity','Swap tales by your fire with {with}','swap tales by the fire with {with}','party',{needs:'friend',minutes:120,restHours:12,opportunities:[o('sl-collab',.15),o('vc-hang-out',.12)]}),
- move('home','vigil','fame','Hold a night-long vigil with your door open to anyone','hold a night-long vigil','hype',{minutes:300,restHours:72,followers:1000,opportunities:[o('sl-brand',.15),o('sl-guest',.12),o('sl-frontpage',.08),o('sl-charity',.08)]}),
+ move('home','vigil','fame','Keep open house all night for anyone in Bree who wants to meet you','keep open house all night','hype',{minutes:300,restHours:72,followers:1000,opportunities:[o('sl-brand',.15),o('sl-guest',.12),o('sl-frontpage',.08),o('sl-charity',.08)]}),
+ move('home','sleep','starQuality','Sleep a whole day in your room while Barliman keeps the yard quiet','sleep a whole day over the inn yard','rest',{minutes:120,restHours:48,ease:14}),
  move('home','gifts','fame','Open the gifts the great houses keep sending you','open the great houses’ gifts','pose',{minutes:60,restHours:24,followers:25000,opportunities:[o('sl-brand',.2),o('sl-merch',.1),o('sl-early-access',.08),o('sl-adread',.05)]}),
  // The Chameleon (Dandelion's cabaret, Novigrad)
  move('club','cabaret','celebrity','Take a front table at The Chameleon and stay for every act','spend the night at The Chameleon','party',{restHours:12,cost:[20,100,500,2000,8000],opportunities:[o('sl-house-party',.15),o('vc-date',.08),o('vc-hang-out',.1)]}),
@@ -66,7 +67,7 @@ export const VICE_MOVES=[
  move('events','host-feast','fame','Pay for a feast in the pavilions for five hundred of your bannermen','throw a feast at the Tourney Grounds','party',{minutes:180,restHours:48,cost:[1000,5000,20000,60000,150000],followers:100000,opportunities:[o('sl-meetup',.15),o('sl-brand',.12)]}),
  // Your ship at the Grey Havens (late game)
  move('yacht','sail-out','celebrity','Sail out past the Havens with your whole company','sail out from the Grey Havens','party',{needs:'entourage',restHours:24,cost:[1000,4000,15000,50000,120000],followers:250000,opportunities:[o('sl-house-party',.15),o('sl-brand',.12)]}),
- move('yacht','dolphins','starQuality','Race the dolphins from the bow at full sail','race dolphins from the bow','hype',{minutes:60,restHours:16,followers:250000,opportunities:[o('sl-challenge',.15)]}),
+ move('yacht','dolphins','starQuality','Learn to sail the elven ship from Círdan’s mariners','learn to sail from Círdan’s mariners','hype',{minutes:60,restHours:16,followers:250000,opportunities:[o('sl-challenge',.15)]}),
  // The Gold Cloaks' barracks
  move('police','explain','starQuality','Explain to the Gold Cloaks why you were on the roof of the Sept','explain yourself to the Gold Cloaks','interview',{minutes:45,restHours:24,hype:1.6,opportunities:[o('sl-podcast',.12),o('sl-talkshow',.06)]}),
  move('police','bail','celebrity','Pay the fine for {with}, who started a brawl in Flea Bottom','pay the fine for {with}','sitdown',{needs:'friend',minutes:60,opportunities:[o('vc-hang-out',.15)]}),

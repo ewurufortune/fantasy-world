@@ -15,7 +15,6 @@ import {internals as I} from './classic.js';
 import {mail} from './classic-career.js';
 import {VICE_PEOPLE} from './classic-data/vice-city.js';
 import {godModeAccess,GOD_FOLLOWERS} from './classic-premium.js';
-import {takeFresh} from './stream-offcam.js';
 import * as Moments from './stream-moments.js';
 
 // `subPay` is what one sworn bannerman tithes you a week after the crown's cut. Westeros has the biggest crowds but the
@@ -222,10 +221,6 @@ function applyRisk(s,risk,r,rec){
 /** Edition of an event (1 the first year, 2 the next...). Every year it's back it's bigger. */
 export const eventEdition=(s,id)=>ensureStream(s).events[id]?.edition||1;
 /** Called by classic-star.js after an action in Miami: the action went out live. */
-// Time off camera (stream-offcam.js) gives you something to talk about: the next stream after it draws more.
-const freshFrom=s=>takeFresh(ensureStream(s),s.week);
-const FRESH_LINES=['Everyone wants to know where you disappeared to. {pct} more onlookers than usual.','You tell the crowd what happened at {from}. Nobody leaves. {pct} more onlookers.','You look rested and the crowd can tell. {pct} more onlookers stay to watch.'];
-const freshLine=(s,f)=>FRESH_LINES[ensureStream(s).streams%FRESH_LINES.length].replace('{pct}',`${Math.round(f.boost*100)}%`).replace('{from}',f.from||'the inn');
 export function streamMove(s,m,info){
  const edition=m.ev&&!EVENTS.get(m.ev)?.awards?eventEdition(s,m.ev):1;
  const wildness=m.hype||KIT_HYPE[m.kit]||1;
@@ -233,10 +228,8 @@ export function streamMove(s,m,info){
  const risk=riskRoll(s,wildness);
  let r=rollStream(s,{tier:info.tier||0,hype});
  if(risk.viral)r=scaleStream(r,{viewers:1.5,followers:3});
- const fresh=freshFrom(s);if(fresh)r=scaleStream(r,{viewers:1+fresh.boost,followers:1+fresh.boost/2});
  const peakBefore=ensureStream(s).peak;
  const rec=record(s,r,info.title||m.name,{kind:m.ev?'event':'move',place:m.place,id:m.id,wild:wildness>=1.2});
- if(fresh)rec.notes.unshift(freshLine(s,fresh));
  if(risk.viral)rec.viral=true;
  applyRisk(s,risk,r,rec);
  // Sometimes something awkward happens live and you have to answer it, one way or the other (stream-moments.js).
@@ -254,9 +247,7 @@ export function streamMove(s,m,info){
 export function streamOffer(s,o,tier,title,outcome=null){
  let r=rollStream(s,{tier:tier||0,hype:1.5});
  if(outcome)r=scaleStream(r,{viewers:outcome.viewers||1,followers:outcome.followers||1});
- const fresh=freshFrom(s);if(fresh)r=scaleStream(r,{viewers:1+fresh.boost,followers:1+fresh.boost/2});
  const rec=record(s,r,title||o?.id||'',{kind:'offer',charity:!!outcome?.charity});
- if(fresh)rec.notes.unshift(freshLine(s,fresh));
  if(outcome?.text)rec.notes.unshift(outcome.text);
  return rec;
 }

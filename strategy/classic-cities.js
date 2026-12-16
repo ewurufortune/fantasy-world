@@ -11,7 +11,6 @@
 
 import {featureOn} from './classic-path-log.js';
 import {STREAM_CITIES} from './stream-cities/index.js';
-import {attachOffcam} from './stream-offcam.js';
 
 const GRADES=['D','C','B','A','S'];
 const XP=[40,90,180,320,500];
@@ -205,82 +204,94 @@ const NEWYORK=[
 // the cold north and east, Middle-earth across the middle, the Wizarding World in the north-west glens, the Witcher's
 // Continent in the east and Narnia on the south-west coast. Their buildings are drawn in the map render at the same
 // `at` spots. Every action here is a deed the bards carry (classic-stream.js). `followers` (bannermen) opens one later.
-function sm(place,key,stat,name,seen,kit,opts={}){const {followers=0,hype=0,...rest}=opts;return {...move(place,key,stat,name,seen,kit,rest),...(followers?{followers}:{}),...(hype?{hype}:{})};}
+// Like Popstar's places, every deed is something a hero would really do to get on: Fame comes from feats done in front
+// of a crowd (bounties, contracts, songs, bouts), Celebrity from being received and seen by the great and the good,
+// Star quality from training under a named master. Some pay a wage or a purse (`pay`), the way busking and the tip jar
+// do in Popstar, training costs coin (`cost`), and a few let you rest (`ease` takes weariness off, classic-wellness.js).
+function sm(place,key,stat,name,seen,kit,opts={}){const {followers=0,hype=0,ease=0,...rest}=opts;return {...move(place,key,stat,name,seen,kit,rest),...(followers?{followers}:{}),...(hype?{hype}:{}),...(ease?{ease}:{})};}
 const op=(id,chance)=>({id,chance});
 const VICECITY=[
  {id:'winterfell',name:'Winterfell',icon:'🐺',color:'#7d8a96',at:[950,280],like:'events',room:'fw-winterfell',
   blurb:'The Starks’ grey castle in the North: the Great Hall with its long tables, the training yard, the godswood’s white heart tree and the hot springs that keep the walls warm.',
-  moves:[sm('winterfell','yard','starQuality','Spar in the training yard while Jon Snow calls your mistakes','spar in the Winterfell yard','stormoff',{minutes:90,restHours:12,opportunities:[op('sl-fight',.15),op('sl-collab',.08)]}),
-   sm('winterfell','great-hall','celebrity','Tell your best tale at the Great Hall’s high table','tell tales in the Great Hall','interview',{minutes:120,restHours:24,opportunities:[op('sl-guest',.12),op('sl-podcast',.1),op('vc-intro',.06)]}),
-   sm('winterfell','direwolf','fame','Walk Ghost through the Wolfswood and let the crowd follow','walk a direwolf through the Wolfswood','extra',{minutes:60,restHours:24,followers:5000,hype:1.3,opportunities:[op('sl-challenge',.12),op('sl-meetup',.08)]}),
-   sm('winterfell','feast-with','celebrity','Share the Stark feast with {with} by the fire','feast at Winterfell with {with}','party',{needs:'friend',minutes:120,restHours:12,opportunities:[op('vc-hang-out',.15),op('sl-house-party',.08)]})]},
+  moves:[sm('winterfell','yard','starQuality','Drill swordwork in the training yard under Ser Rodrik Cassel','drill swordwork with Ser Rodrik in the Winterfell yard','stormoff',{minutes:90,restHours:12,opportunities:[op('sl-fight',.15),op('sl-collab',.08)]}),
+   sm('winterfell','great-hall','celebrity','Earn a seat at Lord Stark’s high table and tell your best tale','tell your best tale at Lord Stark’s high table','interview',{minutes:120,restHours:24,opportunities:[op('sl-guest',.12),op('sl-podcast',.1),op('vc-intro',.06)]}),
+   sm('winterfell','wolf-bounty','fame','Hunt the wolf pack raiding Winter Town’s flocks for Lord Stark’s bounty','hunt the wolves raiding Winter Town for the bounty','stormoff',{minutes:120,restHours:24,hype:1.3,pay:[30,120,400,1200,3000],opportunities:[op('sl-challenge',.12),op('sl-meetup',.08),op('sl-contract',.05)]}),
+   sm('winterfell','feast-with','celebrity','Share the Stark feast with {with} by the fire','feast at Winterfell with {with}','party',{needs:'friend',minutes:120,restHours:12,opportunities:[op('vc-hang-out',.15),op('sl-house-party',.08)]}),
+   sm('winterfell','springs','starQuality','Soak your bruises in the hot springs under the castle','soak your bruises in the Winterfell hot springs','rest',{minutes:120,restHours:48,ease:14})]},
  {id:'castleblack',name:'Castle Black',icon:'🧊',color:'#9fb7c9',at:[900,90],like:'label',room:'fw-castleblack',
   blurb:'The Night’s Watch fortress at the foot of the Wall: seven hundred feet of ice, the winch cage, the ravens in the maester’s tower and a mess hall that never runs out of stew.',
-  moves:[sm('castleblack','ride-cage','fame','Ride the winch cage to the top of the Wall and wave at the North','ride the cage up the Wall','hype',{minutes:60,restHours:24,hype:1.4,opportunities:[op('sl-challenge',.14),op('sl-trip',.06)]}),
-   sm('castleblack','range','starQuality','Range beyond the Wall with Tormund and come back with a story','range beyond the Wall','extra',{minutes:180,restHours:48,followers:10000,hype:1.6,opportunities:[op('sl-fight',.14),op('sl-creator-group',.06)]}),
-   sm('castleblack','mess-hall','celebrity','Arm-wrestle the brothers in the mess hall','arm-wrestle the Night’s Watch','party',{minutes:60,restHours:12,opportunities:[op('sl-house-party',.1),op('vc-hang-out',.08)]})]},
+  moves:[sm('castleblack','range','fame','Range beyond the Wall with Tormund and bring back proof for the Lord Commander','range beyond the Wall with Tormund','extra',{minutes:180,restHours:48,followers:10000,hype:1.6,opportunities:[op('sl-fight',.14),op('sl-creator-group',.08),op('sl-frontpage',.05)]}),
+   sm('castleblack','ride-cage','fame','Stand a night’s watch on top of the Wall for a black brother’s wage','stand the night watch on top of the Wall','sitdown',{minutes:120,restHours:12,pay:[20,80,250,800,2000],opportunities:[op('sl-challenge',.1),op('sl-creator-group',.05)]}),
+   sm('castleblack','drill','starQuality','Drill with Ser Alliser Thorne’s recruits until he stops shouting at you','drill with Ser Alliser’s recruits','stormoff',{minutes:90,restHours:12,opportunities:[op('sl-fight',.12),op('sl-showmatch',.06)]}),
+   sm('castleblack','mess-hall','celebrity','Arm-wrestle the brothers in the mess hall and win their respect','arm-wrestle the Night’s Watch','party',{minutes:60,restHours:12,opportunities:[op('sl-house-party',.1),op('vc-hang-out',.08)]})]},
  {id:'kingslanding',name:'King’s Landing',icon:'👑',color:'#b23a2e',at:[1300,560],like:'events',room:'fw-kingslanding',
   blurb:'The capital on Blackwater Bay: the Red Keep on Aegon’s High Hill, the dome of the Great Sept of Baelor, Flea Bottom’s pot shops and the forges on the Street of Steel.',
-  moves:[sm('kingslanding','street-of-steel','starQuality','Have a blade made on the Street of Steel and test it in the square','test a new blade on the Street of Steel','stormoff',{minutes:90,restHours:24,cost:[50,200,800,3000,10000],opportunities:[op('sl-merch',.12),op('sl-fight',.08)]}),
+  moves:[sm('kingslanding','syrio','starQuality','Take water-dancing lessons from Syrio Forel in the Red Keep','take water-dancing lessons from Syrio Forel','extra',{minutes:90,restHours:24,cost:[20,80,300,1000,3000],opportunities:[op('sl-fight',.12),op('sl-showmatch',.1)]}),
+   sm('kingslanding','street-of-steel','starQuality','Commission a blade from Tobho Mott on the Street of Steel and learn its weight','have Tobho Mott forge you a blade','stormoff',{minutes:90,restHours:72,cost:[50,200,800,3000,10000],opportunities:[op('sl-merch',.12),op('sl-fight',.08)]}),
    sm('kingslanding','flea-bottom','celebrity','Buy a bowl of brown for everyone in Flea Bottom','feed Flea Bottom','extra',{minutes:60,restHours:24,cost:[20,80,300,1000,3000],opportunities:[op('sl-charity',.12),op('sl-meetup',.1)]}),
    sm('kingslanding','throne-room','fame','Kneel before the Iron Throne and be named before the court','be named before the Iron Throne','entrance',{minutes:60,restHours:168,followers:50000,opportunities:[op('sl-contract',.14),op('sl-frontpage',.1),op('sl-talkshow',.08)]}),
    sm('kingslanding','sept-with','starQuality','Light candles in the Great Sept of Baelor with {with}','light candles in the Sept with {with}','rest',{needs:'partner',minutes:60,restHours:24,opportunities:[op('vc-date',.12)]})]},
  {id:'minastirith',name:'Minas Tirith',icon:'🏰',color:'#e8e2d0',at:[960,860],like:'events',room:'fw-minastirith',
   blurb:'The White City of Gondor: seven walled circles climbing the mountain, the Citadel at the top, the White Tree in the fountain court and the beacon on Amon Dîn across the plain.',
-  moves:[sm('minastirith','guard','starQuality','Stand a watch with the Guard of the Citadel by the White Tree','stand guard by the White Tree','sitdown',{minutes:120,restHours:12,opportunities:[op('sl-contract',.08),op('sl-collab',.08)]}),
-   sm('minastirith','climb','fame','Race from the Great Gate to the Citadel through all seven circles','race up the seven circles','hype',{minutes:60,restHours:24,hype:1.3,opportunities:[op('sl-speedrun',.12),op('sl-challenge',.1)]}),
-   sm('minastirith','pelennor','celebrity','Ride out on the Pelennor Fields with Éowyn’s Rohirrim','ride the Pelennor with the Rohirrim','entrance',{minutes:120,restHours:48,followers:25000,opportunities:[op('sl-car',.14),op('sl-fight',.08)]}),
-   sm('minastirith','houses-of-healing','starQuality','Sit with the wounded in the Houses of Healing and read to them','read to the wounded in the Houses of Healing','sitdown',{minutes:90,restHours:24,opportunities:[op('sl-charity',.14),op('sl-book',.04)]})]},
+  moves:[sm('minastirith','guard','fame','Stand a paid watch at the Citadel gate with Beregond of the Guard','stand a watch at the Citadel gate with Beregond','sitdown',{minutes:120,restHours:12,pay:[25,100,300,900,2500],opportunities:[op('sl-contract',.1),op('sl-collab',.06)]}),
+   sm('minastirith','climb','fame','Race from the Great Gate to the Citadel while the city cheers you up all seven circles','race up the seven circles','hype',{minutes:60,restHours:24,hype:1.3,opportunities:[op('sl-speedrun',.12),op('sl-challenge',.1)]}),
+   sm('minastirith','pelennor','celebrity','Ride out on the Pelennor Fields at Éowyn’s side with the Rohirrim','ride the Pelennor with Éowyn and the Rohirrim','entrance',{minutes:120,restHours:48,followers:25000,opportunities:[op('sl-car',.14),op('sl-fight',.08)]}),
+   sm('minastirith','archives','starQuality','Study the old battle maps in the Citadel archives with the loremaster','study the battle maps in the Citadel archives','interview',{minutes:120,restHours:24,opportunities:[op('sl-documentary',.08),op('sl-book',.06)]}),
+   sm('minastirith','houses-of-healing','starQuality','Let Ioreth and the healers mend your wounds in the Houses of Healing','let Ioreth mend your wounds in the Houses of Healing','rest',{minutes:120,restHours:48,cost:[10,40,150,500,1500],ease:18,opportunities:[op('sl-charity',.08)]})]},
  {id:'rivendell',name:'Rivendell',icon:'🌿',color:'#6fae8a',at:[730,520],like:'events',room:'fw-rivendell',
   blurb:'Elrond’s house in the hidden valley of Imladris: waterfalls on every side, the Hall of Fire where the elves sing all night, the great library and the terrace where councils sit.',
-  moves:[sm('rivendell','hall-of-fire','celebrity','Sing a verse in the Hall of Fire and see if the elves join in','sing in the Hall of Fire','interview',{minutes:120,restHours:24,opportunities:[op('sl-podcast',.12),op('sl-guest',.1)]}),
+  moves:[sm('rivendell','hall-of-fire','fame','Sing a verse you wrote yourself in the Hall of Fire for the elves of Imladris','sing your own verse in the Hall of Fire','interview',{minutes:120,restHours:24,opportunities:[op('sl-podcast',.12),op('sl-guest',.1)]}),
    sm('rivendell','lessons','starQuality','Take archery lessons from Legolas on the lower terrace','learn archery from Legolas','extra',{minutes:90,restHours:12,opportunities:[op('sl-showmatch',.12),op('sl-collab',.06)]}),
+   sm('rivendell','library','starQuality','Study the old wars with Elrond in his library','study the old wars with Elrond','interview',{minutes:120,restHours:24,followers:1000,opportunities:[op('sl-book',.08),op('sl-documentary',.06)]}),
    sm('rivendell','reforge','fame','Ask Elrond’s smiths to reforge your blade and name it','have your blade reforged in Rivendell','present',{minutes:90,restHours:168,followers:100000,cost:[1000,4000,15000,50000,120000],opportunities:[op('sl-early-access',.15),op('sl-frontpage',.08)]}),
    sm('rivendell','falls-with','starQuality','Watch the falls by moonlight with {with}','watch the Rivendell falls with {with}','rest',{needs:'partner',minutes:60,restHours:24,opportunities:[op('vc-date',.12)]})]},
  {id:'hobbiton',name:'Hobbiton',icon:'🍄',color:'#8cb54b',at:[250,640],like:'club',room:'fw-hobbiton',
   blurb:'The Shire village under the Hill: Bag End’s green door, the Party Tree in its field, the mill on the Water and the Green Dragon in Bywater with its round windows lit.',
-  moves:[sm('hobbiton','green-dragon','celebrity','Stand on a table at the Green Dragon and sing the drinking song','sing on a table at the Green Dragon','dance',{minutes:90,restHours:12,opportunities:[op('sl-house-party',.12),op('vc-hang-out',.1)]}),
+  moves:[sm('hobbiton','green-dragon','fame','Sing for your supper on a table at the Green Dragon','sing for your supper at the Green Dragon','dance',{minutes:90,restHours:12,pay:[10,40,120,350,900],opportunities:[op('sl-house-party',.12),op('vc-hang-out',.1)]}),
    sm('hobbiton','pumpkin','fame','Enter the Shire’s giant pumpkin contest against Samwise','enter the giant pumpkin contest','pose',{minutes:60,restHours:24,cost:[10,30,80,200,500],opportunities:[op('sl-challenge',.12),op('sl-meetup',.08)]}),
-   sm('hobbiton','bag-end','starQuality','Have tea at Bag End and hear Frodo read from the Red Book','have tea at Bag End','sitdown',{minutes:90,restHours:24,followers:1000,opportunities:[op('sl-book',.1),op('sl-guest',.08)]}),
+   sm('hobbiton','bag-end','starQuality','Help Frodo copy out the Red Book at Bag End and learn the old tales','copy out the Red Book with Frodo','sitdown',{minutes:90,restHours:24,followers:1000,opportunities:[op('sl-book',.1),op('sl-guest',.08)]}),
    sm('hobbiton','party-with','celebrity','Dance in the Party Field with {with}','dance in the Party Field with {with}','dance',{needs:'friend',minutes:60,restHours:12,opportunities:[op('vc-hang-out',.15),op('vc-date',.06)]})]},
  {id:'bree',name:'Bree',icon:'🍺',color:'#b5874a',at:[470,620],like:'club',room:'fw-bree',
   blurb:'The crossroads town where the East Road meets the Greenway: thatched roofs, the West Gate, and The Prancing Pony, where Barliman Butterbur pours and Rangers sit in the dark corner.',
   moves:[sm('bree','taproom','celebrity','Buy a round in the Prancing Pony’s common room and tell your story','tell your story in the Prancing Pony','party',{minutes:90,restHours:10,cost:[10,40,150,600,2000],opportunities:[op('vc-intro',.1),op('sl-guest',.08),op('vc-hang-out',.08)]}),
-   sm('bree','notice-board','fame','Take a bounty off the board by the West Gate','take a bounty from the West Gate board','stormoff',{minutes:120,restHours:24,opportunities:[op('sl-fight',.12),op('sl-trip',.08),op('sl-collab',.08)]}),
-   sm('bree','ranger','starQuality','Ask the Ranger in the corner to teach you the Wild','learn the Wild from a Ranger','extra',{minutes:120,restHours:24,followers:5000,opportunities:[op('sl-creator-group',.08),op('sl-speedrun',.08)]})]},
+   sm('bree','notice-board','fame','Take a bounty off the board by the West Gate and bring it in','take a bounty from the West Gate board','stormoff',{minutes:120,restHours:24,pay:[25,100,350,1000,2500],opportunities:[op('sl-fight',.12),op('sl-trip',.08),op('sl-collab',.08)]}),
+   sm('bree','caravan','fame','Ride guard on Thorin’s Dwarf caravan from Bree to the Blue Mountains for its wage','guard a Dwarf caravan to the Blue Mountains','extra',{minutes:180,restHours:24,pay:[40,150,450,1300,3200],opportunities:[op('sl-trip',.12),op('sl-collab',.06)]}),
+   sm('bree','ranger','starQuality','Learn tracking from Halbarad the Ranger in the Pony’s dark corner','learn tracking from Halbarad','extra',{minutes:120,restHours:24,followers:5000,opportunities:[op('sl-creator-group',.08),op('sl-speedrun',.08)]})]},
  {id:'hogwarts',name:'Hogwarts',icon:'🪄',color:'#5b4a8a',at:[300,170],like:'events',room:'fw-hogwarts',
   blurb:'The castle on the loch: the Great Hall’s floating candles, moving staircases, the Defence Against the Dark Arts classroom, the greenhouses and the Quidditch pitch beyond the lake.',
-  moves:[sm('hogwarts','guest-lecture','starQuality','Give a guest lecture in Defence Against the Dark Arts','give a guest lecture at Hogwarts','present',{minutes:90,restHours:72,followers:10000,opportunities:[op('sl-talkshow',.12),op('sl-book',.08)]}),
-   sm('hogwarts','broom','fame','Try out a Firebolt on the Quidditch pitch and try not to fall off','fly a broom over the Quidditch pitch','hype',{minutes:60,restHours:24,hype:1.4,opportunities:[op('sl-football',.15),op('sl-challenge',.08)]}),
-   sm('hogwarts','great-hall','celebrity','Eat at the staff table in the Great Hall under the floating candles','dine in the Great Hall','sitdown',{minutes:90,restHours:24,opportunities:[op('sl-guest',.1),op('vc-intro',.06)]}),
-   sm('hogwarts','hagrid','starQuality','Help Hagrid feed the Hippogriffs and remember to bow first','feed Hippogriffs with Hagrid','extra',{minutes:60,restHours:12,opportunities:[op('sl-car',.1),op('sl-challenge',.06)]})]},
+  moves:[sm('hogwarts','guest-lecture','fame','Give a guest lecture in Defence Against the Dark Arts on the monsters you’ve fought','give a guest lecture at Hogwarts','present',{minutes:90,restHours:72,followers:10000,opportunities:[op('sl-talkshow',.12),op('sl-book',.08)]}),
+   sm('hogwarts','broom','starQuality','Train on a Firebolt with Madam Hooch over the Quidditch pitch','train on a Firebolt with Madam Hooch','hype',{minutes:60,restHours:24,hype:1.4,opportunities:[op('sl-football',.15),op('sl-challenge',.08)]}),
+   sm('hogwarts','great-hall','celebrity','Dine at the staff table as Professor McGonagall’s guest','dine at the staff table with McGonagall','sitdown',{minutes:90,restHours:24,opportunities:[op('sl-guest',.1),op('vc-intro',.06)]}),
+   sm('hogwarts','hagrid','starQuality','Help Hagrid teach Care of Magical Creatures, and remember to bow to the Hippogriffs','help Hagrid teach Care of Magical Creatures','extra',{minutes:60,restHours:12,opportunities:[op('sl-car',.1),op('sl-challenge',.06)]})]},
  {id:'hogsmeade',name:'Hogsmeade',icon:'🍬',color:'#c96d4b',at:[470,250],like:'club',room:'fw-hogsmeade',
   blurb:'The only all-wizard village in Britain, under snow: The Three Broomsticks, Honeydukes, Weasleys’ Wizard Wheezes, Ollivanders’ branch shop and the Shrieking Shack on the hill.',
-  moves:[sm('hogsmeade','broomsticks','celebrity','Hold court at The Three Broomsticks over butterbeer','hold court at The Three Broomsticks','party',{minutes:90,restHours:10,cost:[5,15,50,150,400],opportunities:[op('sl-house-party',.12),op('vc-intro',.08),op('vc-hang-out',.08)]}),
+  moves:[sm('hogsmeade','broomsticks','celebrity','Hold court at The Three Broomsticks while Madam Rosmerta pours','hold court at The Three Broomsticks','party',{minutes:90,restHours:10,cost:[5,15,50,150,400],opportunities:[op('sl-house-party',.12),op('vc-intro',.08),op('vc-hang-out',.08)]}),
    sm('hogsmeade','wand','starQuality','Let a wand choose you at Ollivanders','have a wand choose you','present',{minutes:60,restHours:168,cost:[70,70,70,70,70],opportunities:[op('sl-early-access',.12)]}),
-   sm('hogsmeade','wheezes','fame','Test every new product at Weasleys’ Wizard Wheezes with George','test products at Weasleys’ Wizard Wheezes','hype',{minutes:60,restHours:24,hype:1.4,opportunities:[op('sl-adread',.1),op('sl-merch',.1),op('sl-challenge',.08)]}),
+   sm('hogsmeade','wheezes','fame','Show off George Weasley’s new products to the crowd outside Weasleys’ Wizard Wheezes','show off George’s new products on the high street','hype',{minutes:60,restHours:24,hype:1.4,pay:[15,60,200,600,1500],opportunities:[op('sl-adread',.1),op('sl-merch',.1),op('sl-challenge',.08)]}),
    sm('hogsmeade','shack-with','starQuality','Dare {with} up to the Shrieking Shack after dark','go up to the Shrieking Shack with {with}','flirt',{needs:'partner',minutes:60,restHours:24,opportunities:[op('vc-date',.12)]})]},
  {id:'novigrad',name:'Novigrad',icon:'⚓',color:'#5a7aa8',at:[1720,420],like:'events',room:'fw-novigrad',
   blurb:'The free city on the Pontar delta: Hierarch Square and its fountain, the harbour full of Skellige longships, the Temple Isle and the Rosemary and Thyme on Glory Lane.',
-  moves:[sm('novigrad','notice-board','fame','Take a monster contract off the Hierarch Square notice board','take a monster contract in Novigrad','stormoff',{minutes:120,restHours:24,hype:1.3,opportunities:[op('sl-fight',.14),op('sl-collab',.08)]}),
-   sm('novigrad','harbour','celebrity','Swap stories with Skellige sailors on the harbour wall','swap stories on the Novigrad harbour','sitdown',{minutes:60,restHours:12,opportunities:[op('sl-trip',.12),op('sl-raid-train',.08),op('sl-rp-server',.05),op('vc-hang-out',.08)]}),
-   sm('novigrad','fistfight','starQuality','Win a bare-knuckle bout in the Bits for the crowd','win a bare-knuckle bout in the Bits','stormoff',{minutes:60,restHours:24,followers:5000,opportunities:[op('sl-fight',.16),op('sl-showmatch',.08)]}),
+  moves:[sm('novigrad','notice-board','fame','Take a monster contract off the Hierarch Square notice board and collect the reward','take a monster contract in Novigrad','stormoff',{minutes:120,restHours:24,hype:1.3,pay:[35,140,450,1300,3500],opportunities:[op('sl-fight',.14),op('sl-collab',.08)]}),
+   sm('novigrad','fistfight','fame','Fight a bare-knuckle bout in the Bits for the purse and the crowd','fight a bare-knuckle bout in the Bits','stormoff',{minutes:60,restHours:24,followers:5000,pay:[30,120,400,1200,3000],opportunities:[op('sl-fight',.16),op('sl-showmatch',.08)]}),
+   sm('novigrad','harbour','celebrity','Drink with the Skellige crews on the harbour wall and win their captain’s ear','win over the Skellige crews on the harbour','sitdown',{minutes:60,restHours:12,opportunities:[op('sl-trip',.12),op('sl-raid-train',.08),op('sl-rp-server',.05),op('vc-hang-out',.08)]}),
    sm('novigrad','square-with','celebrity','Buy roses from Maera’s stall and walk the square with {with}','walk Hierarch Square with {with}','flirt',{needs:'partner',minutes:60,restHours:24,opportunities:[op('vc-date',.12)]})]},
  {id:'kaermorhen',name:'Kaer Morhen',icon:'⚔️',color:'#6d6a63',at:[1780,180],like:'label',room:'fw-kaermorhen',
   blurb:'The witchers’ ruined keep in the Blue Mountains: the Gauntlet’s swinging pendulums, the cracked courtyard, the great hall with its one long table and Vesemir’s kitchen.',
   moves:[sm('kaermorhen','gauntlet','starQuality','Run the Gauntlet while Vesemir times you','run the Gauntlet at Kaer Morhen','hype',{minutes:90,restHours:24,opportunities:[op('sl-speedrun',.12),op('sl-fight',.1)]}),
-   sm('kaermorhen','spar','fame','Spar with Geralt in the courtyard and last three rounds','spar with Geralt of Rivia','stormoff',{minutes:60,restHours:24,followers:25000,hype:1.5,opportunities:[op('sl-fight',.2),op('sl-creator-group',.06)]}),
+   sm('kaermorhen','spar','starQuality','Spar with Geralt in the courtyard and last three rounds','spar with Geralt of Rivia','stormoff',{minutes:60,restHours:24,followers:25000,hype:1.5,opportunities:[op('sl-fight',.2),op('sl-creator-group',.06)]}),
+   sm('kaermorhen','contract','fame','Ride out with Lambert on a griffin contract for the Kaedweni villages','take a griffin contract with Lambert','stormoff',{minutes:180,restHours:48,followers:10000,hype:1.4,pay:[60,240,800,2400,6000],opportunities:[op('sl-fight',.14),op('sl-collab',.1)]}),
    sm('kaermorhen','winter-with','celebrity','Winter at the keep with {with} and the witchers','winter at Kaer Morhen with {with}','party',{needs:'friend',minutes:120,restHours:24,opportunities:[op('vc-hang-out',.15),op('sl-collab',.08)]})]},
  {id:'cairparavel',name:'Cair Paravel',icon:'🦁',color:'#d9a441',at:[420,1040],like:'events',room:'fw-cairparavel',
   blurb:'Narnia’s castle by the sea at the mouth of the Great River: the four thrones in the great hall, peacock feathers on the doors, mermaids singing in the bay below.',
-  moves:[sm('cairparavel','court','starQuality','Plead a case before the four thrones and let King Edmund judge it','plead a case at Cair Paravel','interview',{minutes:90,restHours:48,opportunities:[op('sl-talkshow',.12),op('sl-contract',.06),op('sl-platform-offer',.05)]}),
+  moves:[sm('cairparavel','court','celebrity','Plead the fauns’ case before the four thrones and let King Edmund judge it','plead the fauns’ case at Cair Paravel','interview',{minutes:90,restHours:48,opportunities:[op('sl-talkshow',.12),op('sl-contract',.06),op('sl-platform-offer',.05)]}),
    sm('cairparavel','sail','fame','Sail the Dawn Treader round the bay with King Caspian','sail the Dawn Treader with Caspian','entrance',{minutes:120,restHours:48,followers:50000,opportunities:[op('sl-trip',.15),op('sl-car',.08)]}),
-   sm('cairparavel','archery','celebrity','Shoot against Queen Susan on the castle lawn','shoot against Queen Susan','extra',{minutes:60,restHours:12,opportunities:[op('sl-showmatch',.14),op('sl-collab',.06)]})]},
+   sm('cairparavel','archery','starQuality','Train at the butts with Queen Susan on the castle lawn','train at archery with Queen Susan','extra',{minutes:60,restHours:12,opportunities:[op('sl-showmatch',.14),op('sl-collab',.06)]})]},
  {id:'lanternwaste',name:'The Lantern Waste',icon:'🏮',color:'#cfe3ea',at:[200,900],like:'club',room:'fw-lanternwaste',
   blurb:'The snowy wood around the lamp-post, where Lucy first came through the wardrobe: Mr. Tumnus’s cave in the rocks, the beavers’ dam and the long path south to the Stone Table.',
-  moves:[sm('lanternwaste','lamp-post','celebrity','Meet whoever comes through the wood at the lamp-post','wait by the lamp-post','pose',{minutes:60,restHours:10,opportunities:[op('sl-meetup',.12),op('vc-intro',.08)]}),
+  moves:[sm('lanternwaste','lamp-post','fame','Guide lost travellers from the lamp-post to Cair Paravel for the Beavers’ fee','guide travellers from the lamp-post to Cair Paravel','extra',{minutes:120,restHours:12,pay:[15,60,200,600,1500],opportunities:[op('sl-meetup',.12),op('vc-intro',.08)]}),
    sm('lanternwaste','snowball','fame','Start a snowball war between the fauns and the dwarfs','start a snowball war','hype',{minutes:60,restHours:12,hype:1.3,opportunities:[op('sl-challenge',.14),op('sl-collab',.06)]}),
-   sm('lanternwaste','stone-table','starQuality','Walk all night to the Stone Table and stand where Aslan stood','walk to the Stone Table','extra',{minutes:240,restHours:72,followers:25000,opportunities:[op('sl-documentary',.1),op('sl-book',.06)]})]},
+   sm('lanternwaste','tumnus','celebrity','Take tea with Mr. Tumnus and meet every Narnian he knows','take tea with Mr. Tumnus and his friends','sitdown',{minutes:90,restHours:12,opportunities:[op('vc-intro',.1),op('vc-hang-out',.08)]}),
+   sm('lanternwaste','stone-table','fame','Hold the road to the Stone Table against the White Witch’s wolves','hold the road to the Stone Table','stormoff',{minutes:240,restHours:72,followers:25000,hype:1.5,opportunities:[op('sl-documentary',.1),op('sl-book',.06)]})]},
  {id:'mountdoom',name:'Mount Doom',icon:'🌋',color:'#8a2b1d',at:[1260,1000],like:'label',room:'fw-mountdoom',
   blurb:'Orodruin in the plateau of Gorgoroth: ash plains, the long road spiralling up the cone, and the Sammath Naur glowing red at the top. Few go. Fewer come back to tell it.',
   moves:[sm('mountdoom','ash-road','starQuality','Climb the ash road up Mount Doom as far as you dare','climb the road up Mount Doom','hype',{minutes:240,restHours:168,followers:1000000,hype:2,opportunities:[op('sl-documentary',.15),op('sl-frontpage',.12),op('sl-book',.1)]}),
@@ -431,8 +442,6 @@ export function cityText(cityId,text){
 }
 
 // ---------- unique places ----------
-// Streamer Life: each streamer-world place also has things to do with the phone away (stream-offcam.js).
-attachOffcam(CITIES);
 /** Every city's own places, each knowing its city, with x and y set to its pin. */
 export const UNIQUE_PLACES=CITIES.flatMap(c=>(c.unique||[]).map(p=>({...p,city:c.id,x:p.at[0],y:p.at[1]})));
 const UNIQUE=new Map(UNIQUE_PLACES.map(p=>[p.id,p]));
