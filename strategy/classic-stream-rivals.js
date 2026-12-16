@@ -42,7 +42,7 @@ export function startRival(s,reason='callout',who=null){
  const p=who||pickRival(s);if(!p)return null;
  const line=CALLOUTS[Math.floor(liveRoll(s,'callout')*CALLOUTS.length)].replace('{name}',p.name);
  st.rival={id:p.id,name:p.name,platform:p.platform,status:'callout',since:s.week,reason,said:line};
- mail(s,p.name,`${p.name} called you out`,`${line}${REASONS[reason]?` It started ${REASONS[reason]}.`:''} Answer them, offer to make peace, or let it go: it’s on the Deeds tab.`);
+ mail(s,p.name,`${p.name} called you out`,`${line}${REASONS[reason]?` It started ${REASONS[reason]}.`:''} Answer them, offer to make peace, or let it go: it’s on the Feats tab.`);
  return st.rival;
 }
 
@@ -138,7 +138,7 @@ export function rivalWeek(s,result){
   }
  }else if(total>=RIVAL_AT&&!(st.rivalCool>s.week)&&unit(`${s.rng>>>0}:${s.week}:rival`)<.22){
   const started=startRival(s,'callout');
-  if(started){news.push(`${started.name} called you out. Answer them on the Deeds tab.`);moments.push({type:'callout',id:started.id,name:started.name,platform:started.platform||null,said:started.said,reason:started.reason,line:news.at(-1),subject:`${started.name} called you out`});}
+  if(started){news.push(`${started.name} called you out. Answer them on the Feats tab.`);moments.push({type:'callout',id:started.id,name:started.name,platform:started.platform||null,said:started.said,reason:started.reason,line:news.at(-1),subject:`${started.name} called you out`});}
  }
  // Allies send their bannermen your way now and then.
  for(const id of st.allies||[]){
