@@ -9,7 +9,7 @@ import {STREAM_CITIES} from '../strategy/stream-cities/index.js';
 import {VICE_MOVES} from '../strategy/classic-data/vice-city.js';
 
 const unique=[...CITIES.find(c=>c.id==='vicecity').unique,...STREAM_CITIES.flatMap(c=>c.unique)].flatMap(p=>(p.moves||[]).map(m=>({...m,place:p.id})));
-const moves=[...unique,...VICE_MOVES].filter(m=>!m.offStream);
+const moves=[...unique,...VICE_MOVES];
 const game=(followers,week=3)=>({week,star:{city:'vicecity'},stream:{streams:week*4,followers:{twitch:followers,youtube:0}}});
 const result=(m,platform='twitch')=>({kind:'move',id:m.id,kit:m.kit,seen:m.seen,place:m.place,stream:{viewers:500,platform}});
 

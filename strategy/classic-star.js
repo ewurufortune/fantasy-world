@@ -33,7 +33,6 @@ import * as Legacy from './classic-legacy.js';
 import * as Ev from './classic-event.js';
 import {SPEECH_MOVES,pendingSpeech,giveSpeech} from './classic-award-shows.js';
 import * as Wellness from './classic-wellness.js';
-import * as Offcam from './stream-offcam.js';
 import {SOCIAL_OPPS,SERIES_OPPS} from './classic-data/social-posts.js';
 import * as Socials from './classic-socials.js';
 import * as Features from './classic-features.js';
@@ -77,7 +76,7 @@ export const isHere=(s,id)=>placeInCity(cityOf(s).id,id);
 // Actions and opportunities: 2.5's, plus every city's own.
 // The arena's moves happen inside its event this week (classic-event.js); Headline a show is retired, but stays in
 // MOVES so calls and storylines from old saves still read.
-const ALL_MOVES=[...Ev.markEventMoves(STAR.moves),...Ev.NEW_EVENT_MOVES,...NEW_PROMO_MOVES,...CITY_MOVES,...VICE_MOVES,...Offcam.HOME_OFFCAM];
+const ALL_MOVES=[...Ev.markEventMoves(STAR.moves),...Ev.NEW_EVENT_MOVES,...NEW_PROMO_MOVES,...CITY_MOVES,...VICE_MOVES];
 const MOVES=new Map(ALL_MOVES.map(m=>[m.id,m]));
 const ACTIONS=new Map(STAR.actions.map(a=>[a.id,a]));
 // The love-life calls (the wedding, clique nights, your partner's date plans) come from classic-data/love.js.
@@ -532,7 +531,7 @@ export function moveInfo(s,m){
  const wait=cooldownLeft(s,`loc:${m.id}`);
  const speech=SPEECH_MOVES.has(m.id)?pendingSpeech(s):null;
  const title=speech?`${m.id==='events.speech'?'Accept':'Give a moving speech for'} your ${speech.trophy} (${speech.short})`:m.event?eventWords(s,withName(m.name,m.needs,comp?.name),song):withName(m.name,m.needs,comp?.name);
- return {...m,title,song:song?.name||null,songId:song?.id||null,promo:Promo.promoFor(s,m.id,song?.id)||(isVice(HERE)?Push.pushFor(s,m.id):null),energy:energyFor(m.minutes),xp:Math.round(STAR.locationXp[own]*(m.xpMul||1)),cost:standingCost(m.cost[tier],m.pay[tier],gradeRank(artistGrade(s)),tier),pay:standingPay(m.pay[tier],gradeRank(artistGrade(s)),tier),tier,boosted:tier>own,locked,wait};
+ return {...m,title,song:song?.name||null,songId:song?.id||null,promo:Promo.promoFor(s,m.id,song?.id)||(isVice(HERE)?Push.pushFor(s,m.id):null),energy:energyFor(m.minutes),xp:STAR.locationXp[own],cost:standingCost(m.cost[tier],m.pay[tier],gradeRank(artistGrade(s)),tier),pay:standingPay(m.pay[tier],gradeRank(artistGrade(s)),tier),tier,boosted:tier>own,locked,wait};
 }
 /** The actions on a place's screen. The arena's happen inside its event instead (eventMoves). */
 // An acceptance speech needs something to accept: it only shows up in the weeks after you win an award.
@@ -670,8 +669,7 @@ export function doMove(s,id,at){
  const levelUps=addXp(s,{[m.stat]:info.xp});
  st.cooldowns[`loc:${id}`]=s.week+moveRestWeeks(restWeeks(m.restHours),info.tier,info.pay);st.done[`loc:${id}`]=(st.done[`loc:${id}`]||0)+1;
  // Someone always notices when you have nothing lined up, and never more than one move in a row goes unseen.
- // Off camera (stream-offcam.js) nobody's watching: no calls come from it.
- const roll=I.rng(s),unseen=isPrivate(m.place)||!!m.offStream;
+ const roll=I.rng(s),unseen=isPrivate(m.place);
  // In Miami the odds are higher, lean away from what's already on your list, and most offers come in person (see VICE_ACTION_ODDS).
  const vice=isVice(HERE),faceRoom=!vice||inPersonThisWeek(s)<VICE_IN_PERSON_PER_WEEK;
  const list=vice?freshOpportunities(s,m.opportunities):m.opportunities,odds=vice?luck*VICE_ACTION_ODDS:luck;
@@ -693,17 +691,14 @@ export function doMove(s,id,at){
  // What can go wrong: messy moves, parties and cheating, random events, and the storylines that follow from what you do.
  Drama.afterMove(s,m,comp?.name);Stories.afterMove(s,id);
  // Burnout, and what the Linden's people (or The Lantern's) say about it (classic-wellness.js).
- const burntBefore=Wellness.burnout(s);
  const note=Wellness.afterMove(s,m);
  // Promo actions land on what you're promoting (classic-promo.js).
  // In Vice City they push your operation instead (classic-op-push.js).
  const promo=Promo.applyPromo(s,id,info.songId)||(isVice(HERE)?Push.applyPush(s,id):null);
  // In Miami the action went out live (classic-stream.js): viewers, followers, clips and tips.
- // Off camera nothing goes out: instead it eases burnout and your next stream draws more (stream-offcam.js).
- if(isVice(HERE)&&!m.offStream)Deals.notePractice(s,id);
- const stream=isVice(HERE)&&!m.offStream?Stream.streamMove(s,m,info):null;
- const offcam=m.offStream?{kind:m.offKind,lines:Offcam.offcamLines(m,{eased:Math.max(0,Math.round(burntBefore-Wellness.burnout(s))),boost:Offcam.addFresh(Stream.ensureStream(s),m,s.week,m.place==='home'?'home':place(m.place)?.name),pick:s.week+(st.done[`loc:${id}`]||0)})}:null;
- return {kind:'move',promo,stream,...(offcam?{offcam}:{}),id,place:m.place,title:info.title,seen:withName(m.seen,m.needs,comp?.name),kit:m.kit,stat:m.stat,xp:info.xp,energy:info.energy,cost:info.cost,pay:info.pay+fee,fee,event:m.event?happeningAt(s,m.place):null,song:info.song,levelUps,offer,watched,called:!!called,with:comp?.name||null,withId:comp?.id||null,...(note?{note}:{})};
+ if(isVice(HERE))Deals.notePractice(s,id);
+ const stream=isVice(HERE)?Stream.streamMove(s,m,info):null;
+ return {kind:'move',promo,stream,id,place:m.place,title:info.title,seen:withName(m.seen,m.needs,comp?.name),kit:m.kit,stat:m.stat,xp:info.xp,energy:info.energy,cost:info.cost,pay:info.pay+fee,fee,event:m.event?happeningAt(s,m.place):null,song:info.song,levelUps,offer,watched,called:!!called,with:comp?.name||null,withId:comp?.id||null,...(note?{note}:{})};
 }
 
 // ---- career actions (the stats panel) ----
