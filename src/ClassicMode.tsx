@@ -307,7 +307,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
    {VIEW_ONLY.has(route.name)||(root&&route.name!=='home')?null:<View style={[vs.card,route.name==='home'&&vs.cardFloat]}>
     <Pressable accessibilityRole="button" accessibilityLabel={root?'Main menu':'Back'} hitSlop={8} onPress={()=>{tapHaptic();(root?onBack:back)();}} style={({pressed})=>[vs.round,pressed&&{opacity:.6}]}>{root?<Ionicons name="grid-outline" size={16} color={V.moon}/>:<Ionicons name="chevron-back" size={18} color={V.moon}/>}</Pressable>
     <View style={{flex:1}}><Text numberOfLines={1} style={vs.brand}>{`${st.name}, ${st.age}`}</Text><Text numberOfLines={1} style={vs.date}>{weekLabel(game,game.week)}</Text></View>
-    <Pressable accessibilityRole="button" accessibilityLabel={`${st.money<0?`In debt by ${usd(-st.money)}`:`Money ${usd(st.money)}`}. Open the Career Mode store`} onPress={openStore} style={({pressed})=>[vs.chip,{backgroundColor:st.money<0?'#FCE8E4':'#E8F6EE'},pressed&&{opacity:.7}]}><Text style={[vs.chipText,{color:st.money<0?V.pink:V.amber}]}>{st.money<0?`-$${short(-st.money)}`:`$${short(st.money)}`}</Text></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={`${st.money<0?`In debt by ${usd(-st.money)}`:`Money ${usd(st.money)}`}. Open the store`} onPress={openStore} style={({pressed})=>[vs.chip,{backgroundColor:st.money<0?'#F3D9CF':'#F1E3BC'},pressed&&{opacity:.7}]}><Text style={[vs.chipText,{color:st.money<0?V.pink:V.amber}]}>{st.money<0?`-${short(-st.money)} gold`:`${short(st.money)} gold`}</Text></Pressable>
     <Pressable accessibilityRole="button" accessibilityLabel={`Tier ${star.tierName}. Open your star stats`} onPress={()=>{tapHaptic();if(route.name!=='star')go({name:'star'});}} style={({pressed})=>[vs.chip,pressed&&{opacity:.7}]}><Text style={vs.chipText}>★ {star.boosted?star.playGrade:star.grade}</Text>{star.boosted?<Text accessibilityLabel={`Boosted for ${star.boostWeeks} more week${star.boostWeeks>1?'s':''}`} style={[vs.chipText,{fontSize:10}]}>{star.boostWeeks}w</Text>:null}</Pressable>
     <View style={vs.chip} accessible accessibilityLabel={`Energy ${st.energy} of ${st.maxEnergy}`}><Ionicons name="flash" size={10} color={V.cyan}/><Text style={vs.chipText}>{st.energy}</Text></View>
    </View>}
@@ -372,8 +372,8 @@ const VIEW_ONLY=new Set(['mail','achievements','paths','path','releases','spotli
 // Fantasy World's four tabs: Home (the Realms map), Deeds (your bannermen, realm and great events), Scrolls (letters,
 // ravens and the realm halls; the route id stays 'apps') and Life.
 // Glossy jelly tab pictures rendered in Blender (scripts/blender-live/dock_icons.py).
-// Next Week's holographic gradient: pink, orange, yellow, cyan.
-const NEXT_HOLO=['#FF3DA5','#FF8A1F','#FFE53B','#3DF5FF'] as const;
+// Next Week: a gilded seal, burnished gold into deep lapis.
+const NEXT_HOLO=['#F2D27A','#C9962E','#8A5A12','#2D4F94'] as const;
 // React Native has no text stroke, so the outline is the same words in black drawn behind, nudged in eight
 // directions: a solid edge on web, iOS and Android alike.
 const OUTLINE=1.5,OUTLINE_AT=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]].map(([x,y])=>({x:x*OUTLINE,y:y*OUTLINE}));

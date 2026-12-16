@@ -49,11 +49,11 @@ import {MapEdgeHints,type MapHint} from './MapEdgeHints';
 
 // Classic's home: the city map. Pins are the places from Essential Popstar 2.5; tap one for what you can do there.
 const ST:any=Star;
-export const PLACE_ICON:Record<string,string>={label:'💿',arena:'🏟️',studio:'🎙️',club:'🪩',events:'✨',backlot:'🎬',yacht:'🛥️',jet:'🛩️',police:'🚓',court:'⚖️',home:'🏠'};
+export const PLACE_ICON:Record<string,string>={label:'💿',arena:'🏟️',studio:'🎙️',club:'🎻',events:'🏇',backlot:'🎬',yacht:'⛵',jet:'🛩️',police:'🛡️',court:'⚖️',home:'🛏️'};
 const PLACE_COLOR:Record<string,string>={label:'#e2558f',arena:'#7a4fd6',studio:'#2f8ce0',club:'#c23fd1',events:'#d8a028',backlot:'#e0722f',yacht:'#1aa6b7',jet:'#5872a8',police:'#3557a8',court:'#8a6a4a',home:'#3fa36b'};
 // A city's own places carry their own icon and colour.
 const iconOf=(p:any)=>p?.icon||PLACE_ICON[p?.id]||'📍',colorOf=(p:any)=>p?.color||PLACE_COLOR[p?.id]||'#7a6a8a';
-export const STAT_ICON:Record<string,string>={fame:'📣',celebrity:'📸',starQuality:'✨'};
+export const STAT_ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
 const W=ST.STAR.map.width,H=ST.STAR.map.height;
 export {celebLook};
@@ -211,7 +211,7 @@ export function CityHome({game,act,go,setToast,appearance,name,extra,hold,onMapS
   {k?<MapEdgeHints hints={stableHints} k={k} w={size.w} h={size.h} view={view} subscribe={subscribe} still={still} onGo={goTo}/>:null}
   <View pointerEvents="box-none" style={m.overlayTop}>{extra}</View>
   <View pointerEvents="box-none" style={m.overlayBottom}>
-   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();setOffers(true);}} style={({pressed})=>[m.fab,list.length||show?.live?m.fabHot:null,{opacity:pressed?.85:1}]}><Text style={m.fabText}>☎  Opportunities{list.length+(show?.live?1:0)?`  ·  ${list.length+(show?.live?1:0)}`:''}</Text></Pressable>
+   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();setOffers(true);}} style={({pressed})=>[m.fab,list.length||show?.live?m.fabHot:null,{opacity:pressed?.85:1}]}><Text style={m.fabText}>📜  Opportunities{list.length+(show?.live?1:0)?`  ·  ${list.length+(show?.live?1:0)}`:''}</Text></Pressable>
   </View>
   <View pointerEvents="box-none" style={m.zoomColumn}>
     <Pressable accessibilityRole="button" accessibilityLabel="Zoom out" disabled={zoom<=1} onPress={()=>zoomTo(zoom-.5)} style={[m.zoom,zoom<=1&&{opacity:.45}]}><Text style={m.zoomText}>−</Text></Pressable>

@@ -84,7 +84,7 @@ export function PlaceDrama({game,act,pl,setToast}:{game:any;act:Act;pl:string;se
   {pl==='court'?<View style={{gap:6}}>
    <Text style={d.section}>⚖️ Your cases</Text>
    {cases.length?cases.map((c:any)=><View key={c.key} style={d.card}>
-    <Text style={s.cardTitle}>{c.kind==='civil'?`${c.plaintiff} v. you`:`The State v. you`}</Text>
+    <Text style={s.cardTitle}>{c.kind==='civil'?`${c.plaintiff} v. you`:`The Crown v. you`}</Text>
     <Text style={s.caption}>{c.kind==='civil'?`Claim ${usd(c.claim)}`:c.charge} · {c.live?'in session this week':'court next week'}{c.lawyer?` · your advocate is on it`:''}</Text>
     <View style={[s.row,{flexWrap:'wrap',gap:6}]}>
      <GameButton compact selected disabled={!c.live||!!barred} label="Face the judge ⚡15" onPress={()=>act(g=>D.hearing(g,c.key,'court'))}/>
@@ -94,7 +94,7 @@ export function PlaceDrama({game,act,pl,setToast}:{game:any;act:Act;pl:string;se
    </View>):<Text style={s.caption}>No charges before the Small Council. Keep it that way.</Text>}
   </View>:null}
   {pl==='police'&&(dr.jail||dr.service)?<View style={{gap:6}}>
-   <Text style={d.section}>🚓 The station</Text>
+   <Text style={d.section}>🛡️ The Gold Cloaks' Barracks</Text>
    {dr.jail?<View style={d.card}>
     <Text style={s.cardTitle}>🔒 You're in the Gold Cloaks’ cells</Text>
     <Text style={s.caption}>Pay the Gold Cloaks your bail, or sit it out: that takes the rest of the week's energy.</Text>
