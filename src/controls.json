@@ -2928,6 +2928,10 @@
       {
         "value": 16,
         "label": "Riverrun Quilted Gambeson"
+      },
+      {
+        "value": 17,
+        "label": "Castle Black Bearskin"
       }
     ]
   },

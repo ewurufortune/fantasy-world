@@ -5,7 +5,8 @@
 // tex: linen | wool | velvet | leather | brocade. trimKind: plain | brocade | embroidery | fur | leather.
 // neck: laced | v | buttoned. capelet: a hood down with a short cape over the shoulders (the gugel), dag = dagged edge.
 // sleeve (forearm, past the arm's outline): full | trumpet | wide | angel | bag | quilted.
-// upper (upper arm): puff (slashed) | billow (bishop sleeve gathered at the elbow) | padded (gambeson rolls).
+// upper (upper arm): puff (slashed) | billow (bishop sleeve gathered at the elbow) | padded (gambeson rolls) | fur
+// (the bearskin carried over the shoulder). mantle: true (fur collar) | 'bearskin' (heavy shaggy mantle). baldric: strap colour.
 // coat: an open coat or robe over the garment in `inner`: open [half-width at neck, waist, hem], hem, edge band
 // (trimKind, fur). cloak: a cloak hanging behind the body {base, lining, hem, fur, brooch}. quilt: gambeson channels.
 // belt: rope | leather | gold | sash, hang: pouch, knife, scroll, keys. hem: skirt length (560 knee, 566 longest).
@@ -52,6 +53,11 @@ export const GARMENTS=[
   inner:{tex:'leather',base:'#6b4a2e',light:'rgba(255,220,180,.5)',dark:'rgba(15,8,2,.8)',fold:'rgba(0,0,0,.25)',trim:'#3a2616',trimKind:'leather',neck:'buttoned',hem:540}},
  {id:'riverrun-gambeson',name:'Riverrun Quilted Gambeson',tex:'linen',base:'#b7a27c',light:'rgba(255,245,220,.8)',dark:'rgba(80,60,30,.8)',fold:'rgba(70,50,20,.2)',
   trim:'#3c5a8a',trimKind:'plain',quilt:true,upper:'padded',sleeve:'quilted',cuffKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#3a2414',hang:[{kind:'pouch',at:.3}],hem:520},
+ // The Lord Commander's look at Castle Black: a heavy bearskin over the shoulders and upper arms, a black leather
+ // jerkin with a baldric, and a black wool cloak to the ankles.
+ {id:'castle-black-bearskin',name:'Castle Black Bearskin',tex:'leather',base:'#1c1815',light:'rgba(220,200,180,.35)',dark:'rgba(0,0,0,.85)',fold:'rgba(0,0,0,.35)',
+  trim:'#0e0c0a',trimKind:'leather',cuffKind:'leather',neck:'laced',lace:'#050505',baldric:'#2b1e15',belt:'leather',beltColor:'#120c08',hang:[{kind:'knife',at:.84}],hem:560,
+  mantle:'bearskin',upper:'fur',cloak:{base:'#121114',light:'rgba(140,140,150,.35)',dark:'rgba(0,0,0,.9)',lining:'#0a0a0b',hem:700,heavy:true}},
 ];
 export const BOOTS=[
  {id:'riding-brown',name:'Brown riding boots',base:'#5a3a22',top:.04,cuff:.14,cuffShade:.1},
