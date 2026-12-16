@@ -4,7 +4,7 @@
 // ONLY=<regex> repaints just the matching pictures. Needs Playwright and Python with Pillow (WebP in and out).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const os=require('os');const {execFileSync}=require('child_process');
 const repo=path.resolve(__dirname,'../../..');const out=path.join(repo,'assets/character/garb');
-const BOX={torso:[-30,-10,270,430],torsoF:[-30,-10,270,430],skirt:[-80,4,330,380],cloak:[-110,40,420,720],pelvis:[-6,-6,176,147]};
+const BOX={torso:[-30,-10,270,430],torsoF:[-30,-10,270,430],skirt:[-80,4,330,500],cloak:[-110,40,420,760],pelvis:[-6,-6,176,147]};
 // WebP <-> PNG through Pillow: lossy colour at quality 90 with exact, lossless alpha so outlines stay crisp.
 const webp=(src,dst)=>execFileSync('python3',['-I','-c','import sys;from PIL import Image;i=Image.open(sys.argv[1]);i.save(sys.argv[2],"WEBP",quality=90,method=6,exact=True,alpha_quality=100) if sys.argv[2].endswith(".webp") else i.save(sys.argv[2])',src,dst]);
 (async()=>{
