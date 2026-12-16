@@ -75,6 +75,13 @@ function previewSetup(s:any,setup:string|null){
    stops:['heart-tree','narsil','white-tree'],at:0,visits:[]},done:[],choice:null,shrines:[]};
   if(has('pilgrim-done')){for(let i=0;i<3;i++){C.nextWeek(s);s.feats.choice=null;}C.nextWeek(s);}
  }
+ // ?setup=feast (invitations out, 3 weeks to go) · feast-night (the feast is next week, everyone comes) · feast-done (after it)
+ if(has('feast')||has('feast-night')||has('feast-done')){
+  const team={cook:'vc_hot-pie',steward:'vc_varys',minstrel:'vc_dandelion'};
+  s.feats={plan:{kind:'feast',key:`feast-preview-${s.week}`,name:'The Feast in the Great Hall of Winterfell',patron:null,team,week:s.week+(has('feast')?3:1),entered:s.week,readiness:has('feast')?20:180,drills:2,did:{},fee:150,
+   hall:'great-hall',guests:['vc_sansa','vc_tyrion','vc_arya','vc_brienne','vc_samwell','vc_davos'],honour:'vc_sansa',force:has('feast')?undefined:'all'},done:[],choice:null,shrines:[]};
+  if(has('feast-done')){C.nextWeek(s);s.feats.choice=null;C.nextWeek(s);}
+ }
  if(has('night'))for(let i=0;i<2;i++){const id='sl-meetup',o={key:s.star.nextOffer++,id,tier:i,from:'preview',place:S.opportunity(id).place,expires:s.week+1,booked:true};Ca.dateOffer(o,s.week,5);s.star.offers.push(o);}
 }
 /** Seeds save slot 5 with the sample, then hands over to the real Classic screen. */

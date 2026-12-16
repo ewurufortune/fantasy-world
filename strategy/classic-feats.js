@@ -18,7 +18,7 @@ import {internals as I} from './classic.js';
 import {mail} from './classic-career.js';
 import {audience,hypeMult} from './classic-market.js';
 import * as Star from './classic-star.js';
-import {guestFacts} from './classic-love.js';
+import {guestFacts,guestChance} from './classic-love.js';
 
 export const SCHEDULE={min:1,max:6,announceWeeks:3,announceBonus:20};
 export const SIZE={small:15,medium:30,big:60};
@@ -54,7 +54,30 @@ export const FEATS={
    {id:'chronicler',name:'Chronicler',choices:['vc_bilbo','vc_samwell','vc_frodo'],share:5,perk:'Half a star more on the Rating'},
   ],
   fee:[60,300,1500,7000,30000],purse:[300,1500,7500,40000,150000]},
+ // A feast is Popstar's party: you are the host. You hire the hall and the household; the guests are the prize.
+ feast:{id:'feast',name:'Your Grand Feast',verb:'Host a Grand Feast',where:'your hall',place:'events',
+  patrons:[],patronShare:0,
+  roles:[
+   {id:'cook',name:'Cook',choices:['vc_hot-pie','vc_samwise','vc_rosmerta'],share:0,perk:'Cooking deeds count double while you prepare'},
+   {id:'steward',name:'Steward',choices:['vc_butterbur','vc_varys','vc_tumnus'],share:0,perk:'+5% on every guest’s odds of coming'},
+   {id:'minstrel',name:'Minstrel',choices:['vc_dandelion','vc_priscilla','vc_pippin'],share:0,perk:'A bigger first week of Talk'},
+  ],
+  // Each of the household is paid a wage instead of a share; the hall's hire is the entry fee.
+  wage:[40,200,1000,5000,20000],fee:[150,800,4000,20000,80000],purse:[0,0,0,0,0]},
 };
+/** The halls you can hire, with the crowd each pulls (+12% on those guests' odds) and its hire against the tier fee. */
+export const HALLS=[
+ {id:'party-field',name:'The Party Field',where:'Hobbiton',place:'hobbiton',feast:'The Feast on the Party Field',pull:null,all:.04,hire:.6,line:'Lanterns in the party tree, room for everyone'},
+ {id:'great-hall',name:'The Great Hall',where:'Winterfell',place:'winterfell',feast:'The Feast in the Great Hall of Winterfell',pull:'westeros',hire:1,line:'Westeros comes to Winterfell'},
+ {id:'hall-of-fire',name:'The Hall of Fire',where:'Rivendell',place:'rivendell',feast:'The Feast in the Hall of Fire',pull:'middleearth',hire:1.2,line:'Elves and the folk of Middle-earth'},
+ {id:'three-broomsticks',name:'The Three Broomsticks',where:'Hogsmeade',place:'hogsmeade',feast:'The Feast at The Three Broomsticks',pull:'wizarding',hire:.8,line:'Every witch and wizard in Hogsmeade'},
+ {id:'chameleon',name:'The Chameleon',where:'Novigrad',place:'club',feast:'The Feast at The Chameleon',pull:'continent',hire:.9,line:'Witchers, mages and bards of the Continent'},
+];
+export const hallOf=id=>HALLS.find(x=>x.id===id)||null;
+export const MAX_GUESTS=8;
+const GUEST_WEIGHT={D:.3,C:.5,B:.8,A:1.2,S:1.8};
+export const SEATING={ask:'Cersei and Sansa both expect the seat at your right hand',options:[
+ {how:'cersei',label:'Seat Cersei Lannister',line:'House Lannister will remember it.'},{how:'sansa',label:'Seat Sansa Stark',line:'The North remembers.'}]};
 /** The pilgrimage's shrines, in the order the map shows them. `stat`: the blessing's XP. `tier`: opens at that tier. */
 export const STOPS=[
  {id:'heart-tree',name:'The Heart Tree',where:'Winterfell',place:'winterfell',stat:'starQuality',line:'The godswood’s weirwood, its red leaves'},
@@ -103,14 +126,21 @@ export const PREP={
  'minastirith.houses-of-healing':{kinds:['pilgrimage'],size:'small'},
  'cairparavel.maps':{kinds:['pilgrimage'],size:'medium',only:true},
  'lanternwaste.provisions':{kinds:['pilgrimage'],size:'medium',only:true,bigRole:'provisioner'},
+ // The feast (the design's list, on deeds the map already has).
+ 'vc.home.cook':{kinds:['feast'],size:'medium',bigRole:'cook'},
+ 'vc.club.stage':{kinds:['feast'],size:'medium',bigRole:'minstrel'},
+ 'winterfell.great-hall':{kinds:['feast'],size:'medium'},
+ 'hobbiton.pumpkin':{kinds:['feast'],size:'small'},
+ 'novigrad.harbour':{kinds:['feast'],size:'small'},
+ 'hogsmeade.broomsticks':{kinds:['feast'],size:'small'},
 };
 export const TELL={
- 'vc.club.ballad':{kinds:['tourney','pilgrimage'],size:'big',only:true},
- 'rivendell.hall-of-fire':{kinds:['tourney','pilgrimage'],size:'medium'},
+ 'vc.club.ballad':{kinds:['tourney','pilgrimage','feast'],size:'big',only:true},
+ 'rivendell.hall-of-fire':{kinds:['tourney','pilgrimage','feast'],size:'medium'},
  'hogwarts.quibbler':{kinds:['tourney'],size:'medium',only:true},
  'hobbiton.lay-prize':{kinds:['tourney'],size:'big',only:true,champion:true},
- 'kingslanding.flea-bottom':{kinds:['tourney'],size:'small'},
- 'bree.tell-tale':{kinds:['tourney','pilgrimage'],size:'small',only:true},
+ 'kingslanding.flea-bottom':{kinds:['tourney','feast'],size:'small'},
+ 'bree.tell-tale':{kinds:['tourney','pilgrimage','feast'],size:'small',only:true},
  'hogwarts.guest-lecture':{kinds:['pilgrimage'],size:'big'},
  'hobbiton.bag-end':{kinds:['pilgrimage'],size:'medium'},
 };
@@ -154,7 +184,13 @@ export const oddsWord=c=>c>=.85?'Sure to say yes':c>=.6?'Likely':c>=.35?'Maybe':
 export const saysYes=(s,id)=>unit(`ask:${s.week}:${id}:${s.player?.name||''}`)<askOdds(s,id);
 
 // ---- planning ----
-export const feeFor=(s,kind)=>FEATS[kind].fee[tierOf(s)];
+/** What each of a feast's household is paid. */
+export const wageFor=s=>FEATS.feast.wage[tierOf(s)];
+export const feeFor=(s,kind,plan)=>{
+ const F=FEATS[kind],t=tierOf(s);if(kind!=='feast')return F.fee[t];
+ const hall=hallOf(plan?.hall),staff=Object.values(plan?.team||{}).filter(Boolean).length;
+ return Math.round(F.fee[t]*(hall?.hire??1))+staff*F.wage[t];
+};
 export const purseFor=(s,kind)=>FEATS[kind].purse[tierOf(s)];
 const memberCraft=8+7/2;// a member's expected Craft (8 to 15)
 const BASE_CRAFT=45+17/2;// the base roll's expected value (45 to 62)
@@ -177,6 +213,22 @@ export function expectedRating(s,plan){
 const stopBonus=n=>n>2?(n-2)*.25:0;
 /** A shrine is open unless it waits for a higher tier (the Sammath Naur waits for the top). */
 export const stopOpen=(s,id)=>{const st=stopOf(id);return !!st&&tierOf(s)>=(st.tier||0);};
+/** A guest's chance of coming to your feast: Popstar's party odds (classic-love.js guestChance), the hall's pull,
+ * and +5% with a steward. Rolled on the night, not when you invite. */
+export function guestOdds(s,id,{hall=null,team={}}={}){
+ let base;try{base=guestChance(guestFacts(s,id),patronageLevel(s),null).chance;}catch{base=.4;}
+ const c=Star.celebrity(id),h=hallOf(hall);
+ const pull=h?(h.pull&&c?.crowd===h.pull?.12:h.all||0):0;
+ return clamp(base+pull+(team?.steward?.05:0),.03,.97);
+}
+/** Who you can invite: the Realms' heroes, the hall's own crowd and your friends first. */
+export function guestPool(s,hall){
+ const h=hallOf(hall),circle=new Set(Object.keys(s.star?.circle||{}));
+ let all=[];try{all=Star.worldCelebs().filter(c=>c.id.startsWith('vc_')&&c.crowd!=='locals');}catch{}
+ const score=c=>(circle.has(c.id)?2:0)+(h?.pull&&c.crowd===h.pull?1:0)+guestOdds(s,c.id,{hall});
+ return all.sort((a,b)=>score(b)-score(a)).map(c=>c.id);
+}
+export const expectedGuests=(s,plan)=>(plan.guests||[]).reduce((t,id)=>t+guestOdds(s,id,plan),0);
 /** Every shrine you've knelt at, over all your pilgrimages. */
 export const shrinesSeen=s=>ensureFeats(s).shrines;
 /** On the road: set out, with stops still ahead. */
@@ -185,14 +237,17 @@ export const onRoad=s=>{const p=ensureFeats(s).plan;return !!p&&p.kind==='pilgri
 export const offeringsAt=(s,plan,id)=>Math.round(purseFor(s,'pilgrimage')/Math.max(2,plan.stops.length)*1.6*(stopOf(id)?.big?3:1)*(plan.team?.guide?1.2:1));
 
 /** What entering would cost and whether you can: {fee, patronPays, youPay, error}. */
-export function entryQuote(s,kind,{patron,team={},weeks=1,stops=[]}={}){
+export function entryQuote(s,kind,{patron,team={},weeks=1,stops=[],hall=null,guests=[],honour=null}={}){
  const F=FEATS[kind],f=ensureFeats(s);if(!F)return {error:'There’s no such feat.'};
- const fee=feeFor(s,kind),patronPays=patron?Math.round(fee/2):0,youPay=fee-patronPays;
+ const fee=feeFor(s,kind,{hall,team}),patronPays=patron?Math.round(fee/2):0,youPay=fee-patronPays;
  let error='';
  if(f.plan)error=`You’re already preparing for ${FEATS[f.plan.kind]?.name||'a feat'}. One at a time.`;
  else if(!(weeks>=SCHEDULE.min&&weeks<=SCHEDULE.max))error=`Pick a week 1 to ${SCHEDULE.max} weeks ahead.`;
  else if(kind==='pilgrimage'&&!(stops.length>=STOP_COUNT.min&&stops.length<=STOP_COUNT.max))error=`Pick ${STOP_COUNT.min} to ${STOP_COUNT.max} stops.`;
  else if(kind==='pilgrimage'&&stops.some(id=>!stopOpen(s,id)))error='That shrine isn’t open to you yet.';
+ else if(kind==='feast'&&!hallOf(hall))error='Pick a hall.';
+ else if(kind==='feast'&&!guests.length)error='Invite at least one guest.';
+ else if(kind==='feast'&&guests.length>MAX_GUESTS)error=`At most ${MAX_GUESTS} guests at the high table.`;
  else if(patron&&!F.patrons.some(p=>p.id===patron))error=kind==='tourney'?'Pick whose colours you ride under.':'Pick who sends you.';
  else if(Object.entries(team).some(([r,id])=>id&&!F.roles.find(x=>x.id===r)?.choices.includes(id)))error='That person can’t fill that role.';
  else if(s.player.money<youPay)error=`You need ${I.money(youPay)}.`;
@@ -205,13 +260,13 @@ export function sharesOf(kind,plan){
  return F.roles.reduce((t,r)=>t+(plan.team?.[r.id]?r.share:0),0)+(plan.patron?F.patronShare||0:0);
 }
 /** Enter: pays the fee and starts the preparation. Only people who said yes this week can be on the team. */
-export function enter(s,kind,{patron=null,team={},weeks=1,stops=[]}={}){
- I.active(s);const q=entryQuote(s,kind,{patron,team,weeks,stops});if(q.error)I.fail(q.error);
+export function enter(s,kind,{patron=null,team={},weeks=1,stops=[],hall=null,guests=[],honour=null}={}){
+ I.active(s);const q=entryQuote(s,kind,{patron,team,weeks,stops,hall,guests,honour});if(q.error)I.fail(q.error);
  const clean={};for(const [r,id] of Object.entries(team))if(id){if(!saysYes(s,id))I.fail(`${shortName(id)} said no this week.`);clean[r]=id;}
  s.player.money-=q.youPay;s.energy.current-=q.energy;
  const f=ensureFeats(s);
  f.plan={kind,key:`${kind}-${s.week}-${s.nextId++}`,name:FEATS[kind].name,patron,team:clean,week:s.week+weeks,entered:s.week,
-  readiness:weeks>=SCHEDULE.announceWeeks?SCHEDULE.announceBonus:0,drills:0,did:{},fee:q.fee,...(kind==='pilgrimage'?{stops:[...stops],at:0,visits:[]}:{})};
+  readiness:weeks>=SCHEDULE.announceWeeks?SCHEDULE.announceBonus:0,drills:0,did:{},fee:q.fee,...(kind==='pilgrimage'?{stops:[...stops],at:0,visits:[]}:{}),...(kind==='feast'?{hall,guests:[...new Set(guests)],honour:guests.includes(honour)?honour:null,name:hallOf(hall).feast}:{})};
  return f.plan;
 }
 /** Withdraw before the day: the fee is not returned. */
@@ -293,6 +348,28 @@ function runTourney(s,plan,result){
  return d;
 }
 
+// ---- the feast night ----
+function runFeast(s,plan,result){
+ const u=xpUnit(s),f=ensureFeats(s),hall=hallOf(plan.hall);
+ const rsvp=plan.guests.map(id=>{const c=Star.celebrity(id);return {id,name:c?.name||'',grade:c?.grade||'C',came:plan.force==='all'||I.rng(s)<guestOdds(s,id,plan)};});
+ const came=rsvp.filter(g=>g.came);
+ let pat=0;for(const g of came)pat+=Math.round(u*GUEST_WEIGHT[g.grade]*(g.id===plan.honour?2:1));
+ const weight=came.reduce((t,g)=>t+GUEST_WEIGHT[g.grade],0);
+ const craft=stageCraft(s,plan),edge=edgeOf(plan.readiness),power=craft*edge;
+ const rating=clamp(ratingFor(plan.key,power)+Math.min(1.5,weight*.2)-(came.length?0:2),.5,10);
+ const gains={celebrity:pat,starQuality:Math.round(u*rating/5)};addXp(s,gains);
+ const honourCame=!!plan.honour&&came.some(g=>g.id===plan.honour);
+ const d={kind:'feast',key:plan.key,name:plan.name,week:s.week,hall:plan.hall,placing:'hosted',placingName:`${came.length} of ${rsvp.length} came`,rating,craft,edge,power,
+  purse:0,won:0,shares:0,team:plan.team,guests:rsvp,honour:plan.honour,honourCame,talk:[],buzz:0,told:{},talkMult:(1+.1*weight)*(plan.team?.minstrel?1.1:1),gains};
+ f.done.unshift(d);f.done=f.done.slice(0,20);f.plan=null;
+ mail(s,HERALD,`${plan.name}`,came.length?`${came.map(g=>g.name).join(', ')} came to ${plan.name} at ${hall.name}.${honourCame?' Your guest of honour was there.':plan.honour?' Your guest of honour sent regrets.':''} +${pat} Patronage XP from your guests.`:`Nobody came to ${plan.name}. The hall was very quiet.`);
+ if(came.length)f.choice={kind:'feast',key:d.key,...SEATING,options:SEATING.options.map(o=>({...o}))};
+ result.feats.scenes.push({type:'feat',kind:'feast',key:d.key,name:d.name,hall:hall.name,where:hall.where,place:hall.place,came:came.map(g=>g.id),invited:rsvp.length,
+  honour:honourCame?plan.honour:null,rating,talk:0,patronage:pat,herald:shortName(plan.team?.minstrel||''),heraldId:came[0]?.id||plan.team?.minstrel||null,
+  choice:f.choice&&f.choice.key===d.key?f.choice:null});
+ return d;
+}
+
 // ---- the road ----
 /** One stop a week: the shrine, the crowd and its offerings, the blessing. After the last stop you're home, and the
  * road is rated once and starts being talked about. */
@@ -335,11 +412,12 @@ export function answerFeat(s,how){
  const u=xpUnit(s);let gains={};
  if(c.kind==='tourney')gains=how==='court'?{celebrity:Math.round(u*2.5)}:{fame:Math.round(u*2.5)};
  if(c.kind==='pilgrimage')gains=how==='forest'?{fame:Math.round(u*2)}:{starQuality:Math.round(u*2)};
+ if(c.kind==='feast')gains=how==='cersei'?{celebrity:Math.round(u*2.5)}:{fame:Math.round(u*2.5)};
  addXp(s,gains);f.choice=null;
  const d=f.done.find(x=>x.key===c.key);if(d)d.decision=how;
  if(c.kind==='pilgrimage'&&f.plan?.key===c.key)f.plan.road=how;
  const stat=Object.keys(gains)[0],word={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'}[stat];
- const said=c.kind==='pilgrimage'?(how==='forest'?'You take the Old Forest.':'You keep to the East Road.'):opt.label.replace(/^Crown /,'You crown ')+'.';
+ const said=c.kind==='feast'?(how==='cersei'?'Cersei takes the seat at your right hand.':'Sansa takes the seat at your right hand.'):c.kind==='pilgrimage'?(how==='forest'?'You take the Old Forest.':'You keep to the East Road.'):opt.label.replace(/^Crown /,'You crown ')+'.';
  return {text:`${said} ${opt.line} +${gains[stat]} ${word} XP.`};
 }
 
@@ -360,6 +438,7 @@ export function featsWeek(s,result){
  if(f.plan&&s.week>=f.plan.week){
   if(f.plan.kind==='tourney')runTourney(s,f.plan,result);
   else if(f.plan.kind==='pilgrimage')runStop(s,f.plan,result);
+  else if(f.plan.kind==='feast')runFeast(s,f.plan,result);
  }
  for(const d of f.done){
   const w=s.week-d.week+1;if(w<1||d.quiet)continue;
@@ -378,7 +457,7 @@ export function featsWeek(s,result){
 export function featView(s,kind){
  const p=planOf(s,kind);
  if(p&&kind==='pilgrimage'&&s.week>=p.week)return {kind,state:'road',plan:p,next:stopOf(p.stops[p.at]),visits:p.visits,edge:edgePct(p.readiness),rating:expectedRating(s,p),shares:sharesOf(kind,p)};
- if(p)return {kind,state:'preparing',plan:p,weeks:Math.max(0,p.week-s.week),edge:edgePct(p.readiness),chance:crownChance(s,p),rating:expectedRating(s,p),shares:sharesOf(kind,p)};
+ if(p)return {kind,state:'preparing',plan:p,weeks:Math.max(0,p.week-s.week),edge:edgePct(p.readiness),chance:crownChance(s,p),rating:expectedRating(s,p),shares:sharesOf(kind,p),guests:kind==='feast'?expectedGuests(s,p):0};
  const d=lastOf(s,kind);
  if(d)return {kind,state:inWindow(s,d)?'telling':'done',done:d,talkNow:d.talk.at(-1)||0,total:totalTalk(d),windowLeft:Math.max(0,d.week+WINDOW_WEEKS-s.week)};
  return {kind,state:'open'};

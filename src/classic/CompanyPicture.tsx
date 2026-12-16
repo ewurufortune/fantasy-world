@@ -43,7 +43,7 @@ function Figure({look,pose,height,left,z}:{look:Appearance|null;pose:Pose;height
 
 /** You in the middle (mount one PoseRenderer on the screen, outside any scroll view, to draw the poses), your company either side and a step behind, in front of the room. */
 export function CompanyPicture({room,width,height,you,company,focus=.5,square=false}:{room:string;width:number;height:number;you?:Appearance|null;company:string[];focus?:number;square?:boolean}){
- const looks=useMemo(()=>company.map(lookOf),[company.join(',')]);// eslint-disable-line react-hooks/exhaustive-deps
+ const shown=company.slice(0,4),looks=useMemo(()=>shown.map(lookOf),[shown.join(',')]);// eslint-disable-line react-hooks/exhaustive-deps
  const me=(you||defaultAppearance) as Appearance;
  const big=height*1.02,small=height*.88,step=width*.16;
  // Alternate left and right of you: first company member on your right, the next on your left, then further out.
@@ -51,7 +51,7 @@ export function CompanyPicture({room,width,height,you,company,focus=.5,square=fa
  return <View style={{width,height,overflow:'hidden',borderRadius:square?0:18,backgroundColor:'#2a1d12'}}>
   <PlaceArt room={room} width={width} height={height} focus={focus}/>
   <LinearGradient colors={['transparent','rgba(20,12,6,.25)','rgba(20,12,6,.6)']} locations={[0,.6,1]} style={StyleSheet.absoluteFill}/>
-  {looks.map((look,i)=><Figure key={company[i]} look={look} pose={THEIR_POSES[i%THEIR_POSES.length]} height={small} left={spots[i]} z={1+(i<2?2:0)}/>)}
+  {looks.map((look,i)=><Figure key={shown[i]} look={look} pose={THEIR_POSES[i%THEIR_POSES.length]} height={small} left={spots[i]} z={1+(i<2?2:0)}/>)}
   <Figure look={me} pose={YOU_POSE} height={big} left={width/2} z={5}/>
  </View>;
 }
