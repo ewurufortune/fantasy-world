@@ -55,14 +55,43 @@ export const GARMENTS=[
   trim:'#3c5a8a',trimKind:'plain',quilt:true,upper:'padded',sleeve:'quilted',cuffKind:'leather',neck:'buttoned',belt:'leather',beltColor:'#3a2414',hang:[{kind:'pouch',at:.3}],hem:520},
  // The Lord Commander's look at Castle Black: a heavy bearskin over the shoulders and upper arms, a black leather
  // jerkin with a baldric, a long black wool coat lined with fur at its edges and hem, and a black wool cloak.
- {id:'castle-black-bearskin',name:'Castle Black Bearskin',...wool('#141316','rgba(150,150,165,.4)','rgba(0,0,0,.9)'),
-  trim:'#0e0c0a',trimKind:'fur',cuffKind:'leather',belt:'leather',beltColor:'#120c08',hang:[{kind:'knife',at:.84}],hem:740,
+ {id:'castle-black-bearskin',name:'Castle Black Bearskin',...wool('#1f1e23','rgba(150,150,165,.35)','rgba(0,0,0,.9)'),nap:true,
+  trim:'#0e0c0a',trimKind:'fur',cuffKind:'leather',belt:'leather',beltColor:'#120c08',hang:[{kind:'knife',at:.84}],hem:770,
   mantle:'bearskin',mantleSplit:12,upper:'fur',
-  // A long black wool coat, close round the chest, its edges and hem lined with the same shaggy fur.
-  coat:{open:[6,11,22],hem:744,flare:12,edge:16,trimKind:'fur',shaggy:true},
+  // A long, heavy black wool coat that drags on the ground in deep folds, close round the chest, its edges and hem
+  // lined with the same shaggy fur.
+  coat:{open:[6,11,22],hem:772,flare:22,heavy:true,edge:16,trimKind:'fur',shaggy:true},
   // The black leather jerkin under it, long enough that the coat's opening never shows the legs.
-  inner:{tex:'leather',base:'#0c0b0b',hi:.05,light:'rgba(160,150,140,.12)',dark:'rgba(0,0,0,.9)',fold:'rgba(0,0,0,.35)',trim:'#0e0c0a',trimKind:'leather',neck:'laced',lace:'#050505',baldric:'#2b1e15',hem:736,flare:6},
-  cloak:{base:'#121114',light:'rgba(140,140,150,.35)',dark:'rgba(0,0,0,.9)',lining:'#0a0a0b',hem:760,heavy:true,full:true}},
+  inner:{tex:'leather',nap:false,base:'#0c0b0b',hi:.05,light:'rgba(160,150,140,.12)',dark:'rgba(0,0,0,.9)',fold:'rgba(0,0,0,.35)',trim:'#0e0c0a',trimKind:'leather',neck:'laced',lace:'#050505',baldric:'#2b1e15',hem:768,flare:10},
+  cloak:{base:'#121114',light:'rgba(140,140,150,.35)',dark:'rgba(0,0,0,.9)',lining:'#0a0a0b',hem:788,heavy:true,full:true}},
+ // Armour, worn and dirty rather than polished: blackened plate, and steel over riveted leather.
+ // Dragonstone Blackplate: a blackened breastplate with a dragon roundel, a spiked collar and spiked pauldrons, black
+ // vambraces and hanging tassets of riveted leather.
+ {id:'dragonstone-blackplate',name:'Dragonstone Blackplate',tex:'leather',grit:true,base:'#19191b',light:'rgba(200,200,210,.3)',dark:'rgba(0,0,0,.85)',fold:'rgba(0,0,0,.3)',
+  trim:'#0c0c0d',trimKind:'leather',cuffKind:'none',belt:'leather',beltColor:'#0d0d0e',hem:600,flare:10,points:8,pattern:'tassets',
+  armour:{breast:{base:'#27282b',light:'rgba(210,210,220,.35)',dark:'rgba(0,0,0,.85)',emblem:'dragon'},collar:{base:'#1f2023',light:'rgba(210,210,220,.3)',dark:'rgba(0,0,0,.85)',spikes:true}},
+  upper:'pauldron',sleeve:'vambrace',spikes:true,lames:3,pauldronW:1.6,
+  metal:{base:'#25262a',light:'rgba(210,210,220,.35)',dark:'rgba(0,0,0,.85)'},
+  arms:{tex:'leather',base:'#161618',grit:true,pattern:null}},
+ // Winterfell Riveted Brigandine: a steel gorget plate with two wolf heads ending in a V, over a long coat of hard
+ // leather riveted in diamonds and split up the front, a quilted gambeson under it, and buckled leather bracers.
+ {id:'winterfell-brigandine',name:'Winterfell Riveted Brigandine',tex:'leather',grit:true,base:'#2b2723',light:'rgba(220,200,180,.3)',dark:'rgba(0,0,0,.85)',fold:'rgba(0,0,0,.3)',
+  trim:'#3a2e24',trimKind:'leather',cuffKind:'none',belt:'leather',beltColor:'#141010',hang:[{kind:'knife',at:.84}],hem:630,pattern:'diamond',
+  coat:{open:[2,3,22],hem:636,flare:10,edge:6,trimKind:'leather'},
+  inner:{tex:'linen',pattern:null,grit:false,quilt:true,base:'#4e3d2e',light:'rgba(220,190,150,.4)',dark:'rgba(30,18,8,.8)',fold:'rgba(0,0,0,.25)',trimKind:'plain',hem:626},
+  armour:{gorget:{base:'#6a6b6c',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',emblem:'wolfheads',v:200,rust:.35},collar:{base:'#2a2420',light:'rgba(220,200,180,.3)',dark:'rgba(0,0,0,.85)'}},
+  upper:'padded',sleeve:'bracer',bracer:{base:'#2a1d14',light:'rgba(220,200,180,.3)',dark:'rgba(0,0,0,.85)'},
+  arms:{tex:'linen',base:'#4e3d2e',light:'rgba(220,190,150,.4)',dark:'rgba(30,18,8,.8)',fold:'rgba(0,0,0,.25)',pattern:null,grit:false}},
+ // King in the North Plate: steel pauldrons and arms, a steel gorget plate over a black breastplate embossed with two
+ // wolves, and the riveted diamond coat to mid-shin with a ragged fur hem.
+ {id:'king-in-the-north-plate',name:'King in the North Plate',tex:'leather',grit:true,base:'#222225',light:'rgba(210,200,190,.3)',dark:'rgba(0,0,0,.85)',fold:'rgba(0,0,0,.3)',
+  trim:'#2a2522',trimKind:'leather',cuffKind:'none',belt:'leather',beltColor:'#121012',hem:650,pattern:'diamond',furRoot:'#120b07',furMid:'#33221a',furTip:'#5e4632',
+  coat:{open:[2,3,16],hem:656,flare:12,edge:5,trimKind:'leather',shaggy:'hem'},
+  inner:{tex:'leather',pattern:null,base:'#121113',light:'rgba(160,150,140,.12)',dark:'rgba(0,0,0,.9)',hi:.05,hem:650},
+  armour:{breast:{base:'#232326',light:'rgba(210,210,220,.35)',dark:'rgba(0,0,0,.85)',emblem:'wolves'},gorget:{base:'#6f7173',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',v:140,rust:.3}},
+  upper:'pauldron',sleeve:'vambrace',lames:4,pauldronW:1.7,pauldronLen:.85,
+  metal:{base:'#6b6d70',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',rust:.3},
+  arms:{tex:'metal',base:'#5f6164',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',pattern:null,rust:.25}},
 ];
 export const BOOTS=[
  {id:'riding-brown',name:'Brown riding boots',base:'#5a3a22',top:.04,cuff:.14,cuffShade:.1},

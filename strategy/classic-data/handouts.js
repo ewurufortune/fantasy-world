@@ -1,5 +1,5 @@
 // Handouts and freeloaders: when something big happens (a ballad on the Bards' Board, a prize, a big payday, a new
-// mount, house, winged mount or ship, a Fame level up, a full tourney stand), someone writes you a letter wanting a
+// mount, house, winged mount or ship, a Renown level up, a full tourney stand), someone writes you a letter wanting a
 // piece of it. The scenes follow docs/ideas/handouts.md. Each one is read by classic-messages.js, which supplies `c`:
 //   c.first, c.name, c.me, c.amount (what they asked for), c.small (a small ask's size), c.song, c.label, c.roll()
 //   c.cost(n,why) c.earn(n,why) c.fame(x) c.celeb(x) c.sq(x) c.fans(x) c.gossip(headline) c.post(text) c.bond(n)
@@ -42,8 +42,8 @@ export const SCENES=[
   ask:c=>[`It's ${c.first} from the Archet school, remember me? I sat behind you at Master Tobold's lessons.`,`I heard the bards singing your name in the Bree market yesterday. You must be rolling in gold now, so send me a little something for old times' sake.`],
   note:()=>'For old times\' sake',
   yes:{reply:s1('You actually sent it! You are still the same person I knew.')},
-  no:{say:"I'm not a moneylender.",reply:s1('Wow. Fame really changed you. I am telling everybody in Archet.'),
-   fx:c=>{c.post(`I went to school in Archet with ${c.me}. I asked for a tiny bit of help and got told "I'm not a moneylender." Fame changes people.`);c.gossip(`${c.me}'s old Archet schoolmate says fame changed them`);c.celeb(.3);}},
+  no:{say:"I'm not a moneylender.",reply:s1('Wow. Renown really changed you. I am telling everybody in Archet.'),
+   fx:c=>{c.post(`I went to school in Archet with ${c.me}. I asked for a tiny bit of help and got told "I'm not a moneylender." Renown changes people.`);c.gossip(`${c.me}'s old Archet schoolmate says fame changed them`);c.celeb(.3);}},
   ignored:{reply:s1('No answer at all. Okay. I see how it is now.')},
   nudge:'Did my letter reach you? I know it did.'},
 
@@ -71,7 +71,7 @@ export const SCENES=[
   note:()=>'"For my part in it"',
   yes:{reply:s1("Thank you. I won't say anything to anyone.")},
   no:{say:"It's not about you.",reply:s1('Okay. Then you won\'t mind if I tell my side of the story.'),
-   fx:c=>{c.gossip(`${c.me}'s old sweetheart says the famous ballad is about them`);c.celeb(.4);c.note('Celebrity goes up, but Fame does not.');}},
+   fx:c=>{c.gossip(`${c.me}'s old sweetheart says the famous ballad is about them`);c.celeb(.4);c.note('Patronage goes up, but Renown does not.');}},
   ignored:{reply:s1('No answer? Fine. Rita Skeeter already asked to talk to me.')},
   nudge:'I am being patient here. Do not make me regret it.'},
 

@@ -25,7 +25,7 @@ import {BrowserApp,MetacriticHome,MetacriticList,MetacriticDetail} from './class
 import {PitchforkHome,PitchforkReview,PitchforkList} from './classic/ep1/PitchforkSite';
 import {ForbesApp,ForbesProfile} from './classic/ep1/ForbesApp';
 import {TravelApp} from './classic/ep1/TravelApp';
-import {LuxuryStore,BrandsSite,TourSponsors,TourDocumentary} from './classic/LifestyleScreens';
+import {TourSponsors,TourDocumentary} from './classic/LifestyleScreens';
 import {ImdbHome,ImdbTitle,ImdbName} from './classic/ep1/ImdbApp';
 import {loadClassic,saveClassic,clearClassic} from './classic/classic-store';
 import {cityMapReady} from './classic/cities/preload';
@@ -75,7 +75,6 @@ import {slotLocked} from '../strategy/classic-premium.js';
 import {useViceFonts,V,F} from './classic/vice/theme';
 import MorningInvoice,{hasInvoice} from './classic/vice/MorningInvoice';
 import {isVice} from '../strategy/classic-vice.js';
-import {PlatformApp} from './classic/vice/PlatformApp';
 import {StreamHub} from './classic/vice/StreamHub';
 import StreetStanding from './classic/vice/StreetStanding';
 import {WeeklyShowcase} from './classic/WeeklyShowcase';
@@ -144,7 +143,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  const closeStore=()=>{setStoreOpen(false);void recheckPremium();};
  // Every change runs on a copy, so a rejected action never leaves half-applied state.
  const act:Act=(change,ok)=>{if(!game)return;const s=clone(game);try{const result=change(s);observeTier(s);const ticked=PT.observePaths(s);setError('');setGame(s);persist(s);const line=ticked.length&&!viceSave(s)?tickedLine(ticked):'';if(ok)setToast(typeof ok==='string'?(line?`${ok}\n${line}`:ok):line);else if(line)setToast(line);return result??true;}catch(e:any){setError(String(e?.message||e));setToast('');setNoticeTick(n=>n+1);sound('ui-click');return undefined;}};
- const route=stack[stack.length-1],go=(r:Route)=>{setError('');setToast('');setStack([...stack,r]);},back=()=>{setError('');setToast('');setStack(stack.length>1?stack.slice(0,-1):stack);},tab=(name:string)=>{setError('');setToast('');setStack([{name}]);};
+ const route=stack[stack.length-1],go=(r:Route)=>{if(REMOVED_ROUTES.has(r.name)||(SOCIAL_ROUTES.has(r.name)&&viceSave(game)))return;setError('');setToast('');setStack([...stack,r]);},back=()=>{setError('');setToast('');setStack(stack.length>1?stack.slice(0,-1):stack);},tab=(name:string)=>{setError('');setToast('');setStack([{name}]);};
  // Tabs: matte line icons on graphite. The open tab turns warm white with a red tally dot under it (vice/theme.ts).
  // One tab in the floating dock. The chosen one gets a soft blue box; the rest are grey icons with labels.
  const tabButton=(t:{id:string;label:string;icon:any})=>{const on=route.name===t.id;const unread=t.id==='apps'&&game?(Texts as any).unread(game):0;return <Pressable key={t.id} accessibilityRole="tab" accessibilityState={{selected:on}} accessibilityLabel={unread>0?`${t.label}, ${unread} unread`:t.label} onPress={()=>{if(!on)sound('ui-click');tapHaptic('selection');tab(t.id);}} style={({pressed})=>[vs.tab,on&&vs.tabOn,pressed&&!on&&{backgroundColor:V.water}]}><View><Image source={DOCK[t.id]} accessible={false} style={[vs.tabImg,!on&&vs.tabImgOff]}/>{unread>0?<View style={vs.badge}><Text style={vs.badgeText}>{unread}</Text></View>:null}</View><Text numberOfLines={1} style={[vs.tabText,on&&{color:V.cyan}]}>{t.label}</Text></Pressable>;};
@@ -164,7 +163,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
  function afterInvoice(grow=false){setMoment(null);sound('menu-open');if(grow){setReport(null);tab('live');}}
  function afterSpotlight(){const next=spot+1;if(next<(report?.spotlight?.length||0))setSpot(next);else setMoment(firstMoment(report,'showcase'));}
  function afterShowcase(){const next=show+1;if(next<(report?.showcase?.scenes?.length||0))setShow(next);else setMoment(firstMoment(report,'standing'));}
- function afterStanding(ledger=false){if(ledger){setMoment(null);setReport(null);go({name:mainApp(game)});}else setMoment(firstMoment(report,'invoice'));}
+ function afterStanding(){setMoment(firstMoment(report,'invoice'));}
  async function restart(){setConfirmRestart(false);if(slotLocked(slot,premium)){setError('Starting a new career in this save slot needs Premium. Slot 1 is free.');return;}await writes.current;await clearClassic(slot);const s=C.createClassicGame({name});observeTier(s);PT.observePaths(s);setGame(s);persist(s);setReport(null);setStack([{name:'home'}]);}
  // Reaching a new tier (E-list, D-list, C-list …) can happen after anything, so every change is checked here and the moment is
  // queued in the save. It shows once nothing else is on screen: the week's reveal, report and calls, a scene, a frame
@@ -217,9 +216,6 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   case 'tour':return <TourActions {...p} id={route.id!}/>;
   case 'releases':return <Releases {...p}/>;
   case 'billboard':return <Billboard game={game} back={back}/>;
-  // The old Rankings app: its boards live in the platform apps now, so it opens the one you go live on.
-  case 'ledger':return <PlatformApp key={game.stream?.platform} {...p} id={game.stream?.platform||'twitch'}/>;
-  case 'twitch':case 'kick':case 'ytchannel':return <PlatformApp key={route.name} {...p} id={route.name==='ytchannel'?'youtube':route.name as any}/>;
   case 'achievements':return <Achievements {...p}/>;
   case 'paths':return <CareerPathsScreen {...p}/>;
   case 'path':return <CareerPathScreen {...p} id={route.id!}/>;
@@ -261,8 +257,6 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   case 'metacritic':return <MetacriticHome {...p}/>;
   case 'mcList':return <MetacriticList {...p} id={route.id!}/>;
   case 'release':return <MetacriticDetail {...p} id={route.id!}/>;
-  case 'brands':case 'brand':return <BrandsSite {...p} onClose={back}/>;
-  case 'luxury':return <LuxuryStore {...p} start={route.id==='collection'?'collection':undefined} onClose={back}/>;
   case 'imdb':return <ImdbHome {...p}/>;
   case 'imdbTitle':return <ImdbTitle {...p} id={route.id!}/>;
   case 'imdbName':return <ImdbName {...p} id={route.id!}/>;
@@ -285,23 +279,10 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   {tierLayer}
   {storeLayer}
  </View>;
- const full=FULL_SCREEN.has(route.name),notices=<>
+ const notices=<>
    {error?<Pressable onPress={()=>setError('')} style={s.error}><Text accessibilityRole="alert" style={s.errorText}>{error}</Text></Pressable>:null}
    {toast&&!error?<Pressable onPress={()=>setToast('')} style={s.result}><Text style={s.resultBody}>{toast}</Text></Pressable>:null}
   </>;
- // Screens that never spend money or energy fill the screen without the header; each one closes from its own top bar.
- // Brands is a dark studio site; Shopping (Aurelle) keeps its ivory pages.
- const studio=route.name==='brands'||route.name==='brand';
- if(full)return <View style={{flex:1,backgroundColor:studio?'#121110':'#fbf8f4'}}>
-  <StatusBar style={studio?'light':'dark'}/>
-  <View style={{height:Platform.OS==='web'?0:insets.top,backgroundColor:studio?'#0b0b0a':'#efe8f1'}}/>
-  <View style={{flex:1,paddingLeft:insets.left,paddingRight:insets.right,paddingBottom:Platform.OS==='web'?0:insets.bottom}}>
-   <View style={[s.frame,{maxWidth:900}]}>{screen}</View>
-   <View pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:Math.max(8,insets.bottom)}}>{notices}</View>
-  </View>
-  {tierLayer}
-  {storeLayer}
- </View>;
  return <View style={[s.root,{backgroundColor:V.midnight},Platform.OS!=='web'&&{paddingTop:Math.max(48,insets.top+6),paddingBottom:Math.max(20,insets.bottom)}]}>
   <StatusBar style="dark"/>
   <View style={s.frame}>
@@ -349,7 +330,7 @@ export default function ClassicMode({slot=0,name,profile,appearance:startLook,or
   {storeLayer}
   {route.name==='home'&&!mapShown?<LinearGradient colors={[V.midnight,V.water]} style={[StyleSheet.absoluteFill,s.loading]}><ActivityIndicator color={V.pink}/><Text style={[s.body,{color:V.chrome,fontFamily:F.body}]}>Riding into the Realms…</Text></LinearGradient>:null}
   <Modal notices={false} visible={moment==='standing'} animationType="fade" onRequestClose={()=>afterStanding()}>
-   <InsetView style={{flex:1,backgroundColor:V.midnight}}>{moment==='standing'&&report?.standing?<StreetStanding view={report.standing} week={report.standing.week} game={game} onPush={(id:string)=>!!act(g=>Ops.pushOperation(g,id),'Pushed for the week.')} onDone={()=>afterStanding()} onLedger={()=>afterStanding(true)}/>:null}</InsetView>
+   <InsetView style={{flex:1,backgroundColor:V.midnight}}>{moment==='standing'&&report?.standing?<StreetStanding view={report.standing} week={report.standing.week} game={game} onPush={(id:string)=>!!act(g=>Ops.pushOperation(g,id),'Pushed for the week.')} onDone={()=>afterStanding()}/>:null}</InsetView>
   </Modal>
   <Modal notices={false} visible={moment==='invoice'} animationType="fade" onRequestClose={()=>afterInvoice()}>
    <InsetView style={{flex:1,backgroundColor:V.paper}}>{moment==='invoice'&&report?<MorningInvoice report={report} game={game} onBank={()=>afterInvoice()} onGrow={()=>afterInvoice(true)}/>:null}</InsetView>
@@ -362,20 +343,20 @@ const PT:any=Paths;
 const viceSave=(s:any)=>isVice(s?.star?.city||'vicecity');
 /** The template's social and phone apps. None of them exist in the Realms (Fantasy World). */
 const SOCIAL_ROUTES=new Set(['x','tiktok','instagram','dms','socialDeals','igProfile','igPost','travel','browser','youtube','videoPage','channel']);
-/** Streamer Life's app for the platform you go live on (src/classic/vice/PlatformApp.tsx). */
-const mainApp=(s:any)=>{const p=s?.stream?.platform||'twitch';return p==='youtube'?'ytchannel':p;};
+// Fortune removed the realms' Hall of Heroes, the Market (Street of Steel) and Sigil Wares (December 2026). Anything
+// left in the engine or an old save that still points at them goes nowhere instead of opening a blank screen.
+const REMOVED_ROUTES=new Set(['ledger','twitch','kick','ytchannel','luxury','brands','brand']);
 const plusStyle={width:15,height:15,borderRadius:8,backgroundColor:'#8f5fa6',alignItems:'center' as const,justifyContent:'center' as const,marginLeft:1};
 // "✓ Pop diva: Land a top 10 single", or a count when several goals tick at once.
 const tickedLine=(t:any[])=>t.length===1?`✓ ${t[0].pathName}: ${t[0].name}`:`✓ ${t.length} challenge goals: ${t.slice(0,2).map((x:any)=>x.name).join(', ')}${t.length>2?' and more':''}`;
-const FULL_SCREEN=new Set(['brands','brand','luxury']);
 // How each new offer reached you, in the week's summary. DMs wait in their app; calls and in-person asks play now.
 // Follow-ups on what you already said yes to come with them, from the same person, the same way.
 const heard=(report:any):any[]=>[...(report?.star?.calls||[]),...(report?.star?.nudges||[])].filter((o:any)=>o.medium!=='instagram'&&o.medium!=='tiktok');
 // Screens you only look at have no header row: each draws a small back arrow in its own first row.
 // Song, album, video and tour screens draw their own top bar (back arrow, money and energy) above the hero.
 const VIEW_ONLY=new Set(['mail','achievements','paths','path','releases','spotlight','chartRun','firstWeek','track','album','video','tour']);
-// Fantasy World's four tabs: Home (the Realms map), Deeds (your bannermen, realm and great events), Scrolls (letters,
-// ravens and the realm halls; the route id stays 'apps') and Life.
+// Fantasy World's four tabs: Home (the Realms map), Deeds (empty for now), Scrolls (Letters; the route id stays 'apps')
+// and Life (Your Holdings: empty for now, with the store button).
 // Glossy jelly tab pictures rendered in Blender (scripts/blender-live/dock_icons.py).
 // Next Week: a gilded seal, burnished gold into deep lapis.
 const NEXT_HOLO=['#F2D27A','#C9962E','#8A5A12','#2D4F94'] as const;
@@ -697,7 +678,8 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   <Text style={rf.kicker}>{game?WeekLabel(game,r.week-1):'This week'}</Text>
   <Text style={rf.heading}>{vice?'The Steward’s Ledger':'Financial report'}</Text>
   <View style={rf.rule}/>
-  {vice?<>{line('Tithes this week',usd(r.stream?.subPay||0))}{r.stream?line('Bannermen',num(r.stream.total)):null}{r.stream?<Text style={[rf.caption,{marginTop:-6}]}>{`Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)}`}</Text>:null}</>:line('Music & tour revenue',usd(r.income))}
+  {/* Tithes and bannermen only when that mechanic is on (classic-stream.js BANNERMEN): r.stream is unset otherwise. */}
+  {vice?(r.stream?<>{line('Tithes this week',usd(r.stream.subPay||0))}{line('Bannermen',num(r.stream.total))}<Text style={[rf.caption,{marginTop:-6}]}>{`Westeros ${num(r.stream.followers.twitch)} · Middle-earth ${num(r.stream.followers.youtube)} · The Continent ${num(r.stream.followers.kick||0)}`}</Text></>:null):line('Music & tour revenue',usd(r.income))}
   {/* Streamer Life: the week's big moments (your Big Stream's night, milestones, events opening, rivals) play as the
      weekly showcase before this report (WeeklyShowcase.tsx), so the report keeps to the money and the lines left over. */}
   {vice&&r.stream?.big&&!r.showcase?.big?<Text style={rf.caption}>{`⚔️ ${r.stream.big.name}: ${num(r.stream.big.viewers)} onlookers, +${num(r.stream.big.followers)} bannermen.`}</Text>:null}
@@ -713,7 +695,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   {r.hotel?line(`Hotel: ${r.hotel.hotel}, ${r.hotel.city}`,`-${usd(r.hotel.rate)}`):null}
   {r.rent?.paid?line(r.rent.back?`Rent: ${r.rent.name}, ${r.rent.city} (with ${usd(r.rent.back)} back rent)`:`Rent: ${r.rent.name}, ${r.rent.city}`,`-${usd(r.rent.paid)}`):null}
   {r.debt>0?<View style={rf.result}><Text style={[rf.resultTitle,{color:'#a14c4c'}]}>{r.rent?'🏚️ Rent put you in debt':'💸 You\'re in debt'}</Text><Text style={rf.resultBody}>{r.rent?`Rent of ${usd(r.rent.paid)} was taken and you're now ${usd(r.debt)} in debt.`:`You spent more than you had and you're now ${usd(r.debt)} in debt.`} You can't buy anything until you're back above zero. Stay in debt for two weeks and your creditors take you to court.</Text></View>:null}
-  {r.fade?<View style={rf.result}><Text style={rf.resultTitle}>{r.fade.warning?(vice?'🕯️ It went quiet this week':'🤫 It went quiet this week'):`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={rf.resultBody}>{r.fade.warning?(vice?'One more quiet week and the Realms start to forget you. Do something somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
+  {r.fade?<View style={rf.result}><Text style={rf.resultTitle}>{r.fade.warning?(vice?'🕯️ It went quiet this week':'🤫 It went quiet this week'):`📉 Fading: ${r.fade.quiet} quiet weeks`}</Text><Text style={rf.resultBody}>{r.fade.warning?(vice?'One more quiet week and the Realms start to forget you. Do something somewhere on the map.':'One more quiet week and people start to forget you. Do something, release something or play a show.'):r.fade.lost.map((x:any)=>`-${num(x.amount)} ${({fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'} as any)[x.stat]} XP`).join(' · ')+(r.fade.drops.length?` · ${r.fade.drops.map((d:any)=>`${({fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'} as any)[d.stat]} down to level ${d.level}`).join(', ')}`:'')}</Text></View>:null}
   {r.crisisFans?<Text style={rf.errorText}>Unresolved crises are cooling your momentum.</Text>:null}
   {line(vice?'Purse, this week':'Money',`${r.moneyChange>=0?'+':''}${usd(r.moneyChange)}`)}
   {!vice&&r.streams!=null?line('Streams',num(r.streams)):null}
@@ -724,7 +706,7 @@ function FinancialReport({report:r,game}:{report:any;game?:any}){
   {!vice&&r.why?.length?<View style={rf.result}>{r.why.map((w:string,i:number)=><Text key={i} style={rf.resultBody}>{w}</Text>)}</View>:null}
   {!vice&&r.certifications?.length?<View style={rf.result}>{r.certifications.map((c:any)=><Text key={c.id} style={rf.resultTitle}>💿 “{c.name}” is certified {c.times>1?`${c.times}× `:''}{c.level}</Text>)}</View>:null}
   {r.star?.expired?.length?<Text style={rf.caption}>Ran out: {r.star.expired.join(', ')}</Text>:null}
-  {r.star?.idleEvent?<View style={rf.result}><Text style={rf.resultTitle}>🎟️ You showed up to {r.star.idleEvent.name} and did nothing</Text><Text style={rf.resultBody}>Nobody paid you, and people noticed.{r.star.idleEvent.lost?.length?` −${r.star.idleEvent.lost[0].amount} Celebrity XP.`:''}</Text></View>:null}
+  {r.star?.idleEvent?<View style={rf.result}><Text style={rf.resultTitle}>🎟️ You showed up to {r.star.idleEvent.name} and did nothing</Text><Text style={rf.resultBody}>Nobody paid you, and people noticed.{r.star.idleEvent.lost?.length?` −${r.star.idleEvent.lost[0].amount} Patronage XP.`:''}</Text></View>:null}
   {vice?(r.mail||[]).filter((m:string)=>!r.showcase?.subjects?.includes(m)).map((m:string,i:number)=><Text key={i} style={rf.caption}>✉️ {m}</Text>)
    :r.mail?.length?<View style={rf.result}>{r.mail.map((m:string,i:number)=><Text key={i} style={rf.resultBody}>📬 {m}</Text>)}</View>:null}
   {!vice&&r.chartEntries?.length?<View style={rf.result}>{r.chartEntries.map((c:any)=><Text key={`${c.chart}:${c.id}`} style={rf.resultTitle}>#{c.rank} on the {c.chart}: “{c.name}”</Text>)}</View>:null}

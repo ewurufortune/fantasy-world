@@ -218,7 +218,7 @@ function creatorRanking(s,type,weeks,factor){
  return [...s.npcs.filter(n=>n.role==='Artiste').map(n=>({id:n.id,name:n.name,value:Math.floor((totals.get(n.id)||0)*factor)})),{id:'player',name:s.player.name,isPlayer:true,value:Math.floor((totals.get('player')||0)*factor)}].sort((a,b)=>b.value-a.value).slice(0,20);
 }
 export const topInstagramCreators=s=>creatorRanking(s,'Content Creation',4,.5);
-/** Your Instagram followers: a share of your audience (Fame floor × Momentum) that grows with Celebrity. */
+/** Your Instagram followers: a share of your audience (Renown floor × Momentum) that grows with Patronage. */
 export function instagramFollowers(s){const c=s.star?statLevel(s,'celebrity'):1;return Math.round(audience(s)*(.25+.05*(c-1)));}
 
 // ---- Spotify (spotify.tsx, artistPage, spotifyCountryChart, spotifyPlaylistChart, spotifyArtistRadio) ----

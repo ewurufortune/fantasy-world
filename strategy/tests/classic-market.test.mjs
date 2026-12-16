@@ -34,7 +34,7 @@ test('unknown with a viral song: buzz snowballs, Fame pours in, and a flop follo
  const run=streamsOf(t);
  assert.ok(run[2]>run[1]&&run[3]>run[2],`buzz snowballs week to week (${run.join(', ')})`);
  assert.ok(run[4]>1e6,'it becomes a real hit');
- assert.ok(M.fameFloor(s)>startFloor*20,`the hit pours Fame in (${startFloor} → ${M.fameFloor(s)})`);
+ assert.ok(M.fameFloor(s)>startFloor*20,`the hit pours Renown in (${startFloor} → ${M.fameFloor(s)})`);
  const peak=s.sales.momentum.value;
  assert.ok(peak>1.3,`momentum heats up (${peak})`);
  assert.ok(t.sales.buzz.triggers.some(x=>x.kind==='tiktok'));
@@ -43,7 +43,7 @@ test('unknown with a viral song: buzz snowballs, Fame pours in, and a flop follo
  song(s,'Sophomore Slump',25);
  weeks(s,8);
  assert.ok(s.sales.momentum.value<peak-.3,`momentum falls back (${peak} → ${s.sales.momentum.value})`);
- assert.ok(M.fameFloor(s)>startFloor*20,'Fame stays: it never falls');
+ assert.ok(M.fameFloor(s)>startFloor*20,'Renown stays: it never falls');
 });
 
 test('famous but cold: low momentum means weak numbers for the same song',()=>{

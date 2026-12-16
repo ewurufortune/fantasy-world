@@ -205,7 +205,7 @@ const DOC_COSTS={budget:{'Low-budget fan focus':50000,'Mid-range professional':1
 const why=d=>(String(d||'').match(/\(([^)]*)\)/)||[])[1];
 function consequenceText(c){
  const r=why(c.description),tail=r?` (${r})`:'';
- if(c.type==='fans')return `Lifts your Momentum and Fame${tail}`;
+ if(c.type==='fans')return `Lifts your Momentum and Renown${tail}`;
  if(c.type==='songHype')return `Setlist songs get a better chance to catch on${tail}`;
  if(c.type==='relationships')return `+${c.value} industry connection${c.value===1?'':'s'}${tail}`;
  return c.description;
@@ -248,7 +248,7 @@ function finishDocumentary(s,tour){
  for(const b of brands)if(!s.player.brand.includes(b)){s.player.brand.push(b);if(s.player.brand.length>10)s.player.brand.shift();}
  const picked=I.shuffle(s,[...s.npcs]).slice(0,rel);for(const n of picked)n.relationship=[...(n.relationship||[]),{text:'Loved your documentary',change:'positive'}];
  const doc=s.lifestyle.documentaries.find(d=>d.id===tour.documentaryId);if(doc){doc.status='released';doc.impact={fans,money,hype,relationships:picked.length,brands};}
- const lines=[fans&&'Your Momentum and Fame went up',money&&`+${I.money(money)} revenue`,hype&&'Setlist songs have a better chance to catch on',brands.length&&`New brands: ${brands.join(', ')}`,picked.length&&`+${picked.length} industry connections`].filter(Boolean);
+ const lines=[fans&&'Your Momentum and Renown went up',money&&`+${I.money(money)} revenue`,hype&&'Setlist songs have a better chance to catch on',brands.length&&`New brands: ${brands.join(', ')}`,picked.length&&`+${picked.length} industry connections`].filter(Boolean);
  mail(s,'Documentary Distribution Team',`"${tour.name}: Behind the Scenes" documentary released!`,`Documentary impact:\n${lines.map(l=>'• '+l).join('\n')}`);
  // Three live tracks from the setlist, ready to release as videos.
  const venue=tour.venues[0]?.name||'Tour';

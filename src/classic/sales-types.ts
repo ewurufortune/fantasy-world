@@ -186,7 +186,7 @@ export interface PlayerWeek {
 export interface PlayerSales {
   version: 1;
   trackingWeek: TrackingWeek | null;
-  /** People who check out anything you put out. Grows with Fame and almost never falls. */
+  /** People who check out anything you put out. Grows with Renown and almost never falls. */
   fameFloor: number;
   /** fameFloor × momentum: who is paying attention right now. Replaces the old Reach. */
   audience: number;
@@ -203,7 +203,7 @@ export interface PlayerSales {
   certifications: CertificationEvent[];
   /** Newest last, capped at 104 weeks. */
   weekly: PlayerWeek[];
-  /** Why momentum and Fame moved last week, as short lines for the report. */
+  /** Why momentum and Renown moved last week, as short lines for the report. */
   why: string[];
 }
 

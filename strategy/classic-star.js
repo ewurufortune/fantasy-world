@@ -2,7 +2,7 @@
 // PoppyStats.cs, PoppyLove.cs and PoppyPeople.cs). The text, XP, chances, costs and pay come from
 // classic-data/star.js, which scripts/export-star-data.mjs copies out of 2.5.
 //
-// Three stats, Fame, Celebrity and Star quality, each level 1 to 10 from XP. Your tier is the average level read as
+// Three stats, Renown, Patronage and Gracefulness, each level 1 to 10 from XP. Your tier is the average level read as
 // — (Unknown), E, D, C, B, A or S. Actions happen at places on the city map and cost energy instead of game hours; each
 // can bring an opportunity. Someone in the room makes theirs on the spot; everyone else calls, and their calls arrive
 // when you press Next Week. Opportunities happen at a place on the map and last until the end of the following week.
@@ -257,7 +257,7 @@ function addXp(s,gains){
  for(const [stat,amount] of Object.entries(gains)){if(!(stat in s.star.xp)||!amount)continue;const before=level(s,stat);s.star.xp[stat]+=amount;const after=level(s,stat);if(after>before)ups[stat]=after;}
  return ups;
 }
-// Celebrity makes things happen to you.
+// Patronage makes things happen to you.
 export const luckOf=s=>1+STAR.celebrityLuckPerLevel*(playLevel(s,'celebrity')-1);
 
 // ---- rolling for opportunities ----
@@ -525,7 +525,7 @@ export function moveInfo(s,m){
  let locked='';
  if(m.homes&&!m.homes.includes(home.id))locked=`Needs a ${m.homes.map(h=>STAR.homes.find(x=>x.id===h).name.toLowerCase()).join(' or ')}. Buy real estate in the Shopping app.`;
  else if(m.needs&&!comp)locked=(isVice(HERE)?VICE_ALONE:ALONE)[m.needs];
- if(!locked&&isVice(HERE))locked=Stream.lockedBy(s,m);
+ if(!locked&&isVice(HERE)&&Stream.BANNERMEN)locked=Stream.lockedBy(s,m);
  const song=m.song?Ev.SONG_FOR[m.song](s):null;
  if(!locked&&m.song&&!song)locked=Ev.SONG_LOCK[m.song];
  const wait=cooldownLeft(s,`loc:${m.id}`);
@@ -574,7 +574,7 @@ export function eventMoves(s,pl){
  const ev=eventAt(s,pl);if(!ev)return [];
  return ALL_MOVES.filter(m=>m.place===pl&&m.event&&m.fits?.includes(ev.kind)).map(m=>moveInfo(s,m));
 }
-/** The event's fee: what headlining used to pay at your Fame tier and grade, the same money curve. */
+/** The event's fee: what headlining used to pay at your Renown tier and grade, the same money curve. */
 export function eventFee(s){return moveInfo(s,MOVES.get(Ev.FEE_MOVE)).pay;}
 const feeResting=s=>cooldownLeft(s,`loc:${Ev.FEE_MOVE}`)>0;
 /** Showing up to this week's event: no energy, no pay yet. The pay comes with the first thing you do there. */
@@ -696,8 +696,8 @@ export function doMove(s,id,at){
  // In Vice City they push your operation instead (classic-op-push.js).
  const promo=Promo.applyPromo(s,id,info.songId)||(isVice(HERE)?Push.applyPush(s,id):null);
  // In Miami the action went out live (classic-stream.js): viewers, followers, clips and tips.
- if(isVice(HERE))Deals.notePractice(s,id);
- const stream=isVice(HERE)?Stream.streamMove(s,m,info):null;
+ if(isVice(HERE)&&Stream.BANNERMEN)Deals.notePractice(s,id);
+ const stream=isVice(HERE)&&Stream.BANNERMEN?Stream.streamMove(s,m,info):null;
  return {kind:'move',promo,stream,id,place:m.place,title:info.title,seen:withName(m.seen,m.needs,comp?.name),kit:m.kit,stat:m.stat,xp:info.xp,energy:info.energy,cost:info.cost,pay:info.pay+fee,fee,event:m.event?happeningAt(s,m.place):null,song:info.song,levelUps,offer,watched,called:!!called,with:comp?.name||null,withId:comp?.id||null,...(note?{note}:{})};
 }
 
@@ -1051,7 +1051,7 @@ export function showUp(s,key,at){
  // Some Vice City opportunities push your operation: a write-up in the Gazette, an investor, a friend on the force.
  const promo=isVice(HERE)?Push.applyPush(s,offer.id,Push.PUSH_OFFERS):null;
  // How it went (a win, a placing, a brand job, a clip that blew up): classic-stream-deals.js.
- const stream=isVice(HERE)?Stream.streamOffer(s,o,offer.tier,info.title,Deals.offerOutcome(s,offer.id,offer.tier,info.title)):null;
+ const stream=isVice(HERE)&&Stream.BANNERMEN?Stream.streamOffer(s,o,offer.tier,info.title,Deals.offerOutcome(s,offer.id,offer.tier,info.title)):null;
  return {kind:'offer',promo,stream,story:story||legacy||(feature?Features.featureLine(feature):'')||(sheet?`${sheet.label} put a ${Label.TYPES[sheet.type].name.toLowerCase()} offer on the table. It's waiting on the Record Label page in Career.`:''),termSheet:sheet?sheet.id:null,id:offer.id,title:info.title,place:offer.place,kit:o.kit,gains,cash,cost:t.cost,energy:info.energy,levelUps,followUp:!!followUp,jackpot:!!offer.jackpot,boosts:glow.map(b=>({stat:b.stat,amount:b.amount,weeks:b.until-b.from})),clashed,partner:o.call==='date'?who?.name:null,who:offer.who||offer.caller||null,who2:offer.who2||null};
 }
 /** The opportunities that put you on screen in a part: acting and voice roles, and your cameo in your biopic. */
@@ -1077,10 +1077,10 @@ export function pass(s,key){
  const who=offer.who||offer.caller,e=who?.id&&s.star.circle[who.id];
  if(e&&e.tie!=='feud')e.bond=Math.max(0,(e.bond||0)-1);
  const lost=Drama.hurt(s,[{stat:'celebrity',amount:CANCEL_HIT}]).lost;
- return {text:`You cancelled ${offerName(offer)}.${who?.name?` ${who.name} won't forget it.`:''}${lost.length?` −${lost[0].amount} Celebrity XP.`:''}`,lost};
+ return {text:`You cancelled ${offerName(offer)}.${who?.name?` ${who.name} won't forget it.`:''}${lost.length?` −${lost[0].amount} Patronage XP.`:''}`,lost};
 }
 /** Asks to move a booking with a set night to one a week or two later. Once per booking; court dates don't move.
- * A storyline always moves, for a little Celebrity; anyone else may say no. Returns {moved,text}. */
+ * A storyline always moves, for a little Patronage; anyone else may say no. Returns {moved,text}. */
 export function moveOffer(s,key){
  I.active(s);ensureStar(s);const offer=s.star.offers.find(o=>o.key===key)||I.fail('That opportunity has passed.');
  const block=Cal.moveBlock(s,offer);if(block)I.fail(block);
@@ -1090,7 +1090,7 @@ export function moveOffer(s,key){
  const n=Cal.laterNight(s,offer);Cal.dateOffer(offer,n.on,n.day);
  if(e&&e.tie!=='feud')e.bond=Math.max(0,(e.bond||0)-1);
  const lost=offer.story?Drama.hurt(s,[{stat:'celebrity',amount:.2}]).lost:[];
- return {moved:true,text:`Moved: ${name} is now ${Cal.whenText(s,offer)}.${lost.length?` −${lost[0].amount} Celebrity XP for the hassle.`:''}`,lost};
+ return {moved:true,text:`Moved: ${name} is now ${Cal.whenText(s,offer)}.${lost.length?` −${lost[0].amount} Patronage XP for the hassle.`:''}`,lost};
 }
 /** Saying yes to an opportunity: not showing up for it now has consequences. */
 export const book=(s,key)=>{

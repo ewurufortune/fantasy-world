@@ -17,7 +17,7 @@ import {checkPremium} from '../purchases/premium-access';
 // Challenges, called Career Paths in code and docs (docs/career-paths.md): seventeen career stories with chapters of goals that tick by themselves.
 // The list, one path's page, the focus card on the Star screen, and the chapter and path moments.
 const PT:any=Paths;
-const STAT_NAME:Record<string,string>={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
+const STAT_NAME:Record<string,string>={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'};
 const STAT_ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 const plural=(n:number,w:string)=>`${n} ${w}${n===1?'':'s'}`;
 const rewardText=(r:any)=>`+${num(r.xp)} ${STAT_NAME[r.stat]} XP · ${usd(r.cash)}`;

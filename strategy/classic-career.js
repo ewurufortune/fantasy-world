@@ -10,6 +10,7 @@ import {audience,quality} from './classic-market.js';
 import {awardShowsWeek,afterCeremony,missedNightMail,pickWinner,readyAwardShows,awardShowView,finishAwardShow,ensureAwardShows} from './classic-award-shows.js';
 import {ceremonyWatched} from './classic-stories.js';
 import {pelicansWeek,pelicansReady,pelicansView,finishPelicans} from './classic-pelicans.js';
+import {BANNERMEN} from './classic-stream.js';
 // Vice City is the default city; Popstar's ceremonies only run in the others.
 const viceNow=s=>isVice(s.star?.city||'vicecity');
 import {scheduleReviews} from './classic-review-dates.js';
@@ -207,7 +208,8 @@ function grammyWeek(s){
 export function careerWeek(s){
  ensureCareer(s);
  // Vice City has one ceremony, the Pelican Awards (classic-pelicans.js), instead of the Grammys and the music shows.
- if(viceNow(s)){pelicansWeek(s);return;}
+ // The Tourney ranks heroes by bannermen, so it's off while that mechanic is (classic-stream.js BANNERMEN).
+ if(viceNow(s)){if(BANNERMEN)pelicansWeek(s);return;}
  grammyWeek(s);
  awardShowsWeek(s);
 }

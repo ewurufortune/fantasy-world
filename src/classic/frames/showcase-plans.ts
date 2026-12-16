@@ -118,11 +118,11 @@ function rivalWinScene(game:any,c:any,name:string):ShowcaseScene{
  const pf=PLATFORM_NAME[c.platform]||'Westeros';
  const p=plan({kind:'x',beats:[{action:43},{action:10},{action:42}],backdrop:roomFor(game,'home','sitdown'),heat:4,
   poster:BOARD,
-  caption:`${name} has passed ${c.name} in the Hall of Heroes of ${pf}. After weeks of back and forth, every tavern says it: ${name} won.`,
+  caption:`${name} has passed ${c.name} in ${pf}. After weeks of back and forth, every tavern says it: ${name} won.`,
   comments:[`${c.name} will never live this down`,`from feud to passing them in a month`,`${name} kept quiet and let the deeds speak`,'the bards have chosen'],
   commenters:['Wren of The Prancing Pony','Hal of the Street of Steel','Maera of Novigrad']});
  return {plan:p,result:{id:`rival-${c.id}`},stats:[{label:`Passed in ${pf}`,value:c.name},{label:'Extra bannermen',value:`+${num(c.bonus)}`}],
-  card:{kicker:`The Hall of Heroes · ${pf}`,title:`You passed ${c.name}`,sub:'The feud is over. You won it.',colors:['#4a2a06','#221203','#0b0601'],accent:'#ffd24d',big:true}};
+  card:{kicker:`The feud · ${pf}`,title:`You passed ${c.name}`,sub:'The feud is over. You won it.',colors:['#4a2a06','#221203','#0b0601'],accent:'#ffd24d',big:true}};
 }
 
 // ---- a bannermen milestone ----

@@ -108,21 +108,21 @@ export function help(s,gains,scale=1){
  return got;
 }
 // ---- talked about ----
-// A scandal people can't stop talking about grows your Celebrity: the cameras follow you more, not less. The cost lands
-// on Fame (your name in the industry: lawsuits, no-shows, rivals' shots at your music) or Star Quality (your image and
-// polish: leaked photos, meltdowns, a mugshot). The Celebrity it gives is never more than the XP it takes, so drama never
+// A scandal people can't stop talking about grows your Patronage: the cameras follow you more, not less. The cost lands
+// on Renown (your name in the industry: lawsuits, no-shows, rivals' shots at your music) or Gracefulness (your image and
+// polish: leaked photos, meltdowns, a mugshot). The Patronage it gives is never more than the XP it takes, so drama never
 // comes out ahead of normal progression. Genuinely harmful trouble (fines, bans, cancellations, blacklists, being
 // cancelled) still only hurts.
-/** Takes `costs` (Fame or Star Quality) and gives up to `gain` Celebrity, capped at what was taken. Returns {got,lost,levelDrop}. */
+/** Takes `costs` (Renown or Gracefulness) and gives up to `gain` Patronage, capped at what was taken. Returns {got,lost,levelDrop}. */
 export function buzz(s,gain,costs,scale=1){
  const h=hurt(s,costs,scale);
  const spent=h.lost.reduce((t,x)=>t+x.amount,0),n=Math.min(spent,Math.round(tierXp(s,'celebrity',gain)*scale));
  if(n>0)s.star.xp.celebrity=(s.star.xp.celebrity||0)+n;
  return {got:n>0?[{stat:'celebrity',amount:n}]:[],lost:h.lost,levelDrop:h.levelDrop};
 }
-/** Where a scandal's cost lands, by what set it off: letting people down costs Fame; everything else, your image. */
+/** Where a scandal's cost lands, by what set it off: letting people down costs Renown; everything else, your image. */
 export const SCANDAL_COST=t=>t==='missed'||t==='stood-up'?'fame':'starQuality';
-// Trouble that makes the papers: Celebrity up a little, the cost on Fame or Star Quality.
+// Trouble that makes the papers: Patronage up a little, the cost on Renown or Gracefulness.
 export const TROUBLE_BUZZ={
  scandal:{gain:.8,cost:1.5},
  arrest:{gain:.6,stat:'starQuality',cost:.9},
@@ -132,27 +132,27 @@ export const TROUBLE_BUZZ={
 };
 // Lawsuits a storyline's own card already counts (or that nobody gossips about) don't buzz a second time.
 const QUIET_SUITS=new Set(['debt','divorce','crypto','regime']);
-// Random events that get people talking: the cost (the event's own size) moves off Celebrity, and Celebrity goes up by `gain`.
+// Random events that get people talking: the cost (the event's own size) moves off Patronage, and Patronage goes up by `gain`.
 export const EVENT_BUZZ={
  wardrobe:{gain:.6,stat:'starQuality'},'worst-dressed':{gain:.4,stat:'starQuality'},'bad-photo':{gain:.3,stat:'starQuality'},
  'blind-item':{gain:.6,stat:'fame'},'private-leak':{gain:.7,stat:'starQuality'},'ex-story':{gain:.6,stat:'starQuality'},
  'lip-sync':{gain:.6,stat:'starQuality'},'set-feud':{gain:.4,stat:'fame'},
 };
-// A rival's public shots: the Celebrity they used to cost lands on `stat`, and you get talked about. Moves that
+// A rival's public shots: the Patronage they used to cost lands on `stat`, and you get talked about. Moves that
 // blackball you, ban you or pull your bookings stay as they are.
 export const MOVE_BUZZ={
  'diss-track':{gain:.5,stat:'fame'},subliminal:{gain:.3,stat:'fame'},'lyric-jab':{gain:.5,stat:'fame'},'on-air':{gain:.8,stat:'fame'},
  roast:{gain:.6,stat:'starQuality'},'interview-shade':{gain:.4,stat:'fame'},'reaction-video':{gain:.5,stat:'fame'},
  'shady-drop':{gain:.3,stat:'starQuality'},courtside:{gain:.3,stat:'starQuality'},'stage-read':{gain:.5,stat:'starQuality'},'art-piece':{gain:.4,stat:'starQuality'},
 };
-/** `hits` with every Celebrity cost moved onto `stat` (merged with any cost already there). */
+/** `hits` with every Patronage cost moved onto `stat` (merged with any cost already there). */
 export function shiftHits(hits,stat){
  const out=[];
  for(const h of hits||[]){const to=h.stat==='celebrity'?stat:h.stat,e=out.find(x=>x.stat===to);if(e)e.amount=Math.round((e.amount+h.amount)*100)/100;else out.push({stat:to,amount:h.amount});}
  return out;
 }
-// A clapback that backfires: everyone saw it. Half its Celebrity cost comes back as talk; the cost lands on Star
-// Quality for a creative flop, Fame otherwise.
+// A clapback that backfires: everyone saw it. Half its Patronage cost comes back as talk; the cost lands on Star
+// Quality for a creative flop, Renown otherwise.
 const BACKFIRE_GAIN=.5;
 export const FEUD_LOST={gain:1,stat:'starQuality',cost:2.5};
 
@@ -508,7 +508,7 @@ export function consequence(s,id,ctx={}){
  }
  return null;
 }
-/** Trouble that makes the papers (TROUBLE_BUZZ): Celebrity up, the cost on Fame or Star Quality. */
+/** Trouble that makes the papers (TROUBLE_BUZZ): Patronage up, the cost on Renown or Gracefulness. */
 function troubleBuzz(s,kind,stat=null){const t=TROUBLE_BUZZ[kind];return buzz(s,t.gain,[{stat:stat||t.stat,amount:t.cost}]);}
 const buzzed=b=>b?{xp:b.lost,got:b.got}:{};
 function openCase(s,c,b=null){

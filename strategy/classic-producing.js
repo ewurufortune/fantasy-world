@@ -154,7 +154,7 @@ export function gradesFor(s){
 export const sessionFee=(b,effort)=>Math.round((b?.fee||0)*(effort?.pay??1)/100)*100;
 /** Paid sessions left this week. */
 export const sessionsLeft=s=>{const pr=ensureProducing(s);return Math.max(0,SESSIONS_PER_WEEK-(pr.sessionWeek===s.week?pr.sessionsThisWeek||0:0));};
-/** How good your work is right now: Star quality, plus what you've learned from every session so far (up to 8). */
+/** How good your work is right now: Gracefulness, plus what you've learned from every session so far (up to 8). */
 export function skillOf(s){
  const sq=s.star?.xp?level(s,'starQuality'):1;
  return Math.round((sq-1)*1.5+Math.min(8,ensureProducing(s).credits.length));

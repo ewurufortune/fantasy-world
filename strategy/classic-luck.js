@@ -2,7 +2,7 @@
 //
 // Two pieces, both kept out of the main dice so a seeded game plays the same until luck actually strikes:
 // - Jackpot offers: now and then an opportunity comes in as the version two tiers above yours, paying 3 to 5× your
-//   usual fee. About 1% a roll, a little more with Celebrity and friends, doubled your first week in a new city, never
+//   usual fee. About 1% a roll, a little more with Patronage and friends, doubled your first week in a new city, never
 //   more than 4%, and never twice within JACKPOT_COOLDOWN weeks. XP stays at your own tier.
 // - Temporary boosts: a stat plays one or two levels higher for a week or two (what offers and moves you get), then
 //   wears off. XP is never touched, so nothing you keep comes from a boost. A +2 boost steps down to +1 halfway.
@@ -14,7 +14,7 @@ import {DEFAULT_CITY} from './classic-cities.js';
 export const JACKPOT_CHANCE=.01,JACKPOT_MAX=.04,JACKPOT_COOLDOWN=4,NEW_CITY_LUCK=2,FRIEND_LUCK=.05,FRIEND_LUCK_CAP=10;
 export const JACKPOT_STEPS=2,JACKPOT_MULT=[3,5];
 export const BOOST_MAX=2;
-/** The glow from showing up to a jackpot: +1 Fame and Celebrity for a week. */
+/** The glow from showing up to a jackpot: +1 Renown and Patronage for a week. */
 export const JACKPOT_GLOW={stats:['fame','celebrity'],amount:1,weeks:1};
 
 export function ensureLuck(s){
@@ -38,7 +38,7 @@ export const inNewCity=(s,cityId)=>ensureLuck(s).cities[cityId]===s.week;
 
 // ---- jackpots ----
 export const jackpotReady=s=>s.week-ensureLuck(s).jackpotWeek>=JACKPOT_COOLDOWN;
-/** The chance an offer roll comes up a jackpot. `luck` is the Celebrity luck (luckOf), `friends` how many celebrity
+/** The chance an offer roll comes up a jackpot. `luck` is the Patronage luck (luckOf), `friends` how many celebrity
  * friends you have. Zero while cooling down. */
 export function jackpotChance(s,{luck=1,friends=0,newCity=false}={}){
  if(!jackpotReady(s))return 0;

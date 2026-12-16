@@ -1,7 +1,7 @@
 // Classic mode: fading when you go quiet, ported from Essential Popstar 2.5 (server/stats/fade.js, PoppyFade.cs).
-// A star who stops making moves slowly drops out of the conversation. A big move is anything that earns Fame or
-// Celebrity XP, a release, or a show on tour. After one quiet week your manager warns you; from the second quiet week
-// in a row, every quiet week takes XP off: more at the top. Fame fades fastest, Celebrity slower, Star quality barely
+// A star who stops making moves slowly drops out of the conversation. A big move is anything that earns Renown or
+// Patronage XP, a release, or a show on tour. After one quiet week your manager warns you; from the second quiet week
+// in a row, every quiet week takes XP off: more at the top. Renown fades fastest, Patronage slower, Gracefulness barely
 // at all. A stat never drops more than one tier below the best tier it reached.
 // 2.5 counted idle days (a week of grace, the warning two days before); Classic counts weeks, so each quiet week
 // takes seven of 2.5's daily losses.
@@ -34,7 +34,7 @@ const ACTIVE=['fame','celebrity'];
 // Worked out on first use: classic-star.js may still be loading when this module runs (classic -> fade -> career -> classic).
 let TIER_START=null;
 const tierStart=()=>TIER_START||(TIER_START=[0,1,2,3,4].map(t=>{let l=1;while(l<10&&tierAt(l)<t)l++;return l;}));
-export const STAT_NAMES={fame:'Fame',celebrity:'Celebrity',starQuality:'Star quality'};
+export const STAT_NAMES={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'};
 
 /** The least XP a stat can fade to: the start of the tier below the best tier it reached. */
 export const floorFor=peakLevel=>xpForLevel(tierStart()[Math.max(0,tierAt(peakLevel)-1)]);
@@ -81,8 +81,8 @@ export function fadeWeek(s,result={}){
   }
  }else if(f.quiet===GRACE_WEEKS&&!f.warned&&losing(s).length){
   f.warned=true;result.fade={quiet:f.quiet,warning:true,lost:[],drops:[]};
-  if(f.lowProfile)mail(s,'Your manager',"Quiet, or gone?",'I know the low profile is the plan, and I like it. But nobody saw you turn anything down this week, so it looks like nobody asked. Say no to an interview or a cover, out loud, so people know the silence is yours. One more week like this and your Fame starts to slip.');
-  else mail(s,'Your manager',"It's gone quiet",'Nobody has seen you do anything this week. One more quiet week and people start to forget you, and your Fame starts to slip. Get out there and do something.');
+  if(f.lowProfile)mail(s,'Your manager',"Quiet, or gone?",'I know the low profile is the plan, and I like it. But nobody saw you turn anything down this week, so it looks like nobody asked. Say no to an interview or a cover, out loud, so people know the silence is yours. One more week like this and your Renown starts to slip.');
+  else mail(s,'Your manager',"It's gone quiet",'Nobody has seen you do anything this week. One more quiet week and people start to forget you, and your Renown starts to slip. Get out there and do something.');
  }
  for(const id of ACTIVE)f.xp[id]=st.xp[id]||0;
  f.press=pressPasses(s);

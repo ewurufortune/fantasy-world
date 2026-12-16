@@ -40,7 +40,7 @@ function Waiting({game,act,setToast}:Pick<P,'game'|'act'|'setToast'>){
    <Text style={l.head}>🤫 BLACKMAIL</Text>
    <Text style={s.cardTitle}>{b.by} knows about you and {b.about}</Text>
    <Text style={s.caption}>They want {usd(b.amount)} to keep it quiet, by Next Week. If nobody pays, it's everywhere.</Text>
-   <View style={s.row}><GameButton compact selected label={`Pay ${usd(b.amount)}`} onPress={()=>act(g=>LV.answerBlackmail(g,b.key,true),'Paid. It stays buried.')}/><GameButton compact label="Do your worst" onPress={()=>{const r=act(g=>LV.answerBlackmail(g,b.key,false));if(r)setToast(`It's out. Everyone's talking: ${[r.got?`+${r.got} Celebrity XP`:'',r.lost?`−${r.lost} Star quality XP`:''].filter(Boolean).join(', ')||'it blows over'}.`);}}/></View>
+   <View style={s.row}><GameButton compact selected label={`Pay ${usd(b.amount)}`} onPress={()=>act(g=>LV.answerBlackmail(g,b.key,true),'Paid. It stays buried.')}/><GameButton compact label="Do your worst" onPress={()=>{const r=act(g=>LV.answerBlackmail(g,b.key,false));if(r)setToast(`It's out. Everyone's talking: ${[r.got?`+${r.got} Patronage XP`:'',r.lost?`−${r.lost} Gracefulness XP`:''].filter(Boolean).join(', ')||'it blows over'}.`);}}/></View>
   </View>)}
   {w.invites.map((q:any)=><View key={q.id} style={[l.card,{backgroundColor:'#eef7ff',borderColor:'#a9c9ea'}]}>
    <Text style={l.head}>⚜️ FELLOWSHIP INVITE</Text>

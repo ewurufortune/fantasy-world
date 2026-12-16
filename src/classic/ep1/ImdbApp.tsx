@@ -264,7 +264,7 @@ export function ImdbName({game,go,back,id}:P&{id:string}){
  const p=useMemo(()=>I.imdbPerson(game,id),[game,id]);
  if(!p)return <View style={{flex:1,backgroundColor:BG}}><TopRow back={back}/><Text style={[st.muted,{padding:16}]}>This person is no longer listed.</Text></View>;
  const bio=p.you
-  ?`${p.name} is a ${p.country?`${p.country} `:''}singer and songwriter${creditCount(p.credits)}. STARmeter here follows the audience that Fame and Momentum bring.`
+  ?`${p.name} is a ${p.country?`${p.country} `:''}singer and songwriter${creditCount(p.credits)}. STARmeter here follows the audience that Renown and Momentum bring.`
   :`${p.name}${p.age?`, ${p.age},`:''}${p.country?` is from ${/^(United|Netherlands|Philippines)/.test(p.country)?'the ':''}${p.country}`:' is an actor'}. ${p.credits.length?`Appears in ${p.credits.length} title${p.credits.length===1?'':'s'} listed here.`:'No titles listed here yet.'}`;
  return <View style={{flex:1,backgroundColor:BG}}>
   <TopRow back={back}/>

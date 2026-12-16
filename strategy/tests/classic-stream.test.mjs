@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import * as C from '../classic.js';
 import * as S from '../classic-star.js';
 import * as SR from '../classic-stream.js';
+
+// The bannermen mechanic is off in the game (classic-stream.js BANNERMEN); these tests keep its engine honest.
+SR.setBannermen(true);
 import * as Pel from '../classic-pelicans.js';
 
 const game=(seed=5,date='2026-01-05T12:00:00Z')=>{const s=C.createClassicGame({name:'Nova',seed,startDate:date});S.ensureStar(s);return s;};

@@ -29,7 +29,7 @@ import {CHART_FLOOR} from './classic-sales.js';
 import {releaseScheduled} from './classic-promo.js';
 import {talentWeek} from './classic-talent.js';
 import {operationsWeek} from './classic-operations.js';
-import {streamWeek} from './classic-stream.js';
+import {streamWeek,BANNERMEN} from './classic-stream.js';
 import {bigStreamWeek} from './classic-stream-big.js';
 import {rivalWeek} from './classic-stream-rivals.js';
 import {ledgerWeek} from './classic-ledger.js';
@@ -272,7 +272,7 @@ export function removeCollaborator(s,pkgId,npcId){
 }
 
 // ---- track actions (trackActions/[id].tsx) ----
-// The recipe rolls (base, crew, bonus, Star quality) are EP1's and they set the record's real quality (`craft`), which
+// The recipe rolls (base, crew, bonus, Gracefulness) are EP1's and they set the record's real quality (`craft`), which
 // drives sales. What critics publish about it comes from classic-metacritic.js, on Metacritic's realistic scale.
 export function metacriticScores(s,collaborators,bonus=0,key=`w${s.week}:${s.rng}`){
  const crew=collaborators.filter(c=>c.role!=='Artiste').length;
@@ -517,7 +517,7 @@ export function signContract(s,npcId,terms){
  s.contracts.push({npcId:npc.id,royalty,advance,durationWeeks:weeks,options:CONTRACT_OPTIONS.filter(o=>(terms.options||[]).includes(o.name)),signedWeek:s.week});
  note(s,`Signed ${npc.name}: ${royalty}% royalty, ${money(advance)} advance, ${weeks} weeks.`);
 }
-/** Reach is retired: it is your audience now (Fame floor × Momentum). Kept for older callers. */
+/** Reach is retired: it is your audience now (Renown floor × Momentum). Kept for older callers. */
 export const calculateReach=s=>audience(s);
 
 // ---- NPC market (npcSlice) ----
@@ -583,7 +583,7 @@ function playerWeeklySales(s,result){
  for(const p of s.packages.released){
   if(hasMarket(p))continue;
   p.weeksOut+=1;
-  // Instagram posts: likes from your audience and Celebrity (classic-market.js postLikes).
+  // Instagram posts: likes from your audience and Patronage (classic-market.js postLikes).
   const sales=postLikes(s,p);
   p.weeklySales=[...p.weeklySales,sales];p.totalSales=(p.totalSales||0)+sales;
   legacy.set(p.id,sales*p.priceMultiplier);
@@ -666,10 +666,9 @@ export function nextWeek(s){
  legacyWeek(s,result);
  starWeek(s,result);
  operationsWeek(s,result);
- // Streamer Life: your Big Stream's night and your rivals come first, so the report's stream lines carry them.
- bigStreamWeek(s,result);
- rivalWeek(s,result);
- streamWeek(s,result);
+ // Streamer Life: your Big Stream's night and your rivals come first, so the report's stream lines carry them. Off since
+ // Fortune removed bannermen (classic-stream.js BANNERMEN).
+ if(BANNERMEN){bigStreamWeek(s,result);rivalWeek(s,result);streamWeek(s,result);}
  ledgerWeek(s,result);
  standingWeek(s,result);
  wellnessWeek(s,result);

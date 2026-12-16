@@ -9,7 +9,7 @@ import * as F from '../classic-fade.js';
 import * as B from '../classic-forbes.js';
 
 const game=(money=50000,seed=7)=>{const s=C.createClassicGame({name:'Nova',seed,startDate:'2026-01-05T12:00:00Z'});s.player.money=money;return s;};
-const busy=s=>{s.star.xp.fame+=1;}; // stands in for any move that earns Fame XP
+const busy=s=>{s.star.xp.fame+=1;}; // stands in for any move that earns Renown XP
 
 test('every pair of cities has a flight, and first class and charters cost more than economy',()=>{
  for(const a of S.CITIES)for(const b of S.CITIES){

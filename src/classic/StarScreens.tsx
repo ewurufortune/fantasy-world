@@ -14,7 +14,7 @@ import {DramaSections} from './DramaScreens';
 import type {Appearance} from '../character-types';
 
 const ST:any=Star;
-// The stats' marks in the Realms: a tale for Fame, a crown for Celebrity, a sword for Star quality (no cameras).
+// The stats' marks in the Realms: a tale for Renown, a crown for Patronage, a sword for Gracefulness (no cameras).
 const ICON:Record<string,string>={fame:'📜',celebrity:'👑',starQuality:'⚔️'};
 
 // The star tier: your three stats and your circle (2.5's stats panel).
@@ -23,12 +23,12 @@ export function StarScreen({game,act,go,setToast}:P&{appearance?:Appearance;name
  return <ScrollView contentContainerStyle={s.list}>
   <View style={[s.profile,{justifyContent:'center'}]}>
    <View style={{width:74,height:74,borderRadius:37,backgroundColor:V.moon,alignItems:'center',justifyContent:'center',borderWidth:3,borderColor:'#f3cd6d'}}><Text style={{fontSize:30,fontFamily:F.display,color:'#fff4d2'}}>{st.grade}</Text></View>
-   <View style={{flex:1,gap:3}}><Text style={s.heading}>{st.tierName}</Text>{(Paths as any).titleOf(game)?<Text style={{fontSize:13,fontFamily:F.heavy,letterSpacing:.4,color:'#a0722a'}}>“{(Paths as any).titleOf(game)}”</Text>:null}<Text style={s.caption}>Your tier is the average of your three levels. Fame is how far your name has travelled, Celebrity is your place at the high tables, and Star quality is your skill and bearing.</Text></View>
+   <View style={{flex:1,gap:3}}><Text style={s.heading}>{st.tierName}</Text>{(Paths as any).titleOf(game)?<Text style={{fontSize:13,fontFamily:F.heavy,letterSpacing:.4,color:'#a0722a'}}>“{(Paths as any).titleOf(game)}”</Text>:null}<Text style={s.caption}>Your tier is the average of your three levels. Renown is how far your name has travelled, Patronage is your place at the high tables, and Gracefulness is your skill and bearing.</Text></View>
   </View>
   <FocusPanel game={game} go={go} compact/>
   {(()=>{const f=(Fade as any).fadeStatus(game);if(!f.warn)return null;const names=f.stats.map((id:string)=>(Fade as any).STAT_NAMES[id]).join(', ');return <View style={[s.listCard,{flexDirection:'column',alignItems:'stretch',gap:3,backgroundColor:f.fading?'#fde8ea':'#fff4d6'}]}>
    <Text style={s.cardTitle}>{f.fading?`📉 Fading: ${f.quiet} quiet weeks`:'🤫 It went quiet last week'}</Text>
-   <Text style={s.caption}>{f.fading?`${names||'Nothing'} ${f.stats.length===1?'is':'are'} losing XP every quiet week, down to one tier below your best.`:`One more quiet week and ${names||'your stats'} start${f.stats.length===1?'s':''} to slip.`} Any deed that earns Fame or Celebrity stops it.</Text>
+   <Text style={s.caption}>{f.fading?`${names||'Nothing'} ${f.stats.length===1?'is':'are'} losing XP every quiet week, down to one tier below your best.`:`One more quiet week and ${names||'your stats'} start${f.stats.length===1?'s':''} to slip.`} Any deed that earns Renown or Patronage stops it.</Text>
   </View>;})()}
   {(()=>{const low=!!(Fade as any).fadeStatus(game).lowProfile;return <View style={[s.listCard,{flexDirection:'column',alignItems:'stretch',gap:6}]}>
    <Text style={s.cardTitle}>{low?'🌑 Keeping to the shadows':'🌑 Mystique'}</Text>

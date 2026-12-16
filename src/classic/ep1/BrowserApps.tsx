@@ -13,7 +13,7 @@ import type {P} from '../ui';
 // Each shortcut is a small site tile: the site's own initial on its own colours. Forbes lives here, not in the Apps grid.
 const POPSTAR_SHORTCUTS=[{mark:'F',bg:'#181716',fg:'#fff',title:'Forbes',route:'forbes'},{mark:'m',bg:'#000',fg:'#fff',title:'Metacritic',route:'metacritic'},{mark:'P',bg:'#fff',fg:'#111',ring:'#ff3530',title:'Pitchfork',route:'pitchfork'}];
 // Vice City has no album reviews: Metacritic and Pitchfork stay in the other cities, and the Street Ledger takes their place.
-const VICE_SHORTCUTS=[{mark:'F',bg:'#181716',fg:'#fff',title:'Forbes',route:'forbes'},{mark:'L',bg:'#110E30',fg:'#4FE3E8',ring:'#FF4FA3',title:'Rankings',route:'ledger'}];
+const VICE_SHORTCUTS:{mark:string;bg:string;fg:string;ring?:string;title:string;route:string}[]=[{mark:'F',bg:'#181716',fg:'#fff',title:'Forbes',route:'forbes'}];
 export function BrowserApp({game,go,back}:P){
  const [search,setSearch]=useState(false);
  const SHORTCUTS=isVice(game?.star?.city||'vicecity')?VICE_SHORTCUTS:POPSTAR_SHORTCUTS;

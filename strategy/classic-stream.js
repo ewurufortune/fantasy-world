@@ -2,7 +2,7 @@
 // somewhere on the map and doing something there IS the deed, and the bards carry it. Every action brings back what a
 // deed brings: onlookers, new bannermen in the realm whose banner you ride under (Westeros, Middle-earth or the
 // Continent), tales that spill into another realm, tribute thrown by the crowd and, every Next Week, your tithes. The
-// usual rewards still come on top: Fame / Celebrity / Star Quality XP, money and opportunities.
+// usual rewards still come on top: Renown / Patronage / Gracefulness XP, money and opportunities.
 //
 // Progression is by bannermen. Crossing a milestone opens new deeds on the map (a move's `followers`), and some
 // milestones open a great event at one place for a few weeks (STREAM_EVENTS). The top of it is the Tourney of the Hand
@@ -28,6 +28,12 @@ export const PLATFORMS={
 export const PLATFORM_IDS=Object.keys(PLATFORMS);
 /** Where a deed's tale spills over: bards carry Westeros and Continent deeds into Middle-earth, and Middle-earth deeds
  * south to Westeros. */
+// Fortune removed the bannermen mechanic (December 2026): deeds and opportunities no longer go out live, so no
+// bannermen, onlookers, tithes, milestones, Great Quests, rivals, realm oaths or banishments. The engine below stays so old
+// saves load; classic-star.js, classic.js and classic-career.js check this before calling into it. Only the engine's
+// own tests turn it back on (setBannermen), to keep the code honest until Fortune decides what comes back.
+export let BANNERMEN=false;
+export const setBannermen=on=>{BANNERMEN=!!on;};
 export const clipsTo=on=>on==='youtube'?'twitch':'youtube';
 
 /** Follower milestones. Each one says what it opens; the actions and events themselves carry the same numbers. */

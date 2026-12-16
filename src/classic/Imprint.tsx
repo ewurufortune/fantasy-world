@@ -106,7 +106,7 @@ function Found({game,act,setToast,v,f,locked,onPremium}:Pick<P,'game'|'act'|'set
    <View style={x.certificateInner}>
     <Kicker style={{textAlign:'center'}} color={MUTED}>The terms</Kicker>
     <View style={x.termsRow}>
-     <View style={x.termBig}><Text style={[f.display,x.bigNum]}>{ROMAN[IM.FOUND.fame-1]}</Text><Text style={[f.italic,x.bigLabel]}>Fame level needed</Text></View>
+     <View style={x.termBig}><Text style={[f.display,x.bigNum]}>{ROMAN[IM.FOUND.fame-1]}</Text><Text style={[f.italic,x.bigLabel]}>Renown level needed</Text></View>
      <View style={x.vRule}/>
      <View style={x.termBig}><Text style={[f.num,x.bigNum,{fontSize:28}]}>{usd(IM.FOUND.cost)}</Text><Text style={[f.italic,x.bigLabel]}>Lawyers, the office and the distribution deal</Text></View>
     </View>
@@ -133,7 +133,7 @@ function Found({game,act,setToast,v,f,locked,onPremium}:Pick<P,'game'|'act'|'set
   </View>
 
   {locked?<View style={{gap:10,alignItems:'stretch'}}>
-   <Text style={[f.italic,x.fine]}>Founding your own label is part of Premium. Once it’s founded it stays yours. You’ll also need Fame level {ROMAN[IM.FOUND.fame-1]} and {usd(IM.FOUND.cost)} to found it.</Text>
+   <Text style={[f.italic,x.fine]}>Founding your own label is part of Premium. Once it’s founded it stays yours. You’ll also need Renown level {ROMAN[IM.FOUND.fame-1]} and {usd(IM.FOUND.cost)} to found it.</Text>
    <Pressable accessibilityRole="button" accessibilityLabel="Your own label is a Premium feature. Unlock with Premium" onPress={()=>{tapHaptic();onPremium?.();}} style={({pressed})=>[x.premiumCta,pressed&&{transform:[{scale:.98}],opacity:.92}]}>
     <LinearGradient colors={['#8f5fa6','#6a3c85','#4a2660']} start={{x:0,y:0}} end={{x:1,y:1}} style={x.premiumCtaFill}>
      <Image source={CROWN} accessible={false} style={{width:18,height:18}}/>

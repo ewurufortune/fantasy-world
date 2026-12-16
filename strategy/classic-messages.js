@@ -1,7 +1,7 @@
 // Classic mode: the Messages app. Texts from people in your life land here through the week, and some of them ask you
 // for money (an Apple Cash style request you can pay or decline) or for a favour (two quick replies). Leave a request
 // unanswered for IGNORE_WEEKS and it counts as a no: the sender reacts (angry, hurt, guilt-tripping) and the refusal's
-// consequence happens. Everything here moves real game money and uses the game's own stats: Fame, Celebrity and Star
+// consequence happens. Everything here moves real game money and uses the game's own stats: Renown, Patronage and Star
 // Quality XP (classic-drama help/hurt), how much your fans like you right now (Momentum, classic-market), posts and
 // gossip on X (classic-social tweet), and your bond with celebrities you know (s.star.circle).
 //
@@ -109,7 +109,7 @@ function contactFor(s,role){
 function context(s,th,scene,req,lines){
  const me=s.player.name,them=th.name;
  const xp=(stat,x)=>{
-  const name={fame:'Fame',celebrity:'Celebrity',starQuality:'Star Quality'}[stat];
+  const name={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'}[stat];
   if(x>0){const g=help(s,[{stat,amount:x}]);if(g[0])lines.push(`${name} +${g[0].amount} XP`);}
   else if(x<0){const h=hurt(s,[{stat,amount:-x}]);if(h.lost[0])lines.push(`${name} −${h.lost[0].amount} XP`);}
  };
