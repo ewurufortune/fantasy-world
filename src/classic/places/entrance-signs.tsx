@@ -26,7 +26,8 @@ export function policeWords(name:string):[string,string]{
  if(/\bPD$/i.test(n))return [n.replace(/\s*PD$/i,'')||n,'POLICE'];
  const m=n.match(/^(.*?)\s+((?:de |of )?Police)$/i);
  if(m)return [m[1],m[2]];
- return [n,'POLICE'];
+ // Fantasy World: the Gold Cloaks' Barracks needs no "POLICE" board; its own name is on the front.
+ return [n,''];
 }
 const show=(w:FrontWords)=>eventMark(w.event);
 const SIGNS:Record<string,Sign[]>={
@@ -35,8 +36,8 @@ const SIGNS:Record<string,Sign[]>={
   {text:w=>awningWords(w.event),x:820,y:194,size:13,color:'#FFE7B0',spacing:3,width:230},
  ],
  arena:[
-  {text:w=>up(show(w)||'Live tonight'),x:410,y:215,size:38,color:'#FFFFFF',spacing:10,width:470},
-  {text:w=>up(w.event&&w.headliner?w.headliner:w.event?'Tonight · on stage':'Tickets at the door'),x:410,y:258,size:16,color:'#FFE3F2',spacing:6,width:460,weight:'700'},
+  {text:w=>up(show(w)||'Tonight'),x:410,y:215,size:38,color:'#FFFFFF',spacing:10,width:470},
+  {text:w=>up(w.event&&w.headliner?w.headliner:w.event?'Tonight · in the lists':'All are welcome'),x:410,y:258,size:16,color:'#FFE3F2',spacing:6,width:460,weight:'700'},
   {text:w=>up(w.venue),x:820,y:192,size:24,color:'#FFE6A8',spacing:5,width:276,glow:'#FFB43A'},
  ],
  backlot:[{text:w=>up(w.venue),x:820,y:179,size:26,color:'#FFD27A',spacing:5,width:240,glow:'#FFB43A'}],
