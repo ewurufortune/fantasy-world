@@ -99,8 +99,8 @@ export function PlaceFrame({theme,p,game,onClose,title,subtitle,on,children}:{th
   <Animated.View pointerEvents="none" style={[k.bar,{paddingTop:insets.top,height:insets.top+50,backgroundColor:t.bg,borderBottomColor:t.cardEdge,opacity:bar}]}>
    <Text numberOfLines={1} style={[k.barText,{color:t.ink}]}>{name}</Text>
   </Animated.View>
-  <Pressable accessibilityRole="button" accessibilityLabel="Back to the map" hitSlop={10} onPress={()=>{press();onClose();}} style={({pressed})=>[k.back,{top:Math.max(10,insets.top+6),opacity:pressed?.7:1}]}>
-   <Ionicons name="chevron-back" size={20} color="#fff"/><Text style={k.backText}>Map</Text>
+  <Pressable accessibilityRole="button" accessibilityLabel="Back to the map" hitSlop={8} onPress={()=>{press();onClose();}} style={({pressed})=>[k.back,{top:Math.max(10,insets.top+6)},pressed&&k.backPressed]}>
+   <Ionicons name="chevron-back" size={22} color={HUD_INK}/><Text style={k.backText}>Map</Text>
   </Pressable>
   <PoseRenderer/>
  </View></ShowContext.Provider>;
@@ -328,8 +328,10 @@ export const k=StyleSheet.create({
  meterFill:{height:5,borderRadius:3},
  ribbon:{alignSelf:'flex-start',paddingHorizontal:11,paddingVertical:6,borderRadius:10,maxWidth:'100%'},
  ribbonText:{fontSize:11,fontFamily:F.caps,letterSpacing:.4},
- back:{position:'absolute',left:12,flexDirection:'row',alignItems:'center',gap:2,paddingLeft:8,paddingRight:13,paddingVertical:8,borderRadius:18,backgroundColor:'#00000059',borderWidth:1,borderColor:'#ffffff40'},
- backText:{color:'#fff',fontFamily:F.caps,fontSize:13},
+ // A solid parchment pill with a dark ink edge, so the way out reads over any header art, light brick or dark night.
+ back:{position:'absolute',left:12,minHeight:44,flexDirection:'row',alignItems:'center',gap:3,paddingLeft:10,paddingRight:17,borderRadius:22,backgroundColor:'#FBF5E6',borderWidth:2,borderColor:HUD_INK,shadowColor:'#000',shadowOpacity:.45,shadowRadius:6,shadowOffset:{width:0,height:3},elevation:6},
+ backPressed:{backgroundColor:'#EADFC2',transform:[{scale:.96}]},
+ backText:{color:HUD_INK,fontFamily:F.caps,fontSize:16},
  section:{fontSize:12,fontFamily:F.caps,letterSpacing:1.1,opacity:.9},
  link:{fontSize:12,fontFamily:F.caps},
  small:{fontSize:11.5,lineHeight:15,fontFamily:F.body},

@@ -16,7 +16,7 @@ export type ShowcaseCard={kicker:string;title:string;sub:string;colors:[string,s
 export type ShowcaseStat={label:string;value:string};
 /** A scene that ends on a decision instead of Continue: two answers that pull opposite ways (WeeklyShowcase ChoicePanel).
  * `how` is passed to the answer's strategy call (classic-stream-rivals.js answerRival). */
-export type ShowcaseChoice={ask:string;call:'rival'|'switch';options:{label:string;how:string;tone:'hot'|'cool'}[]};
+export type ShowcaseChoice={ask:string;call:'rival'|'switch'|'feat';options:{label:string;how:string;tone:'hot'|'cool'}[]};
 export type ShowcaseScene={card:ShowcaseCard;plan:FramePlan;result:any;stats:ShowcaseStat[];note?:string;choice?:ShowcaseChoice};
 
 // ---- helpers ----
@@ -230,9 +230,42 @@ function comebackScene(game:any,c:any,name:string):ShowcaseScene{
 }
 
 /** One showcase moment as a scene, or null if it can't be shown. */
+// ---- a feat: the tourney day (classic-feats.js) ----
+const STARS=(r:number)=>r<1?'½':`${Math.floor(r)}${r%1?'½':''}`;
+const STAT_WORD:Record<string,string>={fame:'Renown',celebrity:'Patronage',starQuality:'Gracefulness'};
+/** A pilgrimage stop: the shrine, the crowd that came, its offerings and blessing; the last one brings you home. */
+function stopScene(game:any,c:any,name:string):ShowcaseScene{
+ const who=c.heraldId||null,home=!!c.home;
+ const p=plan({kind:'news',beats:[{action:29,seconds:1.3},{action:home?43:14},{action:16},{action:42}],backdrop:roomFor(game,c.place,'hype'),crowd:LAWN,heat:home?4:3,from:NEWS,
+  title:home?`${name} Comes Home From ${c.name}`:`${name} Kneels At ${c.stopName}`,
+  sub:[c.where,c.patron?`Sent by ${c.patron}`:''].filter(Boolean).join(' · '),
+  lines:[`${NEWS} · Word from ${c.where}`,home?`${c.stops} shrines walked`:`Stop ${c.stop+1} of ${c.stops}`,home&&c.rating!=null?`Rated ${STARS(c.rating)} of 10 stars`:'Pilgrims crowd the steps to see you'],
+  cast:who?{who:'with',actions:[16,10,42,16]}:undefined});
+ const stats:ShowcaseStat[]=[{label:home?'Home again':'Stop',value:`${c.stop+1} of ${c.stops}`},{label:'Offerings',value:c.won?`${num(c.won)} gold`:'None'},
+  home&&c.rating!=null?{label:'Rating',value:`${STARS(c.rating)} ★`}:{label:`${STAT_WORD[c.stat]||'Blessing'} XP`,value:`+${c.xp}`},
+  home?{label:'Talk this week',value:num(c.talk||0)}:{label:'Next stop',value:c.nextWhere||'Home'}];
+ const choice:ShowcaseChoice|undefined=c.choice?{ask:c.choice.ask,call:'feat',options:c.choice.options.map((o:any,i:number)=>({label:o.label,how:o.how,tone:i?'cool':'hot'}))}:undefined;
+ return {plan:p,result:{id:`feat-${c.key}-${c.stop}`,with:who},stats,choice,note:c.title?`You are now ${c.title}.`:undefined,
+  card:{kicker:`Go on a Pilgrimage · ${c.where}`,title:home?`Home from ${c.name}`:c.stopName,sub:home?(c.title||`${c.stops} shrines`):`Stop ${c.stop+1} of ${c.stops}`,colors:['#2a2340','#16122a','#07050f'],accent:'#d9c27a',big:home}};
+}
+function featScene(game:any,c:any,name:string):ShowcaseScene{
+ if(c.kind==='pilgrimage')return stopScene(game,c,name);
+ const won=c.placing==='champion',herald=c.herald||null;
+ const head=won?`${name} Wins ${c.name}`:c.placing==='final'?`${name} Rides In The Final At ${c.name}`:c.placing==='four'?`${name} Reaches The Last Four At ${c.name}`:`${name} Falls Early At ${c.name}`;
+ const p=plan({kind:'news',beats:[{action:29,seconds:1.3},{action:14},{action:won?43:16},{action:42}],backdrop:roomFor(game,'kingslanding','entrance'),crowd:ARENA,heat:won?5:3,from:NEWS,
+  title:head,sub:[c.patron?`In the colours of ${c.patron}`:'',herald?`${herald} cried them in`:''].filter(Boolean).join(' · ')||'The lists outside the Mud Gate',
+  lines:[`${NEWS} · Hear ye, from the Tourney Grounds`,won?'The stands are on their feet':'The stands rise for the last tilt',`Rated ${STARS(c.rating)} of 10 stars`],
+  cast:herald?{who:'with',actions:[16,10,42,16]}:undefined});
+ const stats:ShowcaseStat[]=[{label:'Placing',value:c.placingName},{label:'Purse',value:c.won?`${num(c.won)} gold`:'None'},{label:'Rating',value:`${STARS(c.rating)} ★`},{label:'Talk this week',value:num(c.talk||0)}];
+ const choice:ShowcaseChoice|undefined=c.choice?{ask:c.choice.ask,call:'feat',options:c.choice.options.map((o:any,i:number)=>({label:o.label,how:o.how,tone:i?'hot':'cool'}))}:undefined;
+ return {plan:p,result:{id:`feat-${c.key}`,with:herald},stats,choice,note:undefined,
+  card:{kicker:`Enter a Tournament · King’s Landing`,title:won?`Champion of ${c.name}`:`${c.placingName} at ${c.name}`,sub:c.patron?`In the colours of ${c.patron}`:'Under your own banner',colors:['#4a1a0a','#221008','#0b0502'],accent:'#e0a442',big:won}};
+}
+
 export function showcaseScene(game:any,c:any,name:string):ShowcaseScene|null{
  try{
   switch(c?.type){
+   case 'feat':return featScene(game,c,name);
    case 'big':return bigScene(game,c,name);
    case 'rival-win':return rivalWinScene(game,c,name);
    case 'milestone':return milestoneScene(game,c,name);

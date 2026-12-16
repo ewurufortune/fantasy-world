@@ -62,6 +62,19 @@ function previewSetup(s:any,setup:string|null){
  if(!setup)return;
  const S:any=Star,Ca:any=Cal;S.ensureStar(s);s.energy.current=s.energy.max;
  const has=(k:string)=>setup.split(',').includes(k);
+ // ?setup=tourney (entered, 3 weeks out) · tourney-day (the day is next week, set to win) · tourney-done (in the Telling window)
+ if(has('tourney')||has('tourney-day')||has('tourney-done')){
+  const team={squire:'vc_podrick',master:'vc_brienne',armourer:'vc_hal',herald:'vc_dandelion'};
+  s.feats={plan:{kind:'tourney',key:`tourney-preview-${s.week}`,name:'The Maidenday Tourney',patron:'stark',team,week:s.week+(has('tourney')?3:1),entered:s.week,readiness:has('tourney')?50:240,drills:4,did:{'vc.events.tilt':1},fee:100,force:has('tourney')?undefined:'champion'},done:[],choice:null};
+  if(has('tourney-done')){C.nextWeek(s);s.feats.choice=null;C.nextWeek(s);}
+ }
+ // ?setup=pilgrim (set out in 2 weeks) · pilgrim-road (the first stop is next week) · pilgrim-done (home, in the Telling window)
+ if(has('pilgrim')||has('pilgrim-road')||has('pilgrim-done')){
+  const team={guide:'vc_aragorn',provisioner:'vc_samwise',chronicler:'vc_bilbo'};
+  s.feats={plan:{kind:'pilgrimage',key:`pilgrimage-preview-${s.week}`,name:'The Road of Shrines',patron:'rivendell',team,week:s.week+(has('pilgrim')?2:1),entered:s.week,readiness:has('pilgrim')?20:150,drills:2,did:{},fee:60,
+   stops:['heart-tree','narsil','white-tree'],at:0,visits:[]},done:[],choice:null,shrines:[]};
+  if(has('pilgrim-done')){for(let i=0;i<3;i++){C.nextWeek(s);s.feats.choice=null;}C.nextWeek(s);}
+ }
  if(has('night'))for(let i=0;i<2;i++){const id='sl-meetup',o={key:s.star.nextOffer++,id,tier:i,from:'preview',place:S.opportunity(id).place,expires:s.week+1,booked:true};Ca.dateOffer(o,s.week,5);s.star.offers.push(o);}
 }
 /** Seeds save slot 5 with the sample, then hands over to the real Classic screen. */

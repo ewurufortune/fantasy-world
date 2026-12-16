@@ -5,6 +5,7 @@ import {Pressable,ScrollView,StyleSheet,View,useWindowDimensions,TextInput as Na
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Ionicons} from '@expo/vector-icons';
 import {StatusBar} from 'expo-status-bar';
+import {LinearGradient} from 'expo-linear-gradient';
 import Character from './Character';
 import {generateRandomCharacter} from './random-character.mjs';
 import {F} from './classic/vice/theme';
@@ -19,10 +20,13 @@ const builds=[{label:'Feminine',bodyType:1,icon:'woman'},{label:'Masculine',body
 
 // A new player lands with a name and how they go by already picked to match the look on screen, so the big button
 // starts the career on the first tap (App Review, Dec 2026). Both stay editable. Names fit a sellsword fresh on the road.
+const STARTER_EPITHETS=['the Bold','the Steadfast','Ironhand','the Wanderer','Lightfoot','the Unbowed','Oakheart','the Grey'];
 const STARTER_NAMES={Woman:['Elowen Ashby','Isolde Thorne','Maren Vale','Sabine Holloway','Rowena Crane','Liesel Marsh','Wren Hallow','Tamsin Reed'],Man:['Corin Ashby','Aldric Thorne','Garrett Vale','Tobias Crane','Edric Holloway','Rowan Marsh','Silas Reed','Bram Hallow']};
+// A brand-new hero also gets an epithet, so every field arrives filled in; a player who cleared it keeps it clear.
 export function starterProfile<P extends PlayerProfile>(profile:P,bodyType:number,random=Math.random):P{
  const gender=profile.gender||(bodyType===1?'Woman':'Man');const pool=STARTER_NAMES[gender==='Man'?'Man':'Woman'];
- return {...profile,gender,name:profile.name.trim()?profile.name:pool[Math.floor(random()*pool.length)]};
+ const fresh=!profile.name.trim(),pick=(list:string[])=>list[Math.floor(random()*list.length)];
+ return {...profile,gender,name:fresh?pick(pool):profile.name,stageName:fresh&&!profile.stageName.trim()?pick(STARTER_EPITHETS):profile.stageName};
 }
 
 // The character file draws on a square artboard: the person is ~73% of its height, stands 80% down, a little right of centre.
@@ -58,7 +62,9 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
  const insets=useSafeAreaInsets();
  const pageW=Math.min(width,560),panelW=pageW-32;
  const safeTop=Math.max(insets.top,20),bottom=Math.max(insets.bottom,12),head=Math.max(safeTop+64,100);
- const panelH=Math.round(Math.max(270,Math.min(440,height-head-470-bottom)));
+ // Continue is pinned to the bottom of the screen, outside the scroll, so it is never hidden; the page scrolls clear of it.
+ const dock=bottom+86;
+ const panelH=Math.round(Math.max(270,Math.min(440,height-head-400-dock)));
  const floor=panelH*.9,art=(panelH*.86)/ART.height;
  const [beat,setBeat]=useState(0);
  const reroll=(bodyType:0|1)=>{setAppearance(generateRandomCharacter(Math.random,{bodyType}));setBeat(b=>b+1);};
@@ -69,7 +75,7 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
  function proceed(){if(!ready){setTried(true);if(!named)nameField.current?.focus();return;}setTried(false);onContinue();}
  const handle=profile.stageName.trim();
  return <CreatorBackdrop style={StyleSheet.absoluteFill}><StatusBar style="dark"/>
-  <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={{flexGrow:1,alignItems:'center',paddingBottom:bottom+14}}>
+  <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={{flexGrow:1,alignItems:'center',paddingBottom:dock+14}}>
    <View style={{width:pageW,paddingHorizontal:16}}>
     {/* title sits beside the home button */}
     <View style={{height:head,justifyContent:'flex-end',alignItems:'flex-end',paddingBottom:10}}>
@@ -101,13 +107,16 @@ export default function CharacterCreation({profile,setProfile,appearance,setAppe
       </View>
      </View>
     </View>
-    {/* 3. go */}
-    <View style={{marginTop:18,gap:8}}>
-     <CandyButton icon="radio" label={continueLabel} onPress={proceed}/>
-     {!ready?<Text accessibilityRole={tried?'alert':undefined} accessibilityLiveRegion="polite" style={{fontFamily:F.semi,fontSize:13,color:tried?C.live:C.soft,textAlign:'center'}}>{named?'Pick how you go by to continue':'Type your name to continue'}</Text>:null}
-    </View>
    </View>
   </ScrollView>
+  {/* 3. go: always on screen */}
+  <View pointerEvents="box-none" style={[s.dock,{paddingBottom:bottom}]}>
+   <LinearGradient pointerEvents="none" colors={['rgba(230,218,191,0)','rgba(230,218,191,.94)','#E6DABF']} locations={[0,.45,1]} style={StyleSheet.absoluteFill}/>
+   <View style={{width:pageW,paddingHorizontal:16,gap:6}}>
+    {!ready?<Text accessibilityRole={tried?'alert':undefined} accessibilityLiveRegion="polite" style={{fontFamily:F.semi,fontSize:13,color:tried?C.live:C.soft,textAlign:'center'}}>{named?'Pick how you go by to continue':'Type your name to continue'}</Text>:null}
+    <CandyButton icon="radio" label={continueLabel} onPress={proceed}/>
+   </View>
+  </View>
  </CreatorBackdrop>;
 }
 
@@ -118,5 +127,6 @@ const s=StyleSheet.create({
  segment:{flexDirection:'row',padding:4,gap:4,borderRadius:18,backgroundColor:'#EFE5CF'},
  label:{fontFamily:F.caps,fontSize:14,color:C.ink},
  handlePill:{flexDirection:'row',alignItems:'center',gap:6,backgroundColor:C.live,paddingHorizontal:10,height:26,borderRadius:9,maxWidth:190},
+ dock:{position:'absolute',left:0,right:0,bottom:0,paddingTop:22,alignItems:'center'},
  handleText:{fontFamily:F.mono,fontSize:12,color:'#fff',letterSpacing:.6},
 });
