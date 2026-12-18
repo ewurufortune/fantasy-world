@@ -12,12 +12,14 @@ import {PlaceScreen} from './screens';
 //  ?conquest=winterfell        the place screen, as a strong player who could take it
 //  ?conquest=winterfell:held   the same place once you hold it (the card offers to sack it)
 //  ?conquest=winterfell:new    as a new player (Capture is locked)
+//  ?conquest=winterfell:war    already at war with its ruler
 const ST:any=Star,Q:any=Conquest;
 const seeded=(seed:number)=>()=>((seed=Math.imul(seed^seed>>>15,2246822507)+1|0)>>>0)/4294967296;
 const LOOK=generateRandomCharacter(seeded(7)) as any;
 function conquestGame(pl:string,mode:string){
  const s=C.createClassicGame({name:'Nova',seed:5});ST.ensureStar(s);
  if(mode!=='new'){s.star.xp.fame=40000;s.star.xp.celebrity=40000;s.star.xp.starQuality=40000;s.player.money=500000;}
+ if(mode==='war')Q.ensureConquest(s).war[pl]=s.week;
  if(mode==='held')Q.ensureConquest(s).held[pl]={since:s.week,ruler:Q.REALM_HOLDS[pl]?.ruler.name};
  s.playerIdentity={profile:{name:'Nova'},appearance:{...LOOK}};
  s.energy={...(s.energy||{}),current:100,max:100};
