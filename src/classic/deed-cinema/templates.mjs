@@ -24,12 +24,15 @@
 import anchors from './deed-anchors.json' with {type:'json'};
 
 /** Story action ids (src/character.mjs actions). */
+// No scene uses the rig's Greeting wave (14), Dismissive wave (8) or Large shrug (5): they flip an arm's scale, so the
+// blend into them, or a cue that cuts them off, folds the arm into a stick for a tenth of a second. Hellos are a nod,
+// or open arms in a tavern, a feast or a parade.
 export const M={idle:1,nod:2,shrug:4,point:6,pointAt:7,wave:8,laugh:10,explain:11,sad:12,greet:14,applaud:16,facepalm:17,
  shy:18,flirt:19,plead:21,whisper:22,lookAround:23,run:30,stepTouch:32,overheadWave:34,hip:38,hips:39,fold:40,think:41,
  armsOut:42,chest:43,praise:44,bow:45,poses:48,jab:49,overhand:50,headHit:51,bodyHit:52,throw:57,cheer:58,brace:59,wobble:61,
  guard:70,slash:71,parry:72,thrust:73,raise:74,givePurse:75,giveBread:76,giveCandle:77,getPurse:78,getNotice:79,getWand:80,
  tankard:81,drumstick:82,map:83,quill:84,kneel:85,rise:86,hammer:87,flourish:88,yawn:89,lantern:90,giveNotice:91,giveWand:92,
- getBread:93,getCandle:94,bow:95};
+ getBread:93,getCandle:94,longbow:95};
 
 const E=(move,event)=>{const e=anchors.moves[move]?.[event];if(!e)throw Error(`No ${event} anchor for move ${move}`);return e;};
 /** Milliseconds into a move when its event happens. */
@@ -87,7 +90,7 @@ export const TEMPLATES={
  /** Sword sparring: guard, your slash on their parry, theirs on yours, (your lunge,) your salute. */
  duel(c){
   const beats=[
-   ...(c.coin==='give'?[opening(c,{you:M.greet,them:M.nod,ms:850}),purse('you',{ms:1450}),
+   ...(c.coin==='give'?[opening(c,{you:M.nod,them:{move:M.nod,at:180},ms:850}),purse('you',{ms:1450}),
      beat(800,{gap:GAP.duel,you:{move:M.guard,sword:true},them:{move:M.guard,sword:true,at:120},sfx:[['sfx-unsheathe',30],['sfx-unsheathe',260]],cam:{shot:'two',dur:500,ease:'standard',zoom:1.08}})]
     :[opening(c,{you:{move:M.guard,sword:true},them:{move:M.guard,sword:true,at:140},ms:1250,sfx:[['sfx-unsheathe',30],['sfx-unsheathe',300]]})]),
    exchange('you',{zoom:1.5,shot:'contact',at:40,dur:420}),
@@ -173,7 +176,7 @@ export const TEMPLATES={
  /** The inn: you pay for the round (or they pour it), the clink, the laugh. */
  tavern(c){
   return [
-   opening(c,{you:M.greet,them:M.nod}),
+   opening(c,{you:M.armsOut,them:M.nod}),
    ...(c.coin==='give'?[purse('you')]:c.coin==='get'?[purse('them')]:[]),
    toast({tea:c.drink==='tea'}),
    laugh({crowd:!!c.crowd}),
@@ -183,7 +186,7 @@ export const TEMPLATES={
  feast(c){
   const leg=on('you',M.drumstick,'bite','prop');
   return [
-   opening(c,{you:M.greet,them:M.laugh}),
+   opening(c,{you:M.armsOut,them:M.laugh}),
    ...(c.coin==='give'?[purse('you')]:[]),
    beat(1650,{you:M.drumstick,them:{move:M.drumstick,at:260},cam:{shot:'insert',on:leg,zoom:1.6,at:0,dur:650,ease:'decel'},fx:[{kind:'steam',t:200,on:leg}]}),
    toast(),
@@ -194,7 +197,7 @@ export const TEMPLATES={
  give(c){
   const g=c.give??'bread';
   const step=g==='purse'?purse('you'):g==='candle'?handover('you',M.giveCandle,M.getCandle,{fx:'candle',sound:'sfx-cloth'}):handover('you',M.giveBread,M.getBread);
-  return [opening(c,{you:M.greet,them:c.them0??M.nod}),step,laugh({them:c.answer??M.bow,you:M.nod,crowd:!!c.crowd,ms:1250})];
+  return [opening(c,{you:M.nod,them:c.them0??M.nod}),step,laugh({them:c.answer??M.bow,you:M.nod,crowd:!!c.crowd,ms:1250})];
  },
  /** They hand you something (a letter, a purse, bread for the road), you take it and answer. */
  receive(c){
@@ -254,7 +257,7 @@ export const TEMPLATES={
  /** A dance: step-touch together, hands up, and a bow to each other. */
  dance(c){
   return [
-   opening(c,{you:M.greet,them:M.greet,ms:900}),
+   opening(c,{you:M.nod,them:{move:M.nod,at:150},ms:900}),
    beat(1500,{you:M.stepTouch,them:{move:M.stepTouch,at:120},cam:{shot:'two',zoom:1.12,dur:900,ease:'standard',drift:.04}}),
    beat(1450,{you:M.overheadWave,them:M.overheadWave,fx:[{kind:'petals',t:100,on:{sky:true}}],sfx:[['sfx-cheer',300]],cam:{shot:'reverse',dur:0,zoom:1.4,tilt:2}}),
    beat(1300,{you:M.bow,them:{move:M.bow,at:150},cam:{shot:'two',dur:0,zoom:1.18},sfx:c.crowd?[['sfx-applause',500]]:[]}),
@@ -313,7 +316,7 @@ export const TEMPLATES={
  /** Rest: a yawn and a stretch, a dip to black, morning, and your partner at the door. */
  rest(c){
   return [
-   opening(c,{you:M.idle,them:c.them0??M.greet,ms:950}),
+   opening(c,{you:M.idle,them:c.them0??M.nod,ms:950}),
    beat(1700,{you:M.yawn,them:M.idle,fx:c.steam?[{kind:'steam',t:0,on:at('you',[240,940])},{kind:'steam',t:500,on:at('them',[240,940])},{kind:'steam',t:900,on:at('you',[420,960])}]:[],cam:{shot:'you',zoom:1.35,at:0,dur:1500,ease:'standard'},fade:{t:1150,ms:900}}),
    beat(1300,{you:M.armsOut,them:{move:M.laugh,at:200},cam:{shot:'two',dur:0,zoom:1.12},fx:c.steam?[{kind:'steam',t:0,on:at('you',[260,950])},{kind:'steam',t:300,on:at('them',[260,950])}]:[]}),
   ];
@@ -398,7 +401,7 @@ export const TEMPLATES={
  /** A parade or a stand at the final: waving to the crowd, petals, cheering. */
  parade(c){
   return [
-   opening(c,{you:M.greet,them:M.greet,ms:1050,cam:{drift:.06}}),
+   opening(c,{you:M.armsOut,them:{move:M.nod,at:200},ms:1050,cam:{drift:.06}}),
    beat(1400,{you:M.overheadWave,them:{move:M.applaud,at:200},fx:[{kind:'petals',t:0,on:{sky:true}}],sfx:[['sfx-cheer',100]],cam:{shot:'you',dur:0,zoom:1.4,tilt:-2}}),
    hero(M.cheer,{them:M.cheer,themAt:150,fx:[{kind:'petals',t:0,on:{sky:true,dx:-200}}],sfx:[['sfx-applause',100]]}),
   ];
@@ -459,13 +462,13 @@ export const TEMPLATES={
  },
  /** Archery: your teacher watches from behind, you draw to the cheek and loose, the camera follows the arrow out. */
  archery(c){
-  const LO=T(M.bow,'loose'),DR=T(M.bow,'draw'),tip=on('you',M.bow,'draw','prop');
+  const LO=T(M.longbow,'loose'),DR=T(M.longbow,'draw'),tip=on('you',M.longbow,'draw','prop');
   // The butt: a straw pell six hundred rig units downrange (close enough that the room's picture holds the archer, the
   // flight and the target in one shot), its sack at chest height, where the arrow ends up.
-  const sack=[E(M.bow,'draw').prop[0]+620,404],butt={prop:'dummy',who:'you',at:sack},hitAt=at('you',[sack[0]-40,sack[1]-12]);
+  const sack=[E(M.longbow,'draw').prop[0]+620,404],butt={prop:'dummy',who:'you',at:sack},hitAt=at('you',[sack[0]-40,sack[1]-12]);
   return [
    {...opening(c,{you:M.idle,them:M.fold,ms:950}),set:[butt]},
-   beat(LO,{you:M.bow,sfx:[['sfx-cloth',120]],cam:{shot:'insert',on:tip,zoom:1.75,at:150,dur:DR,ease:'decel',drift:.04}}),
+   beat(LO,{you:M.longbow,sfx:[['sfx-cloth',120]],cam:{shot:'insert',on:tip,zoom:1.75,at:150,dur:DR,ease:'decel',drift:.04}}),
    // Wide for the flight, so the arrow crosses the frame from the bow to the straw...
    beat(320,{fx:[{kind:'arrow',t:0,from:tip,to:hitAt,ms:300}],sfx:[['sfx-swing',0]],cam:{shot:'insert',on:mid(tip,hitAt),zoom:1.1,dur:240,ease:'decel',drift:0}}),
    // ...then in on the hit.

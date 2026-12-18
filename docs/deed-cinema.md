@@ -10,7 +10,8 @@ and the reward card. It is not a movie: a tap skips it.
 - **Two live characters**: you and a named partner from the Realms' own people (Arya in the yard, Butterbur in the
   taproom, Hal on the Street of Steel), in their own look. Two Rive characters is the most a scene draws live.
   Onlookers (Jon Snow watching your sword practice, Jaime at the Red Keep) are still cutouts rendered from our own rig
-  (`PortraitCache` poses), standing a step back and a little darker. Nobody is drawn that isn't one of our characters.
+  (`PortraitCache` poses), standing a step back between the two of you (where every two-shot frames them; the edges
+  of a phone-wide frame are cut by closer shots), smaller and darker. Nobody is drawn that isn't one of our characters.
 - **Two or three real moves each, with props in hand**: 26 new rig moves (`scripts/rive-moves/deeds.mjs`, actions 70
   to 95): sword guard, slash, parry, thrust and salute with the rig's longsword; a coin purse, bread, a candle, a notice
   and a wand handed over and caught; tankards that clink; a drumstick; a map; a quill; kneeling and rising; a smith's
@@ -20,7 +21,7 @@ and the reward card. It is not a movie: a tap skips it.
   No water is ever drawn over a room that has none.
 - **Set pieces where the action lands** (`set-pieces` in `DeedCinema.tsx`, cut from our rooms by
   `scripts/build-deed-set.py`): an anvil under every hammer, a straw pell where the quintain thrust and the arrow land
-  (the arrow stays in the straw), the Gwent table between the players.
+  (the arrow, a drawn shaft with red fletching, stays in the straw), the Gwent table in front of the two players.
 - **A director's camera** over the room's two-shot: establishing push, inserts on the purse and the tankards, contact
   shots on the clash of blades, over-the-shoulder and reverse cuts, a low tilted hero shot to finish, a slow drift on
   held shots. Letterbox bars come in for the scene and go out for the line after it.
@@ -43,6 +44,9 @@ Fortune doesn't want anything illogical (a swimmer in thin air, water filling ha
 - A crowd sound only where people are, and petals only where there's a crowd drawn in to throw them.
 - Fireworks and snow only under the sky, snow only in the Lantern Waste, sailing only on the ship.
 - Every forge has its anvil, every target is there to be hit, every game has its table.
+- Every move plays. The rig's state machine drops a trigger fired within about 0.1 s of the actor's last cue or of a
+  move's end (it is still blending), so `settleCues` in `cinema.mjs` moves such a cue to just before the end or just
+  after the blend (never more than 0.12 s) and the test fails on any cue left in a blend.
 
 ## Timing and camera research
 

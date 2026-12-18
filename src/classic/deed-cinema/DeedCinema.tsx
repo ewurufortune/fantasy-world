@@ -227,17 +227,20 @@ export function DeedChrome({cine,scene,place,partner,role,insets}:{cine:ReturnTy
 export function Onlookers({stage,looks,cheer}:{stage:SceneStage;looks:Appearance[];cheer:boolean}){
  const me=stage.seats.find(s=>s.cast==='maya'),them=stage.seats.find(s=>s.cast==='jordan');
  if(!me||!them)return null;
- const left=Math.min(me.x,them.x),right=Math.max(me.x,them.x),gap=Math.max(160*me.size,(right-left)*.55);
- const spots=[right+396*them.size+gap,left+396*me.size-gap];
- return <>{looks.slice(0,2).map((look,i)=><Onlooker key={i} look={look} x={spots[i]} seat={i===0?them:me} scale={stage.scale} pose={cheer?CHEER:STAND[i%2]} flip={i===0}/>)}</>;
+ // A step behind, in the space between the two of you, where the two-shot frames them (the edges of a phone-wide frame
+ // are cut by every closer shot). Each faces you.
+ const mine=me.x+396*me.size,theirs=them.x+396*them.size,mid=(mine+theirs)/2,d=Math.abs(theirs-mine);
+ const spots=looks.length>1?[mid+d*.22,mid-d*.22]:[mid];
+ return <>{looks.slice(0,2).map((look,i)=><Onlooker key={i} look={look} x={spots[i]} seat={i===0?them:me} scale={stage.scale} pose={cheer?CHEER:STAND[i%2]} flip={spots[i]>mine}/>)}</>;
 }
 /** Props cut from the Realms' rooms (scripts/build-deed-set.py), each with the pixel that goes on its anchor (the anvil's
  * face, the pell's sack, the table top), the pixel row of its foot, and how much narrower it's drawn. */
 const SET={
- // The anvil stands in front of the smith, who works behind it; the pell and the table stand behind the two of you.
+ // The anvil stands in front of the smith, who works behind it, and the Gwent table in front of the two players, who
+ // stand at it; the pell stands behind you, where the blade and the arrow land.
  anvil:{src:require('../../../assets/fx/deed/set-anvil.webp'),w:260,h:290,ax:115,ay:40,floor:283,squash:.78,front:true},
  dummy:{src:require('../../../assets/fx/deed/set-dummy.webp'),w:300,h:505,ax:147,ay:173,floor:500,squash:1,front:false},
- table:{src:require('../../../assets/fx/deed/set-table.webp'),w:440,h:305,ax:217,ay:60,floor:295,squash:.62,front:false},
+ table:{src:require('../../../assets/fx/deed/set-table.webp'),w:440,h:305,ax:217,ay:60,floor:295,squash:.85,front:true},
 };
 /** The rig's floor line: where the soles meet the ground, in artboard units. */
 const FLOOR=972;
@@ -257,11 +260,11 @@ function Onlooker({look,x,seat,scale,pose,flip}:{look:Appearance;x:number;seat:{
  const fade=useRef(new Animated.Value(0)).current;
  useEffect(()=>{if(uri)Animated.timing(fade,{toValue:1,duration:400,useNativeDriver:true}).start();},[uri,fade]);
  if(!uri)return null;
- // A step further back than the two of you: a little smaller, standing a little higher, a little darker.
- const k=.86,h=1238*seat.size*k*scale,w=h*484/770,bottom=(seat.y+1238*seat.size-38*seat.size)*scale;
+ // A step further back than the two of you: smaller, standing higher, darker.
+ const k=.76,h=1238*seat.size*k*scale,w=h*484/770,bottom=(seat.y+1238*seat.size-38*seat.size-1238*seat.size*.07)*scale;
  return <Animated.View pointerEvents="none" style={{position:'absolute',left:x*scale-w/2,top:bottom-h,width:w,height:h,opacity:fade,transform:[{scaleX:flip?-1:1}]}}>
   <Image source={{uri}} resizeMode="contain" style={{width:w,height:h}}/>
-  <Image source={{uri}} resizeMode="contain" style={{position:'absolute',width:w,height:h,tintColor:'#1A120B',opacity:.28}}/>
+  <Image source={{uri}} resizeMode="contain" style={{position:'absolute',width:w,height:h,tintColor:'#1A120B',opacity:.36}}/>
  </Animated.View>;
 }
 

@@ -117,6 +117,23 @@ def chip():
     save(img, 'chip', (40, 12))
 
 
+def arrow():
+    # The arrow that stays in the butt: an ash shaft, a steel head pointing right, red goose fletching and the nock.
+    w, h = 120 * K, 16 * K
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = h / 2
+    for side in (-1, 1):
+        d.polygon([(4 * K, c), (10 * K, c + side * 7 * K), (30 * K, c + side * 6 * K), (34 * K, c)], fill=(186, 40, 32, 255))
+        d.line([(10 * K, c + side * 5 * K), (31 * K, c + side * 4 * K)], fill=(232, 96, 72, 255), width=K)
+    d.rectangle([2 * K, c - 2 * K, 106 * K, c + 2 * K], fill=(92, 60, 30, 255))
+    d.line([(2 * K, c - 1.5 * K), (106 * K, c - 1.5 * K)], fill=(156, 112, 66, 255), width=K)
+    d.rectangle([0, c - 2.5 * K, 3 * K, c + 2.5 * K], fill=(40, 26, 14, 255))
+    d.polygon([(104 * K, c - 4.5 * K), (120 * K, c), (104 * K, c + 4.5 * K)], fill=(120, 124, 132, 255))
+    d.line([(104 * K, c - 4 * K), (119 * K, c - .3 * K)], fill=(206, 210, 216, 255), width=K)
+    save(img, 'arrow', (120, 16))
+
+
 def flake():
     # A snowflake: six spokes with little branches.
     s = 48 * K
@@ -145,6 +162,6 @@ def petal():
     save(img.filter(ImageFilter.GaussianBlur(K * .8)), 'petal', (40, 28))
 
 
-for fn in (streak, swoosh, puff, star, ring, coin, chip, flake, petal):
+for fn in (streak, swoosh, puff, star, ring, coin, chip, arrow, flake, petal):
     fn()
 print('Wrote', sorted(os.listdir(OUT)))

@@ -2,6 +2,7 @@
 // (DeedCinema.tsx) runs: who plays which move when, where the camera goes, which particles and sounds fire, the cards.
 import {TEMPLATES,GAP} from './templates.mjs';
 import {CASTING,LOCALS} from './casting.mjs';
+import {storyActionSeconds} from '../../character.mjs';
 
 /** The gap in rig units turned into LocationScene's spacing (1 is the usual 180 world units at a 0.6 seat). */
 export const stretchFor=gap=>+(gap*0.66*0.6/180).toFixed(3);
@@ -9,6 +10,22 @@ const sides={face:{maya:'right',jordan:'left'},side:{maya:'right',jordan:'right'
 /** Rooms with their own crowd drawn in (stands, the square, the feast hall): only there do petals come down on you. */
 export const CROWD_ROOMS=new Set(['sl-arsht','fw-royalbox','fw-procession','fw-keepsteps','fw-market','fw-feasthall']);
 const CROWD_SOUNDS=new Set(['sfx-cheer','sfx-applause']);
+/** The rig's state machine blends ~0.1 s into each move and out of a move that ends; a playStoryAction trigger fired
+ *  during either blend is dropped, so the actor would stand still through the beat. CUE_BLEND is that blend with margin. */
+export const CUE_BLEND=120;
+const moveEnd=(cue)=>{const s=storyActionSeconds[cue.move];return s==null?null:cue.t+Math.round(s*1000);};
+/** Moves each actor's cue out of the blend after their previous cue: to just before a finished move's end when that is
+ *  closest (the move is cut 20 ms short), otherwise to just after the blend. Never more than CUE_BLEND ms. */
+export function settleCues(timeline){
+ for(const who of ['you','them']){let prev=null;
+  for(const cue of timeline.filter(e=>e.type==='cue'&&e.who===who)){
+   if(prev){const end=moveEnd(prev),earliest=prev.t+CUE_BLEND;
+    if(end!=null&&cue.t>=end-20&&cue.t<end+CUE_BLEND){const before=end-20;
+     cue.t=before>=earliest&&cue.t-before<=end+CUE_BLEND-cue.t?before:end+CUE_BLEND;}
+    if(cue.t<earliest)cue.t=earliest;}
+   prev=cue;}}
+ return timeline.sort((a,b)=>a.t-b.t);
+}
 
 /** The partner: a celebrity id, or a named local with a seeded look. */
 export function partnerOf(c,withId){
@@ -47,7 +64,7 @@ export function deedScene(id,{withId=null}={}){
   t+=b.ms;
  }
  add(t,{type:'end'});
- timeline.sort((a,b)=>a.t-b.t);
+ settleCues(timeline);
  return {id,template:c.t,room:c.room,set,layout,facing:sides[layout],swap:layout==='behind',gap:base,spacing:stretchFor(base),ms:t,
   where:c.where,says:c.says,extras:c.extras??[],partner:partnerOf(c,withId),timeline,crowd:!!c.crowd};
 }

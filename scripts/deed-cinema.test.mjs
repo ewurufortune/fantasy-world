@@ -6,8 +6,8 @@ import {VICE_MOVES} from '../strategy/classic-data/vice-city.js';
 import {celebrity} from '../strategy/classic-star.js';
 import {actions,storyActionSeconds} from '../src/character.mjs';
 import {CASTING,LOCALS} from '../src/classic/deed-cinema/casting.mjs';
-import {TEMPLATES} from '../src/classic/deed-cinema/templates.mjs';
-import {deedScene,CROWD_ROOMS} from '../src/classic/deed-cinema/cinema.mjs';
+import {TEMPLATES,M} from '../src/classic/deed-cinema/templates.mjs';
+import {deedScene,CROWD_ROOMS,CUE_BLEND} from '../src/classic/deed-cinema/cinema.mjs';
 import {isMedieval} from '../src/realm-rooms.mjs';
 
 // The deed scenes (src/classic/deed-cinema): every Realms deed plays as a short scene with a named partner, in a room that
@@ -22,6 +22,27 @@ test('every Realms deed and every Realms event deed has a scene',()=>{
  const missing=[...CITY_MOVES.filter(m=>realmPrefixes.has(m.id.split('.')[0])),...VICE_MOVES].map(m=>m.id).filter(id=>!CASTING[id]);
  assert.deepEqual(missing,[]);
  assert.ok(ids.length>=110);
+});
+
+test('no move is cued while the rig is still blending, so every cue plays',()=>{
+ // The state machine drops a trigger fired within ~0.1 s of the actor's previous cue, or of a finished move's end.
+ for(const id of ids){const s=deedScene(id);
+  for(const who of ['you','them']){const cues=s.timeline.filter(e=>e.type==='cue'&&e.who===who);
+   cues.slice(1).forEach((cue,i)=>{const prev=cues[i],sec=storyActionSeconds[prev.move],end=sec==null?null:prev.t+Math.round(sec*1000);
+    assert.ok(cue.t-prev.t>=CUE_BLEND,`${id}: ${who} cued ${cue.t-prev.t} ms after their last move`);
+    assert.ok(end==null||cue.t<end-15||cue.t>=end+CUE_BLEND,`${id}: ${who} cued ${cue.t-end} ms after move ${prev.move} ends`);});}}
+});
+
+test('no scene plays a move whose blend breaks the body, and the stage bow is not the longbow',()=>{
+ // The Greeting wave (14), Dismissive wave (8) and Large shrug (5) flip an arm's scale, so the blend into them or out of
+ // them part-way folds the arm into a stick.
+ const flips=new Set([5,8,14]);
+ for(const id of ids)for(const e of deedScene(id).timeline.filter(e=>e.type==='cue'))assert.ok(!flips.has(e.move),`${id}: ${actions[e.move]}`);
+ assert.equal(actions[M.bow],'Stage bow');
+ assert.equal(actions[M.longbow],'Draw and loose');
+ const src=fs.readFileSync(new URL('../src/classic/deed-cinema/templates.mjs',import.meta.url),'utf8');
+ const keys=src.slice(src.indexOf('export const M={'),src.indexOf('};',src.indexOf('export const M={'))).match(/([A-Za-z]+):\d+/g).map(k=>k.split(':')[0]);
+ assert.deepEqual(keys.filter((k,i)=>keys.indexOf(k)!==i),[],'a move name used twice in M');
 });
 
 test('each scene runs three and a half to seven and a half seconds, with moves the rig has',()=>{

@@ -10,7 +10,7 @@ import {Animated,Easing,Image,View} from 'react-native';
 const SPR={
  streak:require('../../../assets/fx/deed/streak.webp'),swoosh:require('../../../assets/fx/deed/swoosh.webp'),puff:require('../../../assets/fx/deed/puff.webp'),
  star:require('../../../assets/fx/deed/star.webp'),ring:require('../../../assets/fx/deed/ring.webp'),coin:require('../../../assets/fx/deed/coin.webp'),
- chip:require('../../../assets/fx/deed/chip.webp'),flake:require('../../../assets/fx/deed/flake.webp'),petal:require('../../../assets/fx/deed/petal.webp'),
+ chip:require('../../../assets/fx/deed/chip.webp'),arrow:require('../../../assets/fx/deed/arrow.webp'),flake:require('../../../assets/fx/deed/flake.webp'),petal:require('../../../assets/fx/deed/petal.webp'),
  glow:require('../../../assets/fx/glow.webp'),bubble:require('../../../assets/fx/bubble.webp'),
 };
 type Sprite=keyof typeof SPR;
@@ -105,13 +105,13 @@ function particles(b:Burst):{life:number;list:P[]}{
   case 'throw':{const to=b.to??{x:b.x+400*u*dir,y:b.y},ms=b.ms??260,dx=to.x-b.x,dy=to.y-b.y,s=ms/1000,g=1200*u;
    return {life:ms+40,list:[{sprite:'puff',w:44*u,h:44*u,vx:dx/s,vy:(dy-.5*g*s*s)/s,g,life:ms,fade:[1,1,1],tint:'#FFFFFF'}]};}
   case 'arrow':{
-   // In flight: a bright streak from the bow to the butt. Then the arrow stays in the straw, shaft and fletching.
+   // The arrow flies from the bow to the butt with a faint blur behind it, then stays in the straw, its head buried.
    const ms=b.ms??300,to=b.to??{x:b.x+1600*u*dir,y:b.y},dx=to.x-b.x,dy=to.y-b.y,s=ms/1000,ang=Math.atan2(dy,dx)*180/Math.PI,stuck=1100;
-   const back=(d:number)=>({x0:dx-Math.cos(ang*Math.PI/180)*d,y0:dy-Math.sin(ang*Math.PI/180)*d});
+   const cx=Math.cos(ang*Math.PI/180),cy=Math.sin(ang*Math.PI/180),len=150*u,buried=18*u,half=len/2;
    return {life:ms+stuck,list:[
-    {sprite:'streak',w:150*u,h:7*u,vx:dx/s,vy:dy/s,g:0,life:ms,rot:ang,fade:[1,1,.8],tint:'#FFF2D0'},
-    {sprite:'streak',w:84*u,h:5*u,vx:0,vy:0,g:0,delay:ms,life:stuck,rot:ang,...back(34*u),fade:[1,1,1],tint:'#B98A4E'},
-    {sprite:'chip',w:18*u,h:12*u,vx:0,vy:0,g:0,delay:ms,life:stuck,rot:ang,...back(70*u),fade:[1,1,1],tint:'#D8402E'},
+    {sprite:'streak',w:190*u,h:8*u,vx:dx/s,vy:dy/s,g:0,life:ms,rot:ang,x0:-cx*150*u,y0:-cy*150*u,fade:[.6,.6,.3],tint:'#FFF2D0'},
+    {sprite:'arrow',w:len,h:len*16/120,vx:(dx+cx*buried)/s,vy:(dy+cy*buried)/s,g:0,life:ms,rot:ang,x0:-cx*half,y0:-cy*half,fade:[1,1,1]},
+    {sprite:'arrow',w:len,h:len*16/120,vx:0,vy:0,g:0,delay:ms,life:stuck,rot:ang,x0:dx-cx*(half-buried),y0:dy-cy*(half-buried),fade:[1,1,1]},
    ]};}
   default:return {life:0,list:[]};
  }
