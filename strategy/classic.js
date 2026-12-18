@@ -36,6 +36,7 @@ import {ledgerWeek} from './classic-ledger.js';
 import {standingWeek} from './classic-standing.js';
 import {socialsWeek,ensureSocials} from './classic-socials.js';
 import {featsWeek} from './classic-feats.js';
+import {conquestWeek} from './classic-conquest.js';
 
 export const CLASSIC_VERSION=2;
 export {MARKETING_CAMPAIGNS};
@@ -669,6 +670,8 @@ export function nextWeek(s){
  // Fantasy World's Feats: a tournament day, a pilgrimage stop or a feast night, and the Talk of the ones before.
  featsWeek(s,result);
  operationsWeek(s,result);
+ // Fantasy World: the places you hold pay their tithes (classic-conquest.js).
+ conquestWeek(s,result);
  // Streamer Life: your Big Stream's night and your rivals come first, so the report's stream lines carry them. Off since
  // Fortune removed bannermen (classic-stream.js BANNERMEN).
  if(BANNERMEN){bigStreamWeek(s,result);rivalWeek(s,result);streamWeek(s,result);}
