@@ -8,14 +8,14 @@ import {FRONT,TAU,curve,wave,shake,smooth,clamp,lerp} from './scene-kit.mjs';
 // Props held in the front hand (bone 4046), hidden unless a move shows them. A prop is a Node with shapes; each shape
 // is rectangles [x,y,w,h,r] and ellipses {e:[x,y,w,h]} with a fill and an optional outline. Ids are counted here.
 const C=hex=>(0xFF000000|parseInt(hex,16))>>>0;
-// Placement 0 against the front hand's picture draws the prop over the hand.
+// Placement 1 against the front hand's picture draws the prop under the hand, so the fingers close over its handle.
 const HAND_IMAGE=4155;
 export const SCENE_PROPS=[];export const SCENE_CH={};export const SCENE_HIDDEN=[];
 function prop(channel,name,[x,y,rot,scale],shapes){
   const at=SCENE_PROPS.length,ref=i=>'@'+i,push=o=>{SCENE_PROPS.push(o);return SCENE_PROPS.length-1;};
   push({type:'Node',props:[[4,name],[5,4046],[13,x],[14,y],[15,rot],[16,scale],[17,scale],[18,0]]});
   // Draw the prop over the front hand's picture, not under it.
-  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(SCENE_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,HAND_IMAGE],[120,0]]});
+  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(SCENE_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,HAND_IMAGE],[120,1]]});
   // Rive paints earlier siblings on top, so the shapes go in reverse: the first one listed is painted first.
   for(const sh of [...shapes].reverse()){const s=push({type:'Shape',props:[[4,name+' '+sh.name],[5,ref(at)]]});
     for(const g of sh.parts)push(g.e?{type:'Ellipse',props:[[5,ref(s)],[13,g.e[0]],[14,g.e[1]],[20,g.e[2]],[21,g.e[3]]]}

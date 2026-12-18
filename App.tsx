@@ -71,6 +71,8 @@ const socialPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?
 // ?streamframe=<action id>&angle=live|clip|local|story|vlog|x|news|pap|plain&followers=N plays a Streamer Life place action the
 // way it went out: a clipper's TikTok, a local page's post, your own stream (src/classic/StreamFramePreview).
 const streamFramePreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('streamframe'):null;
+// ?deeds[=<deed id>] lists every deed scene to click through and replay (src/classic/deed-cinema/DeedBrowser).
+const deedBrowser=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('deeds'):null;
 // ?showcase=premiere|irl24|charity|subathon|fightcard|festival|milestone|milestone100k|twitchcon|callout|raid|rivalwin|heat|unban
 // opens the real Streamer Life career on a save whose next week brings that weekly showcase moment (src/classic/ShowcasePreview).
 const showcasePreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('showcase'):null;
@@ -83,6 +85,7 @@ function App(){if(socialPreview){const SocialPreview=require('./src/classic/ep1/
  if(operationsPreview){const OperationsPreview=require('./src/classic/OperationsPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><OperationsPreview state={operationsPreview}/></SafeAreaProvider>;}
  if(producingPreview){const ProducingPreview=require('./src/classic/ProducingPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><ProducingPreview state={producingPreview}/></SafeAreaProvider>;}
  if(backstoryPreview){const BackstoryPreview=require('./src/classic/BackstoryPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><BackstoryPreview state={backstoryPreview}/></SafeAreaProvider>;}
+ if(deedBrowser!==null){const DeedBrowser=require('./src/classic/deed-cinema/DeedBrowser').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><DeedBrowser start={deedBrowser}/></SafeAreaProvider>;}
  if(streamFramePreview){const StreamFramePreview=require('./src/classic/StreamFramePreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><StreamFramePreview id={streamFramePreview}/></SafeAreaProvider>;}
  if(offersPreview){const OffersPreview=require('./src/classic/places/OffersPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><OffersPreview state={offersPreview}/></SafeAreaProvider>;}
  if(beefPreview){const BeefPreview=require('./src/classic/places/BeefPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><BeefPreview state={beefPreview}/></SafeAreaProvider>;}
