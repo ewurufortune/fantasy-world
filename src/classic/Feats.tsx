@@ -28,36 +28,54 @@ const cardOf=(id:string)=>FEAT_CARDS.find(c=>c.id===id)||FEAT_CARDS[0];
 const pct=(n:number)=>`${Math.round(n*100)}%`;
 const inWeeks=(n:number)=>n<=0?'This week':n===1?'Next week':`In ${n} weeks`;
 
-/** What a card says under its name once something is under way. */
-function statusLine(game:any,id:string):string|null{
+/** The weeks until the day, as a big number and its label: "3 / weeks to go", "Now / this week". */
+const countdown=(n:number):Stat=>n<=0?{value:'Now',label:'this week'}:{value:String(n),label:n===1?'week to go':'weeks to go'};
+type Stat={value:string;label:string};
+/** The numbers a card shows in bold once something is under way (Fortune, December 2026: the weeks to go, the Edge and
+ *  the chance of the crown are the point of the card, so they're big and white, never a small coloured line). */
+function cardStats(game:any,id:string):Stat[]|null{
  if(!FT.FEATS[id])return null;
  const v=FT.featView(game,id);
- if(v.state==='road')return `On the road · next, ${v.next?.where||'home'}`;
- if(v.state==='preparing'&&id==='feast')return `${inWeeks(v.weeks)} · Edge +${v.edge}% · about ${Math.round(v.guests)} of ${v.plan.guests.length} coming`;
- if((v.state==='telling'||v.state==='done')&&id==='feast')return `${v.done.placingName} · ${FT.starsLabel(v.done.rating)} · ${num(v.talkNow)} talking`;
- if(v.state==='preparing')return id==='pilgrimage'?`${inWeeks(v.weeks)} · Edge +${v.edge}% · ${v.plan.stops.length} shrines`:`${inWeeks(v.weeks)} · Edge +${v.edge}% · Crown ${pct(v.chance)}`;
- if(v.state==='telling'||v.state==='done')return `${v.done.placingName} · ${FT.starsLabel(v.done.rating)} · ${num(v.talkNow)} talking`;
+ if(v.state==='road')return [{value:'On the road',label:`next, ${v.next?.where||'home'}`}];
+ if(v.state==='preparing'){
+  const third:Stat=id==='feast'?{value:`${Math.round(v.guests)} of ${v.plan.guests.length}`,label:'guests coming'}:id==='pilgrimage'?{value:String(v.plan.stops.length),label:'shrines'}:{value:pct(v.chance),label:'crown chance'};
+  return [countdown(v.weeks),{value:`+${v.edge}%`,label:'Edge'},third];
+ }
+ if(v.state==='telling'||v.state==='done')return [{value:v.done.placingName,label:'result'},{value:FT.starsLabel(v.done.rating).replace(/ stars?$/,'')+' ★',label:'rating'},{value:num(v.talkNow),label:'talking'}];
  return null;
 }
 
 export function FeatsHub({game,go}:Partial<P>){
- const {width}=useWindowDimensions(),w=Math.min(width,560)-28,h=Math.round(w*.52);
+ const {width}=useWindowDimensions(),w=Math.min(width,560)-28,h=Math.round(w*.56);
  return <ScrollView contentContainerStyle={st.page} showsVerticalScrollIndicator={false}>
   <Text accessibilityRole="header" style={st.title}>Feats</Text>
-  {FEAT_CARDS.map(c=>{const open=!!FT.FEATS[c.id]&&!!go;const status=game&&open?statusLine(game,c.id):null;
-   return <FeatCard key={c.id} card={c} width={w} height={h} status={status} onPress={open?()=>go!({name:'feat',id:c.id}):undefined}/>;})}
+  {FEAT_CARDS.map(c=>{const open=!!FT.FEATS[c.id]&&!!go;const stats=game&&open?cardStats(game,c.id):null;
+   const block=game&&open&&!stats?FT.startBlock(game,c.id):'';
+   return <FeatCard key={c.id} card={c} width={w} height={h} stats={stats} block={block} onPress={open&&!block?()=>go!({name:'feat',id:c.id}):undefined}/>;})}
  </ScrollView>;
 }
 
-function FeatCard({card,width,height,status,onPress}:{card:Card;width:number;height:number;status?:string|null;onPress?:()=>void}){
- return <Pressable accessibilityRole="button" accessibilityState={{disabled:!onPress}} accessibilityLabel={`${card.kicker}. ${card.name}. ${status||card.line}`}
+/** The bold numbers row: each a big white value over a small label, on a dark chip so it reads on any painting. */
+function StatChips({stats}:{stats:Stat[]}){
+ return <View style={st.chips}>{stats.map(x=><View key={x.label} style={st.chip}>
+  <Text style={st.chipValue} numberOfLines={1} adjustsFontSizeToFit>{x.value}</Text>
+  <Text style={st.chipLabel} numberOfLines={1}>{x.label.toUpperCase()}</Text>
+ </View>)}</View>;
+}
+
+// The card's hierarchy (Fortune, December 2026): what you'd be doing is the big title ("Enter a Tournament"); the
+// event's own name is the small line under it; once one is planned, its numbers sit in bold underneath.
+function FeatCard({card,width,height,stats,block,onPress}:{card:Card;width:number;height:number;stats?:Stat[]|null;block?:string;onPress?:()=>void}){
+ const said=block||(stats?stats.map(x=>`${x.value} ${x.label}`).join(', '):card.line);
+ return <Pressable accessibilityRole="button" accessibilityState={{disabled:!onPress}} accessibilityLabel={`${card.kicker}. ${card.name}. ${said}`}
   disabled={!onPress} onPress={()=>{tapHaptic();onPress?.();}} style={({pressed})=>[st.card,{width,height,transform:[{scale:pressed?.985:1}]}]}>
   <PlaceArt room={card.room} width={width} height={height} focus={card.focus}/>
   <LinearGradient colors={['transparent','rgba(20,12,6,.35)','rgba(20,12,6,.88)']} locations={[0,.45,1]} style={StyleSheet.absoluteFill}/>
   <View style={st.cardText}>
-   <Text style={st.kicker}>{card.kicker.toUpperCase()}</Text>
-   <Text style={st.name} numberOfLines={1} adjustsFontSizeToFit>{card.name}</Text>
-   <Text style={[st.line,status?st.status:null]} numberOfLines={1}>{status||card.line}</Text>
+   <Text style={st.name} numberOfLines={1} adjustsFontSizeToFit>{card.kicker}</Text>
+   <Text style={st.sub} numberOfLines={1}>{card.name}</Text>
+   {stats?<StatChips stats={stats}/>:null}
+   {block?<View style={st.blockChip}><Text style={st.blockText} numberOfLines={2}>{block}</Text></View>:null}
   </View>
  </Pressable>;
 }
@@ -73,7 +91,7 @@ export function FeatScreen({id,...p}:P&{id:string}&Extra){
 }
 
 /** The painted header every feat page starts with: the room, the kicker, the title, and a back arrow. */
-function Header({id,title,kicker,onBack,children,company,corner}:{id:string;title:string;kicker:string;onBack:()=>void;children?:ReactNode;company?:{team:string[];you?:Appearance|null};corner?:ReactNode}){
+function Header({id,title,kicker,sub,onBack,children,company,corner}:{id:string;title:string;kicker?:string;sub?:string;onBack:()=>void;children?:ReactNode;company?:{team:string[];you?:Appearance|null};corner?:ReactNode}){
  const {width}=useWindowDimensions(),w=Math.min(width,560),h=Math.round(w*(company?.78:.5)),c=cardOf(id);
  return <View style={{width,alignItems:'center'}}><View style={{width:w,height:h}}>
   {company?<CompanyPicture room={c.room} width={w} height={h} you={company.you} company={company.team} focus={c.focus} square/>:<PlaceArt room={c.room} width={w} height={h} focus={c.focus}/>}
@@ -81,14 +99,15 @@ function Header({id,title,kicker,onBack,children,company,corner}:{id:string;titl
   <Pressable accessibilityRole="button" accessibilityLabel="Back" hitSlop={12} onPress={()=>{tapHaptic();onBack();}} style={st.back}><Text style={st.backText}>‹</Text></Pressable>
   {corner?<View style={st.corner}>{corner}</View>:null}
   <View style={st.headText}>
-   <Text style={st.kicker}>{kicker.toUpperCase()}</Text>
+   {kicker?<Text style={st.kicker}>{kicker.toUpperCase()}</Text>:null}
    <Text style={st.name} numberOfLines={2} adjustsFontSizeToFit>{title}</Text>
+   {sub?<Text style={st.sub} numberOfLines={1}>{sub}</Text>:null}
    {children}
   </View>
  </View></View>;
 }
-function Tile({label,value,tone}:{label:string;value:string;tone?:'good'|'gold'}){
- return <View accessible accessibilityLabel={`${label} ${value}`} style={st.tile}><Text style={[st.tileValue,tone==='good'&&{color:V.cyan},tone==='gold'&&{color:V.amber}]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text><Text style={st.tileLabel}>{label}</Text></View>;
+function Tile({label,value,tone,big}:{label:string;value:string;tone?:'good'|'gold';big?:boolean}){
+ return <View accessible accessibilityLabel={`${label} ${value}`} style={[st.tile,big&&st.tileBig]}><Text style={[st.tileValue,big&&st.tileValueBig,tone==='good'&&{color:V.cyan},tone==='gold'&&{color:V.amber}]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text><Text style={[st.tileLabel,big&&st.tileLabelBig]} numberOfLines={big?2:1}>{big?label.toUpperCase():label}</Text></View>;
 }
 /** A feat page's main buttons (Fortune, December 2026): anchored to the bottom of the screen, never inside the scroll,
  *  so Next, Set out or Back to the map is always in reach however long the page runs. The page scrolls above it. */
@@ -137,6 +156,7 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
  const toggleGuest=(g:string)=>{tapHaptic('selection');if(guests.includes(g)){setGuests(guests.filter(x=>x!==g));if(honour===g)setHonour(null);}else if(guests.length<FT.MAX_GUESTS)setGuests([...guests,g]);};
  const titles=PG.titles;
  const toggleStop=(sid:string)=>{tapHaptic('selection');setStops(stops.includes(sid)?stops.filter(x=>x!==sid):stops.length<FT.STOP_COUNT.max?[...stops,sid]:stops);};
+ const startBlock:string=FT.startBlock(game,id);
  const blocked=(pilgrim&&step===0&&stops.length<FT.STOP_COUNT.min)||(feast&&step===0&&!hall)||(feast&&step===1&&!guests.length);
  const next=()=>{if(blocked)return;tapHaptic();setStep(step+1);};
  const backStep=()=>step?setStep(step-1):back();
@@ -202,24 +222,23 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
    <View style={st.weeks}>{[1,2,3,4,5,6].map(n=>{const on=weeks===n;return <Pressable key={n} accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${n} weeks`} onPress={()=>{tapHaptic('selection');setWeeks(n);}} style={[st.week,on&&st.weekOn]}>
     <Text style={[st.weekN,on&&{color:V.onArt}]}>{n}</Text><Text style={[st.weekWord,on&&{color:V.onArtSoft}]} numberOfLines={1}>{weekLabel(game,game.week+n,{short:true})}</Text>
    </Pressable>;})}</View>
-   <View style={st.tiles}><Tile label="Head start" value={weeks>=3?`+${FT.SCHEDULE.announceBonus} Readiness`:'None'} tone={weeks>=3?'good':undefined}/><Tile label="Edge" value={`+${FT.edgePct(plan.readiness)}%`}/></View>
   </View>;
   default:return <View style={st.body}>
    {Object.values(team).length?null:<Text style={[st.rowLine,{textAlign:'center'}]}>{PG.teamWord}</Text>}
    <View style={st.tiles}>
-    {feast?<Tile label="Guests likely to come" value={`${Math.round(FT.expectedGuests(game,plan))} of ${guests.length}`} tone="good"/>:pilgrim?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(FT.expectedRating(game,plan)).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(FT.crownChance(game,plan))} tone="good"/>}
+    {feast?<Tile label="Guests likely to come" value={`${Math.round(FT.expectedGuests(game,plan))} of ${guests.length}`} tone="good"/>:pilgrim?null:<Tile label="Chance of the crown" value={pct(FT.crownChance(game,plan))} tone="good"/>}
     <Tile label="You pay" value={usd(quote.youPay)}/>
     {feast?<Tile label="Guest of honour" value={honour?FT.shortName(honour):'None'}/>:<Tile label={pilgrim?'Shares of the offerings':'Shares of the purse'} value={`${shares}%`}/>}
-    <Tile label="Edge" value={`+${FT.edgePct(plan.readiness)}%`}/>
    </View>
    {quote.error?<Text style={[st.rowLine,{color:V.pink}]}>{quote.error}</Text>:null}
   </View>;
  }})();
  return <View style={{flex:1}}><ScrollView ref={scroll} style={{flex:1}} contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${step+1} of 5`} title={step?titles[step]:F0.name} onBack={backStep} company={step===4?{team:Object.values(team),you:appearance}:undefined}><Dots n={5} at={step}/></Header>
+  <Header id={id} kicker={step?`${F0.verb} · ${step+1} of 5`:`Step 1 of 5`} title={step?titles[step]:F0.verb} sub={step?undefined:F0.name} onBack={backStep} company={step===4?{team:Object.values(team),you:appearance}:undefined}><Dots n={5} at={step}/></Header>
+  {startBlock?<View style={st.body}><View style={st.blockPanel}><Text style={st.blockPanelText}>{startBlock}</Text></View></View>:null}
   {page}
  </ScrollView>
- <Foot>{step<4?<GameButton label={blocked?`Pick ${FT.STOP_COUNT.min-stops.length} more`:'Next'} disabled={blocked} onPress={next}/>:<GameButton selected label={PG.go} disabled={!!quote.error} onPress={enter}/>}</Foot>
+ <Foot>{step<4?<GameButton label={startBlock?'Not now':blocked?`Pick ${FT.STOP_COUNT.min-stops.length} more`:'Next'} disabled={blocked||!!startBlock} onPress={next}/>:<GameButton selected label={PG.go} disabled={!!quote.error} onPress={enter}/>}</Foot>
  <PoseRenderer/></View>;
 }
 
@@ -228,10 +247,12 @@ function Preparing({game,act,back,id,v,appearance,onHome}:P&{id:string;v:any}&Ex
  const plan=v.plan,F0=FT.FEATS[id],road=v.state==='road';
  const visited=new Set((plan.visits||[]).map((x:any)=>x.id));
  return <View style={{flex:1}}><ScrollView style={{flex:1}} contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
-  <Header id={id} kicker={`${F0.verb} · ${road?'On the road':inWeeks(v.weeks)}`} title={plan.name} onBack={back} company={{team:Object.values(plan.team||{}) as string[],you:appearance}}
+  <Header id={id} title={F0.verb} sub={plan.name} onBack={back} company={{team:Object.values(plan.team||{}) as string[],you:appearance}}
    corner={road?null:<GameButton compact label="Withdraw" onPress={()=>act(g=>FT.withdraw(g),'You withdrew. The fee stays with the heralds.')}/>}/>
   <View style={st.body}>
-   <View style={st.tiles}><Tile label="Edge" value={`+${v.edge}%`} tone="good"/>{id==='feast'?<Tile label="Guests likely to come" value={`${Math.round(v.guests)} of ${plan.guests.length}`} tone="good"/>:id==='pilgrimage'?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(v.rating).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(v.chance)} tone="good"/>}</View>
+   <View style={st.tiles}>{road?<Tile big label="Shrines walked" value={`${visited.size} of ${plan.stops.length}`}/>:<Tile big label={countdown(v.weeks).label} value={countdown(v.weeks).value}/>}
+    <Tile big label="Edge" value={`+${v.edge}%`} tone="good"/>
+    {id==='feast'?<Tile big label="Guests coming" value={`${Math.round(v.guests)} of ${plan.guests.length}`} tone="good"/>:id==='pilgrimage'?(road?null:<Tile big label="Shrines" value={String(plan.stops.length)}/>):<Tile big label="Crown chance" value={pct(v.chance)} tone="good"/>}</View>
    {plan.stops?<View style={st.road}>{plan.stops.map((sid:string,i:number)=>{const x=FT.stopOf(sid),done=visited.has(sid),nextUp=road&&i===plan.at;
     return <View key={sid} style={st.roadStop}><View style={[st.roadDot,done&&st.roadDone,nextUp&&st.roadNext]}><Text style={[st.orderN,!done&&!nextUp&&{color:V.chrome}]}>{done?'✓':i+1}</Text></View><Text style={st.roadName} numberOfLines={2}>{x?.where}</Text></View>;})}</View>:null}
    {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:null}
@@ -282,7 +303,15 @@ const st=StyleSheet.create({
  kicker:{fontFamily:F.caps,fontSize:11,letterSpacing:1.6,color:'#F2D27A'},
  name:{fontFamily:F.display,fontSize:24,lineHeight:30,color:V.onArt},
  line:{fontFamily:F.body,fontSize:14,color:V.onArtSoft},
- status:{fontFamily:F.caps,color:'#F6E3C4'},
+ sub:{fontFamily:F.caps,fontSize:13.5,letterSpacing:.3,color:V.onArtSoft},
+ blockChip:{alignSelf:'flex-start',marginTop:8,paddingVertical:7,paddingHorizontal:12,borderRadius:12,backgroundColor:'rgba(16,10,4,.78)',borderWidth:1,borderColor:'rgba(255,255,255,.35)'},
+ blockText:{fontFamily:F.caps,fontSize:14,lineHeight:18,color:V.onArt},
+ blockPanel:{backgroundColor:V.velvet,borderRadius:14,paddingVertical:12,paddingHorizontal:14,borderWidth:1.5,borderColor:V.pink},
+ blockPanelText:{fontFamily:F.caps,fontSize:15,lineHeight:20,color:V.pink},
+ chips:{flexDirection:'row',gap:8,marginTop:8},
+ chip:{flexShrink:1,minWidth:72,paddingVertical:6,paddingHorizontal:11,borderRadius:12,backgroundColor:'rgba(16,10,4,.72)',borderWidth:1,borderColor:'rgba(242,210,122,.45)'},
+ chipValue:{fontFamily:F.heavy,fontSize:22,lineHeight:26,color:V.onArt},
+ chipLabel:{fontFamily:F.caps,fontSize:10,letterSpacing:.9,color:'rgba(255,255,255,.78)'},
  back:{position:'absolute',left:10,top:10,width:38,height:38,borderRadius:19,backgroundColor:'rgba(20,12,6,.55)',alignItems:'center',justifyContent:'center'},
  backText:{color:V.onArt,fontSize:30,lineHeight:32,marginTop:-3},
  headText:{position:'absolute',left:18,right:18,bottom:14,gap:3},
@@ -296,6 +325,9 @@ const st=StyleSheet.create({
  tile:{flexGrow:1,flexBasis:'45%',backgroundColor:V.velvet,borderRadius:14,paddingVertical:12,paddingHorizontal:14,borderWidth:1,borderColor:V.paperEdge},
  tileValue:{fontFamily:F.heavy,fontSize:22,color:V.moon},
  tileLabel:{fontFamily:F.caps,fontSize:11.5,letterSpacing:.5,color:V.chrome,marginTop:2},
+ tileBig:{flexBasis:'30%',paddingVertical:14,paddingHorizontal:12,alignItems:'center',borderBottomWidth:4,borderBottomColor:V.lip},
+ tileValueBig:{fontSize:30,lineHeight:36},
+ tileLabelBig:{fontSize:10.5,letterSpacing:.8,color:V.chrome,textAlign:'center'},
  choiceRow:{flexDirection:'row',alignItems:'center',gap:12,padding:12,borderRadius:16,backgroundColor:V.velvet,borderWidth:1.5,borderColor:V.paperEdge,borderBottomWidth:4,borderBottomColor:V.lip},
  choiceOn:{borderColor:V.cyan,borderBottomColor:V.accentDeep,backgroundColor:V.plush},
  rowTitle:{fontFamily:F.caps,fontSize:16,color:V.moon},
