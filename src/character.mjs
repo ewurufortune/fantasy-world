@@ -89,10 +89,12 @@ const RIVE_ONLY_DEFAULTS={sideFringe:0,torsoStyle:0,armourStyle:0,armourHelmet:0
  handWraps:0,armGear:0,legGear:0,wrestlingBoots:0,faceStyle:0,entranceRobe:0,suspenders:0,dogTags:0,shoulderTowel:0,heldProp:0,titleBelt:0,beltWear:0};
 // A scene may put the rig's longsword in a character's hand on top of their look (the deed scenes' sword beats).
 export const SWORD_IN_HAND=2;
+// ...closed round its grip: heldProp 4 is the rig's bare fist (scripts/rive-moves/apply-deeds.mjs widens its gate).
+export const SWORD_FIST=4;
 export function toRiveAppearance(values) {
   const {heldWeapon,...look}=values;
   validateAppearance(look);
-  const armed=heldWeapon===SWORD_IN_HAND?{heldWeapon:SWORD_IN_HAND}:{};
+  const armed=heldWeapon===SWORD_IN_HAND?{heldWeapon:SWORD_IN_HAND,heldProp:SWORD_FIST}:{};
   return Object.fromEntries(Object.entries({...RIVE_ONLY_DEFAULTS,...medievalLook(look),...armed}).map(([name,value])=>{
     if(!/^(front|back)(Shoulder|Short|Extended|Full)SleeveVariant$/.test(name)||value===0)return [name,value];
     const matched=/^(front|back)(Shoulder|Full)SleeveVariant$/.test(name)?(longSleeveMatches[value]??value):value;

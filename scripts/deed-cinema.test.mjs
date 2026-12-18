@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {CITY_MOVES} from '../strategy/classic-cities.js';
 import {VICE_MOVES} from '../strategy/classic-data/vice-city.js';
 import {celebrity} from '../strategy/classic-star.js';
-import {actions,storyActionSeconds} from '../src/character.mjs';
+import {actions,storyActionSeconds,toRiveAppearance,defaultAppearance,SWORD_IN_HAND,SWORD_FIST} from '../src/character.mjs';
 import {CASTING,LOCALS} from '../src/classic/deed-cinema/casting.mjs';
 import {TEMPLATES,M} from '../src/classic/deed-cinema/templates.mjs';
 import {deedScene,CROWD_ROOMS,CUE_BLEND} from '../src/classic/deed-cinema/cinema.mjs';
@@ -193,4 +193,20 @@ test('no deed move spins a limb round between two keys',()=>{
  for(const m of DEED_MOVES){const a=story.find(x=>x.name==='Story - '+m.name);assert.ok(a,m.name);
   for(const k of a.keyed){if(known.has(`${a.name}:${k.id}`))continue;const f=k.props.find(p=>p.key===15)?.frames??[];
    for(let i=1;i<f.length;i++)assert.ok(Math.abs(f[i].v-f[i-1].v)<Math.PI,`${a.name}: ${k.id} turns ${(f[i].v-f[i-1].v).toFixed(2)} between frames ${f[i-1].f} and ${f[i].f}`);}}
+});
+
+test('the sword hand is a closed fist round the grip, and the fist shows on its own',()=>{
+ // heldProp 1-3 show the rig's fist with a bottle, a briefcase or a microphone; apply-deeds.mjs widens the fist's own
+ // gate so 4 is the bare fist (Fortune, December 2026).
+ assert.equal(toRiveAppearance({...defaultAppearance,heldWeapon:SWORD_IN_HAND}).heldProp,SWORD_FIST);
+ assert.equal(toRiveAppearance({...defaultAppearance}).heldProp,0);
+ const {r,buf,P}=rig,convs=r.objects.filter(o=>/^DataConverter/.test(tname(o.type))&&!/GroupItem|Interpolator/.test(tname(o.type)));
+ const convName=i=>{const q=convs[i]?.props.find(q=>q.key===662);return q?str(buf,q.v):'';};
+ let owner='',gates=0;
+ for(let i=rig.ai;i<rig.la;i++){const o=r.objects[i],t=tname(o.type);
+  if(t!=='DataBindContext'){const q=o.props.find(q=>q.key===4);owner=q?str(buf,q.v):'';continue;}
+  const path=o.props.find(q=>q.key===588),c=P(o,660);if(!/^Accessory gate - fist-/.test(owner)||!path)continue;
+  if(buf[path.v.off+1]!==96)continue;// heldProp
+  gates++;assert.equal(convName(c),'Accessory - 4,5,1,0',`${owner} still hides the fist at heldProp ${SWORD_FIST}`);}
+ assert.equal(gates,2);
 });
