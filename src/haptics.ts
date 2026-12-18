@@ -28,3 +28,14 @@ export function celebrateHaptic(){
   setTimeout(()=>{void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(()=>{});},140);
  }catch{/* The next native build enables feedback on older installations. */}
 }
+// Deed scenes: one impact per hit (a sword strike, a hammer on the anvil).
+let lastImpact=0;
+export function impactHaptic(kind:'light'|'medium'|'heavy'='medium'){
+ if(Platform.OS==='web')return;
+ const now=Date.now();if(now-lastImpact<90)return;lastImpact=now;
+ try{
+  const Haptics=require('expo-haptics') as typeof import('expo-haptics');
+  const style={light:Haptics.ImpactFeedbackStyle.Light,medium:Haptics.ImpactFeedbackStyle.Medium,heavy:Haptics.ImpactFeedbackStyle.Heavy}[kind];
+  void Haptics.impactAsync(style).catch(()=>{});
+ }catch{/* The next native build enables feedback on older installations. */}
+}

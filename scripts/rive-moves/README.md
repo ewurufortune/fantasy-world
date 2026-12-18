@@ -38,3 +38,16 @@ Crimson Doublet, Rivendell Midnight Robe, Dúnedain Ranger's Gugel, ...) and the
 `garb/paint-page.js`, output in assets/character/garb): sleeves and boots on each limb picture's own outline, lit along
 the limb's measured axis; the torso, pelvis and skirt as pictures placed in the torso and pelvis pixels. The game takes
 the shared file's modern clothes off every look in `src/medieval-look.mjs`.
+
+## Deed moves (Fantasy World)
+
+`apply-deeds.mjs` (last in `npm run rive:moves`) adds story actions 70 to 95 from `deeds.mjs`, the moves the deed scenes
+(`src/classic/deed-cinema`) are cut from: sword guard, slash, parry, thrust and raise (with the rig's own longsword on
+`heldWeapon` 2), giving and receiving a coin purse, bread, a candle, a bounty notice and a wand, the tankard toast,
+handing over a notice or a wand, taking bread or a candle, eating a drumstick, reading a map, writing with a quill, kneeling and rising, hammering at an anvil, the wand
+flourish, yawn and stretch, the lantern walk, and drawing and loosing a longbow (the bow, with its string at rest,
+half drawn and fully drawn with the arrow, is four props switched by the move). The hand props are vector shapes on the front hand bone with
+their own draw rules, hidden in every other move. Slash, parry, thrust, the receives, the toast, kneel and the flourish
+hold their last pose until the scene plays the next move, so they never report `actionFinished`.
+The script also writes `src/classic/deed-cinema/deed-anchors.json`: where the hand, the sword's point and the held
+prop are on each move's event frame (the strike, the clink, the handover), so sparks, coins and foam land on them.

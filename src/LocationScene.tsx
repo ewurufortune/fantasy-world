@@ -41,7 +41,16 @@ const roomTiers=['Rundown','Average','Luxury'];
 const standingActions=actions.map((_:string,i:number)=>i).filter((i:number)=>![3,15,20].includes(i));
 /** Scene lighting, grading, particles and the people watching (src/scene-fx). */
 export type SceneFx={mood:MoodId|null;watchers:number;rank:number;spectacle:number;energy:number;seed:number};
-export type ScriptedScene={fx?:SceneFx;keepScene?:boolean;camera?:{shot:'close'|'wide'|'two';target?:CastId};performers?:Partial<Record<CastId,number>>;reactions?:Partial<Record<CastId,number>>;scenery?:CareerScenery;roomTier?:0|1|2;emotion?:string;setup?:'rooftop-meeting'|'quest-standing';onSpeakerPosition?:(position:number)=>void;participants?:{id:CastId;appearance:Appearance}[];focus?:CastId;focusTarget?:CastId;npc:Appearance;guest?:Appearance;musicMode?:number;audience?:boolean;water?:boolean;eyebrows?:number;target?:'player'|'npc'|'guest';speaker: 'player'|'npc'|'guest';seated:boolean;remote?:boolean;talking:boolean;action:number;sequence:number;onReady:(ready:boolean)=>void};
+/** Where the deed scenes (src/classic/deed-cinema) can see the stage: the seats, the world scale and the camera. */
+export type SceneStage={seats:{cast:CastId;x:number;y:number;size:number;flip?:boolean}[];scale:number;framing:{x:number;y:number;factor:number};width:number;height:number};
+export type ScriptedScene={fx?:SceneFx;
+ /** Deed scenes: each actor's own move request (instead of the shared reactions), the rig's sword in their hand, which way
+  * they face, how far apart they stand (1 is the usual), the player on the right instead of the left, a slide of each
+  * actor (world units, animated), the director's camera on top of the room's (an Animated transform), things drawn in
+  * the world in front of the actors and behind them, and a report of where everything is. */
+ cues?:Partial<Record<CastId,{id:number;sequence:number}>>;armed?:Partial<Record<CastId,boolean>>;facing?:Partial<Record<CastId,'left'|'right'>>;
+ spacing?:number;swap?:boolean;offsets?:Partial<Record<CastId,Animated.Value>>;director?:any[];front?:CastId;
+ overlay?:(stage:SceneStage)=>React.ReactNode;backdrop?:(stage:SceneStage)=>React.ReactNode;onStage?:(stage:SceneStage)=>void;keepScene?:boolean;camera?:{shot:'close'|'wide'|'two';target?:CastId};performers?:Partial<Record<CastId,number>>;reactions?:Partial<Record<CastId,number>>;scenery?:CareerScenery;roomTier?:0|1|2;emotion?:string;setup?:'rooftop-meeting'|'quest-standing';onSpeakerPosition?:(position:number)=>void;participants?:{id:CastId;appearance:Appearance}[];focus?:CastId;focusTarget?:CastId;npc:Appearance;guest?:Appearance;musicMode?:number;audience?:boolean;water?:boolean;eyebrows?:number;target?:'player'|'npc'|'guest';speaker: 'player'|'npc'|'guest';seated:boolean;remote?:boolean;talking:boolean;action:number;sequence:number;onReady:(ready:boolean)=>void};
 export default function LocationScene({onBack,initialLocation='office',player,storyMode=false,sceneActions,sceneOverlay,career,setCareer,scripted,active=true,cameraZoom=1.69}:{cameraZoom?:number;active?:boolean;scripted?:ScriptedScene;sceneOverlay?:React.ReactNode;career?:Career;setCareer?:(update:(s:Career)=>Career)=>void;sceneActions?:React.ReactNode;onBack:()=>void;initialLocation?:LocationId;player?:{name:string;appearance:Appearance};storyMode?:boolean}) {
  const insets=useSafeAreaInsets();
  const [requestedSceneMode,setSceneMode]=useState<'walk'|'dialogue'>(storyMode&&career?'walk':'dialogue');
@@ -103,15 +112,20 @@ export default function LocationScene({onBack,initialLocation='office',player,st
  const movingPlayer=recording?(seated?recording.seat:{...recording.player,x:position.x-396*recording.player.size,y:position.y-1238*recording.player.size,flip:facingLeft}):null;
  const standardLayout=questSceneLayout(locationLayouts[location],scripted?.setup,(scripted?.participants?.length??1)+1) as typeof locationLayouts.office;
  const storyIds=scripted?.participants?['maya',...scripted.participants.map(p=>p.id)] as CastId[]:(['maya','jordan',...(scripted?.guest?['guest']:[])] as CastId[]).filter(id=>!scripted?.remote||id==='maya');
+ if(scripted?.swap&&!scripted.participants)storyIds.reverse();
  const storyCenter=location==='rehearsal'?(scripted?.guest?380:420):1037;
- const storySeats=scripted?.participants?((scripted.seated||scripted.setup==='quest-standing')?storyIds.map((id,i)=>{const seat=standardLayout.seats[i];return seat?{...seat,cast:id}:{cast:id,label:'Team member',x:150+(i-3)*300,y:180,size:.6,seated:false};}):standingStorySeats(standardLayout.seats,storyIds,storyCenter,240)):scripted?(scripted.seated?standardLayout.seats.filter(s=>storyIds.includes(s.cast)):standingStorySeats(standardLayout.seats,storyIds,storyCenter,location==='rehearsal'&&scripted?.guest?215:undefined)):standardLayout.seats;
+ const storySeats=scripted?.participants?((scripted.seated||scripted.setup==='quest-standing')?storyIds.map((id,i)=>{const seat=standardLayout.seats[i];return seat?{...seat,cast:id}:{cast:id,label:'Team member',x:150+(i-3)*300,y:180,size:.6,seated:false};}):standingStorySeats(standardLayout.seats,storyIds,storyCenter,240)):scripted?(scripted.seated?standardLayout.seats.filter(s=>storyIds.includes(s.cast)):standingStorySeats(standardLayout.seats,storyIds,storyCenter,location==='rehearsal'&&scripted?.guest?215:undefined,scripted?.spacing)):standardLayout.seats;
  const storyOrder=standardLayout.order.filter(n=>n!=='@guest'&&(!scripted?.remote||n!=='@jordan'));
  if(scripted?.participants){storyOrder.splice(0,storyOrder.length,...standardLayout.order.flatMap(name=>{if(!name.startsWith('@'))return [name];const i=standardLayout.seats.findIndex(seat=>'@'+seat.cast===name);return storyIds[i]?['@'+storyIds[i]]:[];}));for(const id of storyIds)if(!storyOrder.includes('@'+id))storyOrder.push('@'+id);}
  if(scripted?.guest)storyOrder.splice(storyOrder.indexOf('@jordan')+1,0,'@guest');
  const [guestWarmed,setGuestWarmed]=useState(!!scripted?.guest);
  useEffect(()=>{if(storySeats.some(s=>s.cast==='guest'))setGuestWarmed(true);},[storySeats.some(s=>s.cast==='guest')]);
- const authoredLayout=scripted?{...standardLayout,seats:dialogueFacing(storySeats,scripted.focus??(scripted.speaker==='player'?'maya':scripted.speaker==='guest'?'guest':'jordan'),scripted.focusTarget??(scripted.target==='guest'?'guest':scripted.target==='npc'?'jordan':'maya')),order:storyOrder}:standardLayout;
- const baseLayout=scripted?{...authoredLayout,order:standingSceneDrawOrder(authoredLayout.order,sceneAssets,authoredLayout.seats)}:authoredLayout;
+ const faced=(seats:typeof storySeats)=>scripted?.facing?seats.map(s=>scripted.facing?.[s.cast]?{...s,flip:scripted.facing[s.cast]==='left'}:s):seats;
+ const authoredLayout=scripted?{...standardLayout,seats:faced(dialogueFacing(storySeats,scripted.focus??(scripted.speaker==='player'?'maya':scripted.speaker==='guest'?'guest':'jordan'),scripted.focusTarget??(scripted.target==='guest'?'guest':scripted.target==='npc'?'jordan':'maya'))),order:storyOrder}:standardLayout;
+ const drawOrder=scripted?standingSceneDrawOrder(authoredLayout.order,sceneAssets,authoredLayout.seats):authoredLayout.order;
+ // A deed scene draws its hero in front of the other actor, so the hand that holds the tankard or the purse stays in view.
+ if(scripted?.front){const me=drawOrder.indexOf('@'+scripted.front),other=drawOrder.findIndex((n,i)=>n.startsWith('@')&&i>me);if(me>=0&&other>me){drawOrder.splice(other+1,0,drawOrder[me]);drawOrder.splice(me,1);}}
+ const baseLayout=scripted?{...authoredLayout,order:drawOrder}:authoredLayout;
  useEffect(()=>{if(scripted){setSelected(scripted.focus??(scripted.remote||scripted.speaker==='player'?'maya':scripted.speaker==='guest'?'guest':'jordan'));}},[scripted?.speaker,scripted?.remote,scripted?.focus]);
  const layout=recording?{...baseLayout,seats:baseLayout.seats.map(s=>s.cast==='maya'?{...s,...movingPlayer}:s),order:studioDrawOrder([...baseLayout.order,...(location==='recording'?['Recording chair']:[])],[...sceneAssets,{name:'Recording chair',y:590,height:330}],position.y)}:baseLayout;
  const seat=layout.seats.find(s=>s.cast===selected)??layout.seats[0];
@@ -189,7 +203,7 @@ export default function LocationScene({onBack,initialLocation='office',player,st
   const walls=<EventWalls key={name+'-walls'} location={location} layer={a.name} rect={wallRect} native={{width:a.width,height:a.height}} zIndex={zIndex}/>;
   return [image,signs,walls];
  }
- const actorAppearance=useMemo(()=>Object.fromEntries(Object.entries({...cast,...Object.fromEntries((scripted?.participants??[]).map(p=>[p.id,p.appearance]))}).map(([id,value])=>[id,{...value,eyebrows:dialogueEyebrows(value.eyebrows,!!scripted?.talking&&selected===id,scripted?.eyebrows,scripted?.action,scripted?.emotion),musicMode:scripted?.performers?.[id as CastId]??(scripted&&id==='maya'?(scripted.musicMode??0):recording&&id==='maya'?performance:0),talkMode:scripted?.performers?.[id as CastId]?1:scripted?(scripted.talking&&!scripted.remote&&selected===id?1:scripted.talking&&scripted.remote&&scripted.speaker==='player'&&id==='maya'?1:0):sceneMode==='dialogue'&&talking&&selected===id?1:0}])),[cast,scripted?.participants,talking,selected,performance,sceneMode,scripted?.performers,!!recording,scripted?.talking,scripted?.speaker,scripted?.remote,scripted?.musicMode,scripted?.eyebrows,scripted?.action,scripted?.emotion]);
+ const actorAppearance=useMemo(()=>Object.fromEntries(Object.entries({...cast,...Object.fromEntries((scripted?.participants??[]).map(p=>[p.id,p.appearance]))}).map(([id,value])=>[id,{...value,...(scripted?.armed?.[id as CastId]?{heldWeapon:2}:{}),eyebrows:dialogueEyebrows(value.eyebrows,!!scripted?.talking&&selected===id,scripted?.eyebrows,scripted?.action,scripted?.emotion),musicMode:scripted?.performers?.[id as CastId]??(scripted&&id==='maya'?(scripted.musicMode??0):recording&&id==='maya'?performance:0),talkMode:scripted?.performers?.[id as CastId]?1:scripted?(scripted.talking&&!scripted.remote&&selected===id?1:scripted.talking&&scripted.remote&&scripted.speaker==='player'&&id==='maya'?1:0):sceneMode==='dialogue'&&talking&&selected===id?1:0}])),[cast,scripted?.participants,talking,selected,performance,sceneMode,scripted?.performers,!!recording,scripted?.talking,scripted?.speaker,scripted?.remote,scripted?.musicMode,scripted?.eyebrows,scripted?.action,scripted?.emotion,scripted?.armed]);
  const renderKeys=Object.fromEntries(Object.keys(actorAppearance).map(id=>[id,JSON.stringify([location,scripted?.scenery,scripted?.setup,scripted?.roomTier,cast[id]])]));
  const actorReady=(id:CastId)=>loadStates[id]?.key===renderKeys[id]&&loadStates[id]?.state==='ready';
  const actorError=(id:CastId)=>loadStates[id]?.key===renderKeys[id]&&loadStates[id]?.state==='error';
@@ -202,8 +216,12 @@ export default function LocationScene({onBack,initialLocation='office',player,st
    
    <Character renderKey={renderKeys[id]} paused={!active||!present} onLoadState={state=>setLoadStates(v=>v[id]?.state===state&&v[id]?.key===renderKeys[id]?v:{...v,[id]:{state,key:renderKeys[id]}})} appearance={actorAppearance[id]} posture={s.seated?'seated':'standing'} action={scripted?scriptedActorAction(id,selected,scripted):recording&&id==='maya'?(seated?{id:1,sequence:walking.sequence}:walking):requests[id]} style={{flex:1}}/>
   </View>;
-  return <View key={'actor-container-'+id} pointerEvents="none" collapsable={false} style={{opacity:present?1:0,position:'absolute',zIndex:layout.order.indexOf('@'+id)+1,left:clip?300*scale:0,top:clip?175*scale:0,width:(clip?435:1920)*scale,height:(clip?440:1080)*scale,overflow:clip?'hidden':'visible'}}>{body}</View>;
+  const slide=scripted?.offsets?.[id];
+  return <Animated.View key={'actor-container-'+id} pointerEvents="none" collapsable={false} style={{opacity:present?1:0,position:'absolute',zIndex:layout.order.indexOf('@'+id)+1,left:clip?300*scale:0,top:clip?175*scale:0,width:(clip?435:1920)*scale,height:(clip?440:1080)*scale,overflow:clip?'hidden':'visible',...(slide?{transform:[{translateX:Animated.multiply(slide,scale)}]}:{})}}>{body}</Animated.View>;
  }
+ const stage=useMemo(()=>({seats:layout.seats.map(({cast,x,y,size,flip})=>({cast,x,y,size,flip})),scale,framing:{x:framing.x,y:framing.y,factor:framing.factor},width:bounds.width,height:bounds.height}),[JSON.stringify(layout.seats),scale,framing.x,framing.y,framing.factor,bounds.width,bounds.height]);// eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{if(scale>0)scripted?.onStage?.(stage);},[stage,scripted?.onStage]);// eslint-disable-line react-hooks/exhaustive-deps
+ const actorLayer=Math.min(...renderedActors.map(id=>layout.order.indexOf('@'+id)+1).filter(z=>z>0),99);
  useEffect(()=>{scripted?.onReady(imagesReady&&layout.seats.every(s=>actorReady(s.cast)));},[imagesReady,loadStates,location,JSON.stringify(renderKeys),scripted?.onReady]);
  const wall=location==='livingroom'?(roomTiers[room.wall]+' wall'):location==='recording'?(tier===2?'Back wall — acoustic panels and lights':tiers[tier]+' wall'):'Wall';
  const floor=location==='livingroom'?(roomTiers[room.floor]+' floor'):location==='recording'&&tier!==2?tiers[tier]+' floor':'Floor';
@@ -227,7 +245,7 @@ export default function LocationScene({onBack,initialLocation='office',player,st
    <Control text="New cast" onPress={()=>setCast(makeCast())}/>
   </ScrollView>}
   <View testID="location-stage" style={[s.stage,storyMode&&StyleSheet.absoluteFill]} onLayout={e=>setBounds(e.nativeEvent.layout)}>
-   {scale>0&&<Animated.View style={{width:1920*scale,height:1080*scale,overflow:storyMode?'visible':'hidden',...(storyMode?{position:'absolute' as const,left:0,top:0}:{}),transform:[...cameraPosition.getTranslateTransform(),{scale:cameraMagnification}]}}>
+   {scale>0&&<Animated.View pointerEvents="box-none" style={scripted?.director?[StyleSheet.absoluteFill,{transform:scripted.director}]:StyleSheet.absoluteFill}><Animated.View style={{width:1920*scale,height:1080*scale,overflow:storyMode?'visible':'hidden',...(storyMode?{position:'absolute' as const,left:0,top:0}:{}),transform:[...cameraPosition.getTranslateTransform(),{scale:cameraMagnification}]}}>
     {paint(wall)}
     {layout.logos&&color>0&&<View pointerEvents="none" style={{position:'absolute',width:1920*scale,height:760*scale,backgroundColor:tints[color],opacity:.2}}/>}
     {paint(floor)}
@@ -235,12 +253,15 @@ export default function LocationScene({onBack,initialLocation='office',player,st
     {layout.logos&&paint('Logo mounting panel')}{layout.logos&&paint(logos[logo])}
 
     {layout.order.filter(n=>!n.startsWith('@')).map(paint)}
+    {/* Same layer as the nearest actor and drawn before it, so it's just behind them (a fractional zIndex is ignored on the web). */}
+    {scripted?.backdrop?<View pointerEvents="none" style={[StyleSheet.absoluteFill,{zIndex:actorLayer}]}>{scripted.backdrop(stage)}</View>:null}
     {renderedActors.map(actor)}
+    {scripted?.overlay?<View pointerEvents="none" style={[StyleSheet.absoluteFill,{zIndex:layout.order.length+3}]}>{scripted.overlay(stage)}</View>:null}
     {/* A swimming scene: everyone in it is in the water up to the chest (SceneWater). */}
     {scripted?.water&&(()=>{const you=layout.seats.find(s=>s.cast==='maya')??seat;return <SceneWater top={(you.y+WATER_LINE*1238*you.size)*scale} x={you.x+396*you.size} scale={scale} zIndex={layout.order.length+2}/>;})()}
     {scripted?.audience&&<View pointerEvents="none" style={[StyleSheet.absoluteFill,{zIndex:50}]}><Crowd scale={scale} moving={!!scripted.musicMode} phones flashes={false} density="Medium"/></View>}
     {recording&&<View style={{position:'absolute',zIndex:layout.order.length+1,left:recording.taskX*scale-95,top:recording.taskY*scale-52,width:190}}><RecordTask career={career!} setCareer={setCareer!} nearby={nearRecordingChair(position,recording.chair)} onBusyChange={value=>{setBusy(value);if(!value)setPerformance(0);}} onBegin={instrument=>{setSeated(false);setPerformance(instrument);setWalking(old=>({id:1,sequence:old.sequence+1}));}}/></View>}
-   </Animated.View>}
+   </Animated.View></Animated.View>}
    {scripted?.fx?.mood?<SceneFX mood={scripted.fx.mood} energy={scripted.fx.energy} seed={scripted.fx.seed}/>:null}
   </View>
   {!storyMode&&<ScrollView horizontal style={s.strip} contentContainerStyle={s.tools}>

@@ -226,5 +226,117 @@
     "notes": "8.5 s DSLR burst with AF motor between frames, good for a paparazzi burst. No flash-charge whine. Licence line on source page: '{{self|Cc-zero}}' (Commons, uploader's own work)."
    }
   ]
+ },
+ {
+  "file": "sfx-swing.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (battle/swing.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Sword swing whoosh for the slash, parry and thrust beats. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-unsheathe.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (battle/sword-unsheathe2.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Drawing the sword at the start of a sword scene. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-magic.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (battle/magic1.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Wand flourishes, the wand choosing its wizard, the fireworks. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-coins.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (inventory/coin.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "A purse changing hands: wages, bounties, fines, buying a round. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-cloth.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (inventory/cloth.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "A notice, a map or a letter changing hands. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-clink.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (inventory/metal-small1.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "Pewter tankards clinking in a toast. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-anvil.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (inventory/metal-ringing.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "A hammer ringing on the anvil. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
+ },
+ {
+  "file": "sfx-wood.mp3",
+  "sources": [
+   {
+    "title": "RPG Sound Pack (inventory/wood-small.wav)",
+    "author": "artisticdude (OpenGameArt)",
+    "source_page_url": "https://opengameart.org/content/rpg-sound-pack",
+    "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "notes": "A lance or a blade hitting the wooden quintain, a snowball landing. Licence line on source page: \"License(s): CC0\". Downloaded 2026-12-18."
+   }
+  ]
  }
 ]

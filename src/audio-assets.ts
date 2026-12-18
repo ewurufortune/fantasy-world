@@ -42,4 +42,13 @@ export const audioAssets={
  'sfx-clank':require('../assets/audio/scene/sfx-clank.mp3'),
  'sfx-splash':require('../assets/audio/scene/sfx-splash.mp3'),
  'sfx-camera':require('../assets/audio/scene/sfx-camera.mp3'),
+ // Deed scenes (src/classic/deed-cinema): artisticdude's RPG Sound Pack on OpenGameArt (CC0).
+ 'sfx-swing':require('../assets/audio/scene/sfx-swing.mp3'),
+ 'sfx-unsheathe':require('../assets/audio/scene/sfx-unsheathe.mp3'),
+ 'sfx-magic':require('../assets/audio/scene/sfx-magic.mp3'),
+ 'sfx-coins':require('../assets/audio/scene/sfx-coins.mp3'),
+ 'sfx-cloth':require('../assets/audio/scene/sfx-cloth.mp3'),
+ 'sfx-clink':require('../assets/audio/scene/sfx-clink.mp3'),
+ 'sfx-anvil':require('../assets/audio/scene/sfx-anvil.mp3'),
+ 'sfx-wood':require('../assets/audio/scene/sfx-wood.mp3'),
 };

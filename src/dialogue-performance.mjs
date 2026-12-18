@@ -27,6 +27,9 @@ export function dialogueEyebrows(defaultValue,speaking,expression,action=1,emoti
 
 /** A quiet listener keeps one continuous idle instead of replaying it on every line. */
 export function scriptedActorAction(id,selected,scripted){
+ // A deed scene (src/classic/deed-cinema) asks each actor for their own move.
+ const cue=scripted.cues?.[id];
+ if(cue)return cue;
  const reaction=scripted.reactions?.[id];
  if(reaction!==undefined)return {id:reaction,sequence:scripted.sequence};
  if(id===selected&&scripted.talking)return {id:scripted.action,sequence:scripted.sequence};
