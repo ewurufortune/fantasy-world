@@ -92,16 +92,18 @@ export function AwardCeremony({game,act,setToast,onClose,id}:{game:any;act:P['ac
  const mine=g.categories.filter((c:any)=>c.nominees.some((n:any)=>n.isPlayer));
  const slides=g.categories.length+2,cat=i>=1&&i<=g.categories.length?g.categories[i-1]:null;
  const finish=()=>{const won=act(x=>K.finishCeremony(x,id));if(won)setToast(won.length?`You won ${won.length} ${trophy}${won.length>1?'s':''}!${pelican?'':' Give your speech at The Grand Hall.'}`:'Better luck next year.');onClose();};
- return <ScrollView contentContainerStyle={{gap:10}}>
+ return <View style={{flexShrink:1,gap:10}}><ScrollView style={{flexShrink:1}} contentContainerStyle={{gap:10}}>
   {i===0?<><Text style={s.heading}>The {g.year} {g.name}</Text><Text style={s.body}>Hosted by {g.host||'a mystery guest'}.</Text><Text style={s.caption}>{mine.length?(mine.length===1?`You're nominated in 1 category: ${mine.map((c:any)=>c.title).join(', ')}.`:`You're nominated in ${mine.length} categories: ${mine.map((c:any)=>c.title).join(', ')}.`):"You weren't nominated this year."}</Text></>:null}
   {cat?<><Text style={s.caption}>Category {i} of {g.categories.length}</Text><Text style={s.heading}>{cat.title}</Text>
    {cat.nominees.map((n:any,k:number)=><Card key={`${n.id}${k}`} title={n.name} detail={n.type||pelican?n.artist:n.isPlayer?'You':'Artist'} meta={reveal&&k===cat.winner?'🏆 Winner':n.isPlayer?'You':undefined} left={n.type?<Cover item={{id:n.id,name:n.name,kind:n.type==='Album'?'album':'track'}} size={40}/>:<Avatar name={n.name} size={40}/>}/>)}
   </>:null}
   {i===slides-1?<><Text style={s.heading}>Big winners</Text>{g.summary.slice(0,5).map((w:any)=><Card key={String(w.id)} title={w.name} detail={`${w.wins} wins · ${w.nominations} nominations`}/>)}</>:null}
+ </ScrollView>
+  {/* Next, the reveal and Finish stay anchored under the list of nominees, never scrolled away. */}
   <View style={[s.row,{justifyContent:'center',flexWrap:'wrap'}]}>
    {cat&&!reveal?<GameButton selected label={`And the ${trophy==='award'?'award':trophy} goes to…`} onPress={()=>setReveal(true)}/>
     :i<slides-1?<GameButton selected label="Next" onPress={()=>{setReveal(false);setI(i+1);}}/>:<GameButton selected label="Finish" onPress={finish}/>}
    {i<slides-1?<GameButton compact label="Skip to the end" onPress={finish}/>:null}
   </View>
- </ScrollView>;
+ </View>;
 }

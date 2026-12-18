@@ -24,7 +24,7 @@ export default function MorningInvoice({report,game,onBank,onGrow}:{report:any;g
  const day=DAYS[(game.week*3+5)%7];
  const one=lines.length===1?lines[0]:null;
  const rows:[string,string,boolean?][]=lines.flatMap((l:any)=>[[`${l.name} income`,usd(l.gross)],...l.crew.map((c:any)=>[`   ${c.name}`,`−${usd(c.amount)}`,true])]);
- return <ScrollView style={{flex:1,backgroundColor:V.paper}} contentContainerStyle={st.page}>
+ return <View style={{flex:1,backgroundColor:V.paper}}><ScrollView style={{flex:1}} contentContainerStyle={st.page}>
   <Kicker color={V.roof}>{day} · first light</Kicker>
   <Title size={40} color={V.ink} style={{fontFamily:F.display,letterSpacing:0}}>{one?`Last night’s ${NOUN[one.kind]||'job'}`:'Last night'} <Text style={{fontFamily:F.displayItalic}}>came in.</Text></Title>
   <Text style={st.sub}>By first light it is only ink in a steward’s ledger.</Text>
@@ -42,15 +42,17 @@ export default function MorningInvoice({report,game,onBank,onGrow}:{report:any;g
     <Money size={46} color={V.ink}>{usd(total)}</Money>
    </View>
   </View>
-  <View style={{flexDirection:'row',gap:12,marginTop:8}}>
+ </ScrollView>
+ {/* Bank it and Ride out again stay anchored at the foot of the screen, never scrolled away. */}
+ <View style={st.foot}>
    <GhostButton paper label="Ride out again" onPress={onGrow} style={{flex:1}}/>
    <Pressable accessibilityRole="button" accessibilityLabel="Bank it" onPress={()=>{tapHaptic();onBank();}} style={({pressed})=>[st.bank,{opacity:pressed?.8:1}]}><Text style={st.bankText}>Bank it</Text></Pressable>
-  </View>
- </ScrollView>;
+ </View></View>;
 }
 
 const st=StyleSheet.create({
- page:{padding:22,paddingTop:28,paddingBottom:40,gap:12,maxWidth:560,width:'100%',alignSelf:'center'},
+ foot:{flexDirection:'row',gap:12,paddingHorizontal:22,paddingTop:10,paddingBottom:14,maxWidth:560,width:'100%',alignSelf:'center'},
+ page:{padding:22,paddingTop:28,paddingBottom:20,gap:12,maxWidth:560,width:'100%',alignSelf:'center'},
  sub:{fontFamily:F.body,fontSize:14,color:V.inkSoft},
  slip:{backgroundColor:'#FFFDF8',padding:20,borderRadius:4,borderWidth:1,borderColor:V.paperEdge,transform:[{rotate:'-0.6deg'}],marginTop:6,shadowColor:'#5a4a30',shadowOpacity:.12,shadowRadius:10,shadowOffset:{width:0,height:4},elevation:2},
  slipHead:{fontFamily:F.caps,fontSize:12,letterSpacing:3.5,color:V.ink,textAlign:'center',textTransform:'uppercase'},
