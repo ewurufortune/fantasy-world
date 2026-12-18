@@ -32,6 +32,8 @@ export type TileShot={room:LocationId|'concert'|'@home';pose:{action:number;musi
 /** A standing spot `d` metres from the camera (4.52 is the default front-of-floor spot), `x` px across. */
 const at=(x:number,d=4.52,flip?:boolean):Spot=>({x,feet:Math.round(500+2304/d),scale:+(4.52/d).toFixed(3),...(flip?{flip}:{})});
 const sing=(musicMode=1)=>({action:1,musicMode,talking:true});
+/** Play the lute (src/character.mjs action 96). */
+const LUTE=96;
 const talk=(action=1)=>({action,talking:true});
 const OFFICE_CHAIRS=['Visitor chair 1','Visitor chair 2'];
 
@@ -299,7 +301,9 @@ for(const m of VICE_MOVES as any[]){
  const i=goingLive[room]=(goingLive[room]??-1)+1;
  const [x,d,frame]=STREAM_SPOTS[i%STREAM_SPOTS.length];
  const used=goingLivePoses[m.place]??={};
- const pose=[STREAM_POSE[m.kit]||{action:1},...STREAM_SPARE].find(q=>(used[q.action]||0)<2)!;
+ // The songs you sing show you playing the lute (stream-activities.mjs LUTE): no microphones in the Realms.
+ const lute=activityFor(m.id)?.combo[0]===LUTE?[{action:LUTE,talking:true}]:[];
+ const pose=[...lute,STREAM_POSE[m.kit]||{action:1},...STREAM_SPARE].find(q=>(used[q.action]||0)<2)!;
  used[pose.action]=(used[pose.action]||0)+1;
  TILE_SHOTS[m.id]=T({room,pose,spot:at(x,d,i%2===1),frame,
   ...(room==='gl-setup'?{}:{people:[[i%2?'cheer-0':'film-0',x>960?x-420:x+420,7.2,i%2===0]] as Person[]})});

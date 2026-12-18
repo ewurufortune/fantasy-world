@@ -11,7 +11,7 @@
 //  · Body parts don't arrive together: the hips lead, the torso follows two frames later, the head last.
 //  · Moves that the scenes chain start and end on the same pose (the sword guard, or standing), and the chained ones
 //    hold their last frame instead of snapping back to idle, so one beat flows into the next.
-import {FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
+import {FRONT,B_FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
 
 // ---------------------------------------------------------------- props ----------------------------------------------
 // Props held in the front hand (bone 4046), drawn under the hand's picture (4155) so the fingers close over them,
@@ -19,16 +19,16 @@ import {FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
 // A prop is a Node with shapes; each shape is rectangles [x,y,w,h,r] and ellipses {e:[x,y,w,h]}, with a fill and an
 // optional outline, and an optional transform of its own (at:[x,y,rot]). Ids are counted from the end of the artboard.
 const C=hex=>(0xFF000000|parseInt(hex,16))>>>0;
-const HAND=4046,HAND_IMAGE=4155;
+const HAND=4046,HAND_IMAGE=4155,FAR_HAND_IMAGE=7426;
 // handFlip mirrors the front hand (its bone's scaleY). Every Story animation keys it, so whatever plays next puts the
 // hand back; Applause turns the near palm in to meet the far one (Fortune, December 2026), and the blend into it reads
 // as the hand turning over. The sword moves never mirror it: the blade would come out of the fist on the wrong side.
 export const DEED_PROPS=[];export const DEED_CH={handFlip:[HAND,17]};
 export const DEED_KEY_OTHERS=[{id:HAND,key:17,value:name=>name==='Story - Applause'?-1:1}];export const DEED_HIDDEN=[];
-function prop(channel,name,[x,y,rot,scale],shapes){
+function prop(channel,name,[x,y,rot,scale],shapes,{under=HAND_IMAGE}={}){
   const at=DEED_PROPS.length,ref=i=>'@'+i,push=o=>{DEED_PROPS.push(o);return DEED_PROPS.length-1;};
   push({type:'Node',props:[[4,name],[5,HAND],[13,x],[14,y],[15,rot],[16,scale],[17,scale],[18,0]]});
-  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(DEED_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,HAND_IMAGE],[120,1]]});
+  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(DEED_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,under],[120,1]]});
   // Rive paints earlier siblings on top, so the shapes go in reverse: the first one listed is painted first.
   for(const sh of [...shapes].reverse()){
     const t=sh.at||[0,0,0];
@@ -126,6 +126,35 @@ export const BOW=prop('bow','Longbow',[40,0,0,1.15],[
 export const BOW_REST=prop('bowRest','Bowstring',[40,0,0,1.15],[{name:'string',parts:[[-40,0,2.5,390]],fill:STRING}]);
 export const BOW_HALF=prop('bowHalf','Bowstring half drawn',[40,0,0,1.15],strings(-120));
 export const BOW_FULL=prop('bowFull','Bowstring drawn',[40,0,0,1.15],strings(-200));
+// A lute for the songs in the Hall of Fire, the Green Dragon and the Chameleon (Fortune, December 2026: a microphone
+// doesn't belong in the Realms). The near hand closes round the neck the way it closes round the sword's grip (the
+// bare fist, heldProp 4, src/character.mjs FIST_MOVES), the neck crossing the fist at the sword's angle, and the
+// pear-shaped body rests against your belly, where the far hand plucks the strings over the rosette. LUTE_AXIS is the
+// world angle from the neck to the body when the hand is at LUTE_HAND; everything is laid out along that axis, with the
+// grip at 0, the bent-back pegbox before it and the body after it.
+export const LUTE_HAND=-1.318,LUTE_AXIS=0.573;
+const LUTE_RIB='7A4A22',LUTE_RIB_LINE='3A2210',LUTE_TOP='E2C287',LUTE_NECK='5A3A1E',LUTE_BOARD='2B1A0E',LUTE_STRING='F4ECD8';
+const along=(d,side=0,turn=0)=>[d*Math.cos(LUTE_AXIS)-side*Math.sin(LUTE_AXIS),d*Math.sin(LUTE_AXIS)+side*Math.cos(LUTE_AXIS),LUTE_AXIS+turn];
+const LUTE_BODY=172;// from the grip to the middle of the body
+export const LUTE=prop('lute','Lute',[41,-2,-LUTE_HAND,1.12],[
+  // The pegbox, bent back from the nut, with its pegs.
+  {name:'pegbox',parts:[[0,0,58,15,3]],fill:LUTE_NECK,line:[LUTE_RIB_LINE,1.5],at:along(-42,-8,-0.32)},
+  {name:'pegs',parts:[[-18,-11,5,9,2],[-4,-11,5,9,2],[10,-11,5,9,2],[-11,11,5,9,2],[3,11,5,9,2],[17,11,5,9,2]],fill:'C9A46A',at:along(-42,-8,-0.32)},
+  {name:'nut',parts:[[0,0,5,17,1]],fill:'F1E4C4',at:along(-17)},
+  // The neck and its dark fingerboard, running into the body.
+  {name:'neck',parts:[[0,0,118,18,4]],fill:LUTE_NECK,line:[LUTE_RIB_LINE,1.5],at:along(42)},
+  {name:'fingerboard',parts:[[0,0,112,11,2]],fill:LUTE_BOARD,at:along(42)},
+  {name:'frets',parts:[[-36,0,2,11],[-16,0,2,11],[2,0,2,11],[18,0,2,11],[32,0,2,11]],fill:'8C7A5A',at:along(42)},
+  // The bowl: the pear of the body, its ribs showing at the edge, the spruce soundboard on top.
+  // (Each ellipse of a shape is outlined on its own, so the dark rim is a slightly larger copy of the pear underneath.)
+  {name:'rim',parts:[{e:[0,0,182,138]},{e:[-60,0,102,90]}],fill:LUTE_RIB_LINE,at:along(LUTE_BODY)},
+  {name:'bowl',parts:[{e:[0,0,176,132]},{e:[-60,0,96,84]}],fill:LUTE_RIB,at:along(LUTE_BODY)},
+  {name:'soundboard',parts:[{e:[4,0,160,116]},{e:[-56,0,84,72]}],fill:LUTE_TOP,at:along(LUTE_BODY)},
+  {name:'rosette',parts:[{e:[-34,0,36,36]}],fill:'3A2414',line:['A8834C',2.5],at:along(LUTE_BODY)},
+  {name:'rosette carving',parts:[{e:[-34,0,18,18]}],fill:'8A6236',at:along(LUTE_BODY)},
+  {name:'bridge',parts:[[48,0,9,46,2]],fill:LUTE_BOARD,at:along(LUTE_BODY)},
+  // Six courses of gut strings from the nut to the bridge.
+  {name:'strings',parts:[[0,-4.5,262,1.6],[0,-1.5,262,1.6],[0,1.5,262,1.6],[0,4.5,262,1.6]],fill:LUTE_STRING,at:along(89)}],{under:FAR_HAND_IMAGE});
 // The rig's own longsword (node 4111, shown by heldWeapon 2) draws under the hand too, so the fingers close over its grip.
 const SWORD_NODE=4111;
 {const rules=DEED_PROPS.length;
@@ -402,6 +431,23 @@ function drawAndLoose(f){
     face:'intense',mouth:step(f,[[0,'closed'],[58,'small'],[70,'closed']])};
 }
 
+
+// ---- the lute ----
+// 96 Play the lute (loop 1 s, two strums): you sing to the room with the lute against your belly, the near fist round
+// its neck (LUTE_HAND) and the far hand plucking over the rosette, the body rocking a little with the beat. The mouth is
+// left to the scene's talking, so you sing while you play.
+const LUTE_DUR=60;
+const LUTE_GRIP=[190,385];// where the fist holds the neck (artboard)
+const luteWrist=[LUTE_GRIP[0]-41*Math.cos(LUTE_HAND)-2*Math.sin(LUTE_HAND),LUTE_GRIP[1]-41*Math.sin(LUTE_HAND)+2*Math.cos(LUTE_HAND)];
+const pluck=[LUTE_GRIP[0]+(LUTE_BODY-6)*Math.cos(LUTE_AXIS),LUTE_GRIP[1]+(LUTE_BODY-6)*Math.sin(LUTE_AXIS)];
+function playLute(f){
+  const beat=wave(f,LUTE_DUR,2),rock=wave(f,LUTE_DUR,1,0.1);
+  const strum=Math.max(0,wave(f,LUTE_DUR,2,0.05));
+  return {lute:1,aDraw:FRONT,wristA:[luteWrist[0]+1.5*rock,luteWrist[1]+1.5*beat],handA:LUTE_HAND,bendA:-1,
+    ...B_FRONT,wristB:[pluck[0]+34+5*strum,pluck[1]-22+12*strum],handB:2.25+0.18*strum,bendB:1,
+    torso:R0.torso+0.012*rock,neck:R0.neck+0.03+0.015*beat,head:R0.head+0.02,drop:2+2*(beat*0.5+0.5),face:'happy'};
+}
+
 export const DEED_MOVES=[
   {id:70,name:'Sword guard',dur:GUARD_DUR,loop:true,pose:swordGuard},
   {id:71,name:'Sword slash',dur:SLASH_DUR,hold:true,pose:swordSlash},
@@ -431,10 +477,11 @@ export const DEED_MOVES=[
   {id:93,name:'Receive bread',dur:RECV_DUR,hold:true,pose:receiving('bread')},
   {id:94,name:'Receive candle',dur:RECV_DUR,hold:true,pose:receiving('candle',-1.0)},
   {id:95,name:'Draw and loose',dur:BOW_DUR,pose:drawAndLoose},
+  {id:96,name:'Play the lute',dur:LUTE_DUR,loop:true,pose:playLute},
 ];
 // The frames the scenes time their effects and sounds to (60 fps): where a blade lands, a coin changes hands, a
 // tankard clinks. apply-deeds.mjs measures where the hand and the prop are on each one (deed-anchors.json).
 export const DEED_EVENTS={71:{strike:31},72:{block:10},73:{strike:22},74:{raised:24},75:{handover:64},76:{handover:64},77:{handover:64},
   78:{catch:28},79:{catch:28},80:{catch:28},91:{handover:64},92:{handover:64},93:{catch:28},94:{catch:28},95:{draw:38,loose:58},81:{clink:26,drink:62},82:{bite:30},83:{show:30},84:{nib:24},87:{strike:30},88:{spell:50},85:{down:56},89:{yawn:40}};
 // Seconds into each move where its pose reads best, for photo frames and place pictures that freeze on it.
-export const DEED_HOLDS={70:[0.4],71:[0.52],72:[0.17],73:[0.4],74:[0.6],75:[1.0],76:[1.0],77:[1.0],78:[0.9],79:[0.9],80:[0.9],81:[0.45],82:[0.55],83:[0.5],84:[0.3],85:[1.4],86:[0.1],87:[0.5],88:[0.85],89:[0.8],90:[0.3],91:[1.0],92:[1.0],93:[0.9],94:[0.9],95:[0.8]};
+export const DEED_HOLDS={70:[0.4],71:[0.52],72:[0.17],73:[0.4],74:[0.6],75:[1.0],76:[1.0],77:[1.0],78:[0.9],79:[0.9],80:[0.9],81:[0.45],82:[0.55],83:[0.5],84:[0.3],85:[1.4],86:[0.1],87:[0.5],88:[0.85],89:[0.8],90:[0.3],91:[1.0],92:[1.0],93:[0.9],94:[0.9],95:[0.8],96:[0.25]};

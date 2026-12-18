@@ -5,7 +5,7 @@ import {decodeImage} from '@rive-app/canvas';
 import {createFootwearVisibility} from './footwear-visibility.mjs';
 import {View} from 'react-native';
 import { useRive, useViewModel, useViewModelInstance, Layout, Fit, EventType } from '@rive-app/react-canvas';
-import { ARTBOARD, STATE_MACHINE, ACTION_FINISHED_EVENT, playAction, toRiveAppearance } from './character.mjs';
+import { ARTBOARD, STATE_MACHINE, ACTION_FINISHED_EVENT, FIST_MOVES, playAction, toRiveAppearance } from './character.mjs';
 import { postureAction } from './seated-actions.mjs';
 import type { CharacterProps } from './character-types';
 
@@ -43,10 +43,12 @@ export default function Character({ appearance, action, style, posture = 'standi
   }, [rive]);
   const vm = useViewModel(rive, { useDefault: true });
   const instance = useViewModelInstance(vm, { useDefault: true, rive });
+  // A move that closes the near hand round its prop (the lute's neck) shows the rig's fist while it plays.
+  const closedHand = FIST_MOVES.has(action.id) ? action.id : undefined;
   useEffect(() => {
     if (!instance) return;
     try {
-      for (const [key, value] of Object.entries(toRiveAppearance(appearance))) {
+      for (const [key, value] of Object.entries(toRiveAppearance(appearance, closedHand))) {
         const property = instance.number(key);
         if (!property && key === 'outerwearVariant' && value === 1) continue;
         if (!property && (key === 'hairColor' || key === 'vestStyle') && value === 0) continue;
@@ -54,7 +56,7 @@ export default function Character({ appearance, action, style, posture = 'standi
         property.value = value;
       }
     } catch (e) { setError(String(e)); }
-  }, [instance, appearance]);
+  }, [instance, appearance, closedHand]);
   useEffect(() => {
     if (!instance) return;
     const p = instance.number('postureMode');

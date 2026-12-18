@@ -218,3 +218,23 @@ test('the sword crosses the fist, blade out past the thumb, and no sword move be
   const keys=keysOf(story.find(a=>a.name==='Story - '+name),4046,15);assert.ok(keys.length>1,name);
   for(const k of keys)assert.ok(k.v-rest>-0.45&&k.v-rest<0.8,`${name}: the wrist bends ${(k.v-rest).toFixed(2)} at frame ${k.f}`);}
 });
+
+// Nothing from the modern world in the Realms (Fortune, December 2026: "Microphone doesn't belong in medieval times").
+// The songs are sung to a lute with the near hand closed round its neck, and no deed's scene or the picture on its card
+// holds the rig's microphones, guitar or decks, a phone, a burger or a flute of champagne.
+test('the songs are played on a lute, with the near hand closed round its neck',async()=>{
+ const {FIST_MOVES}=await import('../src/character.mjs');
+ assert.equal(actions[M.lute],'Play the lute');assert.ok(FIST_MOVES.has(M.lute));
+ assert.equal(toRiveAppearance(defaultAppearance,M.lute).heldProp,SWORD_FIST);
+ assert.equal(toRiveAppearance(defaultAppearance,M.nod).heldProp,0);
+ for(const id of ids.filter(id=>CASTING[id].t==='song')){const s=deedScene(id);
+  assert.ok(s.timeline.some(e=>e.type==='cue'&&e.move===M.lute),`${id}: nobody plays the lute`);}
+});
+test('no deed card or scene holds a modern prop',async()=>{
+ const {activityFor}=await import('../src/classic/stream-activities.mjs');
+ const MODERN=new Map([[24,'a phone'],[37,'a phone call'],[46,'a selfie'],[47,'a champagne flute'],[55,'a burger'],[56,'a vlog camera'],[60,'a game controller'],[53,'a revolver'],[54,'a revolver']]);
+ for(const id of ids){const a=activityFor(id);if(!a)continue;
+  assert.ok(!a.musicMode,`${id}: holds the rig's instrument ${a.musicMode}`);
+  for(const m of [...a.combo,a.still??a.combo[0]])assert.ok(!MODERN.has(m),`${id}: ${MODERN.get(m)}`);}
+ for(const id of ids)for(const e of deedScene(id).timeline)if(e.type==='cue')assert.ok(!MODERN.has(e.move),`${id}: ${MODERN.get(e.move)} in the scene`);
+});

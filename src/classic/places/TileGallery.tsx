@@ -2,6 +2,7 @@ import {ScrollView,View} from 'react-native';
 import Text from '../../CampaignText';
 import {STAR} from '../../../strategy/classic-data/star.js';
 import {CITY_MOVES} from '../../../strategy/classic-cities.js';
+import {VICE_MOVES} from '../../../strategy/classic-data/vice-city.js';
 import {generateRandomCharacter} from '../../random-character.mjs';
 import {PoseRenderer} from '../../PortraitCache';
 import {PlayerFaceProvider} from '../ep1/kit';
@@ -14,7 +15,7 @@ import {themeFor} from './theme';
 // A fixed dressed character (seeded), so pictures are cached between reloads.
 const seeded=(seed:number)=>()=>((seed=Math.imul(seed^seed>>>15,2246822507)+1|0)>>>0)/4294967296;
 const LOOK=generateRandomCharacter(seeded(7)) as any;
-const ALL:any[]=[...(STAR as any).moves,...(CITY_MOVES as any[])];
+const ALL:any[]=[...(STAR as any).moves,...(CITY_MOVES as any[]),...(VICE_MOVES as any[])];
 export default function TileGallery({place}:{place:string}){
  const places=place==='all'?[...new Set(ALL.map(m=>m.place))]:place.split(',');
  return <PlayerFaceProvider name="You" appearance={LOOK}>
