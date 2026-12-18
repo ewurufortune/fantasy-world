@@ -8,6 +8,7 @@ import * as Star from '../../strategy/classic-star.js';
 import * as Stream from '../../strategy/classic-stream.js';
 import {pinAngle} from './frames/stream-plans';
 import {pinOffcam} from './frames/offcam-plans';
+import {CASTING} from './deed-cinema/casting.mjs';
 
 // Development on the web only (App.tsx ?streamframe=…): a Streamer Life place action played the way it went out.
 //  ?streamframe=gym.train                     whichever way it comes out this time
@@ -26,11 +27,17 @@ function sample(id:string,followers:number){
  s.playerIdentity={profile:{name:'Nova'},appearance:{...LOOK}};s.energy={...(s.energy||{}),current:100,max:100};
  const xp=typeof location!=='undefined'?new URLSearchParams(location.search).get('xp'):null;
  if(xp)for(const k of ST.STAT_IDS)s.star.xp[k]=+xp;
+ // A deed done with a friend or your partner needs one: bring the one its scene casts (Sansa to the Winterfell feast).
+ if(m?.needs){const c:any=(CASTING as any)[id],who=c?.alt||c?.who||'vc_sansa',name=String(ST.celebrity?.(who)?.name??'Sansa Stark');
+  s.star.circle[who]={name,grade:'B',bond:100,tie:m.needs==='partner'?'dating':'friends'};
+  if(m.needs==='partner'){s.star.partner=who;s.star.partners=[who];}}
  let result:any;
  // &after=<off-camera action>: do that first, so this stream carries what you came back with.
  const after=typeof location!=='undefined'?new URLSearchParams(location.search).get('after'):null;
  if(after)try{const a=ST.move(after);ST.doMove(s,after,a.place);}catch(e){console.warn(e);}
- try{result=ST.doMove(s,id,m.place);}catch(e){console.warn(e);result={kind:'move',id,place:m?.place,kit:m?.kit,seen:m?.seen,title:m?.name,stream:{viewers:Math.round(40+followers*.02),followers:12,clips:4,platform:'twitch',platformName:'Twitch'}};}
+ // If the deed still can't be done here, play its scene without any result card. Bannermen are gone from the game
+ // (classic-stream.js BANNERMEN), so a preview never invents a crowd-and-tales card the real game can't show.
+ try{result=ST.doMove(s,id,m.place);}catch(e){console.warn(e);result={kind:'move',id,place:m?.place,kit:m?.kit,seen:m?.seen,title:m?.name};}
  return {s,result};
 }
 export default function StreamFramePreview({id}:{id:string}){
