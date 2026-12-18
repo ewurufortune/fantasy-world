@@ -47,7 +47,7 @@ export function Conquest({theme,game,pl,act,setToast}:{theme:PlaceTheme;game:any
    <Text style={c.attackText}>{v.yours?`⚔  Sack ${v.place}`:`⚔  Attack ${v.place}`}</Text>
   </Pressable>
   <FamilyTree visible={tree} name={(v.deposed||v.ruler).name} title={v.deposed?`${v.deposed.role}, in exile`:v.ruler.role} onClose={()=>setTree(false)}/>
-  <GateScene visible={!!scene} kind={scene||'attack'} v={v} you={game.player?.name||'You'} room={`fw-${pl}`}
+  <GateScene visible={!!scene} kind={scene||'attack'} v={v} you={game.player?.name||'You'} youPhoto={game.player?.avatarUri||null} room={`fw-${pl}`}
    onChoose={(how:string)=>act((g:any)=>how==='raid'?Q.raid(g,pl):how==='capture'?Q.capture(g,pl):Q.sack(g,pl,how==='spare'))}
    onClose={()=>setScene(null)} setToast={setToast}/>
  </View>;
@@ -58,7 +58,7 @@ function Stat({t,label,value}:{t:PlaceTheme;label:string;value:string}){
 }
 
 /** The scene at the gates: the place behind, your army against theirs, and two opposite choices. Then what happened. */
-function GateScene({visible,kind,v,you,room,onChoose,onClose,setToast}:{visible:boolean;kind:'attack'|'sack';v:any;you:string;room:string;onChoose:(how:string)=>any;onClose:()=>void;setToast:(t:string)=>void}){
+function GateScene({visible,kind,v,you,youPhoto,room,onChoose,onClose,setToast}:{visible:boolean;kind:'attack'|'sack';v:any;you:string;youPhoto:string|null;room:string;onChoose:(how:string)=>any;onClose:()=>void;setToast:(t:string)=>void}){
  const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),[result,setResult]=useState<any>(null);
  const close=()=>{setResult(null);onClose();};
  const choose=(how:string)=>{press();const r=onChoose(how);if(r&&typeof r==='object')setResult(r);};
@@ -85,7 +85,7 @@ function GateScene({visible,kind,v,you,room,onChoose,onClose,setToast}:{visible:
     <Text style={c.sceneTitle}>{v.place}</Text>
     {!result?<>
      <View style={c.versus}>
-      <Side name={you} sub={`${fmt(v.mine)} men`} face/>
+      <Side name={you} sub={`${fmt(v.mine)} men`} face uri={youPhoto} me/>
       <Text style={c.vs}>VS</Text>
       <Side name={kind==='attack'?v.champion.name:v.deposed?.name||v.ruler.name} sub={kind==='attack'?`${fmt(v.army)} men`:'in exile'} face/>
      </View>
@@ -111,9 +111,11 @@ function GateScene({visible,kind,v,you,room,onChoose,onClose,setToast}:{visible:
  </Modal>;
 }
 
-function Side({name,sub,face}:{name:string;sub:string;face?:boolean}){
+function Side({name,sub,face,uri,me}:{name:string;sub:string;face?:boolean;uri?:string|null;me?:boolean}){
+ // Your side always shows your own character (your photo, or a snapshot of your rig), never initials: while the
+ // snapshot renders, an empty gold ring holds its place.
  return <View style={{alignItems:'center',gap:6,flex:1}}>
-  {face?<Avatar name={name} size={64}/>:<View style={c.youBadge}><Text style={{fontSize:30}}>⚔</Text></View>}
+  {face?<Avatar name={name} uri={uri} size={64} fallback={me?<View style={c.youBadge}/>:undefined}/>:<View style={c.youBadge}/>}
   <Text numberOfLines={1} style={c.sideName}>{name}</Text>
   <Text style={c.sideSub}>{sub}</Text>
  </View>;
@@ -136,7 +138,7 @@ const c=StyleSheet.create({
  sceneTitle:{fontSize:38,lineHeight:44,fontFamily:F.display,color:'#fff',textAlign:'center',textShadowColor:'#000',textShadowRadius:12},
  versus:{flexDirection:'row',alignItems:'center',marginTop:40},
  vs:{fontSize:22,fontFamily:F.display,color:'#ffd36b'},
- youBadge:{width:64,height:64,borderRadius:32,backgroundColor:'#2D4F94',alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#ffd36b'},
+ youBadge:{width:64,height:64,borderRadius:32,backgroundColor:'#ffffff14',alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#ffd36b'},
  sideName:{fontSize:15,fontFamily:F.caps,color:'#fff'},
  sideSub:{fontSize:12,fontFamily:F.semi,color:'#ffd9a8'},
  sceneLine:{fontSize:15,lineHeight:22,fontFamily:F.body,color:'#fff',textAlign:'center'},
