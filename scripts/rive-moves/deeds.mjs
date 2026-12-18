@@ -20,7 +20,11 @@ import {FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
 // optional outline, and an optional transform of its own (at:[x,y,rot]). Ids are counted from the end of the artboard.
 const C=hex=>(0xFF000000|parseInt(hex,16))>>>0;
 const HAND=4046,HAND_IMAGE=4155;
-export const DEED_PROPS=[];export const DEED_CH={};export const DEED_HIDDEN=[];
+// handFlip mirrors the front hand (its bone's scaleY) so the fingers wrap a grip on the side we see (the sword raise).
+// Every other Story animation keys it too, so whatever plays next puts the hand back; Applause turns the near palm
+// in to meet the far one (Fortune, December 2026), and the blend into it reads as the hand turning over.
+export const DEED_PROPS=[];export const DEED_CH={handFlip:[HAND,17]};
+export const DEED_KEY_OTHERS=[{id:HAND,key:17,value:name=>name==='Story - Applause'?-1:1}];export const DEED_HIDDEN=[];
 function prop(channel,name,[x,y,rot,scale],shapes){
   const at=DEED_PROPS.length,ref=i=>'@'+i,push=o=>{DEED_PROPS.push(o);return DEED_PROPS.length-1;};
   push({type:'Node',props:[[4,name],[5,HAND],[13,x],[14,y],[15,rot],[16,scale],[17,scale],[18,0]]});
@@ -122,6 +126,10 @@ export const BOW=prop('bow','Longbow',[40,0,0,1.15],[
 export const BOW_REST=prop('bowRest','Bowstring',[40,0,0,1.15],[{name:'string',parts:[[-40,0,2.5,390]],fill:STRING}]);
 export const BOW_HALF=prop('bowHalf','Bowstring half drawn',[40,0,0,1.15],strings(-120));
 export const BOW_FULL=prop('bowFull','Bowstring drawn',[40,0,0,1.15],strings(-200));
+// The rig's own longsword (node 4111, shown by heldWeapon 2) draws under the hand too, so the fingers close over its grip.
+const SWORD_NODE=4111;
+{const rules=DEED_PROPS.length;
+  DEED_PROPS.push({type:'DrawRules',props:[[5,SWORD_NODE],[121,'@'+(rules+1)]]},{type:'DrawTarget',props:[[5,'@'+rules],[119,HAND_IMAGE],[120,1]]});}
 
 // ---------------------------------------------------------------- motion ---------------------------------------------
 // Rest (Story - Reset) values, so poses read as offsets from standing.
@@ -193,16 +201,25 @@ function swordThrust(f){
     neck:0.04*smooth(clamp((f-15)/8)),wristB:path([[0,GUARD.wb],[14,[470,500]],[22,[520,470]],[34,[512,478]],[66,GUARD.wb]])(f),
     mouth:step(f,[[0,'closed'],[19,'open'],[32,'closed']])});
 }
-// 74 Raise the sword (1.8 s, ends standing): thrust the blade at the sky, chest out, a beat to be seen, then bring it
-// down to rest at the side, point to the ground.
+// 74 Raise the sword (1.8 s, ends standing): the blade drops to your side, then the straight arm sweeps out past your
+// shoulder and up (never across your face, never at the person in front of you) to hold the sword at the sky, chest
+// out, a beat to be seen; the arm sweeps back down the same way and the point comes to rest by your foot. Overhead
+// the hand is mirrored (handFlip) so the fingers wrap the grip on the side we see, palm forward, not the back of the
+// hand; it turns over mid-sweep, where the arm is moving too fast to see it. The arm stays straight (out of reach)
+// through the whole sweep, so the elbow never pokes out, and the elbow side only switches on those straight frames.
 const RAISE_DUR=108;
-// The near elbow goes out to the side for the raise (bend +1) and back in for the rest (bend -1). It only switches
-// sides on a frame where the target is out of reach, so the arm is straight and both bends are the same pose.
-const raW=path([[0,GUARD.w],[7,[286,300]],[12,[262,-30]],[20,[200,126]],[24,[196,110]],[28,[198,116]],[66,[200,120]],[78,[250,820]],[92,[176,600]],[108,WA0]]);
-const raH=K([[0,GUARD.h],[10,-1.25],[20,-1.62],[24,-1.66],[66,-1.6],[86,0.4],[108,HA0]]);
+const SHOULDER_A=[207,304],ARM_OUT=300;// the near shoulder; past the arm's reach (upper arm 155 + forearm 134)
+const raT=K([[6,1.65],[16,4.9],[21,4.84],[26,4.87],[66,4.86],[84,1.65]]);// the arm's angle about the shoulder
+const onArc=t=>[SHOULDER_A[0]+ARM_OUT*Math.cos(t),SHOULDER_A[1]+ARM_OUT*Math.sin(t)];
+const BLADE_COCK=-0.17;// the wrist tips the blade a little back from the line of the arm
 function swordRaise(f){
   const up=smooth(clamp((f-6)/16))*(1-smooth(clamp((f-70)/30)));
-  return {wristA:raW(f),handA:raH(f),bendA:f>=12&&f<78?1:-1,aDraw:FRONT,
+  const t=raT(clamp(f,6,84)),side=onArc(1.65),drop=smooth(clamp(f/6)),settle=smooth(clamp((f-84)/24));
+  const wristA=f<6?[lerp(GUARD.w[0],side[0],drop),lerp(GUARD.w[1],side[1],drop)]:f<=84?onArc(t):[lerp(side[0],WA0[0],settle),lerp(side[1],WA0[1],settle)];
+  const handA=f<6?lerp(GUARD.h,1.65+BLADE_COCK,drop):f<=84?t+BLADE_COCK:lerp(1.65+BLADE_COCK,HA0,settle);
+  // Palm forward once the arm is past level behind you: a 0.5-radian ramp the sweep crosses in a frame or two.
+  const handFlip=f<6||f>84?1:clamp((Math.PI+0.25-t)/0.5,-1,1);
+  return {wristA,handA,handFlip,bendA:f>=6&&f<84?1:-1,aDraw:FRONT,
     torso:lerp(GUARD.torso,-0.07,up)+0.008*wave(f,RAISE_DUR,3)*up,drop:lerp(GUARD.drop,4,smooth(clamp(f/24)))+3*Math.max(0,wave(f,48,1))*up,
     hipX:0,neck:lerp(0,-0.12,up),head:lerp(-0.03,-0.08,up),feet:{a:[lerp(26,0,smooth(clamp((f-60)/40))),0],b:[lerp(-26,0,smooth(clamp((f-60)/40))),0]},
     wristB:path([[0,GUARD.wb],[22,[436,560]],[70,[438,556]],[108,WB0]])(f),handB:lerp(1.2,HB0,smooth(clamp((f-70)/38))),bendB:1,

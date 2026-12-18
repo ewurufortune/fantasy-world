@@ -11,7 +11,7 @@ import {deedScene,CROWD_ROOMS,CUE_BLEND} from '../src/classic/deed-cinema/cinema
 import {isMedieval} from '../src/realm-rooms.mjs';
 import {load} from './rive-moves/patch.mjs';
 import {tname,str} from './rive-moves/riv.mjs';
-import {DEED_PROPS} from './rive-moves/deeds.mjs';
+import {DEED_PROPS,DEED_MOVES} from './rive-moves/deeds.mjs';
 import {SCENE_PROPS} from './rive-moves/scene.mjs';
 
 // The deed scenes (src/classic/deed-cinema): every Realms deed plays as a short scene with a named partner, in a room that
@@ -145,7 +145,8 @@ test('no sword strike lands on thin air: every cut meets a blade, a pell or a bo
 test('every prop held in the hand is drawn under it, so the fingers close over the handle',()=>{
  // A DrawTarget's placement 0 draws its owner over the hand's picture: the purse, the tankard or the hammer then
  // floats in front of the palm instead of sitting in it (Fortune, December 2026).
- const named=list=>list.filter(o=>o.type==='DrawRules').map(o=>list[+o.props.find(([k])=>k===5)[1].slice(1)].props.find(([k])=>k===4)[1]);
+ // A prop's draw rule hangs off its own node ('@i'); the sword's off the rig's node (a number), checked below.
+ const named=list=>list.filter(o=>o.type==='DrawRules'&&typeof o.props.find(([k])=>k===5)[1]==='string').map(o=>list[+o.props.find(([k])=>k===5)[1].slice(1)].props.find(([k])=>k===4)[1]);
  const held=new Set([...named(DEED_PROPS),...named(SCENE_PROPS)]);
  assert.ok(held.size>=18);
  const {r,buf,P,comp}=load(new URL('../assets/character/episodes.riv',import.meta.url).pathname);
@@ -156,4 +157,40 @@ test('every prop held in the hand is drawn under it, so the fingers close over t
   assert.equal(P(t,120)??0,1,`${name} is drawn over the hand`);
  }
  assert.deepEqual([...held].filter(n=>!seen.has(n)),[],'held props missing from the rig');
+ // The rig's own longsword (node 4111) too.
+ const swordRule=comp.map(i=>r.objects[i]).find(o=>tname(o.type)==='DrawRules'&&P(o,5)===4111);
+ assert.ok(swordRule,'the sword has no draw rule');
+ const targets=comp.map((i,id)=>[id,r.objects[i]]).filter(([,o])=>tname(o.type)==='DrawTarget'&&r.objects[comp[P(o,5)]]===swordRule);
+ assert.ok(targets.some(([,o])=>P(o,120)===1),'the sword is drawn over the hand');
+});
+
+const rig=load(new URL('../assets/character/episodes.riv',import.meta.url).pathname);
+const story=rig.anims.filter(a=>a.name.startsWith('Story - '));
+const keysOf=(a,id,key)=>a.keyed.find(k=>k.id===id)?.props.find(p=>p.key===key)?.frames??[];
+
+test('the eyes only glance: no move turns the eye bone far enough to roll, cross or lose the pupils',()=>{
+ // 2260 is the root bone of the eyes, clipped to the whites (scene-kit.mjs EYE_TRAVEL; Fortune, December 2026).
+ const rest=keysOf(story.find(a=>a.name==='Story - Reset'),2260,15)[0].v;
+ for(const a of story)for(const k of keysOf(a,2260,15))assert.ok(Math.abs(k.v-rest)<=0.05,`${a.name}: eyes turned ${(k.v-rest).toFixed(3)}`);
+});
+
+test('a hand turned over is always turned back: every move keys the near hand the right way round',()=>{
+ // The raise turns the palm forward overhead, Applause turns it in to meet the other hand; every other move keys it
+ // back, so neither can leave the hand mirrored for the next one.
+ const turns=new Set(['Story - Raise the sword','Story - Applause']);
+ for(const a of story){const f=keysOf(a,4046,17);assert.ok(f.length,`${a.name} doesn't key the hand's flip`);
+  if(a.name==='Story - Applause'){assert.ok(f.every(k=>k.v===-1));continue;}
+  if(!turns.has(a.name))assert.ok(f.every(k=>k.v===1),`${a.name} turns the hand over`);
+  else assert.equal(f.at(-1).v,1,`${a.name} ends with the hand turned over`);}
+ const raise=keysOf(story.find(a=>a.name==='Story - Raise the sword'),4046,17);
+ assert.ok(raise.some(k=>k.v===-1),'the raise no longer turns the palm forward');
+});
+
+test('no deed move spins a limb round between two keys',()=>{
+ // Keys ease in a straight line, so two keys a near-full turn apart spin the limb round in the frames between.
+ // Draw and loose's far arm still windmills once at the release (its IK path goes over the top); listed until fixed.
+ const known=new Set(['Story - Draw and loose:6721','Story - Draw and loose:7407']);
+ for(const m of DEED_MOVES){const a=story.find(x=>x.name==='Story - '+m.name);assert.ok(a,m.name);
+  for(const k of a.keyed){if(known.has(`${a.name}:${k.id}`))continue;const f=k.props.find(p=>p.key===15)?.frames??[];
+   for(let i=1;i<f.length;i++)assert.ok(Math.abs(f[i].v-f[i-1].v)<Math.PI,`${a.name}: ${k.id} turns ${(f[i].v-f[i-1].v).toFixed(2)} between frames ${f[i-1].f} and ${f[i].f}`);}}
 });

@@ -51,12 +51,18 @@ export const shake=(f,dur,seed=0)=>(wave(f,dur,Math.round(dur/7),seed*0.37)*0.5+
 //   wristA / wristB: [x,y] artboard target for the end of the forearm, with bendA / bendB for the elbow side and
 //   handA / handB the hand's world angle.
 //   mouth: a MOUTHS name.
+// How much of a pose's `head` turn reaches the eyes.
+export const EYE_TRAVEL=0.15;
 export function solver(R,rest,mouthIds){
   const restAnkle={a:R.tip(375),b:R.tip(1220)};
   const footAngle={a:R.angle(R.world(737)),b:R.angle(R.world(1582))};
   const hipScaleX=R.world(R.node(33).parent)[0];
   return function solve(pose){
     const out={};for(const k of Object.keys(CH))if(k in pose)out[k]=pose[k];
+    // `head` (2260) is the root bone of the eyes, which are clipped to the whites: turning it slides the pupils, and
+    // much past rest they roll up, cross or drift out of the eye (Fortune, December 2026). The hand-made moves never
+    // turn it, so a generated one keeps it to a glance.
+    if('head' in out)out.head=rest.head+(out.head-rest.head)*EYE_TRAVEL;
     const drop=pose.drop??0,hipX=pose.hipX??0;
     if(pose.drop!==undefined||pose.hipX!==undefined||pose.feet){
       out.pelY=(pose.pelY??rest.pelY)+drop;out.pelX=(pose.pelX??rest.pelX)+hipX;

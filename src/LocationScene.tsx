@@ -249,7 +249,8 @@ export default function LocationScene({onBack,initialLocation='office',player,st
     {paint(wall)}
     {layout.logos&&color>0&&<View pointerEvents="none" style={{position:'absolute',width:1920*scale,height:760*scale,backgroundColor:tints[color],opacity:.2}}/>}
     {paint(floor)}
-    {scripted?.fx?.watchers?<Watchers count={scripted.fx.watchers} rank={scripted.fx.rank} spectacle={scripted.fx.spectacle} seed={scripted.fx.seed} scale={scale} still={reduceMotion} zIndex={Math.max(0,layout.order.indexOf('@maya')+1)} centerX={(()=>{const me=layout.seats.find(x=>x.cast==='maya');return me?me.x+396*me.size:960;})()} depth={(()=>{const me=layout.seats.find(x=>x.cast==='maya');return me&&!me.seated?1.75*1707/(1238*me.size*.43):5.7;})()}/>:null}
+    {/* The crowd stands behind the player; in a deed scene, behind both of you, whoever of you is drawn in front this beat. */}
+    {scripted?.fx?.watchers?<Watchers count={scripted.fx.watchers} rank={scripted.fx.rank} spectacle={scripted.fx.spectacle} seed={scripted.fx.seed} scale={scale} still={reduceMotion} zIndex={scripted?.front?actorLayer:Math.max(0,layout.order.indexOf('@maya')+1)} centerX={(()=>{const me=layout.seats.find(x=>x.cast==='maya');return me?me.x+396*me.size:960;})()} depth={(()=>{const me=layout.seats.find(x=>x.cast==='maya');return me&&!me.seated?1.75*1707/(1238*me.size*.43):5.7;})()}/>:null}
     {layout.logos&&paint('Logo mounting panel')}{layout.logos&&paint(logos[logo])}
 
     {layout.order.filter(n=>!n.startsWith('@')).map(paint)}
