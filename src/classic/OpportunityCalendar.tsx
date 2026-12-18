@@ -147,7 +147,7 @@ function Detail({it,game,onBack,onYes,onPass,onGo}:{it:Item;game:any;onBack:()=>
   <View style={k.head}>
    <GameButton compact label="Back" onPress={onBack}/>
   </View>
-  <ScrollView contentContainerStyle={{gap:14,paddingBottom:6}} showsVerticalScrollIndicator={false}>
+  <ScrollView style={{flexShrink:1}} contentContainerStyle={{gap:14,paddingBottom:6}} showsVerticalScrollIndicator={false}>
    <View style={{flexDirection:'row',gap:12,alignItems:'center'}}>
     <Face it={it} size={64}/>
     <View style={{flex:1,gap:2}}>
@@ -162,12 +162,13 @@ function Detail({it,game,onBack,onYes,onPass,onGo}:{it:Item;game:any;onBack:()=>
    {o.blurb?<Text style={k.blurb}>{o.blurb}</Text>:null}
    {o.clashed?<Text style={[k.note,{color:C.clash,backgroundColor:'#F3DCD3'}]}>You were at {o.clashed} that night.</Text>:null}
    {it.pending?<Text style={k.factSmall}>{o.weeksLeft>1?'Answer by the end of next week.':'Answer this week, or it runs out.'}</Text>:null}
-   <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
-    {it.pending&&!o.clashed?<GameButton selected label="Yes, I'm in" onPress={onYes}/>:null}
-    {it.pending?<GameButton label="No thanks" onPress={onPass}/>:null}
-    {canGo?<GameButton selected label={o.away?`Ride to ${o.cityName}`:`Go to ${o.placeName}`} onPress={onGo}/>:null}
-   </View>
   </ScrollView>
+  {/* The answer buttons sit under the scroll, anchored to the sheet's foot, so a long letter never hides them. */}
+  {(it.pending||canGo)?<View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
+   {it.pending&&!o.clashed?<GameButton selected label="Yes, I'm in" onPress={onYes}/>:null}
+   {it.pending?<GameButton label="No thanks" onPress={onPass}/>:null}
+   {canGo?<GameButton selected label={o.away?`Ride to ${o.cityName}`:`Go to ${o.placeName}`} onPress={onGo}/>:null}
+  </View>:null}
  </View>;
 }
 

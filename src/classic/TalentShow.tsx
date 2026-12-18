@@ -364,14 +364,16 @@ function Wrap({ep,game,onClose}:{ep:any;game:any;onClose:()=>void}){
  const insets=useSafeAreaInsets(),r=ep.rewards;
  const head:Record<string,string>={through:'Through to the live shows',cut:'Not this time',safe:'Safe for another week',saved:'Saved by the judges',out:'Voted off',sent:'Sent home in the sing-off',win:'Season winner',second:'Runner-up',third:'Third place'};
  return <Studio>
-  <ScrollView contentContainerStyle={{paddingTop:insets.top+40,paddingHorizontal:16,paddingBottom:insets.bottom+28,gap:14}}>
+  <ScrollView style={{flex:1}} contentContainerStyle={{paddingTop:insets.top+40,paddingHorizontal:16,paddingBottom:20,gap:14}}>
    <Wordmark size={24}/>
    <Text style={st.wrapHead}>{head[ep.result.kind]}</Text>
    <Text style={st.wrapViewers}>{ep.viewers} million people watched {ep.title}{ep.theme&&ep.stage!=='final'?`: ${ep.theme}`:''}. About {r.fans.toLocaleString('en-US')} of them are new fans.</Text>
    <RewardPanel game={game} gains={r.gains} cash={r.cash} energy={r.energy} levelUps={r.levelUps}/>
    <View style={st.nextCard}><Ionicons name={ep.result.kind==='win'?'trophy':['through','safe','saved'].includes(ep.result.kind)?'calendar':'refresh'} size={18} color={GOLD}/><Text style={st.nextText}>{ep.next}</Text></View>
-   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();onClose();}} style={({pressed})=>[st.goldButton,{transform:[{scale:pressed?.97:1}]}]}><Text style={st.goldButtonText}>Leave the studio</Text></Pressable>
   </ScrollView>
+  <View style={{paddingHorizontal:16,paddingTop:10,paddingBottom:insets.bottom+16}}>
+   <Pressable accessibilityRole="button" onPress={()=>{tapHaptic();onClose();}} style={({pressed})=>[st.goldButton,{transform:[{scale:pressed?.97:1}]}]}><Text style={st.goldButtonText}>Leave the studio</Text></Pressable>
+  </View>
  </Studio>;
 }
 
