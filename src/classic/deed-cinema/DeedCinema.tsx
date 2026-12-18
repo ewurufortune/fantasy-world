@@ -18,7 +18,7 @@ import type {CastId} from '../../location-layouts';
 // square of its strength, and nothing flashes more than twice a second. Reduce Motion keeps the moves and the sounds and
 // cuts instead of moving the camera, with no shake, flashes or particles.
 export type SetPiece={prop:'anvil'|'dummy'|'table';who:'you'|'them';at:[number,number]};
-export type DeedScene={id:string;template:string;room:string;set:SetPiece[];layout:string;facing:Record<string,'left'|'right'>;swap:boolean;gap:number;spacing:number;ms:number;
+export type DeedScene={id:string;template:string;room:string;set:SetPiece[];front:'you'|'them';layout:string;facing:Record<string,'left'|'right'>;swap:boolean;gap:number;spacing:number;ms:number;
  where:string;says:string;extras:string[];crowd:boolean;partner:any;timeline:any[]};
 type Who='you'|'them';
 const CAST:Record<Who,CastId>={you:'maya',them:'jordan'};
@@ -89,6 +89,8 @@ export function useDeedCinema(scene:DeedScene|null,{ready}:{ready:boolean}){
  const [status,setStatus]=useState<'waiting'|'playing'|'done'>(scene?'waiting':'done');
  const [cues,setCues]=useState<Record<CastId,{id:number;sequence:number}>>({maya:{id:1,sequence:1},jordan:{id:1,sequence:1}} as any);
  const [armed,setArmed]=useState<Partial<Record<CastId,boolean>>>({});
+ // Who is drawn in front: you, unless your arm reaches toward them this beat (cinema.mjs WIDE).
+ const [front,setFront]=useState<CastId>(CAST[scene?.front??'you']);
  const [talk,setTalk]=useState<string|null>(null);
  const [bursts,setBursts]=useState<Burst[]>([]);
  const [card,setCard]=useState<{title:boolean;strip:boolean}>({title:false,strip:false});
@@ -171,6 +173,7 @@ export function useDeedCinema(scene:DeedScene|null,{ready}:{ready:boolean}){
   for(const e of scene.timeline)at(e.t,()=>{
    switch(e.type){
     case 'cue':{const id=CAST[e.who as Who];setCues(c=>({...c,[id]:{id:e.move,sequence:++seq.current}}));if(e.sword!==undefined)setArmed(a=>({...a,[id]:e.sword}));break;}
+    case 'front':setFront(CAST[e.who as Who]);break;
     case 'talk':setTalk(e.who);break;
     case 'cam':camera(e);break;
     case 'fx':burst(e);break;
@@ -190,7 +193,7 @@ export function useDeedCinema(scene:DeedScene|null,{ready}:{ready:boolean}){
  useEffect(()=>()=>{timers.current.forEach(clearTimeout);camAnim.current?.stop();},[]);
 
  const playing=status==='playing'||status==='waiting';
- const scripted:Partial<ScriptedScene>|null=scene?{front:'maya',cues:cues as any,armed,facing:scene.facing as any,spacing:scene.spacing,swap:scene.swap,offsets:offsets as any,director,onStage,
+ const scripted:Partial<ScriptedScene>|null=scene?{front,cues:cues as any,armed,facing:scene.facing as any,spacing:scene.spacing,swap:scene.swap,offsets:offsets as any,director,onStage,
   camera:{shot:'two'},overlay:(stage:SceneStage)=><>{scene.set.length?<SetPieces stage={stage} set={scene.set} front/>:null}<DeedFX bursts={bursts} onDone={doneBurst}/></>}:null;
  return {playing:!!scene&&playing,done:!scene||status==='done',talk,scripted,skip:()=>{if(status==='playing')finish(true);},A,card};
 }

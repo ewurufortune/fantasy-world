@@ -44,6 +44,14 @@ Fortune doesn't want anything illogical (a swimmer in thin air, water filling ha
 - A crowd sound only where people are, and petals only where there's a crowd drawn in to throw them.
 - Fireworks and snow only under the sky, snow only in the Lantern Waste, sailing only on the ship.
 - Every forge has its anvil, every target is there to be hit, every game has its table.
+- No limb crosses a face: you are drawn in front of your partner (your purse, bread and tankard stay in view), except in
+  a beat where your arm reaches toward them (arms out, explaining, pointing, pleading, cheering: `WIDE` in
+  `cinema.mjs`), when you stand a step behind so the arm passes behind them.
+- No blade is held on someone handing you something: the sword stays sheathed for every handover (a test checks it).
+- Cheering, applause and petals only where people are drawn in the room (stands, squares, halls, taverns, the yard,
+  the deck); a kitchen or an empty throne room stays quiet.
+- No arm-flipping moves: the rig's Greeting wave, Dismissive wave and Large shrug flip an arm's scale and fold it flat
+  while blending, so scenes never use them.
 - Every move plays. The rig's state machine drops a trigger fired within about 0.1 s of the actor's last cue or of a
   move's end (it is still blending), so `settleCues` in `cinema.mjs` moves such a cue to just before the end or just
   after the blend (never more than 0.12 s) and the test fails on any cue left in a blend.

@@ -45,6 +45,19 @@ test('no scene plays a move whose blend breaks the body, and the stage bow is no
  assert.deepEqual(keys.filter((k,i)=>keys.indexOf(k)!==i),[],'a move name used twice in M');
 });
 
+test('cheering only where people are drawn, and no blade is held on someone handing you something',()=>{
+ // Rooms with people painted in (stands, the square, halls, taverns, the yard, the deck): elsewhere nobody is there to cheer.
+ const people=new Set([...CROWD_ROOMS,'fw-winterfell','fw-kaermorhen','fw-castleblack','fw-godswood','fw-hobbiton','fw-bree',
+  'fw-hogwarts','fw-novigrad','sl-yacht','sl-club']);
+ const handovers=new Set([75,76,77,78,79,80,91,92,93,94]);
+ for(const id of ids){const c=CASTING[id],s=deedScene(id);
+  if(c.crowd)assert.ok(people.has(c.room),`${id}: a crowd cheers in ${c.room}, where nobody is drawn`);
+  const armed={you:false,them:false};
+  for(const e of s.timeline.filter(e=>e.type==='cue')){
+   if(e.sword!==undefined)armed[e.who]=e.sword;
+   if(handovers.has(e.move))assert.ok(!armed.you&&!armed.them,`${id}: a sword is drawn during the handover at ${e.t} ms`);}}
+});
+
 test('each scene runs three and a half to seven and a half seconds, with moves the rig has',()=>{
  for(const id of ids){
   const s=deedScene(id);

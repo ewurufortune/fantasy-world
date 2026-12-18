@@ -169,7 +169,8 @@ export const TEMPLATES={
    // You draw and go: the job itself is the dip to black.
    beat(1250,{you:{move:M.raise,sword:true},them:M.nod,fx:[{kind:'gleam',t:R,on:on('you',M.raise,'raised','sword')}],
     sfx:[['sfx-unsheathe',R-220]],cam:{shot:'hero',dur:700,ease:'standard',tilt:-2.2},fade:{t:1000,ms:560}}),
-   {...purse('them'),you:{move:M.getPurse,at:H-C,sword:false}},
+   // The sword goes away in the dark, and your hand is already out when the purse comes.
+   {...purse('them'),you:{move:M.getPurse,at:0,sword:false}},
    laugh({them:M.nod,you:M.nod,ms:900}),
   ];
  },
@@ -323,11 +324,12 @@ export const TEMPLATES={
  },
  /** On watch: you stand guard with the blade, they point something out, you salute. */
  watch(c){
+  // The sword stays sheathed while they hand you the bread or the candle, and comes out only for the watch itself.
   return [
-   opening(c,{you:{move:M.guard,sword:true},them:M.fold,ms:1150,sfx:[['sfx-unsheathe',60]],cam:{drift:.06}}),
+   opening(c,{you:M.fold,them:M.nod,ms:1050,cam:{drift:.06}}),
    ...(c.get?[handover('them',c.get==='bread'?M.giveBread:M.giveCandle,c.get==='bread'?M.getBread:M.getCandle,{fx:c.get==='candle'?'candle':'steam'})]:[]),
    beat(1350,{them:M.pointAt,you:M.lookAround,cam:{shot:'them',dur:0,zoom:1.4,tilt:1.8}}),
-   hero({move:M.raise,sword:true},{them:M.nod,fx:[{kind:'gleam',t:R,on:on('you',M.raise,'raised','sword')}]}),
+   hero({move:M.raise,sword:true},{them:M.nod,fx:[{kind:'gleam',t:R,on:on('you',M.raise,'raised','sword')}],sfx:[['sfx-unsheathe',R-220]]}),
   ];
  },
  /** Learning from a master: they show you, you copy it, they nod (sword or wand, or tracks in the mud). */
