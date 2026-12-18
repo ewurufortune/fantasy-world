@@ -22,13 +22,25 @@ export function load(path){const buf=fs.readFileSync(path);const r=parse(buf);
   else if(t==='KeyedProperty'){kp={key:P(o,53),frames:[]};ko.props.push(kp);}
   else if(t.startsWith('KeyFrame')){kp.frames.push({type:t,f:P(o,67)??0,v:P(o,70)??P(o,122)??0,interp:P(o,68)??0,interpolator:P(o,69)});}
   else if(t==='StateMachine'){cur.endIndex=i;break;}}
- return {buf,r,P,ai,la,comp,anims};}
-export function animBytes(a){const out=[enc('LinearAnimation',[[55,a.name],[57,a.dur],[59,a.loop||undefined]])];
+ // The ease generated keys use: the artboard's plain cubic ease (default curve), else its first one. Never a fixed id:
+ // a new export renumbers components, and a key whose interpolator id isn't an interpolator makes the runtime drop
+ // the whole animation (every generated move then silently stood still, December 2026).
+ const eases=comp.map((i,id)=>[id,r.objects[i]]).filter(([,o])=>tname(o.type)==='CubicEaseInterpolator');
+ const ease=(eases.find(([,o])=>![63,64,65,66].some(k=>P(o,k)!==undefined))??eases[0])?.[0];
+ return {buf,r,P,ai,la,comp,anims,ease};}
+export function animBytes(a,ease){const out=[enc('LinearAnimation',[[55,a.name],[57,a.dur],[59,a.loop||undefined]])];
+ const cubic=f=>(f.interp??2)===2&&ease!==undefined;
  for(const ko of a.keyed){out.push(enc('KeyedObject',[[51,ko.id]]));
   for(const kp of ko.props){out.push(enc('KeyedProperty',[[53,kp.key]]));
    for(const f of kp.frames){if(f.type==='KeyFrameId')out.push(enc('KeyFrameId',[[67,f.f||undefined],[122,f.v]]));
-    else out.push(enc('KeyFrameDouble',[[67,f.f||undefined],[68,f.interp??2],[69,(f.interp??2)===2?(f.interpolator??7043):undefined],[70,f.v]]));}}}
+    else out.push(enc('KeyFrameDouble',[[67,f.f||undefined],[68,cubic(f)?2:(f.interp===0?0:1)],[69,cubic(f)?(f.interpolator??ease):undefined],[70,f.v]]));}}}
  return Buffer.concat(out);}
+// The Story Actions layer: by name, or (newer exports drop layer names) the layer that plays Story - Reset.
+export function storyLayer(F){const {buf,r,P}=F;const objs=r.objects;
+ const byName=objs.findIndex(o=>tname(o.type)==='StateMachineLayer'&&o.props.some(q=>q.t===1&&str(buf,q.v)==='Story Actions'));if(byName>=0)return byName;
+ const reset=F.anims.findIndex(a=>a.name==='Story - Reset');let layer=-1;
+ for(let i=0;i<objs.length;i++){const t=tname(objs[i].type);if(t==='StateMachineLayer')layer=i;else if(t==='AnimationState'&&P(objs[i],149)===reset&&layer>=0)return layer;}
+ throw Error('No Story Actions layer in this file.');}
 // moves: [{id, anim:{name,dur,loop,keyed}, exit:true}]
 export function patch(F,moves,{eventName='actionFinished',components=[],hideInOtherAnims=[],reuseEvent=false}={}){
  const {buf,r,P}=F;const ins=new Map();const add=(i,b)=>{if(!ins.has(i))ins.set(i,[]);ins.get(i).push(b);};const repl=new Map();
@@ -42,8 +54,8 @@ export function patch(F,moves,{eventName='actionFinished',components=[],hideInOt
  const eventId=existing>=0?existing:base+components.length;if(existing<0)add(F.la,enc('Event',[[4,eventName],[5,0]]));
 
  const firstAnim=F.anims.length;moves.forEach((m,k)=>{m.animIndex=firstAnim+k;});
- add(F.anims.at(-1).endIndex,Buffer.concat(moves.map(m=>animBytes(m.anim))));
- const objs=r.objects;const L=objs.findIndex(o=>tname(o.type)==='StateMachineLayer'&&o.props.some(q=>q.t===1&&str(buf,q.v)==='Story Actions'));
+ add(F.anims.at(-1).endIndex,Buffer.concat(moves.map(m=>animBytes(m.anim,F.ease))));
+ const objs=r.objects;const L=storyLayer(F);
  const L2=objs.findIndex((o,i)=>i>L&&tname(o.type)==='StateMachineLayer');
  const stateTypes=new Set(['AnyState','ExitState','EntryState','AnimationState','BlendStateDirect','BlendState1D']);
  let states=0,exitIdx=-1;const existingExits=[];const actionIdsUsed=new Set();

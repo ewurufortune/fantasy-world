@@ -46,6 +46,9 @@ import * as Talent from '../../strategy/classic-talent.js';
 import PremiumLock from '../purchases/PremiumLock';
 import {cityLocked} from '../../strategy/classic-premium.js';
 import {MapEdgeHints,type MapHint} from './MapEdgeHints';
+import {deedScene,hasDeedScene} from './deed-cinema/cinema.mjs';
+import {useDeedCinema,DeedChrome,Onlookers,SetPieces,type DeedScene} from './deed-cinema/DeedCinema';
+import {PoseRenderer} from '../PortraitCache';
 
 // Classic's home: the city map. Pins are the places from Essential Popstar 2.5; tap one for what you can do there.
 const ST:any=Star;
@@ -306,6 +309,15 @@ function offerer(o:any){
 /** How long an activity holds each move: one play of a move, or whole cycles of a looping one (a dance, a jog) for
  * at least three seconds, so a loop like a bite and chew isn't cut off mid-cycle. */
 const comboSeconds=(id:number)=>{const s=moveSeconds(id);return LOOPING.has(id)?Math.ceil(3/s-1e-6)*s:s;};
+/** Who does a deed with you (deed-cinema/casting.mjs): one of the Realms' people in their own look, or a named local
+ * with a fixed look from the outfit generator. */
+function deedPartner(scene:DeedScene,withName:string|null){
+ const p=scene.partner;
+ if(p.local)return {name:p.local.name as string,role:p.role as string|null,look:generateRandomCharacter(seededRandom(`${p.local.name}:${p.local.seed}`),{bodyType:p.local.female?1:0}) as Appearance};
+ const c=ST.celebrity(p.celeb);
+ // A name card shows the name alone: "Hal", not "Hal (Smith on the Street of Steel)"; the role line says the rest.
+ return {name:String(c?.name||withName||'').replace(/\s*\([^)]*\)\s*$/,''),role:p.role as string|null,look:(c?.look&&Object.keys(c.look).length?celebLook(c.look):generateRandomCharacter(seededRandom(p.celeb))) as Appearance};
+}
 export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any;act:P['act'];name:string;appearance?:Appearance;state:SceneState;onClose:()=>void}){
  const insets=useSafeAreaInsets();
  const r=state.result,[ready,setReady]=useState(false),[step,setStep]=useState(0),[side,setSide]=useState(.25);
@@ -315,14 +327,22 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  // A hit-back at a rival plays in the room of the action it borrows (the radio hour, the talk-show couch), in its own pose.
  const clap=r.kind==='clapback'?(Drama as any).clapback(r.id):null,clapPose=clap?CLAP_SHOTS[clap.id]?.pose:null;
  const kit=clap?ST.move(clap.host)?.kit:r.kind==='love'?(r.social==='engage'||r.social==='fling'?'flirt':'interview'):r.kind==='social'?(r.social==='photo'?'pose':r.social==='date'?'flirt':'interview'):r.kit;
+ // A Realms deed plays as its own short scene instead (src/classic/deed-cinema): you and a named partner, two or three
+ // moves each with props, a camera that cuts and moves with them, particles, sounds and the place and name cards; then
+ // the partner says what they made of it.
+ const deed=useMemo(()=>r.kind==='move'&&hasDeedScene(r.id)?deedScene(r.id,{withId:r.withId}) as DeedScene:null,[r]);
+ const partner=useMemo(()=>deed?deedPartner(deed,r.with):null,[deed]);// eslint-disable-line react-hooks/exhaustive-deps
+ const extras=useMemo(()=>deed?deed.extras.map(id=>ST.celebrity(id)).filter((c:any)=>c?.look&&Object.keys(c.look).length).map((c:any)=>celebLook(c.look) as Appearance):[],[deed]);
  const sc=useMemo(()=>{
   const base=sceneFor(state.place,kit,home,clap?clap.host:r.id,game.star?.city);
+  // A deed plays in the room its scene is set in (the yard for sword practice, the ship for sailing), with no water drawn.
+  if(deed)return {...base,location:deed.room as typeof base.location,water:false,concert:false,combo:undefined};
   return clapPose?{...base,action:base.seated&&clapPose.action>=29?5:clapPose.action,musicMode:base.seated?0:clapPose.musicMode??base.musicMode,talking:!!clapPose.talking}:base;
- },[state.place,kit,home,r.id]);// eslint-disable-line react-hooks/exhaustive-deps
+ },[state.place,kit,home,r.id,deed]);// eslint-disable-line react-hooks/exhaustive-deps
  const talkScene=useMemo(()=>({...sceneFor(state.place,'deal',home,undefined,game.star?.city),concert:false}),[state.place,home]);// eslint-disable-line react-hooks/exhaustive-deps
  // Actions with a frame (a TikTok, a story, a post) play inside it first; the scene carries on after it only for
  // what's left: new friends, a partner, people with offers.
- const plan=useMemo(()=>framePlan(r,state.place,home,game),[r,state.place,home]),[framed,setFramed]=useState(false);
+ const plan=useMemo(()=>deed?null:framePlan(r,state.place,home,game),[r,state.place,home,deed]),[framed,setFramed]=useState(false);
  const whoId=state.npc?.id||r.whoId;
  const npcCeleb=whoId?ST.celebrity(whoId):null;
  const npcLook=useMemo(()=>npcCeleb?.look&&Object.keys(npcCeleb.look).length?celebLook(npcCeleb.look):look,[npcCeleb,look]);
@@ -330,7 +350,8 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  const talks=useMemo(()=>[r.offer,r.watched].filter(Boolean).map((o:any,i:number,all:any[])=>{const info={...(ST.offerInfo(game,o)||o),caller:ST.callerOf(o)};return {info,who:offerer(info),lines:ST.callLines(game,o,all[i-1]||null) as string[],deal:{...ST.offerDeal(o),small:''}};}),[r]);
  const beats=useMemo<Beat[]>(()=>{
   const b:Beat[]=[];
-  if(r.kind==='move'&&!plan)b.push({speaker:'',text:`You ${r.seen}.`});
+  if(r.kind==='move'&&deed&&partner)b.push({speaker:partner.name,npc:true,text:deed.says});
+  else if(r.kind==='move'&&!plan)b.push({speaker:'',text:`You ${r.seen}.`});
   // What the Linden's people (or The Lantern's regulars) made of it (classic-wellness.js).
   if(r.kind==='move'&&r.note)b.push({speaker:'',text:r.note});
   // Streamer Life off camera (strategy/stream-offcam.js): how it felt, and what it did for your next stream.
@@ -361,7 +382,7 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
    b.push({speaker:who.name,npc:true,talk:t,grade:who.grade,text:lines.slice(cut).join(' '),offer:info});
   });
   return b;
- },[r,talks,plan]);
+ },[r,talks,plan,deed,partner]);
  const beat=beats[Math.min(step,beats.length-1)];
  const [picked,setPicked]=useState<number|null>(null);
  const moment=r.stream?.moment||null,momentPose=beat?.moment?MOMENT_POSE[(picked!=null?moment.options[picked].pose:moment.pose)]??1:null;
@@ -371,7 +392,7 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  const live=talk?talkScene:sc;
  // Streamer Life activities (stream-activities.mjs): while the lines are about the action itself, the player keeps doing
  // it, cycling the activity's moves (jab, overhand, jab ...) until the reward card or someone else's offer comes up.
- const combo=sc.combo,moving=!!combo&&!talk&&!beat?.npc&&!beat?.reward&&!beat?.moment,[comboStep,setComboStep]=useState(0);
+ const combo=deed?undefined:sc.combo,moving=!!combo&&!talk&&!beat?.npc&&!beat?.reward&&!beat?.moment,[comboStep,setComboStep]=useState(0);
  const playerMove=momentPose!=null?momentPose:combo?(moving?combo[comboStep%combo.length]:1):step===0?sc.action:16;
  useEffect(()=>{
   if(!combo||!moving||!ready)return;
@@ -393,13 +414,23 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  // The action's own sound on each move (a punch on the bag, a splash, a cheer from the people watching).
  const hit=activitySfx(activity,fx.mood as any);
  useEffect(()=>{
-  if(!ready||!hit||talk)return;
+  if(!ready||!hit||talk||deed)return;
   if(combo&&moving){const id=combo[comboStep%combo.length];if(hit==='sfx-punch'?[49,50,52,57].includes(id):comboStep%combo.length===0)sceneSound(hit as any);}
   else if(!combo&&step===0)sceneSound(hit as any);
  },[ready,comboStep,step,hit,!!talk]);// eslint-disable-line react-hooks/exhaustive-deps
  // A crowd that's watching cheers when the reward comes in.
  useEffect(()=>{if(ready&&beat?.reward&&fx.watchers>=4)sceneSound(fx.spectacle>=2?'sfx-cheer':'sfx-applause');},[ready,!!beat?.reward]);// eslint-disable-line react-hooks/exhaustive-deps
- const scripted=talk?{fx,npc:talk.who.look||look,remote:false,focus:beat?.npc?'jordan' as const:'maya' as const,focusTarget:beat?.npc?'maya' as const:'jordan' as const,speaker:beat?.npc?'npc' as const:'player' as const,target:beat?.npc?'player' as const:'npc' as const,seated:live.seated,talking:ready,musicMode:0,action:beat?.npc?5:1,sequence:step,onReady:loaded,onSpeakerPosition:setSide}
+ // The deed's scene: the cinema drives both of you until it's done, then your partner has their say.
+ const cine=useDeedCinema(deed,{ready:ready&&!talk});
+ const deedTalk=deed&&!cine.done?cine.talk:beat?.npc?'them':null;
+ // No water drawn in: a deed plays in a room that fits it (casting.mjs `room`), never over one that doesn't.
+ const scripted=deed&&partner&&!talk?{fx:deed.crowd?fx:{...fx,watchers:0},npc:partner.look,remote:false,seated:false,musicMode:0,
+   focus:deedTalk==='them'?'jordan' as const:'maya' as const,focusTarget:deedTalk==='them'?'maya' as const:'jordan' as const,
+   speaker:deedTalk==='them'?'npc' as const:'player' as const,target:deedTalk==='them'?'player' as const:'npc' as const,
+   talking:ready&&!!deedTalk,action:1,sequence:step,...cine.scripted,
+   backdrop:extras.length||deed.set.length?(stage:any)=><>{deed.set.length?<SetPieces stage={stage} set={deed.set}/>:null}{extras.length?<Onlookers stage={stage} looks={extras} cheer={!!deed.crowd&&cine.done}/>:null}</>:undefined,
+   onReady:loaded,onSpeakerPosition:setSide}
+  :talk?{fx,npc:talk.who.look||look,remote:false,focus:beat?.npc?'jordan' as const:'maya' as const,focusTarget:beat?.npc?'maya' as const:'jordan' as const,speaker:beat?.npc?'npc' as const:'player' as const,target:beat?.npc?'player' as const:'npc' as const,seated:live.seated,talking:ready,musicMode:0,action:beat?.npc?5:1,sequence:step,onReady:loaded,onSpeakerPosition:setSide}
   :{fx,npc:npcLook,remote:!npcCeleb,focus:'maya' as const,focusTarget:npcCeleb?'jordan' as const:undefined,speaker:beat?.npc?'npc' as const:'player' as const,target:beat?.npc?'player' as const:npcCeleb?'npc' as const:undefined,seated:sc.seated,water:sc.water,musicMode:beat?.npc?0:sc.musicMode,audience:sc.audience,action:beat?.npc?5:playerMove,sequence:momentPose!=null?2000+step*10+(picked??9):combo&&moving?1000+comboStep:step,talking:momentPose!=null?ready:ready&&(beat?.npc||(step===0&&sc.talking)),
    // The player's move plays whether or not they're talking (the listening idle is only for when nothing is happening).
    ...(beat?.npc||!(momentPose!=null||(combo?moving:step===0))?{}:{reactions:{maya:playerMove}}),onReady:loaded,onSpeakerPosition:setSide};
@@ -408,10 +439,10 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  const lastKey=useRef(sceneKey);useEffect(()=>{if(lastKey.current!==sceneKey){lastKey.current=sceneKey;setReady(false);}},[sceneKey]);
  // The reward card waits for the move to finish, then comes in by itself (a tap still skips ahead).
  useEffect(()=>{
-  if(plan||!ready||step!==0||!beats[1]?.reward)return;
+  if(plan||deed||!ready||step!==0||!beats[1]?.reward)return;
   const t=setTimeout(()=>setStep(v=>v===0?1:v),(sc.concert?4:Math.max(1.2,sc.combo?sc.combo.reduce((n,id)=>n+comboSeconds(id),0):moveSeconds(sc.action)))*1000+300);
   return()=>clearTimeout(t);
- },[plan,ready,step,beats,sc]);
+ },[plan,deed,ready,step,beats,sc]);
  // The show the frame and the rooms are dressed for: the opportunity's own (a carpet at the Oscars), else what's on here.
  const show=useMemo(()=>{
   const venue=ST.place(state.place)?.name||null,own=r.kind==='offer'&&plan?.kind==='carpet'&&plan.title&&!plan.title.includes('{')?plan.title:null;
@@ -419,14 +450,16 @@ export function StarSceneView({game,act,name,appearance,state,onClose}:{game:any
  },[r,plan,state.place]);
  if(plan&&!framed)return <ShowContext.Provider value={show}><FramePlayer game={game} plan={plan} result={r} name={name} appearance={look} withName={r.with} onDone={()=>{if(beats.length)setFramed(true);else onClose();}}/></ShowContext.Provider>;
  return <ShowContext.Provider value={show}><View style={{flex:1,backgroundColor:'#1A120B'}}>
-  {!talk&&sc.concert?<ConcertScene playerAppearance={look} performing hidePerformanceControls onBack={onClose} onReady={loaded} sceneActions={<></>}/>:<LocationScene key={sceneKey} initialLocation={live.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onClose} player={{name,appearance:look}} scripted={scripted}/>}
+  {!talk&&sc.concert&&!deed?<ConcertScene playerAppearance={look} performing hidePerformanceControls onBack={onClose} onReady={loaded} sceneActions={<></>}/>:<LocationScene key={sceneKey} initialLocation={live.location} storyMode sceneActions={<></>} cameraZoom={1.3} onBack={onClose} player={{name,appearance:look}} scripted={scripted as any}/>}
+  {deed&&partner&&!talk?<DeedChrome cine={cine} scene={deed} place={ST.place(state.place)?.name??''} partner={partner.name} role={partner.role} insets={insets}/>:null}
+  {extras.length?<PoseRenderer/>:null}
   {!ready?<View style={m.loading}><Text style={{color:'#fff'}}>{talk?`${talk.who.name} wants a word…`:`Heading to ${ST.place(state.place)?.name}…`}</Text><GameButton compact label="Skip" onPress={()=>setReady(true)}/></View>:null}
-  {ready&&beat?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
+  {ready&&beat&&cine.done?<InsetView edges={['bottom']} pointerEvents="box-none" style={{position:'absolute',left:0,right:0,bottom:0}}>
    {beat.offer&&talk?<DealBox deal={talk.deal}/>:null}
    {beat.moment?<StreamMoment moment={beat.moment} name={name} picked={picked} baseViewers={r.stream.viewers} label={last?'Back to the map':'Continue'}
      onPick={i=>{if(picked!=null)return;act(g=>(Stream as any).chooseMoment(g,beat.moment.key,i));setPicked(i);}} onContinue={next}/>:
    beat.stream?<StreamResult key={step} rec={moment&&picked!=null&&beat.stream===r.stream?{...r.stream,...moment.options[picked].rec}:beat.stream} label={last?'Back to the map':'Continue'} onContinue={next}/>:
-   <GameDialog narration={!beat.speaker} side={beat.npc?.75:side} speaker={beat.speaker} character={beat.grade?{celebrityTier:beat.grade}:undefined} message={beat.text} label={last?'Back to the map':'Continue'} onContinue={next}
+   <GameDialog narration={!beat.speaker} side={beat.npc&&!deed?.75:side} speaker={beat.speaker} character={beat.grade?{celebrityTier:beat.grade}:undefined} message={beat.text} label={last?'Back to the map':'Continue'} onContinue={next}
     options={beat.offer?[{id:'yes',label:"Yes, I'm in",onPress:()=>{act(g=>ST.book(g,beat.offer.key));next();}},{id:'no',label:'No thanks',onPress:()=>{act(g=>ST.pass(g,beat.offer.key));next();}}]:undefined}/>}
   </InsetView>:null}
   {ready&&beat?.reward?<View pointerEvents="box-none" style={[m.rewardWrap,{paddingTop:Math.max(70,insets.top+12)}]}><RewardPanel game={game} gains={gainsOf(r)} cash={(r.pay||r.cash||0)-(r.cost||0)} energy={r.energy} levelUps={r.levelUps}/></View>:null}

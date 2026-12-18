@@ -3,24 +3,24 @@
 // returns a pose; apply-scene.mjs samples it every couple of frames into linear keyframes.
 export const TAU=Math.PI*2;
 // Bone channels: [component id, property key]. 15 rotation, 90/91 root bone x/y, 18 opacity, 121 draw target.
-export const CH={pelvis:[1654,15],pelX:[1654,90],pelY:[1654,91],torso:[1655,15],neck:[2044,15],head:[2048,15],
-  aU:[3140,15],aF:[3817,15],aH:[3820,15],bU:[6076,15],bF:[6584,15],bH:[6754,15],
-  tA:[29,15],sA:[368,15],fA:[725,15],legAx:[29,90],legAy:[29,91],
-  tB:[841,15],sB:[1180,15],fB:[1537,15],legBx:[841,90],legBy:[841,91],
-  aDraw:[3886,121],bDrawU:[6829,121],bDrawF:[6814,121],bDrawH:[6785,121],phone1:[3831,18],phone2:[3834,18]};
+export const CH={pelvis:[1724,15],pelX:[1724,90],pelY:[1724,91],torso:[1734,15],neck:[2255,15],head:[2260,15],
+  aU:[3358,15],aF:[4040,15],aH:[4046,15],bU:[6721,15],bF:[7235,15],bH:[7407,15],
+  tA:[33,15],sA:[375,15],fA:[737,15],legAx:[33,90],legAy:[33,91],
+  tB:[878,15],sB:[1220,15],fB:[1582,15],legBx:[878,90],legBy:[878,91],
+  aDraw:[4404,121],bDrawU:[7485,121],bDrawF:[7469,121],bDrawH:[7438,121],phone1:[4149,18],phone2:[4152,18]};
 // Channels that switch instead of easing.
 export const STEPPED=new Set(['aDraw','phone1','phone2']);
 // Mouth pictures (lips + inner), as Story - Laugh Chuckle switches them; apply-scene.mjs reads the full list from it.
-// Face groups (opacity). The animated mouth pictures live in 2066/2082; Reset shows the resting mouth (2215/2231)
+// Face groups (opacity). The animated mouth pictures live in 2278/2294; Reset shows the resting mouth (2427/2443)
 // instead, as Talking and Laugh switch them. The expression groups change the brows: neutral (Reset), happy (Laugh),
 // intense (Angry Accusation).
-export const FACE={mouthOn:{2066:1,2082:1,2215:0,2231:0},mouthOff:{2066:0,2082:0,2215:1,2231:1},
-  expression:{neutral:2354,happy:2350,intense:2352}};
-export const MOUTHS={closed:[2067,2210],chew:[2080,2093],grin:[2074,2147],open:[2183,2070],wide:[2073,2156],small:[2192,2069]};
+export const FACE={mouthOn:{2278:1,2294:1,2427:0,2443:0},mouthOff:{2278:0,2294:0,2427:1,2443:1},
+  expression:{neutral:2566,happy:2562,intense:2564}};
+export const MOUTHS={closed:[2279,2422],chew:[2292,2305],grin:[2286,2359],open:[2395,2282],wide:[2285,2368],small:[2404,2281]};
 // The front arm draws in front of the body with this draw target; 0 puts it back.
-export const FRONT=3887;
+export const FRONT=4405;
 // The far arm in front of the body (upper arm, forearm, hand), as Applause sets it; Reset puts it behind.
-export const B_FRONT={bDrawU:6833,bDrawF:6815,bDrawH:6788},B_BACK={bDrawU:6831,bDrawF:6816,bDrawH:6789};
+export const B_FRONT={bDrawU:7489,bDrawF:7470,bDrawH:7441},B_BACK={bDrawU:7487,bDrawF:7471,bDrawH:7442};
 
 export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const lerp=(a,b,t)=>a+(b-a)*t;
@@ -52,17 +52,17 @@ export const shake=(f,dur,seed=0)=>(wave(f,dur,Math.round(dur/7),seed*0.37)*0.5+
 //   handA / handB the hand's world angle.
 //   mouth: a MOUTHS name.
 export function solver(R,rest,mouthIds){
-  const restAnkle={a:R.tip(368),b:R.tip(1180)};
-  const footAngle={a:R.angle(R.world(725)),b:R.angle(R.world(1537))};
-  const hipScaleX=R.world(R.node(29).parent)[0];
+  const restAnkle={a:R.tip(375),b:R.tip(1220)};
+  const footAngle={a:R.angle(R.world(737)),b:R.angle(R.world(1582))};
+  const hipScaleX=R.world(R.node(33).parent)[0];
   return function solve(pose){
     const out={};for(const k of Object.keys(CH))if(k in pose)out[k]=pose[k];
     const drop=pose.drop??0,hipX=pose.hipX??0;
     if(pose.drop!==undefined||pose.hipX!==undefined||pose.feet){
       out.pelY=(pose.pelY??rest.pelY)+drop;out.pelX=(pose.pelX??rest.pelX)+hipX;
       out.legAy=rest.legAy+drop;out.legBy=rest.legBy+drop;out.legAx=rest.legAx+hipX/hipScaleX;out.legBx=rest.legBx+hipX/hipScaleX;
-      const ov={29:{x:out.legAx,y:out.legAy},841:{x:out.legBx,y:out.legBy}};
-      for(const [s,up,lo,ft,tk,sk,fk] of [['a',29,368,725,'tA','sA','fA'],['b',841,1180,1537,'tB','sB','fB']]){
+      const ov={33:{x:out.legAx,y:out.legAy},878:{x:out.legBx,y:out.legBy}};
+      for(const [s,up,lo,ft,tk,sk,fk] of [['a',33,375,737,'tA','sA','fA'],['b',878,1220,1582,'tB','sB','fB']]){
         if(pose[tk]!==undefined)continue;// this leg is posed by hand (a kick)
         const off=pose.feet?.[s]??[0,0];
         const [u,l]=R.twoBone(up,lo,[restAnkle[s][0]+off[0],restAnkle[s][1]+off[1]],1,ov,[rest[tk],rest[sk]]);
@@ -70,8 +70,8 @@ export function solver(R,rest,mouthIds){
         out[fk]=R.near(footAngle[s]+(pose['foot'+s.toUpperCase()]??0)-R.angle(R.world(lo,ov)),rest[fk]);}
     }
     if(pose.wristA||pose.wristB){
-      const ov={1654:{rot:out.pelvis??rest.pelvis,x:out.pelX??rest.pelX,y:out.pelY??rest.pelY},1655:{rot:out.torso??rest.torso}};
-      for(const [s,up,lo,hd,uk,fk,hk] of [['A',3140,3817,3820,'aU','aF','aH'],['B',6076,6584,6754,'bU','bF','bH']]){
+      const ov={1724:{rot:out.pelvis??rest.pelvis,x:out.pelX??rest.pelX,y:out.pelY??rest.pelY},1734:{rot:out.torso??rest.torso}};
+      for(const [s,up,lo,hd,uk,fk,hk] of [['A',3358,4040,4046,'aU','aF','aH'],['B',6721,7235,7407,'bU','bF','bH']]){
         const w=pose['wrist'+s];if(!w)continue;
         const [u,l]=R.twoBone(up,lo,w,pose['bend'+s]??1,ov,[pose[uk+'Ref']??rest[uk],pose[fk+'Ref']??rest[fk]]);
         out[uk]=u;out[fk]=l;ov[up]={rot:u};ov[lo]={rot:l};

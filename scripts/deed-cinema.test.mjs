@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {CITY_MOVES} from '../strategy/classic-cities.js';
+import {VICE_MOVES} from '../strategy/classic-data/vice-city.js';
+import {celebrity} from '../strategy/classic-star.js';
+import {actions,storyActionSeconds} from '../src/character.mjs';
+import {CASTING,LOCALS} from '../src/classic/deed-cinema/casting.mjs';
+import {TEMPLATES} from '../src/classic/deed-cinema/templates.mjs';
+import {deedScene,CROWD_ROOMS} from '../src/classic/deed-cinema/cinema.mjs';
+import {isMedieval} from '../src/realm-rooms.mjs';
+
+// The deed scenes (src/classic/deed-cinema): every Realms deed plays as a short scene with a named partner, in a room that
+// fits it, and nothing in it acts on something that isn't there.
+const ids=Object.keys(CASTING);
+const audio=fs.readFileSync(new URL('../src/audio-assets.ts',import.meta.url),'utf8');
+const fxSrc=fs.readFileSync(new URL('../src/classic/deed-cinema/DeedFX.tsx',import.meta.url),'utf8');
+const assets=fs.readFileSync(new URL('../src/location-assets.ts',import.meta.url),'utf8');
+const realmPrefixes=new Set(ids.filter(id=>!id.startsWith('vc.')).map(id=>id.split('.')[0]));
+
+test('every Realms deed and every Realms event deed has a scene',()=>{
+ const missing=[...CITY_MOVES.filter(m=>realmPrefixes.has(m.id.split('.')[0])),...VICE_MOVES].map(m=>m.id).filter(id=>!CASTING[id]);
+ assert.deepEqual(missing,[]);
+ assert.ok(ids.length>=110);
+});
+
+test('each scene runs three and a half to seven and a half seconds, with moves the rig has',()=>{
+ for(const id of ids){
+  const s=deedScene(id);
+  assert.ok(TEMPLATES[CASTING[id].t],`${id}: template ${CASTING[id].t}`);
+  assert.ok(s.ms>=3400&&s.ms<=7500,`${id}: ${s.ms} ms`);
+  assert.equal(s.timeline.at(-1).type,'end');
+  for(const e of s.timeline.filter(e=>e.type==='cue')){
+   assert.ok(Number.isInteger(e.move)&&e.move>0&&e.move<actions.length,`${id}: move ${e.move}`);
+   assert.ok(!/not made yet/.test(actions[e.move]),`${id}: ${actions[e.move]}`);
+  }
+ }
+ assert.equal(storyActionSeconds.length,actions.length);
+});
+
+test('every sound is a scene sound and every particle is one DeedFX draws',()=>{
+ for(const id of ids){
+  const s=deedScene(id);
+  for(const e of s.timeline.filter(e=>e.type==='sfx'))assert.ok(audio.includes(`'${e.name}'`),`${id}: sound ${e.name}`);
+  for(const e of s.timeline.filter(e=>e.type==='fx'))assert.ok(fxSrc.includes(`case '${e.kind}'`),`${id}: particle ${e.kind}`);
+ }
+});
+
+test('flashes are at least half a second apart',()=>{
+ for(const id of ids){
+  const flashes=deedScene(id).timeline.filter(e=>e.type==='hit'&&e.flash).map(e=>e.t);
+  for(let i=1;i<flashes.length;i++)assert.ok(flashes[i]-flashes[i-1]>=500,`${id}: flashes at ${flashes}`);
+ }
+});
+
+test('every partner is a named person with a look, and says something in full sentences',()=>{
+ for(const id of ids){
+  const c=CASTING[id],s=deedScene(id);
+  const p=s.partner;
+  if(p.local)assert.ok(LOCALS[c.who.slice(6)]?.name);
+  else{const who=celebrity(p.celeb);assert.ok(who?.name,`${id}: ${p.celeb}`);assert.ok(who.look&&Object.keys(who.look).length,`${id}: ${p.celeb} has no look`);}
+  for(const extra of s.extras)assert.ok(celebrity(extra)?.look,`${id}: onlooker ${extra}`);
+  assert.ok(c.says&&/[.!?]$/.test(c.says)&&c.says.split(' ').length>=8,`${id}: says`);
+  assert.ok(c.where&&!/\b(somebody|a cable show|some guy|some place)\b/i.test(c.where+' '+c.says),`${id}: vague`);
+ }
+});
+
+test('the scenes stay clear of gambling, betting and money advice (App Review)',()=>{
+ const text=JSON.stringify(CASTING);
+ assert.doesNotMatch(text,/gambl|\bbet\b|betting|wager|casino|lotter|dice|high.roller|invest|crypto/i);
+});
+
+test('each deed plays in a medieval room that fits it, never with water drawn over it',()=>{
+ const outdoors=new Set(['fw-kingslanding','fw-minastirith','fw-rivendell','fw-novigrad','fw-kaermorhen','fw-lanternwaste','fw-mountdoom','fw-godswood','sl-arsht','fw-royalbox','fw-market','sl-yacht']);
+ const yards=new Set(['fw-kaermorhen','sl-arsht','fw-keepsteps','fw-royalbox','fw-lanternwaste','fw-godswood']);
+ for(const id of ids){
+  const c=CASTING[id],s=deedScene(id);
+  assert.ok(c.room&&isMedieval(c.room)&&assets.includes(`"${c.room}":[{`),`${id}: room ${c.room}`);
+  // Sword fights, the quintain and archery happen in a yard, on the lists or out in the open, not in a hall.
+  if(['duel','quintain','archery','tourney','skirmish'].includes(c.t))assert.ok(yards.has(c.room)||outdoors.has(c.room),`${id}: ${c.t} in ${c.room}`);
+  // Sailing is on the ship, the snow is in the Lantern Waste, the forge has its anvil.
+  if(c.t==='sail')assert.equal(c.room,'sl-yacht',id);
+  if(c.t==='snowball')assert.equal(c.room,'fw-lanternwaste',id);
+  if(c.t==='smith')assert.ok(s.set.some(p=>p.prop==='anvil'),`${id}: no anvil`);
+  if(c.t==='quintain'||c.t==='archery')assert.ok(s.set.some(p=>p.prop==='dummy'),`${id}: nothing to hit`);
+  if(c.t==='game')assert.ok(s.set.some(p=>p.prop==='table'),`${id}: no table`);
+  // Fireworks and sky-wide effects only where there's sky; snow only in the snow.
+  for(const e of s.timeline.filter(e=>e.type==='fx')){
+   if(e.kind==='fireworks'&&c.t!=='tricks')assert.ok(outdoors.has(c.room),`${id}: fireworks indoors in ${c.room}`);
+   if(e.kind==='flakes'||e.kind==='snow')assert.equal(c.room,'fw-lanternwaste',id);
+   if(e.kind==='petals')assert.ok(c.crowd&&CROWD_ROOMS.has(c.room),`${id}: petals with nobody to throw them`);
+  }
+  for(const e of s.timeline.filter(e=>e.type==='sfx'&&/cheer|applause/.test(e.name)))assert.ok(c.crowd,`${id}: a crowd sound with no crowd`);
+ }
+});
+
+test('no sword strike lands on thin air: every cut meets a blade, a pell or a body',()=>{
+ for(const id of ids){
+  const c=CASTING[id],s=deedScene(id);
+  const strikes=s.timeline.filter(e=>e.type==='cue'&&[71,73].includes(e.move));
+  if(!strikes.length)continue;
+  const parried=s.timeline.some(e=>e.type==='cue'&&e.move===72),pell=s.set.some(p=>p.prop==='dummy'),bothStrike=c.t==='tourney';
+  assert.ok(parried||pell||bothStrike,`${id}: ${c.t} swings at nothing`);
+ }
+});

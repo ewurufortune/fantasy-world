@@ -48,10 +48,11 @@ export function standingSceneDrawOrder(order,props,seats){
  * @param {import('./location-layouts').CastId[]} ids
  * @returns {import('./location-layouts').Seat[]}
  */
-export function standingStorySeats(seats,ids,center=1037,spacing){
+export function standingStorySeats(seats,ids,center=1037,spacing,stretch=1){
  const standing=seats.filter(s=>!s.seated);
  const reference=standing[0]??seats[0];
- const gap=spacing??180*(reference.size/.6);
+ // `stretch` widens the usual gap (the deed scenes stand a sword's length apart).
+ const gap=(spacing??180*(reference.size/.6))*stretch;
  return ids.map((id,index)=>{
   const authored=seats.find(s=>s.cast===id);
   const calibration=authored&&!authored.seated?authored:reference;
