@@ -254,6 +254,17 @@ export function entryQuote(s,kind,{patron,team={},weeks=1,stops=[],hall=null,gue
  else if(s.energy.current<ENTRY_ENERGY)error=`Not enough energy. You need ${ENTRY_ENERGY}.`;
  return {fee,patronPays,youPay,energy:ENTRY_ENERGY,error};
 }
+/** What stops you starting a feat before you plan anything (Fortune, December 2026: say it on the first page, not after
+ *  five steps). Another feat under way, too little energy, or too little gold for even the cheapest way in. '' when clear. */
+export function startBlock(s,kind){
+ const F=FEATS[kind],f=ensureFeats(s);if(!F)return 'There’s no such feat.';
+ if(f.plan&&f.plan.kind!==kind)return `You’re already preparing for ${f.plan.name||FEATS[f.plan.kind]?.name||'a feat'}. One at a time.`;
+ if(f.plan)return '';
+ const cheapest=kind==='feast'?Math.min(...HALLS.map(h=>feeFor(s,'feast',{hall:h.id}))):Math.round(feeFor(s,kind)/(F.patrons?.length?2:1));
+ if(s.player.money<cheapest)return `You need at least ${I.money(cheapest)} to start.`;
+ if(s.energy.current<ENTRY_ENERGY)return `Not enough energy. You need ${ENTRY_ENERGY}.`;
+ return '';
+}
 /** Shares of the purse your entourage and patron take (percent). */
 export function sharesOf(kind,plan){
  const F=FEATS[kind];

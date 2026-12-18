@@ -129,3 +129,15 @@ test('the feast night: guests come or not, each who came gives Patronage, then t
  assert.match(Feats.answerFeat(s,'sansa').text,/Sansa takes the seat/);
  assert.ok(d.talk[0]>0);
 });
+
+test('a feat that can’t start says why before the first step',()=>{
+ const s=game();
+ assert.equal(Feats.startBlock(s,'pilgrimage'),'');
+ Feats.enter(s,'tourney',{weeks:3});
+ assert.match(Feats.startBlock(s,'pilgrimage'),/already preparing for The Maidenday Tourney/);
+ assert.equal(Feats.startBlock(s,'tourney'),'');
+ const poor=game();poor.player.money=0;
+ assert.match(Feats.startBlock(poor,'feast'),/You need at least/);
+ const tired=game();tired.energy.current=0;
+ assert.match(Feats.startBlock(tired,'tourney'),/energy/);
+});
