@@ -118,5 +118,6 @@ test('every look is drawn in medieval garb: modern clothes off, a steady garment
  assert.equal(out.frontThighStyle,1);assert.ok([1,2,3,4,5].includes(out.frontThighPantsVariant));
  assert.deepEqual(toRiveAppearance(modern),out);
  assert.equal(toRiveAppearance({...modern,garb:4,garbBoots:2}).garb,4);
- const knight=toRiveAppearance({...modern,armourStyle:2,armourHelmet:1});assert.equal(knight.garb,0);assert.equal(knight.garbBoots,0);assert.equal(knight.armourStyle,2);
+ // The rig's old plate is retired for the knight's harnesses: plate becomes the Milanese harness, plate and surcoat the Acre Templar, in steel sabatons with no hose under the leg armour.
+ const knight=toRiveAppearance({...modern,armourStyle:2,armourHelmet:1});assert.equal(knight.garb,24);assert.equal(knight.garbBoots,4);assert.equal(knight.armourStyle,0);assert.equal(knight.armourHelmet,0);assert.equal(knight.frontThighStyle,0);assert.equal(toRiveAppearance({...modern,armourStyle:1}).garb,21);
 });

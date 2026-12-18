@@ -111,11 +111,12 @@ export function applyGarb(path,dirs){
    count++;continue;}
   const file=`${dirs.garb}/${item.art}.webp`;
   if(item.kind==='limb'){
-   const src=pic(item.src);const target=item.over?pic(item.over):limbTop(item.src);
+   // overArt: next to a garb piece added earlier in this run (leg armour chained behind the skirt).
+   const src=pic(item.src);const target=item.overArt?artId[item.overArt]:item.over?pic(item.over):limbTop(item.src);if(target===undefined)throw Error(`${item.art}: ${item.overArt} must come first.`);
    // lift: copy this many of the picture's parent nodes too, shown, when one of them is the picture's own off switch
    // (the formal shoe's group is hidden unless that shoe is chosen).
    let parent=P(O[comp[src]],K.parentId);const chain=[];for(let k=0;k<(item.lift||0);k++){chain.unshift(parent);parent=P(O[comp[parent]],K.parentId);}
-   let holder=wrap(item,parent,target,item.over?item.place??0:0);
+   let holder=wrap(item,parent,target,item.over||item.overArt?item.place??0:0);
    for(const c of chain){const id=nextId++;newComps.push(reenc(f.ft,buf,O[comp[c]],{[K.parentId]:holder,[K.opacity]:1}));holder=id;}
    const asset=addAsset(file,`Garb - ${item.art}`);
    const ids=subtree(src);const map=new Map(ids.map(c=>[c,nextId++]));
@@ -136,7 +137,7 @@ export function applyGarb(path,dirs){
    const target=item.overArt?artId[item.overArt]:pic(item.over);if(target===undefined)throw Error(`${item.art}: ${item.overArt} must come first.`);
    const holder=wrap(item,parent,target,item.place??0);
    const asset=addAsset(file,`Garb - ${item.art}`);
-   nextId++;newComps.push(enc(f.ft,'Image',[[K.name,`Garb - ${item.art}`],[K.parentId,holder],[K.x,m[4]],[K.y,m[5]],[K.rotation,rot],[K.scaleX,sx],[K.scaleY,sy],[K.imageAsset,asset]]));
+   artId[item.art]=nextId++;newComps.push(enc(f.ft,'Image',[[K.name,`Garb - ${item.art}`],[K.parentId,holder],[K.x,m[4]],[K.y,m[5]],[K.rotation,rot],[K.scaleX,sx],[K.scaleY,sy],[K.imageAsset,asset]]));
   }
   count++;
  }

@@ -866,5 +866,201 @@
   "w": 223,
   "h": 467,
   "S": 2
+ },
+ "garb-milanese-harness-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-milanese-harness-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-milanese-harness-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-milanese-harness-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-milanese-harness-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-milanese-harness-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-milanese-harness-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-milanese-harness-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-maximilian-fluted-plate-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-fSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 211,
+  "h": 448,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-bSleeve": {
+  "x0": -80,
+  "y0": -40,
+  "w": 218,
+  "h": 449,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-fUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 247,
+  "h": 473,
+  "S": 2
+ },
+ "garb-greenwich-etched-plate-bUpper": {
+  "x0": -80,
+  "y0": -40,
+  "w": 223,
+  "h": 467,
+  "S": 2
+ },
+ "garb-acre-templar-torso": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-acre-templar-torsoF": {
+  "x0": -30,
+  "y0": -10,
+  "w": 270,
+  "h": 430,
+  "S": 2
+ },
+ "garb-acre-templar-pelvis": {
+  "x0": -6,
+  "y0": -6,
+  "w": 176,
+  "h": 147,
+  "S": 2
+ },
+ "garb-acre-templar-skirt": {
+  "x0": -80,
+  "y0": 4,
+  "w": 330,
+  "h": 500,
+  "S": 2
  }
 }
