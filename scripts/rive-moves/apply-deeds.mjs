@@ -51,7 +51,7 @@ console.log(`Added ${moves.length} deed moves (${moves.map(m=>m.id).join(', ')})
 
 // Where things are on the event frames, in artboard units (the Main artboard is 1200 × 1250 with its origin 30% in).
 const SWORD=262;// the rig's sword: hand bone base to the point, along the hand
-const PROP_REACH={bowFull:92,purse:72,bread:70,candle:56,notice:70,wand:120,tankard:60,drumstick:84,map:110,quill:30,hammer:104,lantern:60};
+const PROP_REACH={bowFull:92,purse:75,bread:86,candle:56,notice:70,wand:120,tankard:60,drumstick:84,map:110,quill:30,hammer:104,lantern:60};
 function at(m,f){
   const o=posed(m,f),ov={};
   for(const [k,v] of Object.entries(o)){const ch=CH[k];if(!ch)continue;const [id,key]=ch;if(key===15)(ov[id]??={}).rot=v;else if(key===90)(ov[id]??={}).x=v;else if(key===91)(ov[id]??={}).y=v;}

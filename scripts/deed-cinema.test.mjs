@@ -9,6 +9,10 @@ import {CASTING,LOCALS} from '../src/classic/deed-cinema/casting.mjs';
 import {TEMPLATES,M} from '../src/classic/deed-cinema/templates.mjs';
 import {deedScene,CROWD_ROOMS,CUE_BLEND} from '../src/classic/deed-cinema/cinema.mjs';
 import {isMedieval} from '../src/realm-rooms.mjs';
+import {load} from './rive-moves/patch.mjs';
+import {tname,str} from './rive-moves/riv.mjs';
+import {DEED_PROPS} from './rive-moves/deeds.mjs';
+import {SCENE_PROPS} from './rive-moves/scene.mjs';
 
 // The deed scenes (src/classic/deed-cinema): every Realms deed plays as a short scene with a named partner, in a room that
 // fits it, and nothing in it acts on something that isn't there.
@@ -136,4 +140,20 @@ test('no sword strike lands on thin air: every cut meets a blade, a pell or a bo
   const parried=s.timeline.some(e=>e.type==='cue'&&e.move===72),pell=s.set.some(p=>p.prop==='dummy'),bothStrike=c.t==='tourney';
   assert.ok(parried||pell||bothStrike,`${id}: ${c.t} swings at nothing`);
  }
+});
+
+test('every prop held in the hand is drawn under it, so the fingers close over the handle',()=>{
+ // A DrawTarget's placement 0 draws its owner over the hand's picture: the purse, the tankard or the hammer then
+ // floats in front of the palm instead of sitting in it (Fortune, December 2026).
+ const named=list=>list.filter(o=>o.type==='DrawRules').map(o=>list[+o.props.find(([k])=>k===5)[1].slice(1)].props.find(([k])=>k===4)[1]);
+ const held=new Set([...named(DEED_PROPS),...named(SCENE_PROPS)]);
+ assert.ok(held.size>=18);
+ const {r,buf,P,comp}=load(new URL('../assets/character/episodes.riv',import.meta.url).pathname);
+ const at=id=>r.objects[comp[id]],seen=new Set();
+ for(const i of comp){const t=r.objects[i];if(tname(t.type)!=='DrawTarget')continue;
+  const owner=at(P(at(P(t,5)),5)),name=P(owner,4)?str(buf,P(owner,4)):'';
+  if(!held.has(name))continue;seen.add(name);
+  assert.equal(P(t,120)??0,1,`${name} is drawn over the hand`);
+ }
+ assert.deepEqual([...held].filter(n=>!seen.has(n)),[],'held props missing from the rig');
 });

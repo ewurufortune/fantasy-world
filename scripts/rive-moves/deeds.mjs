@@ -14,7 +14,8 @@
 import {FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
 
 // ---------------------------------------------------------------- props ----------------------------------------------
-// Props held in the front hand (bone 4046), drawn over the hand's picture (4155), hidden unless a move shows them.
+// Props held in the front hand (bone 4046), drawn under the hand's picture (4155) so the fingers close over them,
+// hidden unless a move shows them.
 // A prop is a Node with shapes; each shape is rectangles [x,y,w,h,r] and ellipses {e:[x,y,w,h]}, with a fill and an
 // optional outline, and an optional transform of its own (at:[x,y,rot]). Ids are counted from the end of the artboard.
 const C=hex=>(0xFF000000|parseInt(hex,16))>>>0;
@@ -23,7 +24,7 @@ export const DEED_PROPS=[];export const DEED_CH={};export const DEED_HIDDEN=[];
 function prop(channel,name,[x,y,rot,scale],shapes){
   const at=DEED_PROPS.length,ref=i=>'@'+i,push=o=>{DEED_PROPS.push(o);return DEED_PROPS.length-1;};
   push({type:'Node',props:[[4,name],[5,HAND],[13,x],[14,y],[15,rot],[16,scale],[17,scale],[18,0]]});
-  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(DEED_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,HAND_IMAGE],[120,0]]});
+  const rules=push({type:'DrawRules',props:[[5,ref(at)],[121,ref(DEED_PROPS.length+1)]]});push({type:'DrawTarget',props:[[5,ref(rules)],[119,HAND_IMAGE],[120,1]]});
   // Rive paints earlier siblings on top, so the shapes go in reverse: the first one listed is painted first.
   for(const sh of [...shapes].reverse()){
     const t=sh.at||[0,0,0];
@@ -39,13 +40,13 @@ function prop(channel,name,[x,y,rot,scale],shapes){
 // rotation is minus the hand angle the prop is designed to be held at.
 // A leather coin purse, cinched at the neck, gold showing at the top. Upright when the hand points 1.7 (into the pouch)
 // is not needed: it hangs from the fingers, so it is drawn for the offering hand (-0.15).
-export const PURSE=prop('purse','Coin purse',[64,4,0.15,1.15],[
+export const PURSE=prop('purse','Coin purse',[72,20,0.15,1.15],[
   {name:'bag',parts:[{e:[0,10,46,40]},[0,-6,30,16,7]],fill:'7A4A24',line:['3E2410',2]},
   {name:'tie',parts:[[0,-12,34,6,3]],fill:'C9A24A'},
   {name:'coins',parts:[{e:[-6,-18,12,8]},{e:[5,-19,12,8]}],fill:'F2C94C',line:['9C7414',1.2]},
   {name:'glint',parts:[{e:[-12,6,6,10]}],fill:'A36A38'}]);
 // A round loaf of brown bread with two score marks, for Flea Bottom.
-export const BREAD=prop('bread','Loaf of bread',[66,2,0.15,1.2],[
+export const BREAD=prop('bread','Loaf of bread',[86,4,0.15,1.2],[
   {name:'loaf',parts:[{e:[0,0,58,36]}],fill:'C17A35',line:['6E3E14',2]},
   {name:'crust',parts:[{e:[0,-6,46,18]}],fill:'D8964A'},
   {name:'scores',parts:[[-10,-6,4,14,2],[6,-6,4,14,2]],fill:'8A4E1C'}]);
