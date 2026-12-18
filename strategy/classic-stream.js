@@ -14,6 +14,7 @@
 import {internals as I} from './classic.js';
 import {mail} from './classic-career.js';
 import {VICE_PEOPLE} from './classic-data/vice-city.js';
+import {REALM_HAPPENINGS} from './classic-data/realm-happenings.js';
 import {godModeAccess,GOD_FOLLOWERS} from './classic-premium.js';
 import * as Moments from './stream-moments.js';
 
@@ -115,6 +116,13 @@ export function eventsView(s,awardsOn=false){
 export function happeningAt(s,pl,awardsOn=false){
  const e=STREAM_EVENTS.find(x=>x.place===pl&&eventOn(s,x.id,awardsOn));
  return e?e.name:'';
+}
+/** What else is on at a place this week, at your tier (0 D to 4 S): one line from classic-data/realm-happenings.js, the
+ * same all week. A great event (happeningAt) comes first. */
+export function whatsOnAt(s,pl,tier=0){
+ const lists=REALM_HAPPENINGS[pl];if(!lists)return '';
+ const list=lists[Math.max(0,Math.min(lists.length-1,tier|0))]||[];
+ return list.length?list[Math.floor(unit(`whatson:${s.week}:${pl}`)*list.length)%list.length]:'';
 }
 
 // ---- a stream ----
