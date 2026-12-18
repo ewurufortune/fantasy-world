@@ -18,14 +18,14 @@ test('every place on the Realms map has a ruler, a champion and an army, and no 
 });
 
 test('a new player can only raid Bree, and needs to hold a place before sacking it',()=>{
- const s=game();
+ const s=game();Q.ensureConquest(s).war.bree=0;Q.ensureConquest(s).war.winterfell=0;
  assert.equal(Q.blocked(s,'bree','raid'),'');
  assert.match(Q.blocked(s,'winterfell','capture'),/You need 40,000 men/);
  assert.match(Q.blocked(s,'bree','sack'),/once you hold it/);
 });
 
 test('capture, tithe, sack: a held place pays weekly and a sacked one goes back to its ruler',()=>{
- const s=strong(game());
+ const s=strong(game());Q.ensureConquest(s).war.bree=0;
  let r;for(let i=0;i<40&&!Q.ensureConquest(s).held.bree;i++){s.energy.current=999;try{r=Q.capture(s,'bree');}catch{}}
  assert.ok(Q.ensureConquest(s).held.bree,'took Bree');
  assert.equal(Q.holdView(s,'bree').yours,true);
@@ -39,7 +39,7 @@ test('capture, tithe, sack: a held place pays weekly and a sacked one goes back 
 });
 
 test('a raid can only hit the same place once every few weeks',()=>{
- const s=strong(game());
+ const s=strong(game());Q.ensureConquest(s).war.bree=0;
  Q.raid(s,'bree');
  assert.match(Q.blocked(s,'bree','raid'),/still on its guard/);
  assert.throws(()=>Q.raid(s,'bree'));
@@ -68,4 +68,38 @@ test('family trees belong to people: parents, siblings, spouse, children and gra
   assert.ok(F.familyOf(h.ruler.name).size>0,`${h.ruler.name} has a family`);
  }
  assert.ok(F.familyOf('Sansa Stark').children.every(x=>x.madeUp));
+});
+
+test('the court: war first, then the gate; duels, theft and schemes on the people there',async()=>{
+ const K=await import('../classic-court.js');
+ const s=strong(game());
+ const court=K.courtOf(s,'winterfell');
+ assert.equal(court.hall,'The Great Hall of Winterfell');
+ assert.ok(court.people.some(p=>p.ruler&&p.name==='Sansa Stark'));
+ assert.ok(court.people.some(p=>p.champion&&p.name==='Arya Stark'&&p.carries==='Needle'));
+ assert.ok(court.people.length<=2+K.AT_COURT);
+ assert.match(Q.blocked(s,'winterfell','capture'),/Declare war/);
+ K.declareWar(s,'winterfell');
+ assert.equal(Q.blocked(s,'winterfell','capture'),'');
+ assert.ok(K.personOptions(s,'winterfell','Sansa Stark').options.some(o=>o.id==='march'));
+ // A sworn order's men stay home once you bribe it.
+ for(const id of Object.keys(K.COURTS)){
+  assert.ok(K.COURTS[id].people.some(p=>p.org),`${id} has someone speaking for a house or order`);
+ }
+ const before=Q.defenders(s,'kingslanding');
+ Q.ensureConquest(s).sway.kingslanding={'the Gold Cloaks':{share:.3}};
+ assert.equal(Q.defenders(s,'kingslanding'),Math.round(before*.7));
+ // Steal Needle: either it's yours, or the court throws you out.
+ s.energy.current=999;
+ const r=K.steal(s,'winterfell','Arya Stark');
+ if(r.won){assert.ok(Q.ensureConquest(s).items.some(x=>x.name==='Needle'));assert.equal(K.courtOf(s,'winterfell').people.find(p=>p.name==='Arya Stark').carries,undefined);}
+ else assert.match(K.barredFrom(s,'winterfell'),/won’t let you in/);
+});
+
+test('every court has a hall and named people, and every org has a share and a price',async()=>{
+ const K=await import('../classic-court.js');
+ for(const id of Object.keys(Q.REALM_HOLDS)){
+  const c=K.COURTS[id];assert.ok(c&&c.hall&&c.people.length>=2,id);
+  for(const p of c.people){assert.ok(p.name&&p.role&&p.grade,`${id} ${p.name}`);if(p.org)assert.ok(p.org.share>0&&p.org.bribe>0);}
+ }
 });

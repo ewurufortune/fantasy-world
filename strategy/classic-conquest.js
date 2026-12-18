@@ -62,6 +62,9 @@ export const TITHE=.02;
 export function ensureConquest(s){
  if(!s.conquest)s.conquest={held:{},raided:{},sacked:{},log:[]};
  const c=s.conquest;c.held??={};c.raided??={};c.sacked??={};c.log??=[];
+ // From the court (classic-court.js): wars you've declared, houses and orders you've swayed, champions you've beaten,
+ // things you've stolen, and courts that have thrown you out.
+ c.war??={};c.sway??={};c.beaten??={};c.items??=[];c.barred??={};c.dueled??={};
  return c;
 }
 
@@ -83,12 +86,22 @@ export function treasuryOf(s,id){
  if(at!=null&&s.week-at<SACK_RECOVERY)return Math.round(h.treasury*(.1+.9*(s.week-at)/SACK_RECOVERY));
  return h.treasury;
 }
+/** Weeks a beaten champion is still nursing their pride (and won't hold the gate as well). */
+export const BEATEN_WEEKS=6;
+/** The men who'd actually defend a place: its army, less the share each order or house you've swayed keeps at home. */
+export function defenders(s,id){
+ const h=REALM_HOLDS[id];if(!h)return 0;
+ const swayed=Object.values(ensureConquest(s).sway[id]||{}).reduce((n,x)=>n+(x.share||0),0);
+ return Math.round(h.army*Math.max(.3,1-swayed));
+}
+const beatenChampion=(s,id)=>{const at=ensureConquest(s).beaten[id];return at!=null&&s.week-at<BEATEN_WEEKS;};
+
 /** The odds of winning, 0 to 1: your army against theirs, and your sword against their champion. */
 export function odds(s,id,how){
  const h=REALM_HOLDS[id];if(!h)return 0;
- const ratio=armyOf(s)/h.army,duel=duelLevel(s)-champLevel(h);
+ const ratio=armyOf(s)/defenders(s,id),duel=duelLevel(s)-champLevel(h);
  const base=how==='raid'?.45+.25*Math.log2(ratio*2):.35+.3*Math.log2(ratio);
- return clamp(base+.05*duel,.05,.95);
+ return clamp(base+.05*duel+(beatenChampion(s,id)?.15:0),.05,.95);
 }
 /** Why you can't do it right now, or '' if you can. */
 export function blocked(s,id,how){
@@ -97,14 +110,16 @@ export function blocked(s,id,how){
  const mine=armyOf(s);
  if(how==='sack')return c.held[id]?'':`You can only sack ${placeName(id)} once you hold it.`;
  if(c.held[id])return `You already hold ${placeName(id)}.`;
+ if(c.war[id]==null)return `You aren’t at war with ${h.ruler.name}. Declare war at the court of ${placeName(id)} first.`;
+ const need=defenders(s,id);
  if(how==='raid'){
   if(c.raided[id]!=null&&s.week-c.raided[id]<RAID_COOLDOWN)return `${placeName(id)} is still on its guard after your last raid. Come back in ${RAID_COOLDOWN-(s.week-c.raided[id])} weeks.`;
-  if(mine<h.army/4)return `You need ${fmt(h.army/4)} men to raid ${placeName(id)}. ${fmt(mine)} ride with you.`;
+  if(mine<need/4)return `You need ${fmt(need/4)} men to raid ${placeName(id)}. ${fmt(mine)} ride with you.`;
  }
- if(how==='capture'&&mine<h.army)return `You need ${fmt(h.army)} men to besiege ${placeName(id)}. ${fmt(mine)} ride with you.`;
+ if(how==='capture'&&mine<need)return `You need ${fmt(need)} men to besiege ${placeName(id)}. ${fmt(mine)} ride with you.`;
  return '';
 }
-function placeName(id){
+export function placeName(id){
  const names={bree:'Bree',hobbiton:'Hobbiton',lanternwaste:'the Lantern Waste',hogsmeade:'Hogsmeade',hogwarts:'Hogwarts',castleblack:'Castle Black',
   kaermorhen:'Kaer Morhen',rivendell:'Rivendell',novigrad:'Novigrad',cairparavel:'Cair Paravel',winterfell:'Winterfell',minastirith:'Minas Tirith',
   kingslanding:'King’s Landing',mountdoom:'Mount Doom'};
@@ -116,10 +131,10 @@ export function holdView(s,id){
  const h=REALM_HOLDS[id];if(!h)return null;
  const c=ensureConquest(s),held=c.held[id];
  return {id,place:placeName(id),title:h.title,ruler:held?{name:s.player?.name||'You',role:`${h.title}, since you took it`}:h.ruler,
-  deposed:held?h.ruler:null,champion:h.champion,army:h.army,treasury:treasuryOf(s,id),
+  deposed:held?h.ruler:null,champion:h.champion,army:h.army,defenders:defenders(s,id),atWar:c.war[id]!=null,beaten:beatenChampion(s,id),treasury:treasuryOf(s,id),
   yours:!!held,since:held?.since??null,tithe:held?Math.round(treasuryOf(s,id)*TITHE):0,mine:armyOf(s),duel:duelLevel(s),
   raid:{odds:odds(s,id,'raid'),locked:blocked(s,id,'raid'),energy:RAID_ENERGY,loot:Math.round(treasuryOf(s,id)*.15)},
-  capture:{odds:odds(s,id,'capture'),locked:blocked(s,id,'capture'),energy:CAPTURE_ENERGY,cost:Math.round(h.army/2)},
+  capture:{odds:odds(s,id,'capture'),locked:blocked(s,id,'capture'),energy:CAPTURE_ENERGY,cost:Math.round(defenders(s,id)/2)},
   sack:{locked:blocked(s,id,'sack'),energy:SACK_ENERGY,loot:Math.round(treasuryOf(s,id)*.6)}};
 }
 
@@ -153,13 +168,13 @@ export function raid(s,id){
 export function capture(s,id){
  I.active(s);const h=REALM_HOLDS[id]||I.fail('Nobody rules here.');
  const why=blocked(s,id,'capture');if(why)I.fail(why);
- const cost=Math.round(h.army/2);
+ const cost=Math.round(defenders(s,id)/2);
  if(s.player.money<cost)I.fail(`A siege of ${placeName(id)} costs ${I.money(cost)} in food and pay for your men.`);
  I.spendEnergy(s,CAPTURE_ENERGY,'lay siege');
  s.player.money-=cost;
  const c=ensureConquest(s),p=odds(s,id,'capture'),won=roll(s)<p,place=placeName(id);
  if(won){
-  c.held[id]={since:s.week,ruler:h.ruler.name};addXp(s,'fame',Math.round(100+h.army/200));
+  c.held[id]={since:s.week,ruler:h.ruler.name};delete c.war[id];delete c.sway[id];addXp(s,'fame',Math.round(100+h.army/200));
   const f=familyOf(h.ruler.name),near=[...f.spouse,...f.children].slice(0,2).map(x=>x.name),kin=near.length?` ${near.join(' and ')} fled with ${h.ruler.name}.`:'';
   mail(s,h.ruler.name,`${place} has fallen`,`${h.ruler.name} has gone into exile and swears to take ${place} back.${kin}`);
   return logIt(s,{kind:'capture',id,won,place,cost,headline:`${place} is yours`,
