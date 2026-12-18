@@ -1,14 +1,14 @@
 import controls from './controls.json' with {type:'json'};
 import {editorControls,changeAppearance} from './editor-controls.mjs';
 import {storyOptionAllowed,storyAppearance} from './story-appearance.mjs';
-import {HOSE_FABRICS} from './medieval-look.mjs';
+import {HOSE_FABRICS,LEG_ARMOUR} from './medieval-look.mjs';
 import {fabricKind,fabricName,fabricShown,fabricOptions,dressFabric,keepTopFabric} from './fabrics.mjs';
 export {fabricKind,fabricShown};
 const order={
  Face:['bodyType','skinTone','torsoStyle','headStyle','eyebrows','eyes','nose','mouth','lipColor'],
  Hair:['maleHairStyle','femaleHairStyle','hairColor','sideFringe'],
  // Fantasy World: medieval garb only (src/medieval-look.mjs takes the modern clothes off every look).
- Outfit:['garb','armourStyle','armourHelmet','frontThighPantsVariant','garbBoots'],
+ Outfit:['garb','frontThighPantsVariant','garbBoots'],
  Accessories:['necklace','pendant','jewelryColor','earrings','wristAccessory'],
 };
 // Garments and boots are always worn (no None); hose come in the plain fabrics; iced chains and the watch are modern.
@@ -29,6 +29,8 @@ export function customizerRows(appearance,category,section=null){
   if(c.name==='jewelryColor')return appearance.necklace>0||appearance.earrings>0||appearance.wristAccessory>0;
   // Under plate armour the garb, hose and boots don't show; the helm goes with armour.
   if(['garb','frontThighPantsVariant','garbBoots'].includes(c.name)&&appearance.armourStyle>0)return false;
+  // Leg armour and mail cover the hose.
+  if(c.name==='frontThighPantsVariant'&&LEG_ARMOUR.includes(appearance.garb))return false;
   if(c.name==='armourHelmet')return appearance.armourStyle>0;
   if(c.name==='hairColor')return appearance.hairSet>0;
   // The body shapes are drawn for the masculine build only (the Rive file hides them on the feminine body).

@@ -92,11 +92,39 @@ export const GARMENTS=[
   upper:'pauldron',sleeve:'vambrace',lames:4,pauldronW:1.7,pauldronLen:.85,
   metal:{base:'#6b6d70',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',rust:.3},
   arms:{tex:'metal',base:'#5f6164',light:'rgba(240,240,240,.5)',dark:'rgba(20,20,20,.8)',pattern:null,rust:.25}},
+ // Knight's harness: full plate from the 15th and 16th century armourers, each with its own look.
+ // Milanese Steel Harness: smooth, rounded Italian plate in bright steel, big pauldrons, a plackart over the breast,
+ // couters, a fauld of lames to mid-thigh, cuisses with poleyns.
+ {id:'milanese-harness',name:'Milanese Steel Harness',tex:'metal',base:'#7d8085',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',fold:'rgba(0,0,0,.25)',rust:.12,
+  trim:'#5a5d62',trimKind:'plain',cuffKind:'none',belt:'leather',beltColor:'#2a1a10',hem:430,flare:6,pattern:'lames',
+  armour:{breast:{base:'#878b90',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',plackart:true,rust:.12,hi:.3}},
+  upper:'pauldron',sleeve:'vambrace',lames:4,pauldronW:1.85,pauldronLen:.8,couter:true,vambraceTop:.06,
+  metal:{base:'#808388',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',rust:.12},arms:{tex:'metal',base:'#73767b',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.12},legs:{tex:'metal',base:'#7a7d82',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.12},poleyn:true},
+ // Maximilian Fluted Plate: German plate rippled with flutes on the breast, fauld, pauldrons and vambraces.
+ {id:'maximilian-fluted-plate',name:'Maximilian Fluted Plate',tex:'metal',base:'#888b8f',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',fold:'rgba(0,0,0,.25)',rust:.1,fluted:true,
+  trim:'#5a5d62',trimKind:'plain',cuffKind:'none',belt:'leather',beltColor:'#1e130c',hem:430,flare:6,pattern:'lames',
+  armour:{breast:{base:'#8c9094',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',fluted:true,rust:.1,hi:.3}},
+  upper:'pauldron',sleeve:'vambrace',lames:4,pauldronW:1.7,pauldronLen:.78,couter:true,vambraceTop:.06,
+  metal:{base:'#868a8e',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',rust:.1},arms:{tex:'metal',base:'#7b7e83',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.1},legs:{tex:'metal',base:'#80838a',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.1},poleyn:true},
+ // Greenwich Gilt-Etched Plate: the Greenwich armoury's blued steel with etched and gilt bands and gilt edges.
+ {id:'greenwich-etched-plate',name:'Greenwich Gilt-Etched Plate',tex:'metal',base:'#323a46',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',fold:'rgba(0,0,0,.25)',rust:.05,gilt:true,
+  trim:'#b38a2e',trimKind:'plain',cuffKind:'none',belt:'leather',beltColor:'#3a1a10',hem:430,flare:6,pattern:'lames',
+  armour:{breast:{base:'#38414e',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',etched:true,gilt:true,plackart:true,rust:.05,hi:.26}},
+  upper:'pauldron',sleeve:'vambrace',lames:4,pauldronW:1.75,pauldronLen:.8,couter:true,vambraceTop:.06,
+  metal:{base:'#353d49',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',rust:.05},arms:{tex:'metal',base:'#2f3742',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.05},legs:{tex:'metal',base:'#333b47',light:'rgba(255,255,255,.5)',dark:'rgba(20,20,25,.8)',pattern:null,rust:.05},poleyn:true},
+ // Acre Templar: a Knight Templar of Acre in a white surcoat with the red cross, split for riding, over a mail
+ // hauberk and mail chausses.
+ {id:'acre-templar',name:'Acre Templar Surcoat',tex:'linen',base:'#e6e0d0',light:'rgba(255,252,240,.9)',dark:'rgba(90,80,60,.8)',fold:'rgba(70,60,40,.22)',
+  trim:'#cfc6b2',trimKind:'plain',cuffKind:'none',emblem:'cross',emblemColor:'#a3171f',belt:'leather',beltColor:'#2a1a10',hem:600,flare:14,split:true,
+  arms:{tex:'mail',base:'#6d7073',light:'rgba(255,255,255,.4)',dark:'rgba(0,0,0,.8)',pattern:null},
+  legs:{tex:'mail',base:'#6a6d70',light:'rgba(255,255,255,.4)',dark:'rgba(0,0,0,.8)',pattern:null}},
 ];
 export const BOOTS=[
  {id:'riding-brown',name:'Brown riding boots',base:'#5a3a22',top:.04,cuff:.14,cuffShade:.1},
  {id:'riding-black',name:'Black riding boots',base:'#24201d',top:.04,cuff:.14,cuffShade:.14},
  {id:'turnshoes',name:'Tan turnshoes',base:'#8a6238',top:.62,cuff:0,strap:true},
+ // Plate for the legs: steel greaves over the shins and sabatons of overlapping lames.
+ {id:'steel-sabatons',name:'Steel greaves & sabatons',metal:true,base:'#7c7f83',top:.02,cuff:0,rust:.12},
 ];
 export const SETTINGS={garb:['None',...GARMENTS.map(g=>g.name)],garbBoots:['None',...BOOTS.map(b=>b.name)]};
 export const PIC={
@@ -123,6 +151,9 @@ export const ITEMS=[
   {kind:'prop',setting:'garb',on:[v],and:[['bodyType',[1]]],art:a('torsoF'),ref:'torso',over:'torsoTop',place:0},
   {kind:'prop',setting:'garb',on:[v],art:a('pelvis'),ref:'pelvis',parent:'Pelvis',over:'torsoTop',place:0},
   {kind:'prop',setting:'garb',on:[v],art:a('skirt'),ref:'pelvis',parent:'Pelvis',over:'fThighTop',place:0},
+  // Leg armour or mail (cuisses and greaves, or chausses), in front of the hose and behind the fauld or skirt.
+  // Each piece goes just behind the one before: skirt, near cuisse, near greave, far cuisse, far greave.
+  ...(g.legs?[['fThigh','skirt'],['fShin','fThigh'],['bThigh','fShin'],['bShin','bThigh']]:[]).map(([p,o])=>({kind:'limb',setting:'garb',on:[v],art:a(p),src:p,overArt:a(o),place:1})),
   ...['fShoulder','fArm'].map(p=>({kind:'limb',setting:'garb',on:[v],art:a(p),src:p,over:'fShoulderTop',place:0})),
   ...['bShoulder','bArm'].map(p=>({kind:'limb',setting:'garb',on:[v],art:a(p),src:p})),
   // Styled sleeves over the garment's own fitted sleeve: on the forearm (sleeve) or the upper arm (upper).

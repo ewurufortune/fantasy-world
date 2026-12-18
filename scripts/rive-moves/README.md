@@ -39,6 +39,13 @@ Crimson Doublet, Rivendell Midnight Robe, Dúnedain Ranger's Gugel, ...) and the
 the limb's measured axis; the torso, pelvis and skirt as pictures placed in the torso and pelvis pixels. The game takes
 the shared file's modern clothes off every look in `src/medieval-look.mjs`.
 
+Knight armour (garb 21 to 24: Milanese, Maximilian, Greenwich and the Acre Templar) replaces the rig's own plate on
+`armourStyle`, which the customizer no longer offers; old looks with it are moved to these in `medieval-look.mjs`. Leg
+armour pieces are chained just behind the skirt (skirt, near cuisse, near greave, far cuisse, far greave) with `overArt`,
+and no hose are drawn under them. Since the deed batch runs after the garb, rebuild the garb on the file before it
+(commit 9f7c631's parent), run `apply-deeds.mjs`, then carry over the in-place fixes the committed file has, as
+described for the deed moves below.
+
 ## Deed moves (Fantasy World)
 
 `apply-deeds.mjs` (last in `npm run rive:moves`) adds story actions 70 to 96 from `deeds.mjs`, the moves the deed scenes
