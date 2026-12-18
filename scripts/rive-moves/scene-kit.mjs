@@ -81,7 +81,10 @@ export function solver(R,rest,mouthIds){
         const w=pose['wrist'+s];if(!w)continue;
         const [u,l]=R.twoBone(up,lo,w,pose['bend'+s]??1,ov,[pose[uk+'Ref']??rest[uk],pose[fk+'Ref']??rest[fk]]);
         out[uk]=u;out[fk]=l;ov[up]={rot:u};ov[lo]={rot:l};
-        if(pose['hand'+s]!==undefined)out[hk]=R.near(pose['hand'+s]-R.angle(R.world(lo,ov)),rest[hk]);}
+        if(pose['hand'+s]!==undefined)out[hk]=R.near(pose['hand'+s]-R.angle(R.world(lo,ov)),rest[hk]);
+        // Or how far the hand turns at the wrist from the way it hangs at rest, whatever the arm does (a sword move:
+        // the blade then follows the arm, and the wrist never bends further than a real one).
+        else if(pose['wrist'+s+'Bend']!==undefined)out[hk]=rest[hk]+pose['wrist'+s+'Bend'];}
     }
     if(pose.mouth){const show=new Set(MOUTHS[pose.mouth]);for(const id of mouthIds)out['m'+id]=show.has(id)?1:0;
       for(const [id,v] of Object.entries(pose.mouth==='closed'?FACE.mouthOff:FACE.mouthOn))out['m'+id]=v;}

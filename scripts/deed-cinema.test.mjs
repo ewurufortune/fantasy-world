@@ -175,15 +175,11 @@ test('the eyes only glance: no move turns the eye bone far enough to roll, cross
 });
 
 test('a hand turned over is always turned back: every move keys the near hand the right way round',()=>{
- // The raise turns the palm forward overhead, Applause turns it in to meet the other hand; every other move keys it
- // back, so neither can leave the hand mirrored for the next one.
- const turns=new Set(['Story - Raise the sword','Story - Applause']);
+ // Applause turns the palm in to meet the other hand; every other move keys it back, so it can't leave the hand
+ // mirrored for the next one. The sword moves never turn it: mirrored, the fist would put the blade out the wrong side.
  for(const a of story){const f=keysOf(a,4046,17);assert.ok(f.length,`${a.name} doesn't key the hand's flip`);
   if(a.name==='Story - Applause'){assert.ok(f.every(k=>k.v===-1));continue;}
-  if(!turns.has(a.name))assert.ok(f.every(k=>k.v===1),`${a.name} turns the hand over`);
-  else assert.equal(f.at(-1).v,1,`${a.name} ends with the hand turned over`);}
- const raise=keysOf(story.find(a=>a.name==='Story - Raise the sword'),4046,17);
- assert.ok(raise.some(k=>k.v===-1),'the raise no longer turns the palm forward');
+  assert.ok(f.every(k=>k.v===1),`${a.name} turns the hand over`);}
 });
 
 test('no deed move spins a limb round between two keys',()=>{
@@ -209,4 +205,16 @@ test('the sword hand is a closed fist round the grip, and the fist shows on its 
   if(buf[path.v.off+1]!==96)continue;// heldProp
   gates++;assert.equal(convName(c),'Accessory - 4,5,1,0',`${owner} still hides the fist at heldProp ${SWORD_FIST}`);}
  assert.equal(gates,2);
+});
+
+test('the sword crosses the fist, blade out past the thumb, and no sword move bends the wrist further than a real one',()=>{
+ // The blade came straight out of the knuckles while it lay along the hand (Fortune, December 2026). It now sits across
+ // the fist like the rig's microphone, so each move points it by turning the wrist, which only goes so far.
+ const sword=rig.r.objects[rig.comp[4111]],at=k=>rig.P(sword,k)??0;
+ assert.ok(at(15)<=-1.0&&at(15)>=-1.6,`the sword is at ${at(15).toFixed(2)} to the hand, not across it`);
+ assert.ok(Math.hypot(at(13)-38,at(14)+4)<12,'the grip is not in the fist');
+ const rest=keysOf(story.find(a=>a.name==='Story - Reset'),4046,15)[0].v;
+ for(const name of ['Sword guard','Sword slash','Sword parry','Sword thrust','Raise the sword']){
+  const keys=keysOf(story.find(a=>a.name==='Story - '+name),4046,15);assert.ok(keys.length>1,name);
+  for(const k of keys)assert.ok(k.v-rest>-0.45&&k.v-rest<0.8,`${name}: the wrist bends ${(k.v-rest).toFixed(2)} at frame ${k.f}`);}
 });

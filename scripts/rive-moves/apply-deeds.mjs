@@ -10,7 +10,7 @@ const vu=n=>{const o=[];do{let b=n%128;n=Math.floor(n/128);if(n)b|=128;o.push(b)
 import {CH,STEPPED,FACE,solver,curve} from './scene-kit.mjs';
 const path=process.argv[2]??'assets/character/episodes.riv',out=process.argv[3]??path;
 const mod=await import(process.env.DEED_MOVES?new URL(process.env.DEED_MOVES,`file://${process.cwd()}/`).href:'./deeds.mjs');
-const {DEED_CH,DEED_PROPS,DEED_HIDDEN,DEED_MOVES,DEED_EVENTS,DEED_KEY_OTHERS=[]}=mod;
+const {DEED_CH,DEED_PROPS,DEED_HIDDEN,DEED_MOVES,DEED_EVENTS,DEED_KEY_OTHERS=[],DEED_SETUP=[],SWORD_GRIP={angle:0,at:[0,0]}}=mod;
 const SAMPLE=2;
 const F=load(path);const base=F.comp.length;
 // The sword hand closes into a fist (Fortune, December 2026). heldProp shows the rig's fist from 1 (the water bottle)
@@ -70,11 +70,11 @@ function tracksFor(m){
     (tracks[id]??={})[key]=fr;}
   return tracks;}
 const moves=DEED_MOVES.map(m=>({id:m.id,exit:!m.loop&&!m.hold,anim:compose(F,{name:'Story - '+m.name,dur:m.dur,loop:m.loop?1:0,tracks:tracksFor(m)})}));
-fs.writeFileSync(out,patch(F,moves,{components:DEED_PROPS,hideInOtherAnims:DEED_HIDDEN,keyInOtherAnims:DEED_KEY_OTHERS,reuseEvent:true}));
+fs.writeFileSync(out,patch(F,moves,{components:DEED_PROPS,hideInOtherAnims:DEED_HIDDEN,keyInOtherAnims:DEED_KEY_OTHERS,setup:DEED_SETUP,reuseEvent:true}));
 console.log(`Added ${moves.length} deed moves (${moves.map(m=>m.id).join(', ')}) to ${out}.`);
 
 // Where things are on the event frames, in artboard units (the Main artboard is 1200 × 1250 with its origin 30% in).
-const SWORD=262;// the rig's sword: hand bone base to the point, along the hand
+const SWORD=262;// along the rig's sword from the middle of its grip: where its blows land (SWORD_GRIP sets it in the hand)
 const PROP_REACH={bowFull:92,purse:75,bread:86,candle:56,notice:70,wand:120,tankard:60,drumstick:84,map:110,quill:30,hammer:104,lantern:60};
 function at(m,f){
   const o=posed(m,f),ov={};
@@ -82,7 +82,8 @@ function at(m,f){
   const hand=CH.aH[0],wm=R.world(hand,ov),wrist=[wm[4],wm[5]],ang=Math.atan2(wm[1],wm[0]);
   const along=d=>[+(wrist[0]+Math.cos(ang)*d).toFixed(1),+(wrist[1]+Math.sin(ang)*d).toFixed(1)];
   const held=Object.keys(PROP_REACH).find(k=>o[k]===1||m.pose(f,ctx)[k]===1);
-  return {wrist:wrist.map(v=>+v.toFixed(1)),hand:along(60),sword:along(SWORD),...(held?{prop:along(PROP_REACH[held]),held}:{})};
+  const sword=R.apply(wm,[SWORD_GRIP.at[0]+Math.cos(SWORD_GRIP.angle)*SWORD,SWORD_GRIP.at[1]+Math.sin(SWORD_GRIP.angle)*SWORD]).map(v=>+v.toFixed(1));
+  return {wrist:wrist.map(v=>+v.toFixed(1)),hand:along(60),sword,...(held?{prop:along(PROP_REACH[held]),held}:{})};
 }
 if(!process.env.DEED_MOVES){
   const anchors={artboard:{width:1200,height:1250,originX:0.3,originY:0},moves:{}};

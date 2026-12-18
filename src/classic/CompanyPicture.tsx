@@ -41,17 +41,20 @@ function Figure({look,pose,height,left,z}:{look:Appearance|null;pose:Pose;height
  </View>;
 }
 
-/** You in the middle (mount one PoseRenderer on the screen, outside any scroll view, to draw the poses), your company either side and a step behind, in front of the room. */
+/** You in the middle (mount one PoseRenderer on the screen, outside any scroll view, to draw the poses), your company either side of you, in front of the room.
+ * Everyone is drawn at one size from one bottom line. The pose frames are all the same 484x770 box with the feet at the same
+ * height inside it, so equal frames put every pair of feet on the same ground line; a bigger frame for you would lift
+ * your feet above theirs (Fortune, December 2026: the player stood higher than the company in the tourney picture). */
 export function CompanyPicture({room,width,height,you,company,focus=.5,square=false}:{room:string;width:number;height:number;you?:Appearance|null;company:string[];focus?:number;square?:boolean}){
  const shown=company.slice(0,4),looks=useMemo(()=>shown.map(lookOf),[shown.join(',')]);// eslint-disable-line react-hooks/exhaustive-deps
  const me=(you||defaultAppearance) as Appearance;
- const big=height*1.02,small=height*.88,step=width*.16;
+ const tall=height*.96,step=width*.16;
  // Alternate left and right of you: first company member on your right, the next on your left, then further out.
  const spots=looks.map((_,i)=>{const side=i%2?-1:1,ring=Math.floor(i/2)+1;return width/2+side*ring*step;});
  return <View style={{width,height,overflow:'hidden',borderRadius:square?0:18,backgroundColor:'#2a1d12'}}>
   <PlaceArt room={room} width={width} height={height} focus={focus}/>
   <LinearGradient colors={['transparent','rgba(20,12,6,.25)','rgba(20,12,6,.6)']} locations={[0,.6,1]} style={StyleSheet.absoluteFill}/>
-  {looks.map((look,i)=><Figure key={shown[i]} look={look} pose={THEIR_POSES[i%THEIR_POSES.length]} height={small} left={spots[i]} z={1+(i<2?2:0)}/>)}
-  <Figure look={me} pose={YOU_POSE} height={big} left={width/2} z={5}/>
+  {looks.map((look,i)=><Figure key={shown[i]} look={look} pose={THEIR_POSES[i%THEIR_POSES.length]} height={tall} left={spots[i]} z={1+(i<2?2:0)}/>)}
+  <Figure look={me} pose={YOU_POSE} height={tall} left={width/2} z={5}/>
  </View>;
 }

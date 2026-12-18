@@ -20,9 +20,9 @@ import {FRONT,TAU,curve,wave,smooth,clamp,lerp} from './scene-kit.mjs';
 // optional outline, and an optional transform of its own (at:[x,y,rot]). Ids are counted from the end of the artboard.
 const C=hex=>(0xFF000000|parseInt(hex,16))>>>0;
 const HAND=4046,HAND_IMAGE=4155;
-// handFlip mirrors the front hand (its bone's scaleY) so the fingers wrap a grip on the side we see (the sword raise).
-// Every other Story animation keys it too, so whatever plays next puts the hand back; Applause turns the near palm
-// in to meet the far one (Fortune, December 2026), and the blend into it reads as the hand turning over.
+// handFlip mirrors the front hand (its bone's scaleY). Every Story animation keys it, so whatever plays next puts the
+// hand back; Applause turns the near palm in to meet the far one (Fortune, December 2026), and the blend into it reads
+// as the hand turning over. The sword moves never mirror it: the blade would come out of the fist on the wrong side.
 export const DEED_PROPS=[];export const DEED_CH={handFlip:[HAND,17]};
 export const DEED_KEY_OTHERS=[{id:HAND,key:17,value:name=>name==='Story - Applause'?-1:1}];export const DEED_HIDDEN=[];
 function prop(channel,name,[x,y,rot,scale],shapes){
@@ -130,6 +130,14 @@ export const BOW_FULL=prop('bowFull','Bowstring drawn',[40,0,0,1.15],strings(-20
 const SWORD_NODE=4111;
 {const rules=DEED_PROPS.length;
   DEED_PROPS.push({type:'DrawRules',props:[[5,SWORD_NODE],[121,'@'+(rules+1)]]},{type:'DrawTarget',props:[[5,'@'+rules],[119,HAND_IMAGE],[120,1]]});}
+// And it is held the way a sword is held: the grip runs across the closed fist (src/character.mjs SWORD_FIST), through
+// the gap between the thumb and the curled fingers, the blade out past the thumb and the pommel out under the little
+// finger. The rig had it lying along the hand, so the blade came straight out of the knuckles (Fortune, December 2026).
+// GRIP is the blade's angle to the hand bone, the way the rig's own microphone crosses the same fist; GRIP_AT is where
+// the middle of the grip sits in the hand, with the guard just clear of the thumb. The sword never moves in the hand,
+// so every move points the blade by turning the wrist (wristABend), never further than a real wrist turns.
+export const SWORD_GRIP={angle:-1.25,at:[41,-2]};
+export const DEED_SETUP=[{id:SWORD_NODE,props:{13:SWORD_GRIP.at[0],14:SWORD_GRIP.at[1],15:SWORD_GRIP.angle}}];
 
 // ---------------------------------------------------------------- motion ---------------------------------------------
 // Rest (Story - Reset) values, so poses read as offsets from standing.
@@ -145,81 +153,82 @@ const step=(f,list)=>{let v=list[0][1];for(const [k,x] of list)if(f>=k)v=x;retur
 const sway=(f,dur,amp=6,phase=0)=>[WB0[0]+amp*wave(f,dur,1,phase),WB0[1]-amp*0.4*wave(f,dur,1,phase+0.25)];
 
 // ---- the sword (the rig's own, heldWeapon 2, set by the scene) ----
+// The blade crosses the fist (SWORD_GRIP), so it points the way the forearm does, turned forward by the grip and by the
+// wrist. The moves place the wrist and bend it (wristABend: radians from the way the hand hangs at rest, up to about
+// 0.75 towards the little finger, which tips the point forward and down), and the blade follows.
 // Guard: feet apart, knees soft, the sword hand in front of the belly, the blade up and forward. Every sword move
 // starts and ends here.
-const GUARD={w:[300,455],h:-1.05,torso:0.02,drop:20,hipX:0,neck:0.0,head:-0.03,feet:{a:[26,0],b:[-26,0]},wb:[462,574],hb:1.45};
-function guardPose(extra={}){return {wristA:GUARD.w,handA:GUARD.h,bendA:-1,aDraw:FRONT,torso:GUARD.torso,drop:GUARD.drop,hipX:GUARD.hipX,
+const GUARD={w:[300,455],bend:0.5,torso:0.02,drop:20,hipX:0,neck:0.0,head:-0.03,feet:{a:[26,0],b:[-26,0]},wb:[462,574],hb:1.45};
+function guardPose(extra={}){return {wristA:GUARD.w,wristABend:GUARD.bend,bendA:-1,aDraw:FRONT,torso:GUARD.torso,drop:GUARD.drop,hipX:GUARD.hipX,
   neck:GUARD.neck,head:GUARD.head,feet:GUARD.feet,wristB:GUARD.wb,handB:GUARD.hb,bendB:1,face:'intense',mouth:'closed',...extra};}
 
 // 70 Sword guard (loop 1.6 s): breathing in the stance, the blade's point drawing a small circle.
 const GUARD_DUR=96;
 function swordGuard(f){
   const b=wave(f,GUARD_DUR,1),c=wave(f,GUARD_DUR,1,0.25);
-  return guardPose({wristA:[GUARD.w[0]+4*c,GUARD.w[1]+3*b],handA:GUARD.h+0.05*c,drop:GUARD.drop+3*(b*0.5+0.5),
+  return guardPose({wristA:[GUARD.w[0]+4*c,GUARD.w[1]+3*b],wristABend:GUARD.bend+0.05*c,drop:GUARD.drop+3*(b*0.5+0.5),
     torso:GUARD.torso+0.012*b,neck:GUARD.neck+0.01*c,wristB:[GUARD.wb[0]+3*c,GUARD.wb[1]+2*b]});
 }
-// 71 Sword slash (1.2 s, holds the guard): wind up over the shoulder and hang there, cut down and across in 8 frames,
-// overshoot, settle, back to guard. The strike lands on frame 31.
+// 71 Sword slash (1.2 s, holds the guard): wind up, the fist by your ear and the blade laid back over your shoulder,
+// hang there, then the arm whips over the top and the blade comes down on them on frame 31, overshoot, settle, back to
+// guard.
 const SLASH_DUR=72;
-const slW=path([[0,GUARD.w],[8,[288,438]],[20,[226,206]],[25,[220,192]],[29,[372,262]],[33,[438,512]],[38,[452,556]],[46,[430,534]],[60,[350,480]],[72,GUARD.w]]);
-const slH=K([[0,GUARD.h],[8,-1.3],[20,-2.35],[25,-2.5],[29,-0.95],[33,0.52],[38,0.76],[46,0.6],[60,-0.4],[72,GUARD.h]]);
+const slW=path([[0,GUARD.w],[8,[288,438]],[20,[226,206]],[25,[220,192]],[28,[336,232]],[31,[462,506]],[34,[460,544]],[39,[452,554]],[47,[432,536]],[60,[350,480]],[72,GUARD.w]]);
+const slBend=K([[0,GUARD.bend],[8,0.35],[20,0.7],[25,0.74],[28,0.75],[31,0.75],[34,0.72],[39,0.66],[47,0.6],[60,0.52],[72,GUARD.bend]]);
 const slTorso=K([[0,GUARD.torso],[10,0.0],[22,-0.1],[26,-0.1],[31,0.12],[36,0.18],[48,0.12],[72,GUARD.torso]]);
 const slHip=K([[0,0],[18,-12],[26,-12],[30,8],[34,22],[46,18],[72,0]]);
 const slDrop=K([[0,GUARD.drop],[20,15],[26,15],[32,28],[38,31],[50,26],[72,GUARD.drop]]);
 const slNeck=K([[0,0],[20,-0.06],[27,-0.05],[34,0.08],[44,0.06],[72,0]]);
 const slB=path([[0,GUARD.wb],[22,[472,520]],[33,[506,500]],[40,[498,516]],[72,GUARD.wb]]);
 function swordSlash(f){
-  return guardPose({wristA:slW(f),handA:slH(f),torso:slTorso(f),hipX:slHip(f),drop:slDrop(f),neck:slNeck(f),head:-0.03+0.4*(slNeck(f)),
+  return guardPose({wristA:slW(f),wristABend:slBend(f),torso:slTorso(f),hipX:slHip(f),drop:slDrop(f),neck:slNeck(f),head:-0.03+0.4*(slNeck(f)),
     wristB:slB(f),handB:1.0,mouth:step(f,[[0,'closed'],[27,'open'],[42,'closed']])});
 }
 // 72 Sword parry (0.9 s, holds the guard): blade up across the body, the blow lands on frame 10 and knocks you back
 // a step's worth, then you come forward into guard.
 const PARRY_DUR=54;
 const paW=path([[0,GUARD.w],[7,[402,392]],[10,[398,394]],[13,[384,404]],[18,[376,410]],[30,[356,420]],[54,GUARD.w]]);
-const paH=K([[0,GUARD.h],[7,-1.15],[10,-1.18],[13,-1.3],[20,-1.26],[32,-1.15],[54,GUARD.h]]);
+const paBend=K([[0,GUARD.bend],[7,0.68],[10,0.7],[13,0.66],[20,0.64],[32,0.6],[54,GUARD.bend]]);
 const paTorso=K([[0,GUARD.torso],[8,0.0],[12,-0.08],[17,-0.11],[28,-0.04],[54,GUARD.torso]]);
 const paHip=K([[0,0],[9,0],[13,-12],[18,-18],[30,-8],[54,0]]);
 const paDrop=K([[0,GUARD.drop],[8,24],[14,28],[20,27],[54,GUARD.drop]]);
 const paNeck=K([[0,0],[10,-0.02],[14,-0.08],[22,-0.05],[54,0]]);
 function swordParry(f){
-  return guardPose({wristA:paW(f),handA:paH(f),torso:paTorso(f),hipX:paHip(f),drop:paDrop(f),neck:paNeck(f),head:-0.03+paNeck(f)*0.6,
+  return guardPose({wristA:paW(f),wristABend:paBend(f),torso:paTorso(f),hipX:paHip(f),drop:paDrop(f),neck:paNeck(f),head:-0.03+paNeck(f)*0.6,
     wristB:[GUARD.wb[0]-6*smooth(clamp((f-8)/8))*(1-smooth(clamp((f-20)/30))),GUARD.wb[1]-10*smooth(clamp((f-8)/8))*(1-smooth(clamp((f-20)/30)))],
     mouth:step(f,[[0,'closed'],[10,'small'],[20,'closed']])});
 }
-// 73 Sword thrust (1.1 s, holds the guard): draw the hand back, then lunge, the front foot stepping out, the blade
-// straight at them on frame 22; hold, recover.
+// 73 Sword thrust (1.1 s, holds the guard): draw the fist back to the hip, the point up at them, then lunge, the front
+// foot stepping out, the arm driving forward and down so the point goes in at their chest on frame 22; hold, recover.
 const THRUST_DUR=66;
-const thW=path([[0,GUARD.w],[12,[244,458]],[15,[238,458]],[22,[520,430]],[30,[530,432]],[42,[440,446]],[66,GUARD.w]]);
-const thH=K([[0,GUARD.h],[12,-0.38],[15,-0.34],[22,-0.1],[30,-0.12],[44,-0.6],[66,GUARD.h]]);
+const thW=path([[0,GUARD.w],[12,[244,488]],[15,[238,490]],[22,[498,508]],[30,[508,510]],[42,[440,488]],[66,GUARD.w]]);
+const thBend=K([[0,GUARD.bend],[12,0.7],[15,0.72],[22,0.75],[30,0.75],[44,0.64],[66,GUARD.bend]]);
 const thHip=K([[0,0],[12,-14],[15,-14],[22,38],[30,40],[46,12],[66,0]]);
 const thDrop=K([[0,GUARD.drop],[12,22],[22,34],[30,36],[48,24],[66,GUARD.drop]]);
 const thTorso=K([[0,GUARD.torso],[12,-0.06],[16,-0.06],[22,0.14],[30,0.15],[46,0.06],[66,GUARD.torso]]);
 const thFoot=K([[0,26],[15,26],[22,90],[32,90],[44,62],[60,26],[66,26]]);
 const thFootY=K([[0,0],[15,0],[18,-10],[22,0],[44,0],[52,-6],[60,0],[66,0]]);
 function swordThrust(f){
-  return guardPose({wristA:thW(f),handA:thH(f),hipX:thHip(f),drop:thDrop(f),torso:thTorso(f),feet:{a:[thFoot(f),thFootY(f)],b:GUARD.feet.b},
+  return guardPose({wristA:thW(f),wristABend:thBend(f),hipX:thHip(f),drop:thDrop(f),torso:thTorso(f),feet:{a:[thFoot(f),thFootY(f)],b:GUARD.feet.b},
     neck:0.04*smooth(clamp((f-15)/8)),wristB:path([[0,GUARD.wb],[14,[470,500]],[22,[520,470]],[34,[512,478]],[66,GUARD.wb]])(f),
     mouth:step(f,[[0,'closed'],[19,'open'],[32,'closed']])});
 }
 // 74 Raise the sword (1.8 s, ends standing): the blade drops to your side, then the straight arm sweeps out past your
 // shoulder and up (never across your face, never at the person in front of you) to hold the sword at the sky, chest
-// out, a beat to be seen; the arm sweeps back down the same way and the point comes to rest by your foot. Overhead
-// the hand is mirrored (handFlip) so the fingers wrap the grip on the side we see, palm forward, not the back of the
-// hand; it turns over mid-sweep, where the arm is moving too fast to see it. The arm stays straight (out of reach)
-// through the whole sweep, so the elbow never pokes out, and the elbow side only switches on those straight frames.
+// out, a beat to be seen; the arm sweeps back down the same way and the point comes to rest by your foot. The arm
+// stays straight (out of reach) through the whole sweep, so the elbow never pokes out, and the elbow side only switches
+// on those straight frames. With the grip across the fist, the arm stands a little in front of straight up (clear of
+// your face) and the wrist tips the blade back over your head, so the sword points at the sky.
 const RAISE_DUR=108;
 const SHOULDER_A=[207,304],ARM_OUT=300;// the near shoulder; past the arm's reach (upper arm 155 + forearm 134)
-const raT=K([[6,1.65],[16,4.9],[21,4.84],[26,4.87],[66,4.86],[84,1.65]]);// the arm's angle about the shoulder
+const raT=K([[6,1.65],[16,5.06],[21,4.97],[26,5.0],[40,5.01],[56,5.0],[64,4.96],[84,1.65]]);// the arm's angle about the shoulder
+const raBend=K([[0,GUARD.bend],[6,0.4],[16,0.7],[66,0.7],[84,0.4],[108,0]]);
 const onArc=t=>[SHOULDER_A[0]+ARM_OUT*Math.cos(t),SHOULDER_A[1]+ARM_OUT*Math.sin(t)];
-const BLADE_COCK=-0.17;// the wrist tips the blade a little back from the line of the arm
 function swordRaise(f){
   const up=smooth(clamp((f-6)/16))*(1-smooth(clamp((f-70)/30)));
   const t=raT(clamp(f,6,84)),side=onArc(1.65),drop=smooth(clamp(f/6)),settle=smooth(clamp((f-84)/24));
   const wristA=f<6?[lerp(GUARD.w[0],side[0],drop),lerp(GUARD.w[1],side[1],drop)]:f<=84?onArc(t):[lerp(side[0],WA0[0],settle),lerp(side[1],WA0[1],settle)];
-  const handA=f<6?lerp(GUARD.h,1.65+BLADE_COCK,drop):f<=84?t+BLADE_COCK:lerp(1.65+BLADE_COCK,HA0,settle);
-  // Palm forward once the arm is past level behind you: a 0.5-radian ramp the sweep crosses in a frame or two.
-  const handFlip=f<6||f>84?1:clamp((Math.PI+0.25-t)/0.5,-1,1);
-  return {wristA,handA,handFlip,bendA:f>=6&&f<84?1:-1,aDraw:FRONT,
+  return {wristA,wristABend:Math.min(0.75,raBend(f)),bendA:f>=6&&f<84?1:-1,aDraw:FRONT,
     torso:lerp(GUARD.torso,-0.07,up)+0.008*wave(f,RAISE_DUR,3)*up,drop:lerp(GUARD.drop,4,smooth(clamp(f/24)))+3*Math.max(0,wave(f,48,1))*up,
     hipX:0,neck:lerp(0,-0.12,up),head:lerp(-0.03,-0.08,up),feet:{a:[lerp(26,0,smooth(clamp((f-60)/40))),0],b:[lerp(-26,0,smooth(clamp((f-60)/40))),0]},
     wristB:path([[0,GUARD.wb],[22,[436,560]],[70,[438,556]],[108,WB0]])(f),handB:lerp(1.2,HB0,smooth(clamp((f-70)/38))),bendB:1,
