@@ -41,13 +41,22 @@ the shared file's modern clothes off every look in `src/medieval-look.mjs`.
 
 ## Deed moves (Fantasy World)
 
-`apply-deeds.mjs` (last in `npm run rive:moves`) adds story actions 70 to 95 from `deeds.mjs`, the moves the deed scenes
+`apply-deeds.mjs` (last in `npm run rive:moves`) adds story actions 70 to 96 from `deeds.mjs`, the moves the deed scenes
 (`src/classic/deed-cinema`) are cut from: sword guard, slash, parry, thrust and raise (with the rig's own longsword on
 `heldWeapon` 2), giving and receiving a coin purse, bread, a candle, a bounty notice and a wand, the tankard toast,
 handing over a notice or a wand, taking bread or a candle, eating a drumstick, reading a map, writing with a quill, kneeling and rising, hammering at an anvil, the wand
-flourish, yawn and stretch, the lantern walk, and drawing and loosing a longbow (the bow, with its string at rest,
+flourish, yawn and stretch, the lantern walk, drawing and loosing a longbow, and playing the lute (96: the near fist
+round its neck, shown by `heldProp` 4 while it plays, src/character.mjs `FIST_MOVES`; the lute draws under the far hand,
+which plucks over the rosette) (the bow, with its string at rest,
 half drawn and fully drawn with the arrow, is four props switched by the move). The hand props are vector shapes on the front hand bone with
 their own draw rules, hidden in every other move. Slash, parry, thrust, the receives, the toast, kneel and the flourish
 hold their last pose until the scene plays the next move, so they never report `actionFinished`.
 The script also writes `src/classic/deed-cinema/deed-anchors.json`: where the hand, the sword's point and the held
 prop are on each move's event frame (the strike, the clink, the handover), so sparks, coins and foam land on them.
+
+To change only the deed moves, rebuild them on the last file before the deed batch (commit ce4ba0b's
+`assets/character/episodes.riv`), then carry over the in-place fixes the current file has on the earlier batches (the
+snack, controller and paintbrush drawn under the hand, the calmer eyes in the scene moves): rebuild the current
+`deeds.mjs` on that file too, and copy every byte run where that plain rebuild and the committed file differ into the new
+file at the same surrounding bytes. December 2026's lute was added this way, and the tests in
+`scripts/deed-cinema.test.mjs` pass on the result.

@@ -15,15 +15,19 @@ const IDLE=1,NOD=2,SHRUG=4,POINT=6,POINT_AT=7,FIDGET=9,LAUGH=10,WIPE_TEARS=13,WA
  // No phones in the Realms: PHONE, SELFIE, VLOG and GAME are kept by number only and no activity plays them.
  SELFIE=46,TOAST=47,FASHION=48,JAB=49,OVERHAND=50,TAKE_BODY_HIT=52,
  // Scene moves made for these activities (scripts/rive-moves/scene.mjs).
- EAT=55,VLOG=56,KICK=57,CHEER=58,SCREAM=59,GAME=60,BALANCE=61,SWIM=62,PAINT=63;
+ EAT=55,VLOG=56,KICK=57,CHEER=58,SCREAM=59,GAME=60,BALANCE=61,SWIM=62,PAINT=63,
+ // The Realms' own (scripts/rive-moves/deeds.mjs): no burgers, flutes of champagne or microphones here (Fortune,
+ // December 2026), so the feasts eat a drumstick, the toasts raise a tankard and the songs are sung to a lute. EAT,
+ // TOAST and the rig's microphones (musicMode) are kept by number only and no activity plays them.
+ TANKARD=81,DRUMSTICK=82,LUTE=96;
 
 /** @type {Record<string,Activity>} */
 export const ACTIVITIES={
  boxing:{combo:[JAB,OVERHAND,JAB,TAKE_BODY_HIT,OVERHAND],rive:'Train — bag work',moves:[
   'winterfell.yard','winterfell.wolf-bounty','castleblack.drill','kaermorhen.spar','kaermorhen.contract','lanternwaste.stone-table','novigrad.fistfight','novigrad.notice-board','bree.notice-board','castleblack.range','castleblack.mess-hall','kingslanding.street-of-steel','vc.events.melee']},
  dancing:{combo:[GROOVE,BODY_ROLL,SHUFFLE],moves:[
-  'hobbiton.green-dragon','hobbiton.party-with','vc.club.dance','vc.club.dance-with','vc.cairparavel.faun-dance']},
- clubbing:{combo:[STEP_TOUCH,TOAST,OVERHEAD_WAVE],moves:[]},
+  'hobbiton.party-with','vc.club.dance','vc.club.dance-with','vc.cairparavel.faun-dance']},
+ clubbing:{combo:[STEP_TOUCH,TANKARD,OVERHEAD_WAVE],moves:[]},
  vlogWalk:{combo:[WALK,POINT_AT,WALK,WAVE],still:POINT_AT,talking:true,moves:[]},
  tour:{combo:[LOOK_AROUND,POINT_AT,THINK,POINT_AT],still:POINT_AT,talking:true,moves:[]},
  running:{combo:[RUN],moves:[
@@ -34,10 +38,10 @@ export const ACTIVITIES={
   'vc.home.gifts','hogsmeade.wheezes','hogsmeade.wand','rivendell.reforge','lanternwaste.provisions']},
  outfit:{combo:[HOLD,FASHION,HAND_ON_HIP],still:FASHION,moves:['novigrad.armour','hogsmeade.gladrags']},
  // No talking over the food: the bite and chew is the mouth's job.
- eating:{combo:[EAT,NOD,EAT,LAUGH],still:EAT,moves:[
+ eating:{combo:[DRUMSTICK,NOD,DRUMSTICK,LAUGH],still:DRUMSTICK,moves:[
   'vc.hobbiton.feast','vc.home.cook','hogwarts.great-hall','kingslanding.flea-bottom']},
- spicy:{combo:[EAT,FIDGET,EAT,FACEPALM],still:EAT,moves:[]},
- toast:{combo:[TOAST,LAUGH,TOAST],talking:true,moves:[
+ spicy:{combo:[DRUMSTICK,FIDGET,DRUMSTICK,FACEPALM],still:DRUMSTICK,moves:[]},
+ toast:{combo:[TANKARD,LAUGH,TANKARD],talking:true,moves:[
   'winterfell.feast-with','bree.taproom','hogsmeade.broomsticks','kaermorhen.winter-with','vc.home.tales-with','vc.club.cabaret','vc.club.balcony','vc.events.host-feast','vc.events.victory-feast','vc.yacht.sail-out']},
  fan:{combo:[CHEER,APPLAUSE,CHEER,PRAISE_ME],still:CHEER,moves:[
   'vc.hogwarts.final-stands','vc.club.wolven-storm','vc.club.ballad']},
@@ -52,11 +56,11 @@ export const ACTIVITIES={
   'cairparavel.sail','rivendell.lessons','cairparavel.archery','kingslanding.syrio','vc.yacht.dolphins']},
  swimming:{combo:[SWIM,LAUGH,SWIM],still:SWIM,water:true,moves:[
   'winterfell.springs']},
- stage:{combo:[WAVE,POINT,LAUGH,BOW],still:BOW,musicMode:1,talking:true,moves:[
+ stage:{combo:[LUTE],talking:true,moves:[
   'vc.club.stage']},
- karaoke:{combo:[IDLE],musicMode:1,talking:true,moves:[
-  'rivendell.hall-of-fire','vc.club.duet']},
- busking:{combo:[IDLE],musicMode:7,talking:true,moves:[]},
+ karaoke:{combo:[LUTE],talking:true,moves:[
+  'rivendell.hall-of-fire','hobbiton.green-dragon','vc.club.duet']},
+ busking:{combo:[LUTE],talking:true,moves:[]},
  drumming:{combo:[IDLE],musicMode:5,moves:[]},
  djing:{combo:[IDLE],musicMode:4,moves:[]},
  meetup:{combo:[WAVE,LOOK_AT_ME,OVERHEAD_WAVE,PRAISE_ME],still:LOOK_AT_ME,moves:[

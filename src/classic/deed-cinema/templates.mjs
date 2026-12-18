@@ -32,7 +32,7 @@ export const M={idle:1,nod:2,shrug:4,point:6,pointAt:7,wave:8,laugh:10,explain:1
  armsOut:42,chest:43,praise:44,bow:45,poses:48,jab:49,overhand:50,headHit:51,bodyHit:52,throw:57,cheer:58,brace:59,wobble:61,
  guard:70,slash:71,parry:72,thrust:73,raise:74,givePurse:75,giveBread:76,giveCandle:77,getPurse:78,getNotice:79,getWand:80,
  tankard:81,drumstick:82,map:83,quill:84,kneel:85,rise:86,hammer:87,flourish:88,yawn:89,lantern:90,giveNotice:91,giveWand:92,
- getBread:93,getCandle:94,longbow:95};
+ getBread:93,getCandle:94,longbow:95,lute:96};
 
 const E=(move,event)=>{const e=anchors.moves[move]?.[event];if(!e)throw Error(`No ${event} anchor for move ${move}`);return e;};
 /** Milliseconds into a move when its event happens. */
@@ -244,14 +244,17 @@ export const TEMPLATES={
    {...last,talk:'you'},
   ];
  },
- /** They sing or play and you take it in (or the two of you sing): the room comes up at the end. */
+ /** They sing to their lute and you take it in (or you play and the two of you sing): the room comes up at the end.
+  *  The singer plays the lute the whole way through (Fortune, December 2026: no microphones in the Realms). In a duet
+  *  you play and they sing beside you. The lute is cued once, in the opening, and loops under the beats after it. */
  song(c){
   const singer=c.singer??'you',listener=other(singer),both=c.singer==='both';
+  const player=both?'you':singer,other_=both?'them':listener;
   return [
-   opening(c,{you:M.idle,them:M.nod,ms:950}),
-   beat(1500,{talk:both?'both':singer,[singer]:M.armsOut,...(both?{them:M.armsOut,you:M.armsOut}:{[listener]:M.think}),cam:{shot:both?'two':singer==='you'?'you':'them',zoom:1.4,at:0,dur:700,ease:'decel'}}),
-   beat(1350,{talk:both?'both':singer,[singer]:M.chest,...(both?{them:M.chest,you:M.chest}:{[listener]:{move:M.stepTouch,at:200}}),cam:{shot:'ots',dur:0,zoom:1.45}}),
-   beat(1400,{[singer]:M.praise,...(both?{them:M.praise,you:M.praise}:{[listener]:M.applaud}),fx:[{kind:'petals',t:150,on:{sky:true}}],sfx:[['sfx-cheer',200]],
+   opening(c,{you:player==='you'?M.lute:M.idle,them:player==='them'?M.lute:M.nod,ms:950}),
+   beat(1500,{talk:both?'both':singer,[other_]:both?M.armsOut:M.think,cam:{shot:both?'two':singer==='you'?'you':'them',zoom:1.4,at:0,dur:700,ease:'decel'}}),
+   beat(1350,{talk:both?'both':singer,[other_]:both?M.chest:{move:M.stepTouch,at:200},cam:{shot:'ots',dur:0,zoom:1.45}}),
+   beat(1400,{talk:both?'both':singer,[other_]:both?M.praise:M.applaud,fx:[{kind:'petals',t:150,on:{sky:true}}],sfx:[['sfx-cheer',200]],
     cam:{shot:'hero',dur:800,ease:'standard',tilt:-2,...(singer==='them'&&!both?{who:'them'}:{})}}),
   ];
  },

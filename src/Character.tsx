@@ -59,7 +59,7 @@ export default function Character({appearance,action,posture='standing',style,on
  useEffect(()=>{
   if(!ready)return;
   try{
-   const state={appearance:toRiveAppearance(appearance),action:{id:postureAction(action.id,posture),sequence:action.sequence},posture};
+   const state={appearance:toRiveAppearance(appearance,action.id),action:{id:postureAction(action.id,posture),sequence:action.sequence},posture};
    web.current?.injectJavaScript(`window.updateCharacter(${JSON.stringify(state)});${onSnapshot?`window.capturePortrait(${Number(snapshotDelay)||180},${Number(snapshotScale)||1});`:''}window.afterCharacterImages(()=>window.ReactNativeWebView.postMessage(JSON.stringify({type:"rendered",message:${JSON.stringify(renderKey)}})));true;`);
   }catch(e){setError(String(e));}
  },[appearance,action.id,action.sequence,posture,ready,!!onSnapshot,snapshotDelay,snapshotScale,renderKey]);

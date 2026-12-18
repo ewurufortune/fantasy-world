@@ -17,8 +17,8 @@ export const CUE_BLEND=120;
  *  Whoever makes one stands a step behind the other for that beat, so the arm passes behind them, never across a face. */
 export const WIDE=new Set([6,7,11,21,42,58,61]);
 /** Moves with something in your hands for them to see: the purse, bread, candle, notice, wand, tankard, drumstick, map,
- *  quill, hammer and lantern. */
-const HELD=new Set([75,76,77,78,79,80,81,82,83,84,87,90,91,92,93,94]);
+ *  quill, hammer, lantern and lute. */
+const HELD=new Set([75,76,77,78,79,80,81,82,83,84,87,90,91,92,93,94,96]);
 /** How long after a beat starts you come forward again: the outstretched arm is back by then. */
 const FORWARD_AFTER=350;
 const moveEnd=(cue)=>{const s=storyActionSeconds[cue.move];return s==null?null:cue.t+Math.round(s*1000);};
