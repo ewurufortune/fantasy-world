@@ -1,3 +1,4 @@
+import './src/realm-rooms';
 import {preloadCharacter} from './src/Character';
 import {setMusicVolume,setEffectsVolume} from './src/audio';
 import {setSceneFxSettings} from './src/scene-fx/settings';

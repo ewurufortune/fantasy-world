@@ -504,11 +504,7 @@ def build_mountdoom():
         rock(f'Boulder {k}', rnd.uniform(-10, 10), rnd.uniform(9, 14), rnd.uniform(0.3, 0.8), rockm, z=(rnd.random() * 0.6))
     for k in range(25):
         sphere(f'Ember {k}', 0.025, (rnd.uniform(-6, 6), rnd.uniform(3, 14), rnd.uniform(0.3, 6)), lit('ember', '#ff8a2a', 12), segs=6)
-    figure('Climber', -1.4, 16.0, 1.75, hood=True)
-    bpy.data.objects['Climber'].location.z = 1.9
-    bpy.data.objects['Climber shoulders'].location.z += 1.9
-    bpy.data.objects['Climber head'].location.z += 1.9
-    bpy.data.objects['Climber hood'].location.z += 1.9
+    silhouette('Climber', -1.4, 16.0, 1.75, 'stand', z=1.9)
     room.prop('Rocks left', rock('Rock L1', -4.4, 6.0, 0.9, rockm) + rock('Rock L2', -3.4, 6.6, 0.5, rockm))
     room.prop('Rocks right', rock('Rock R1', 4.4, 6.4, 1.0, rockm) + rock('Rock R2', 3.5, 5.8, 0.4, rockm))
     area_light('Red fill', (0, -1, 3), (8, 3), 700, hexrgb('#FF8050'), rot=(65, 0, 0))
@@ -556,13 +552,9 @@ def build_events():
     # the stands with the crowd, and striped pavilions
     for r in range(4):
         box(f'Stand tier {r}', (20, 1.0, 0.5 + r * 0.6), (0, 17 + r, 0), wood)
-    rnd = random.Random(15)
+    # the stands packed shoulder to shoulder, banners and torches up among them
     for r in range(4):
-        for k in range(26):
-            figure(f'Crowd {r}{k}', -9.5 + k * 0.75 + rnd.uniform(-.1, .1), 17 + r, 1.2, mat_plain(f'crowd{k % 4}', ['#3a2a3a', '#4a2a1a', '#2a3a4a', '#4a3a1a'][k % 4]), cloak=False)
-            bpy.data.objects[f'Crowd {r}{k}'].location.z = 0.5 + r * 0.6
-            bpy.data.objects[f'Crowd {r}{k} shoulders'].location.z += 0.5 + r * 0.6
-            bpy.data.objects[f'Crowd {r}{k} head'].location.z += 0.5 + r * 0.6
+        crowd(f'Crowd {r}', -9.8, 9.8, 17.15 + r, z=0.5 + r * 0.6, h=1.3, step=0.34, seed=150 + r, weights=(3, 4, 2, 2, 1))
     box('Canopy', (20, 4.5, 0.1), (0, 18.5, 4.4), cloth('tg-canopy', '#8a1e1e'))
     for x in (-10, 10):
         box('Canopy post', (0.2, 0.2, 4.4), (x, 16.4, 0), wood)

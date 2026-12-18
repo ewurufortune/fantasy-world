@@ -82,4 +82,57 @@ ROOM_INFO = {
         'Círdan built her himself. She has never once taken on water.',
         'The tide turns at sunset. The Havens are quiet then.',
         'Then we sail with it, and let the shore watch us go.']),
+    # The Realms' extra rooms (realm_rooms.py): where the old red carpets, studios, offices and cells now play.
+    'fw-procession': ("The Processional Way", 'Herald', [], [
+        'The whole of King\'s Landing has come out to line the road up Aegon\'s High Hill today.',
+        'They have thrown petals all the way from the Mud Gate to the Red Keep, and the gold cloaks can barely hold them back.',
+        'Then walk slowly. They came all this way to see us, so let them get a good look.']),
+    'fw-royalbox': ("The Royal Stand", "King's steward", [], [
+        'The king\'s seat is in the middle and every lord in the stands is watching it.',
+        'When the herald calls your name, step up to the lectern and speak loud enough for the back rows.',
+        'I will. Ten thousand people came to the Tourney Grounds today, and I want every one of them to hear me.']),
+    'fw-pavilion': ("Your pavilion at the Tourney Grounds", 'Squire', [], [
+        'Your armour is polished and your lance is waiting by the flap.',
+        'Ser Loras Tyrell is riding in the next tilt, so the stands outside are already packed.',
+        'Good. Strap me in. When I come out of this tent, I want them already shouting.']),
+    'fw-feasthall': ("The Feast Hall of the Red Keep", 'Steward', [], [
+        'Three hundred guests, two roast boars and the Arbor gold is already running low.',
+        'Lady Olenna Tyrell has asked to be seated where she can see everyone who comes in.',
+        'Then seat me where she can see me too. Tonight I want the whole hall talking about us.']),
+    'fw-dungeon': ("The Black Cells", 'Gaoler', [], [
+        'Welcome to the black cells under the Red Keep. Nobody gets a window down here.',
+        'Lord Varys knows you are here, which is either very good news for you or very bad.',
+        'Then send word to him. I will not be down here long enough to learn your name.']),
+    'fw-keepsteps': ("The steps of the Red Keep", 'Gold cloak', [], [
+        'Half the city is crowded at the foot of the steps, waiting to hear what you have to say.',
+        'The Hand is watching from the window above the great door, so choose your words carefully.',
+        'Let him watch. I am going to say it once, plainly, and the whole of King\'s Landing will remember it.']),
+    'fw-market': ("The Fishmonger's Square", 'Fishwife', [], [
+        'Mags has the best eels in King\'s Landing, and she will tell you so herself.',
+        'Every tale in this city goes round the Fishmonger\'s Square before it reaches the Red Keep.',
+        'Then this is the right place to start one. Let me buy a pie and talk to the stalls.']),
+    'fw-study': ("A maester's study at the Citadel", 'Archmaester', [], [
+        'Archmaester Ebrose keeps this room. Please touch nothing with ink on your fingers.',
+        'Every letter in the Realms is copied here before the ravens take it, and every ledger is kept in these racks.',
+        'Then let us write this one properly. I want it on the record, signed and sealed.']),
+    'fw-musicroom': ("Dandelion's music room above The Chameleon", 'Lute player', [], [
+        'Dandelion wrote half his ballads in this room, and he made us all swear never to tell which half.',
+        'Priscilla left her lute tuned for you. She says the new song needs a second voice.',
+        'Then give me the first verse and we will play it until it is ready for the stage downstairs.']),
+    'fw-bedchamber': ("A guest chamber in Maegor's Holdfast", 'Chambermaid', [], [
+        'The fire is lit and fresh linen is on the bed. The queen\'s own guests sleep in this chamber.',
+        'Supper will be sent up within the hour, and nobody will disturb you until the morning bells.',
+        'Good. After the week I have had, I mean to sleep until the bells ring twice.']),
+    'fw-stables': ("The King's Stables", 'Stablemaster', [], [
+        'Your horse is shod, the cart is loaded and the road east is dry for once.',
+        'The farrier says the grey threw a shoe on the Kingsroad, but he has fixed it for you.',
+        'Then saddle him up. I want to be through the Lion Gate before the sun is any higher.']),
+    'fw-kitchen': ("The kitchens at Winterfell", 'Cook', [], [
+        'Gage has had the spit turning since dawn, so mind the fire and keep your hands off the bread.',
+        'Lady Catelyn wants the feast laid out before the riders come back from the wolfswood.',
+        'Then give me a knife and an apron. I will have the table ready before the horns sound.']),
+    'fw-godswood': ("The godswood at Winterfell", 'Old Nan', [], [
+        'The heart tree has watched over Winterfell longer than there have been Starks.',
+        'People come here when they want to make a promise they cannot take back.',
+        'Then this is where I will make mine, in front of the old gods and the black pool.']),
 }

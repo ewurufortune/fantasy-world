@@ -9,7 +9,7 @@
     "android": "expo run:android",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/preload-location.test.cjs scripts/city-map-preload.test.cjs scripts/character.test.mjs scripts/random-character.test.mjs scripts/native-character.test.mjs scripts/footwear-visibility.test.mjs scripts/currency-recency.test.mjs scripts/scene-camera.test.mjs scripts/career.test.mjs scripts/quests.test.mjs scripts/opening-chapter.test.mjs scripts/audio.test.mjs scripts/premium-pitch.test.mjs scripts/poster-templates.test.mjs scripts/city-dress.test.mjs scripts/scene-fx.test.mjs scripts/localization-coverage.test.mjs scripts/localization.test.mjs",
+    "test": "node --test scripts/preload-location.test.cjs scripts/city-map-preload.test.cjs scripts/character.test.mjs scripts/random-character.test.mjs scripts/native-character.test.mjs scripts/footwear-visibility.test.mjs scripts/currency-recency.test.mjs scripts/scene-camera.test.mjs scripts/career.test.mjs scripts/quests.test.mjs scripts/opening-chapter.test.mjs scripts/audio.test.mjs scripts/premium-pitch.test.mjs scripts/poster-templates.test.mjs scripts/city-dress.test.mjs scripts/scene-fx.test.mjs scripts/localization-coverage.test.mjs scripts/localization.test.mjs scripts/realm-rooms.test.mjs",
     "test:rive": "node scripts/test-rive.mjs",
     "test:places": "node --experimental-strip-types --test scripts/stream-activities.test.mjs scripts/place-tiles.test.mjs scripts/arrival-rides.test.mjs scripts/vice-scenes.test.mjs scripts/stream-frames.test.mjs",
     "test:locomotion": "node scripts/test-locomotion.mjs",

@@ -8,7 +8,10 @@ import {activityFor} from './stream-activities.mjs';
 // `combo`: Streamer Life actions with an activity (stream-activities.mjs) cycle these moves while the scene's lines show.
 export type StarScene={location:LocationId;concert?:boolean;seated:boolean;action:number;musicMode:number;talking:boolean;audience?:boolean;combo?:number[];water?:boolean};
 
-const PLACE_SCENE:Record<string,LocationId>={label:'office',arena:'backstage',studio:'recording',club:'velour-floor',events:'redcarpet',backlot:'musicvideo',yacht:'yacht-deck',jet:'jet-cabin',police:'police',court:'courtroom',home:'livingroom'};
+// Fantasy World: the Realms' shared places play in their own rooms (scripts/blender-fantasy-world/rooms.py), so practising
+// jousting at the Tourney Grounds is on the lists, not on a red carpet. Any other room asked for below is swapped for its
+// medieval match when it's drawn (src/realm-rooms.mjs).
+const PLACE_SCENE:Record<string,LocationId>={label:'office',arena:'backstage',studio:'recording',club:'sl-club',events:'sl-arsht',backlot:'musicvideo',yacht:'sl-yacht',jet:'jet-cabin',police:'sl-police',court:'sl-court',home:'gl-setup'};
 // Actions and offers that happen in another room at the same place, keyed by place and move or opportunity id.
 const ACTION_SCENE:Record<string,LocationId>={
  'police:police.cell-song':'police-cell',
@@ -42,22 +45,19 @@ export function sceneFor(at:string,kit:string|undefined,home:string,id?:string,c
  // A city's own place plays in the scenes of the place it's like, or its own room.
  const place=baseOf(at),room=roomOf(at) as LocationId|null;
  let location:LocationId=PLACE_SCENE[place]||'street';
- if(place==='home'&&home==='starter')location='bedroom';
  const ownHome=place==='home'&&city?homeRoomOf(city) as LocationId|null:null;
  if(ownHome)location=ownHome;
  if(place==='backlot'&&['talkshow','sitdown','interview','hosting'].includes(kit||''))location='talkshow';
  if(place==='backlot'&&kit==='podcast')location='podcast';
  if(place==='events'&&['present','hype','hosting'].includes(kit||''))location='awards';
  // The club: parties, deals and talking happen up in the VIP booth; dancing, DJing and the mic on the main floor.
- if(place==='club'&&['party','deal','interview','flirt','sitdown'].includes(kit||''))location='velour-vip';
- if(place==='yacht'&&kit==='deal')location='yacht-salon';
  if(id&&ACTION_SCENE[`${place}:${id}`])location=ACTION_SCENE[`${place}:${id}`];
  if(room)location=room;
  // A place with rooms of its own can still send an action to one of its other rooms.
  if(room&&id&&ACTION_SCENE[`${at}:${id}`])location=ACTION_SCENE[`${at}:${id}`];
  const concert=!room&&place==='arena'&&(kit==='sing'||kit==='dance');
- const seated=location==='office'||location==='recording'||(!!id&&SEATED_MOVES.has(id));
+ const seated=!!id&&SEATED_MOVES.has(id);
  const musicMode=seated?0:k.musicMode??0;
  const combo=activity&&!seated&&!concert?activity.combo:undefined;
- return {location,concert,seated,action:seated&&k.action>=29?5:k.action,musicMode,talking:!!k.talking,...(combo?{combo}:{}),...(combo&&activity?.water?{water:true}:{}),audience:(location==='club'||location==='velour-floor'||location==='landmark-lantern')&&(kit==='sing'||kit==='dj'||kit==='mix'||kit==='hype'||kit==='openmic'||kit==='busk')};
+ return {location,concert,seated,action:seated&&k.action>=29?5:k.action,musicMode,talking:!!k.talking,...(combo?{combo}:{}),...(combo&&activity?.water?{water:true}:{}),audience:(location==='sl-club'||location==='club'||location==='velour-floor'||location==='landmark-lantern')&&(kit==='sing'||kit==='dj'||kit==='mix'||kit==='hype'||kit==='openmic'||kit==='busk')};
 }

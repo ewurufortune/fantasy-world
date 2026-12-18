@@ -9,10 +9,10 @@ Run a scene file inside Blender with Pillow on GL_PYPATH, for example:
         --python scripts/blender-fantasy-world/rooms.py -- winterfell bree [--quick] [--check]
 
 Look: painterly, golden hour outside and torch or candle light inside; stone, timber, cloth banners, barrels, books
-and candles; one to three dark silhouettes in the background. No franchise logos or sigils, no blood.
+and candles; people in the background are silhouettes of the game's own Rive cast (silhouette, crowd). No franchise logos or sigils, no blood.
 Cycles asks for the METAL GPU and falls back to the CPU (Blender 4.5 offers no Metal device on this Mac's Radeon).
 """
-import json, math, os, random, sys
+import json, math, os, random, sys, zlib
 sys.path[:0] = [p for p in os.environ.get('GL_PYPATH', '').split(':') if p]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'blender-rooms'))
@@ -783,18 +783,111 @@ def waterfall(name, x, y, z0, w, h, m=None):
 
 
 # ---------------------------------------------------------------- people far off
-def figure(name, x, y, h=1.75, mat=None, cloak=True, hood=False, seated=False, rot=0.0):
-    """A dark silhouette figure (cloak, shoulders, head) for the background: one to three per scene."""
-    mat = mat or mat_plain('silhouette', '#16100c', rough=0.9)
-    z = 0.0
+# Every person in a background is a black silhouette of the game's own Rive cast in medieval garb (the crowd sheet
+# scripts/medieval-crowd renders: assets/arrivals/crowd.png and src/classic/arrival-crowd.json), stood up as a card
+# facing the camera. Never a drawn or modelled stand-in figure.
+_SHEET = None
+
+
+def _sheet():
+    global _SHEET
+    if _SHEET is None:
+        from PIL import Image
+        meta = json.load(open(os.path.join(ROOT, 'src', 'classic', 'arrival-crowd.json')))
+        im = Image.open(os.path.join(ROOT, 'assets', 'arrivals', 'crowd.png')).convert('LA')
+        d = os.path.join(TEX, 'crowd')
+        os.makedirs(d, exist_ok=True)
+        people = []
+        for i, q in enumerate(meta['people']):
+            f = os.path.join(d, f'p{i}.png')
+            if not os.path.exists(f):
+                a = im.crop((q['x'], q['y'], q['x'] + q['w'], q['y'] + q['h'])).getchannel('A')
+                out = Image.new('RGBA', a.size, (0, 0, 0, 0))
+                out.putalpha(a)
+                out.save(f)
+            people.append(dict(q, file=f))
+        _SHEET = (meta['tall'], people)
+    return _SHEET
+
+
+def _sil_mat(i, color, cut):
+    name = f'sil-{i}-{color}-{cut:.2f}'
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    tall, people = _sheet()
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    b.inputs['Base Color'].default_value = (*hexrgb(color), 1)
+    b.inputs['Roughness'].default_value = 0.95
+    t = nt.nodes.new('ShaderNodeTexImage')
+    t.image = bpy.data.images.load(people[i]['file'], check_existing=True)
+    t.extension = 'CLIP'
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(t.outputs['Alpha'], mix.inputs['Fac'])
+    nt.links.new(tr.outputs['BSDF'], mix.inputs[1])
+    nt.links.new(b.outputs['BSDF'], mix.inputs[2])
+    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+
+def silhouette(name, x, y, h=1.75, pose=None, rnd=None, z=0.0, seated=False, color='#120c0a', index=None):
+    """One of the cast's silhouettes standing at (x, y) on z, `h` metres tall to the top of the head (arms up and banners
+    reach higher). pose: stand, clap, cheer, film (a hand raised, some with a banner or torch) or dance."""
+    tall, people = _sheet()
+    rnd = rnd or random.Random(zlib.crc32(name.encode()))
+    if index is None:
+        pool = [i for i, q in enumerate(people) if pose is None or q['pose'] == pose] or list(range(len(people)))
+        index = rnd.choice(pool)
+    q = people[index]
+    s = h / tall                                   # metres per sheet pixel
+    w, ht = q['w'] * s, q['h'] * s
+    fx, fy = q['footX'] * s, q['footY'] * s        # the feet's point in the crop
+    cut = 0.45 if seated else 0.0                  # sat behind a table: only the top half shows, from seat height
+    left, right = x - fx, x - fx + w
     if seated:
-        h *= 0.72
-    o = [cyl(name, h * 0.17 if cloak else h * 0.11, h * 0.78, (x, y, z), mat, verts=16, r2=h * 0.09),
-         sphere(name + ' shoulders', h * 0.11, (x, y, z + h * 0.72), mat, scale=(1.35, 0.8, 0.55), segs=16),
-         sphere(name + ' head', h * 0.07, (x, y, z + h * 0.87), mat, segs=16)]
-    if hood:
-        o.append(cyl(name + ' hood', h * 0.09, h * 0.16, (x, y, z + h * 0.8), mat, verts=12, r2=h * 0.02))
-    return o
+        bottom, top = z + 0.45, z + 0.45 + ht * (1 - cut)
+    else:
+        bottom, top = z - (ht - fy), z - (ht - fy) + ht
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(left, y, bottom), (right, y, bottom), (right, y, top), (left, y, top)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for loop, co in zip(me.loops, ((0, cut), (1, cut), (1, 1), (0, 1))):
+        uv.data[loop.index].uv = co
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(_sil_mat(index, color, cut))
+    if rnd.random() < 0.5:                         # mirror half of them so the same figure reads differently
+        for d in uv.data:
+            d.uv = (1 - d.uv[0], d.uv[1])
+    return [obj]
+
+
+def crowd(name, x0, x1, y, z=0.0, h=1.7, step=0.42, rows=1, row_step=0.6, rise=0.0, poses=('stand', 'cheer', 'clap', 'film', 'dance'),
+          weights=None, seed=1, jitter=0.12, hvar=0.08):
+    """A dense crowd of silhouettes in rows from x0 to x1, the first row at depth y and height z; each row back is
+    row_step deeper and `rise` higher (stands). Shoulder to shoulder at the default step."""
+    rnd = random.Random(seed)
+    objs = []
+    for r in range(rows):
+        x = x0 + rnd.uniform(0, step)
+        k = 0
+        while x < x1:
+            pose = rnd.choices(poses, weights=weights)[0] if weights else rnd.choice(poses)
+            objs += silhouette(f'{name} {r}-{k}', x + rnd.uniform(-jitter, jitter), y + r * row_step + rnd.uniform(-0.05, 0.05),
+                               h * rnd.uniform(1 - hvar, 1 + hvar * 0.6), pose, rnd, z=z + r * rise)
+            x += step * rnd.uniform(0.8, 1.15)
+            k += 1
+    return objs
+
+
+def figure(name, x, y, h=1.75, mat=None, cloak=True, hood=False, seated=False, rot=0.0):
+    """A lone background person: one of the cast's silhouettes (standing, or sat behind a table)."""
+    return silhouette(name, x, y, h, 'stand', seated=seated)
 
 
 # ---------------------------------------------------------------- export

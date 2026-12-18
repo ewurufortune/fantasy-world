@@ -10,7 +10,7 @@
 
 No franchise logos: the crown, the tree and the wolf medallion are our own simple charges.
 """
-import math, os, random, sys
+import math, os, random, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import placekit as P            # noqa: E402
 from placekit import *          # noqa: F401,F403,E402
@@ -277,33 +277,11 @@ def hero_scene(world='#C9A9A0', ws=0.6, sky_stops=None, sun=(80, 0, -40), energy
 
 
 def knight(name, x, y, color='#8a1e1e', h=1.85, mounted=False, lance=False, flip=1):
-    """A knight in armour: a steel body, a surcoat in his colour, a helm with a plume; on a horse when mounted."""
-    steel = mat_plain('k-steel', '#a8acb4', rough=0.25, metal=1.0)
-    coat = mat_plain('k-coat-' + color, color, rough=0.7, sheen=0.5)
-    z = 0.0
-    o = []
-    if mounted:
-        horse = mat_plain('horse-' + color, '#4a3424', rough=0.6)
-        bard = mat_plain('bard-' + color, color, rough=0.7, sheen=0.5)
-        o.append(box(name + ' horse body', (1.9, 0.7, 0.8), (x, y, 1.0), horse, bev=0.25))
-        o.append(box(name + ' barding', (2.0, 0.76, 0.6), (x, y, 0.75), bard, bev=0.1))
-        o.append(box(name + ' neck', (0.4, 0.4, 1.0), (x + flip * 0.9, y, 1.5), horse, rot=(0, flip * 30, 0), bev=0.12))
-        o.append(box(name + ' head', (0.6, 0.3, 0.3), (x + flip * 1.3, y, 2.25), horse, rot=(0, flip * -20, 0), bev=0.1))
-        for dx in (-0.7, 0.7):
-            for dy in (-0.22, 0.22):
-                o.append(cyl(name + ' leg', 0.08, 1.0, (x + dx, y + dy, 0), horse, verts=10))
-        z = 1.6
-        h *= 0.7
-    o.append(cyl(name + ' body', 0.24, h * 0.55, (x, y, z + (0 if mounted else h * 0.25)), coat, verts=16, r2=0.2))
-    if not mounted:
-        for dx in (-0.1, 0.1):
-            o.append(cyl(name + ' leg', 0.08, h * 0.28, (x + dx, y, 0), steel, verts=10))
-    top = z + (h * 0.55 if mounted else h * 0.8)
-    o.append(sphere(name + ' shoulders', 0.3, (x, y, top - 0.05), steel, scale=(1.1, 0.7, 0.45), segs=16))
-    o.append(cyl(name + ' helm', 0.14, 0.3, (x, y, top + 0.02), steel, verts=16))
-    o.append(sphere(name + ' plume', 0.1, (x - flip * 0.05, y, top + 0.4), coat, scale=(1.4, 0.6, 1.8), segs=12))
+    """A knight: one of the cast's silhouettes (placekit.silhouette), never a modelled stand-in, with a lance held
+    across when jousting."""
+    o = silhouette(name, x, y, h, 'stand', random.Random(zlib.crc32(name.encode())))
     if lance:
-        o.append(rod(name + ' lance', (x - flip * 0.2, y - 0.2, top - 0.3), (x + flip * 3.4, y - 0.4, top - 0.1), 0.05, mat_plain('lance-' + color, '#e8d8b0', rough=0.5), r2=0.015))
+        o.append(rod(name + ' lance', (x - flip * 0.2, y - 0.2, h * 0.62), (x + flip * 3.4, y - 0.4, h * 0.8), 0.05, mat_plain('lance-' + color, '#e8d8b0', rough=0.5), r2=0.015))
     return o
 
 
@@ -316,11 +294,7 @@ def hero_hero():
     fog_card('Dawn haze', 30, -2, 10, '#FFD8B0', 0.5)
     sil = mat_plain('hero-sil', '#140e0c', rough=0.8)
     hills('Near ridge', 5.5, -8, 8, -1.2, 1.4, mat_textured('ridge2', '#2a2826', '#1c1a1a', 3, 0.9), n=2, seed=7, depth=3)
-    figure('Hero', 0.8, 6.2, 1.9, sil)
-    for o in [bpy.data.objects[n] for n in ('Hero', 'Hero shoulders', 'Hero head')]:
-        o.location.z += 0.2
-    rod('Sword', (1.2, 6.1, 1.3), (1.9, 6.1, 2.8), 0.03, sil)
-    banner('Hero cloak', 0.45, 6.3, 1.75, 0.5, 1.3, '#7a1418', '#7a1418', 'star', '#7a1418')
+    silhouette('Hero', 0.8, 6.2, 1.9, 'film', random.Random(3), z=0.2)
     save(bpy.context.scene, os.path.join(ROOT, 'assets/vice/live-hero.webp'))
 
 
@@ -334,10 +308,7 @@ def hero_premiere():
     knight('Blue knight', 2.6, 9.4, '#1e3a7a', mounted=True, lance=True, flip=-1)
     for r in range(3):
         box('Stand', (24, 1, 0.5 + r * 0.6), (0, 15 + r, 0), mat_wood('stand', '#6a4224', '#36200e'))
-        for k in range(30):
-            figure(f'Crowd {r}{k}', -11 + k * 0.75, 15 + r, 1.2, mat_plain(f'cr{k % 3}', ['#3a2a3a', '#4a2a1a', '#2a3a4a'][k % 3]), cloak=False)
-            for suffix in ('', ' shoulders', ' head'):
-                bpy.data.objects[f'Crowd {r}{k}{suffix}'].location.z += 0.5 + r * 0.6
+        crowd(f'Crowd {r}', -12, 12, 15.15 + r, z=0.5 + r * 0.6, h=1.3, step=0.34, seed=20 + r, weights=(3, 4, 2, 2, 1))
     box('Canopy', (24, 3.5, 0.1), (0, 16.2, 4.2), cloth('j-can', '#8a1e1e'))
     for k in range(8):
         x = -12 + k * 3.4

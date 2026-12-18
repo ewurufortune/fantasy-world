@@ -5,6 +5,7 @@ import {locationAssets,type LocationId} from '../../location-assets';
 import {locationLayouts} from '../../location-layouts';
 import {LocationSigns} from '../../location-signs';
 import {EventWalls} from './event-walls';
+import {realmBackdrop} from '../../realm-rooms';
 import {concertAssets,concertSources,type ConcertNode} from '../../concert-assets';
 import {StageSet,Crowd} from '../../ConcertExtras';
 import {stageSets} from '../../concert-extra-assets';
@@ -85,7 +86,7 @@ function span(shot:Shot,head:number,feet:number,worldH:number){
 }
 const seeded=(text:string)=>{let v=0;for(const ch of text)v=(v*31+ch.charCodeAt(0))%9973;return v;};
 
-export function Stage({fx,backdrop,appearance,action,shot,paused,seated,blur,frameX=.5,seed='',onReady,still,spot:spotIn,hide:hideIn,front:frontIn,props:propsIn,swap,partner,crowd}:{
+export function Stage({fx,backdrop:backdropIn,appearance,action,shot,paused,seated,blur,frameX=.5,seed='',onReady,still,spot:spotIn,hide:hideIn,front:frontIn,props:propsIn,swap,partner,crowd}:{
  /** Light the room the way it would be (src/scene-fx): grading, lights and particles over the picture. */
  fx?:boolean;backdrop:Backdrop;appearance:Appearance;action:ActionRequest;shot:Shot;paused?:boolean;
  /** People in the background of the picture (see Extra). */
@@ -112,6 +113,8 @@ export function Stage({fx,backdrop,appearance,action,shot,paused,seated,blur,fra
  /** Where across the picture the figure stands, 0 to 1. */
  frameX?:number;seed?:string;onReady?:()=>void}){
  const [size,setSize]=useState({w:0,h:0});
+ // Fantasy World: the picture is taken in the asked-for room's medieval match, and a concert is The Chameleon's stage.
+ const backdrop=realmBackdrop(backdropIn);
  const concert=backdrop==='concert';
  const seat=seated&&backdrop&&!concert?locationLayouts[backdrop]?.seats.find(s=>s.cast==='maya'&&s.seated):undefined;
  // A room with no guest seat (the vocal booth) has you standing in it instead.
