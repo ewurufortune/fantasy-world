@@ -42,7 +42,7 @@ export function storyLayer(F){const {buf,r,P}=F;const objs=r.objects;
  for(let i=0;i<objs.length;i++){const t=tname(objs[i].type);if(t==='StateMachineLayer')layer=i;else if(t==='AnimationState'&&P(objs[i],149)===reset&&layer>=0)return layer;}
  throw Error('No Story Actions layer in this file.');}
 // moves: [{id, anim:{name,dur,loop,keyed}, exit:true}]
-export function patch(F,moves,{eventName='actionFinished',components=[],hideInOtherAnims=[],reuseEvent=false}={}){
+export function patch(F,moves,{eventName='actionFinished',components=[],hideInOtherAnims=[],keyInOtherAnims=[],reuseEvent=false}={}){
  const {buf,r,P}=F;const ins=new Map();const add=(i,b)=>{if(!ins.has(i))ins.set(i,[]);ins.get(i).push(b);};const repl=new Map();
  if(F.anims.some(a=>moves.some(m=>m.anim.name===a.name)))throw Error('Moves already applied to this file.');
  // event component appended to the end of the artboard's components
@@ -66,6 +66,15 @@ export function patch(F,moves,{eventName='actionFinished',components=[],hideInOt
  // (an animation that already keys that object keeps its own keys)
  const storyAnims=new Set();for(let i=L+1;i<L2;i++)if(tname(objs[i].type)==='AnimationState'&&P(objs[i],149)!==undefined)storyAnims.add(P(objs[i],149));
  for(const ai of storyAnims)for(const [rel,key,val] of hideInOtherAnims)if(!F.anims[ai].keyed.some(k=>k.id===base+rel))add(F.anims[ai].i+1,Buffer.concat([enc('KeyedObject',[[51,base+rel]]),enc('KeyedProperty',[[53,key]]),enc('KeyFrameDouble',[[70,val]])]));
+ // keyInOtherAnims [{id,key,value(animName)}]: key a property of an existing component in every existing Story Actions
+ // animation that doesn't key it yet, so one that a new move changes (the hand's flip) is put back by whatever plays next.
+ for(const ai of storyAnims){const an=F.anims[ai];
+  for(const {id,key,value} of keyInOtherAnims){const v=value(an.name);if(v===undefined)continue;
+   const ko=an.keyed.find(k=>k.id===id);if(ko?.props.some(p=>p.key===key))continue;
+   const prop=Buffer.concat([enc('KeyedProperty',[[53,key]]),enc('KeyFrameDouble',[[70,v]])]);
+   if(!ko){add(an.i+1,Buffer.concat([enc('KeyedObject',[[51,id]]),prop]));continue;}
+   let at=-1;for(let i=an.i+1;i<objs.length;i++){const t=tname(objs[i].type);if(t==='LinearAnimation'||t==='StateMachine')break;if(t==='KeyedObject'&&P(objs[i],51)===id){at=i;break;}}
+   if(at<0)throw Error(`${an.name}: keyed object ${id} not found`);add(at+1,prop);}}
  // template: last any-state transition block with number + trigger condition
  let tStart=-1;for(let i=exitIdx-1;i>L;i--)if(tname(objs[i].type)==='StateTransition'){tStart=i;break;}
  const tmpl=objs.slice(tStart,exitIdx);

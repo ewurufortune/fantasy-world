@@ -9,7 +9,7 @@ import fs from 'node:fs';import {load,patch,compose} from './patch.mjs';import {
 import {CH,STEPPED,FACE,solver,curve} from './scene-kit.mjs';
 const path=process.argv[2]??'assets/character/episodes.riv',out=process.argv[3]??path;
 const mod=await import(process.env.DEED_MOVES?new URL(process.env.DEED_MOVES,`file://${process.cwd()}/`).href:'./deeds.mjs');
-const {DEED_CH,DEED_PROPS,DEED_HIDDEN,DEED_MOVES,DEED_EVENTS}=mod;
+const {DEED_CH,DEED_PROPS,DEED_HIDDEN,DEED_MOVES,DEED_EVENTS,DEED_KEY_OTHERS=[]}=mod;
 const SAMPLE=2;
 const F=load(path);const base=F.comp.length;
 if(!F.anims.some(a=>a.name==='Story - Paint'))throw Error('Run the earlier batches (npm run rive:moves) on this file first.');
@@ -28,7 +28,9 @@ const channel=k=>/^m\d+$/.test(k)?[+k.slice(1),18]:CH[k]??(DEED_CH[k]&&[resolve(
 const ctx={rest,from(name,ch){const a=F.anims.find(x=>x.name===name);const [id,key]=CH[ch];
   const kp=a.keyed.find(k=>k.id===id)?.props.find(p=>p.key===key);if(!kp)return ()=>rest[ch];
   const keys=kp.frames.map(fr=>[fr.f,fr.v]);if(keys.at(-1)[0]===a.dur)keys.pop();return curve(keys,a.loop?a.dur:0);}};
-const posed=(m,f)=>{const p=m.pose(f,ctx);const o=solve(p);for(const k of Object.keys(DEED_CH))if(k in p)o[k]=p[k];return o;};
+const posed=(m,f)=>{const p=m.pose(f,ctx);const o=solve(p);for(const k of Object.keys(DEED_CH))if(k in p)o[k]=p[k];
+  if('handFlip' in DEED_CH&&!('handFlip' in o))o.handFlip=1;// a move that doesn't turn the hand over keeps it the right way round
+  return o;};
 function tracksFor(m){
   const frames=[];for(let f=0;f<m.dur;f+=SAMPLE)frames.push(f);frames.push(m.dur);
   const poses=frames.map(f=>posed(m,f));
@@ -40,13 +42,20 @@ function tracksFor(m){
     const stepped=STEPPED.has(n)||key===18||key===121;
     let fr=[];let last=rest[n]??restVal(id,key)??0;
     poses.forEach((p,i)=>{if(n in p)last=p[n];fr.push([frames[i],last,stepped?0:1]);});
+    // A rotation solved near its rest angle can come out a full turn away from the sample before it (an arm swinging
+    // overhead crosses ±π). Keys are eased in a straight line, so that jump spun the limb round in the frame between
+    // (the sword raise, December 2026): keep each sample within half a turn of the last.
+    if(key===15&&!stepped){const near=fr.map(k=>[...k]);
+      for(let i=1;i<near.length;i++){let v=near[i][1];const p=near[i-1][1];while(v-p>Math.PI)v-=2*Math.PI;while(v-p<-Math.PI)v+=2*Math.PI;near[i][1]=v;}
+      // Unless the limb really goes all the way round, when it has to end where it rests for the blend out.
+      if(Math.abs(near.at(-1)[1]-fr.at(-1)[1])<1e-6)fr=near;else console.warn(`${m.name}: ${n} goes all the way round`);}
     if(stepped)fr=fr.filter((k,i)=>i===0||k[1]!==fr[i-1][1]);
     else fr=fr.filter((k,i)=>{if(i===0||i===fr.length-1)return true;const a=fr[i-1],b=fr[i+1];
       return Math.abs(a[1]+(b[1]-a[1])*(k[0]-a[0])/(b[0]-a[0])-k[1])>1e-4;});
     (tracks[id]??={})[key]=fr;}
   return tracks;}
 const moves=DEED_MOVES.map(m=>({id:m.id,exit:!m.loop&&!m.hold,anim:compose(F,{name:'Story - '+m.name,dur:m.dur,loop:m.loop?1:0,tracks:tracksFor(m)})}));
-fs.writeFileSync(out,patch(F,moves,{components:DEED_PROPS,hideInOtherAnims:DEED_HIDDEN,reuseEvent:true}));
+fs.writeFileSync(out,patch(F,moves,{components:DEED_PROPS,hideInOtherAnims:DEED_HIDDEN,keyInOtherAnims:DEED_KEY_OTHERS,reuseEvent:true}));
 console.log(`Added ${moves.length} deed moves (${moves.map(m=>m.id).join(', ')}) to ${out}.`);
 
 // Where things are on the event frames, in artboard units (the Main artboard is 1200 × 1250 with its origin 30% in).
