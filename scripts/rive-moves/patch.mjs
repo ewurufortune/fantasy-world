@@ -42,8 +42,10 @@ export function storyLayer(F){const {buf,r,P}=F;const objs=r.objects;
  for(let i=0;i<objs.length;i++){const t=tname(objs[i].type);if(t==='StateMachineLayer')layer=i;else if(t==='AnimationState'&&P(objs[i],149)===reset&&layer>=0)return layer;}
  throw Error('No Story Actions layer in this file.');}
 // moves: [{id, anim:{name,dur,loop,keyed}, exit:true}]
-export function patch(F,moves,{eventName='actionFinished',components=[],hideInOtherAnims=[],keyInOtherAnims=[],reuseEvent=false}={}){
+export function patch(F,moves,{eventName='actionFinished',components=[],hideInOtherAnims=[],keyInOtherAnims=[],setup=[],reuseEvent=false}={}){
  const {buf,r,P}=F;const ins=new Map();const add=(i,b)=>{if(!ins.has(i))ins.set(i,[]);ins.get(i).push(b);};const repl=new Map();
+ // setup [{id,props:{key:value}}]: change an existing component's own (setup) values, e.g. where a prop sits in the hand.
+ for(const {id,props} of setup)repl.set(F.comp[id],reenc(buf,r.objects[F.comp[id]],props));
  if(F.anims.some(a=>moves.some(m=>m.anim.name===a.name)))throw Error('Moves already applied to this file.');
  // event component appended to the end of the artboard's components
  // extra components (props) get ids from the end of the artboard, then the event
@@ -93,7 +95,7 @@ export function patch(F,moves,{eventName='actionFinished',components=[],hideInOt
  });
  add(exitIdx,Buffer.concat(newTransitions));add(L2,Buffer.concat(newStates));
  const parts=[buf.subarray(0,r.headerEnd)];
- objs.forEach((o,i)=>{if(ins.has(i))parts.push(...ins.get(i));parts.push(buf.subarray(o.start,o.end));});
+ objs.forEach((o,i)=>{if(ins.has(i))parts.push(...ins.get(i));parts.push(repl.get(i)??buf.subarray(o.start,o.end));});
  if(ins.has(objs.length))parts.push(...ins.get(objs.length));
  return Buffer.concat(parts);}
 // Build a full-body animation: Reset values for every bone/part, with overrides.
