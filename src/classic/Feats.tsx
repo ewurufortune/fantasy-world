@@ -211,11 +211,8 @@ function Planner({game,act,back,id,appearance}:P&{id:string}&Extra){
 }
 
 // ---------- preparing: how sharp you are, and where to get sharper ----------
-const GUIDE_SHOWN=3;
 function Preparing({game,act,back,id,v,appearance,onHome}:P&{id:string;v:any}&Extra){
- const plan=v.plan,F0=FT.FEATS[id],road=v.state==='road',all=road?[]:FT.featGuide(game).filter((x:any)=>!x.promo.telling&&!x.promo.spent);
- // The best few deeds, biggest first; the rest wait on the map with their 📜 mark.
- const guide=[...all].sort((a:any,b:any)=>(b.promo.add||0)-(a.promo.add||0)).slice(0,GUIDE_SHOWN),more=all.length-guide.length;
+ const plan=v.plan,F0=FT.FEATS[id],road=v.state==='road';
  const visited=new Set((plan.visits||[]).map((x:any)=>x.id));
  return <View style={{flex:1}}><ScrollView contentContainerStyle={st.screen} showsVerticalScrollIndicator={false}>
   <Header id={id} kicker={`${F0.verb} · ${road?'On the road':inWeeks(v.weeks)}`} title={plan.name} onBack={back} company={{team:Object.values(plan.team||{}) as string[],you:appearance}}/>
@@ -223,12 +220,7 @@ function Preparing({game,act,back,id,v,appearance,onHome}:P&{id:string;v:any}&Ex
    <View style={st.tiles}><Tile label="Edge" value={`+${v.edge}%`} tone="good"/>{id==='feast'?<Tile label="Guests likely to come" value={`${Math.round(v.guests)} of ${plan.guests.length}`} tone="good"/>:id==='pilgrimage'?<Tile label="Rating you’re heading for" value={`${FT.starsLabel(v.rating).replace(/ stars?$/,'')} ★`} tone="good"/>:<Tile label="Chance of the crown" value={pct(v.chance)} tone="good"/>}</View>
    {plan.stops?<View style={st.road}>{plan.stops.map((sid:string,i:number)=>{const x=FT.stopOf(sid),done=visited.has(sid),nextUp=road&&i===plan.at;
     return <View key={sid} style={st.roadStop}><View style={[st.roadDot,done&&st.roadDone,nextUp&&st.roadNext]}><Text style={[st.orderN,!done&&!nextUp&&{color:V.chrome}]}>{done?'✓':i+1}</Text></View><Text style={st.roadName} numberOfLines={2}>{x?.where}</Text></View>;})}</View>:null}
-   {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:<Text style={st.section}>Best deeds to prepare</Text>}
-   {road?null:guide.length?guide.map((x:any)=><View key={x.id} style={[st.guide,(x.promo.spent||x.wait||x.locked)&&{opacity:.5}]}>
-    <View style={{flex:1}}><Text style={st.rowTitle} numberOfLines={2}>{x.title}</Text><Text style={st.rowLine}>{x.placeName}{x.wait?` · again ${x.wait===1?'next week':`in ${x.wait} weeks`}`:''}</Text></View>
-    <Text style={st.guideEffect}>{x.promo.effect}</Text>
-   </View>):null}
-   {road?null:<Text style={st.rowLine}>{more>0?`${more} more on the map carry a 📜 mark.`:'Deeds that sharpen you carry a 📜 mark on the map.'}</Text>}
+   {road?<Text style={st.lead}>{v.next?`Next week: ${v.next.name}, ${v.next.where}.`:'Home next week.'}</Text>:null}
    {onHome?<View style={{alignSelf:'center',marginTop:6}}><GameButton selected label="Back to the map" onPress={onHome}/></View>:null}
    {road?null:<View style={{alignSelf:'center'}}><GameButton compact label="Withdraw" onPress={()=>act(g=>FT.withdraw(g),'You withdrew. The fee stays with the heralds.')}/></View>}
   </View>
