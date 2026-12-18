@@ -11,6 +11,7 @@ import {themeFor} from './theme';
 import {F} from '../vice/theme';
 import {EventStage} from './event';
 import {Beef} from './beef';
+import {Conquest} from './conquest';
 import {TalentCard} from '../TalentShow';
 import * as Talent from '../../../strategy/classic-talent.js';
 import type {Shotlist} from './snap';
@@ -194,9 +195,10 @@ function HomeScreen(props:PlaceProps){
 }
 
 // A city's own landmark (the West End, the Shrine, Copacabana…) in its own colours.
+// In the Realms every landmark has a ruler, a champion and an army, and you can attack it (./conquest).
 function LandmarkScreen(props:PlaceProps){
  const p=ST.place(props.pl);
- return <Standard props={props} frame={{subtitle:p?.blurb}}/>;
+ return <Standard props={props} frame={{subtitle:p?.blurb}} top={<Conquest theme={themeFor(p)} game={props.game} pl={props.pl} act={props.act} setToast={props.setToast}/>}/>;
 }
 
 export const PLACE_SCREENS:Record<string,ComponentType<PlaceProps>>={

@@ -53,6 +53,8 @@ const scenePreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?n
 // ?beef=backlot | sheet:backlot | scene:backlot.radio previews the beef strip (src/classic/places/BeefPreview).
 // ?offers=vicecity:worldcenter:2 | sl_london:ld-studio:0:Chunkz previews a place's opportunity tickets (src/classic/places/OffersPreview).
 const offersPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('offers'):null;
+// ?conquest=winterfell | winterfell:held | winterfell:new previews a place's ruler card and attack scene (src/classic/places/ConquestPreview).
+const conquestPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('conquest'):null;
 const beefPreview=__DEV__&&Platform.OS==='web'&&typeof location!=='undefined'?new URLSearchParams(location.search).get('beef'):null;
 // ?backstory=picker:famous-parent | messages:the-block | thread:the-block:ma previews the backstory step and the texts
 // from your backstory's people (src/classic/BackstoryPreview).
@@ -88,6 +90,7 @@ function App(){if(socialPreview){const SocialPreview=require('./src/classic/ep1/
  if(deedBrowser!==null){const DeedBrowser=require('./src/classic/deed-cinema/DeedBrowser').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><DeedBrowser start={deedBrowser}/></SafeAreaProvider>;}
  if(streamFramePreview){const StreamFramePreview=require('./src/classic/StreamFramePreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><StreamFramePreview id={streamFramePreview}/></SafeAreaProvider>;}
  if(offersPreview){const OffersPreview=require('./src/classic/places/OffersPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><OffersPreview state={offersPreview}/></SafeAreaProvider>;}
+ if(conquestPreview){const ConquestPreview=require('./src/classic/places/ConquestPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><ConquestPreview state={conquestPreview}/></SafeAreaProvider>;}
  if(beefPreview){const BeefPreview=require('./src/classic/places/BeefPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><BeefPreview state={beefPreview}/></SafeAreaProvider>;}
  if(scenePreview){const ScenePartnerPreview=require('./src/classic/ScenePartnerPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><ScenePartnerPreview state={scenePreview}/></SafeAreaProvider>;}
  if(phonePreview){const PhoneCallPreview=require('./src/classic/PhoneCallPreview').default;return <SafeAreaProvider initialMetrics={initialWindowMetrics}><PhoneCallPreview state={phonePreview}/></SafeAreaProvider>;}

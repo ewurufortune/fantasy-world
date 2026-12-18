@@ -1,6 +1,7 @@
 import {useMemo,useRef,useState,type ReactNode} from 'react';
 import {Animated,Pressable,ScrollView,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {FamilyTree} from '../FamilyTree';
 import {Ionicons} from '@expo/vector-icons';
 import Text from '../../CampaignText';
 import {LinearGradient} from '../../RoundedLinearGradient';
@@ -146,6 +147,7 @@ export function WhosHere({theme,game,people,pl,run,title}:{theme:PlaceTheme;game
  </Section>;
 }
 function PersonCard({theme,game,c,pl,run}:{theme:PlaceTheme;game:any;c:any;pl:string;run:PlaceProps['run']}){
+ const [tree,setTree]=useState(false);
  const t=theme,social=ST.socialOptions(game,c.id),love=LV.loveOptions(game,c.id).filter((x:any)=>!x.locked);
  const tie=game.star.partner===c.id?'Dating':({friends:'Friends',feud:'Feud',acquainted:'You’ve met'} as any)[game.star.circle[c.id]?.tie]||'Haven’t met';
  return <View style={[k.person,{backgroundColor:t.card,borderColor:t.accent}]}>
@@ -156,7 +158,12 @@ function PersonCard({theme,game,c,pl,run}:{theme:PlaceTheme;game:any;c:any;pl:st
     <Text style={[k.small,{color:t.soft}]}>{c.grade}-list · {(c.roles||[]).slice(0,3).join(', ')}</Text>
     <Text style={[k.small,{color:t.accent,fontFamily:F.caps}]}>{tie}</Text>
    </View>
+   {/* Everyone has a family tree (../FamilyTree). */}
+   <Pressable accessibilityRole="button" accessibilityLabel={`${c.name}'s family tree`} hitSlop={8} onPress={()=>{press();setTree(true);}} style={[k.familyBtn,{borderColor:t.cardEdge}]}>
+    <Ionicons name="git-network-outline" size={18} color={t.ink}/><Text style={[k.small,{color:t.ink,fontFamily:F.caps}]}>Family</Text>
+   </Pressable>
   </View>
+  <FamilyTree visible={tree} name={c.name} title={(c.roles||[]).slice(0,2).join(', ')} onClose={()=>setTree(false)}/>
   <View style={k.miniGrid}>
    {social.map((x:any)=><MiniTile key={x.id} theme={t} label={x.name} x={x} onPress={()=>run(g=>ST.social(g,x.id,c.id,pl),pl,{id:c.id})}/>)}
    {love.map((x:any)=><MiniTile key={x.id} theme={t} label={x.name} x={x} onPress={()=>run(g=>LV.loveAction(g,x.id,c.id),pl,{id:c.id})}/>)}
@@ -312,6 +319,7 @@ export function Poster({colors,shot,title,detail,cta,onPress}:{colors:[string,st
 }
 
 export const k=StyleSheet.create({
+ familyBtn:{alignItems:'center',gap:2,paddingHorizontal:8,paddingVertical:6,borderRadius:12,borderWidth:1},
  heroShade:{position:'absolute',left:0,right:0,top:0},
  heroArt:{position:'absolute',left:0,right:0,top:0},
  heroFade:{position:'absolute',left:0,right:0,bottom:0},
