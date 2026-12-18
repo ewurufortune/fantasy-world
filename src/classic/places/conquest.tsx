@@ -16,6 +16,8 @@ import crowdSheet from '../arrival-crowd.json';
 import type {PlaceProps} from './kit';
 import type {PlaceTheme} from './theme';
 import {FamilyTree} from '../FamilyTree';
+import {CourtStage} from './CourtStage';
+import {PoseRenderer} from '../../PortraitCache';
 
 // The court (strategy/classic-court.js) and war (strategy/classic-conquest.js). A place's screen shows who rules it and a
 // way into their court. At court the ruler sits on the throne and this week's people stand around them: rig characters
@@ -77,37 +79,24 @@ function CourtScreen({visible,game,pl,act,setToast,onClose}:{visible:boolean;gam
   const fn:any={war:(g:any)=>K.declareWar(g,pl),duel:(g:any)=>K.duel(g,pl,picked),steal:(g:any)=>K.steal(g,pl,picked),bribe:(g:any)=>K.bribe(g,pl,picked),blackmail:(g:any)=>K.blackmail(g,pl,picked)}[id];
   const r=act(fn);if(r&&typeof r==='object'){setPicked(null);setResult(r);}
  };
- const ruler=court.people.find((p:any)=>p.ruler),rest=court.people.filter((p:any)=>!p.ruler);
+ const stageH=Math.round(height*.7);
  return <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
   <View style={{flex:1,backgroundColor:'#120b06'}}>
-   <PlaceArt room={`fw-${pl}`} width={width} height={height} style={StyleSheet.absoluteFill as any}/>
-   <LinearGradient colors={['#120b06dd','#120b0699','#120b06f2','#120b06']} locations={[0,.25,.55,1]} style={StyleSheet.absoluteFill}/>
-   <ScrollView contentContainerStyle={{paddingTop:insets.top+14,paddingHorizontal:16,paddingBottom:insets.bottom+40,gap:16}}>
+   <View style={{paddingTop:insets.top+14,paddingHorizontal:16,gap:10}}>
     <View style={{flexDirection:'row',alignItems:'center'}}>
      <View style={{flex:1}}><Text style={c.sceneKicker2}>THE COURT OF {v.place.toUpperCase()}</Text><Text style={c.hall}>{court.hall}</Text></View>
      <Pressable accessibilityRole="button" accessibilityLabel="Leave court" hitSlop={12} onPress={()=>{press();onClose();}} style={c.close}><Ionicons name="close" size={20} color="#fff"/></Pressable>
     </View>
     {court.barred?<Text style={c.barred}>{court.barred}</Text>:null}
     {court.atWar?<Text style={c.war}>⚔ At war with {v.ruler.name}. {v.beaten?`${v.champion.name} is beaten. `:''}{fmt(v.defenders)} men on the walls{v.defenders<v.army?` (of ${fmt(v.army)})`:''}.</Text>:null}
-    {court.yours?<View style={c.throne}>
-     <Avatar name={game.player?.name||'You'} uri={game.player?.avatarUri||null} size={84}/>
-     <Text style={c.throneName}>{game.player?.name||'You'}</Text><Text style={c.throneRole}>{v.title}, on the throne</Text>
-     <Pressable accessibilityRole="button" onPress={()=>{press();setGate('sack');}} style={({pressed})=>[c.attack,{alignSelf:'stretch',opacity:pressed?.85:1}]}><Text style={c.attackText}>Decide {v.place}’s fate</Text></Pressable>
-    </View>:ruler?<Pressable accessibilityRole="button" accessibilityLabel={`${ruler.name}, ${ruler.role}`} onPress={()=>{press();setPicked(ruler.name);}} style={c.throne}>
-     <Text style={c.throneKicker}>ON THE THRONE</Text>
-     <Avatar name={ruler.name} size={84} fallback={<Cutout name={ruler.name} size={84}/>}/>
-     <Text style={c.throneName}>{ruler.name}</Text><Text style={c.throneRole}>{ruler.role}</Text>
-    </Pressable>:null}
-    <Text style={c.section}>AT COURT THIS WEEK</Text>
-    <View style={c.grid}>
-     {rest.map((p:any)=><Pressable key={p.name} accessibilityRole="button" accessibilityLabel={`${p.name}, ${p.role}`} onPress={()=>{press();setPicked(p.name);}} style={({pressed})=>[c.member,{opacity:pressed?.85:1}]}>
-      {p.cutout?<Cutout name={p.name} size={60}/>:<Avatar name={p.name} size={60}/>}
-      <Text numberOfLines={2} style={c.memberName}>{p.name}</Text>
-      <Text numberOfLines={2} style={c.memberRole}>{p.champion?'Champion':p.role}</Text>
-      {p.carries?<Text numberOfLines={1} style={c.memberTag}>carries {p.carries}</Text>:p.org&&p.swayed?<Text numberOfLines={1} style={[c.memberTag,{color:'#9fe0a0'}]}>{p.org.name} is with you</Text>:null}
-     </Pressable>)}
-    </View>
-   </ScrollView>
+   </View>
+   <View style={{flex:1,justifyContent:'center'}}>
+    <CourtStage room={`fw-${pl}`} height={stageH} viewWidth={width} people={court.people} you={game.player?.name||'You'} youOnThrone={!!court.yours} throneTitle={v.title} onPick={name=>{press();setPicked(name);}}/>
+    <Text style={c.hint}>{court.yours?'Your court. Swipe across the hall.':'Swipe across the hall. Tap anyone to approach them.'}</Text>
+   </View>
+   {court.yours?<View style={{paddingHorizontal:16,paddingBottom:insets.bottom+14}}>
+    <Pressable accessibilityRole="button" onPress={()=>{press();setGate('sack');}} style={({pressed})=>[c.attack,{opacity:pressed?.85:1}]}><Text style={c.attackText}>Decide {v.place}’s fate</Text></Pressable>
+   </View>:<View style={{height:insets.bottom+14}}/>}
    {sheet?<View style={[c.sheetShade]}>
     <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="Close" onPress={()=>setPicked(null)}/>
     <View style={[c.sheet,{paddingBottom:insets.bottom+16}]}>
@@ -133,6 +122,7 @@ function CourtScreen({visible,game,pl,act,setToast,onClose}:{visible:boolean;gam
     </View>
     <Pressable accessibilityRole="button" onPress={()=>{press();setToast(result.headline);setResult(null);if(result.kind==='steal'&&!result.won)onClose();}} style={({pressed})=>[c.cont,{marginHorizontal:18,opacity:pressed?.85:1}]}><Text style={c.contText}>Continue</Text></Pressable>
    </View>:null}
+   <PoseRenderer/>
    <FamilyTree visible={!!tree} name={tree||''} onClose={()=>setTree(null)}/>
    <GateScene visible={!!gate} kind={gate||'attack'} v={v} you={game.player?.name||'You'} youPhoto={game.player?.avatarUri||null} room={`fw-${pl}`}
     onChoose={(how:string)=>act((g:any)=>how==='raid'?Q.raid(g,pl):how==='capture'?Q.capture(g,pl):Q.sack(g,pl,how==='spare'))}
@@ -215,6 +205,7 @@ const c=StyleSheet.create({
  throneKicker:{fontSize:10,fontFamily:F.caps,letterSpacing:1.6,color:'#ffd36b'},
  throneName:{fontSize:22,fontFamily:F.display,color:'#fff'},
  throneRole:{fontSize:13,fontFamily:F.body,color:'#ffd9a8',textAlign:'center'},
+ hint:{marginTop:10,fontSize:12,fontFamily:F.semi,color:'#ffd9a8',textAlign:'center'},
  section:{fontSize:11,fontFamily:F.caps,letterSpacing:1.6,color:'#ffd9a8'},
  grid:{flexDirection:'row',flexWrap:'wrap',gap:10},
  member:{width:'31%',alignItems:'center',gap:3,paddingVertical:10,paddingHorizontal:6,borderRadius:16,backgroundColor:'#ffffff10',borderWidth:1,borderColor:'#ffffff22'},
