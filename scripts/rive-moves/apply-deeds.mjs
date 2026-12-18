@@ -6,12 +6,27 @@
 // sword's point and the held prop are on each move's event frames (DEED_EVENTS) and writes them to
 // src/classic/deed-cinema/deed-anchors.json, so the scenes put sparks, coins and foam exactly where they happen.
 import fs from 'node:fs';import {load,patch,compose} from './patch.mjs';import {rig} from './rig.mjs';import {str,tname} from './riv.mjs';
+const vu=n=>{const o=[];do{let b=n%128;n=Math.floor(n/128);if(n)b|=128;o.push(b);}while(n);return Buffer.from(o);};
 import {CH,STEPPED,FACE,solver,curve} from './scene-kit.mjs';
 const path=process.argv[2]??'assets/character/episodes.riv',out=process.argv[3]??path;
 const mod=await import(process.env.DEED_MOVES?new URL(process.env.DEED_MOVES,`file://${process.cwd()}/`).href:'./deeds.mjs');
 const {DEED_CH,DEED_PROPS,DEED_HIDDEN,DEED_MOVES,DEED_EVENTS,DEED_KEY_OTHERS=[]}=mod;
 const SAMPLE=2;
 const F=load(path);const base=F.comp.length;
+// The sword hand closes into a fist (Fortune, December 2026). heldProp shows the rig's fist from 1 (the water bottle)
+// to 3 (the microphone), each with its object; widen the fist's own gate to 4 so heldProp 4 is the bare fist the
+// sword's grip passes through (src/character.mjs SWORD_FIST). Same-length id swap, so nothing else in the file moves.
+{const {r,buf}=F,convs=[];for(const o of r.objects){const t=tname(o.type);if(/^DataConverter/.test(t)&&!/GroupItem|Interpolator/.test(t))convs.push(o);}
+  const named=n=>convs.findIndex(o=>{const q=o.props.find(q=>q.key===662);return q&&str(buf,q.v)===n;});
+  const from=named('Accessory - 3,4,1,0'),to=named('Accessory - 4,5,1,0');if(from<0||to<0)throw Error('fist gate converters not found');
+  let owner='',swapped=0;
+  for(let i=F.ai;i<F.la;i++){const o=r.objects[i],t=tname(o.type);
+    if(t!=='DataBindContext'){const q=o.props.find(q=>q.key===4);owner=q?str(buf,q.v):'';continue;}
+    if(!/^Accessory gate - fist-/.test(owner))continue;
+    const c=o.props.find(q=>q.key===660);if(!c||c.v!==from)continue;// the heldProp gate, not the skin-tone ones
+    const old=buf.subarray(c.start,c.end),next=Buffer.concat([vu(660),vu(to)]);
+    if(next.length!==old.length)throw Error('converter id changes length');next.copy(buf,c.start);swapped++;}
+  if(swapped!==0&&swapped!==2)throw Error(`expected two fist gates, swapped ${swapped}`);}
 if(!F.anims.some(a=>a.name==='Story - Paint'))throw Error('Run the earlier batches (npm run rive:moves) on this file first.');
 const reset=F.anims.find(a=>a.name==='Story - Reset');
 const restVal=(id,key)=>reset.keyed.find(x=>x.id==id)?.props.find(p=>p.key==key)?.frames[0].v;
