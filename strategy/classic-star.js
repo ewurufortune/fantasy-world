@@ -309,6 +309,8 @@ const celebNamed=name=>STAR.celebrities.find(c=>c.name===name)||STREAM_PEOPLE.fi
 /** A celebrity by their name, or null. */
 export const celebrityNamed=celebNamed;
 export const offerTier=(o,i)=>o.tiers[Math.min(i,o.tiers.length-1)];
+/** Where an offer at that tier is taken: the version's own place when it names one (Fantasy World's ladders), else the opportunity's. */
+export const placeOfTier=(o,i)=>offerTier(o,i)?.place||o.place;
 /** An offer's title, with the people in it filled in. */
 /** A streamer city's own title for one of Miami's everyday opportunities, if it has one (stream-cities renames). */
 const renamed=(offer,i)=>{const r=streamCity(offerCity(offer))?.renames[offer.id];return r?.names?r.names[Math.min(i,r.names.length-1)]:null;};
@@ -350,7 +352,7 @@ function contactsFor(o,made){
  * and `inPerson` with no face has the opportunity's own contact (its `caller`, "the festival booker") come over. */
 function makeOffer(s,o,tier,from,{face=null,inPerson=false,extra={}}={}){
  const index=Math.min(tier,o.tiers.length-1);
- const made={key:s.star.nextOffer++,id:o.id,tier:index,standing:gradeRank(artistGrade(s)),from,place:o.place,...(o.city?{city:o.city}:{}),...extra};
+ const made={key:s.star.nextOffer++,id:o.id,tier:index,standing:gradeRank(artistGrade(s)),from,place:placeOfTier(o,index),...(o.city?{city:o.city}:{}),...extra};
  pinCity(s,made,o);
  if(face||inPerson)made.inPerson=true;
  if(inPerson&&!face&&!o.call)return made;
@@ -431,7 +433,7 @@ function lucky(s,made,o){
  const from=made.tier;
  if(made.story||made.jackpot||Label.isLabelOpp(o.id)||!(offerTier(o,from).cash>0))return made;
  const mult=Luck.rollJackpot(s,jackpotOdds(s));if(!mult)return made;
- made.jackpot={mult,from};made.xpTier=Math.min(made.xpTier??from,from);made.tier=Math.min(from+Luck.JACKPOT_STEPS,o.tiers.length-1);
+ made.jackpot={mult,from};made.xpTier=Math.min(made.xpTier??from,from);made.tier=Math.min(from+Luck.JACKPOT_STEPS,o.tiers.length-1);made.place=placeOfTier(o,made.tier);
  return made;
 }
 const nice=n=>n>=1e4?Math.round(n/1000)*1000:n>=1000?Math.round(n/100)*100:Math.round(n/10)*10;
@@ -486,7 +488,7 @@ function viceCast(s,st,away){
 }
 export const presentAt=(s,pl)=>(s.star.cast[pl]||[]).map(id=>CELEBS.get(id)).filter(Boolean);
 /** "the Streamy Awards|MrBeast up for Creator of the Year" → "the Streamy Awards (MrBeast up for Creator of the Year)". */
-export function happeningAt(s,pl){if(isVice(HERE))return Stream.happeningAt(s,pl,awardsOn(s));const h=here(s.star.happenings[pl]);if(!h)return '';const [name,detail]=h.split('|');return detail?`${name} (${detail})`:name;}
+export function happeningAt(s,pl){if(isVice(HERE))return Stream.happeningAt(s,pl,awardsOn(s))||Stream.whatsOnAt(s,pl,artistTier(s));const h=here(s.star.happenings[pl]);if(!h)return '';const [name,detail]=h.split('|');return detail?`${name} (${detail})`:name;}
 
 // ---- your home ----
 const HOME_RANK=['starter','home','penthouse','mansion','beach','island'];
